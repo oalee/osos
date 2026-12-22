@@ -216,7 +216,7 @@ class Browse(unittest.TestCase):
         self.assertIn("AI draft", doc.footer.get_text())
         self.assertNotIn("Preview", doc.get_text())
         self.assertFalse(doc.select("meta[name=robots]"))
-        self.assertEqual(len(doc.select("[data-state]")), 3)
+        self.assertEqual(len(doc.select("[data-state]")), 6)
         self.assertTrue(doc.select_one("#area-platform a"))
         self.assertNotRegex(str(doc), r"WLF|P-001|I-073|personal-learning-at-scale|/home/")
         for i, (slug, card) in enumerate(zip(problems.ROOTS, doc.select(".root"), strict=True)):
@@ -225,6 +225,29 @@ class Browse(unittest.TestCase):
             for index, name in enumerate(("ideas", "projects"), 1):
                 target = self.pages[f"/en/{name}/"].select(".root")[i]["href"]
                 self.assertEqual(totals[index], len(self.listed(target)))
+
+    def test_ai_world_branch_and_explicit_proposals(self):
+        direct = {"ai-claims": "i-074", "ai-failures": "i-075", "ai-open-science": "i-076"}
+        graph = preview.idea_map.placement_graph(preview.idea_map.load_graph(), [])
+        world = graph["problem/ai-open-science"]
+        self.assertNotIn("parent", world)
+        self.assertEqual(world["related"], ["problem/science-hard-to-check"])
+        for slug, idea in direct.items():
+            self.assertEqual(graph["problem/" + slug]["level"], "world")
+            self.assertEqual(graph["osos/" + idea.upper()]["addresses"], ["problem/" + slug])
+        for lang in ("en", "fa"):
+            index = BeautifulSoup(self.outputs[f"/{lang}/problems/"], "html.parser")
+            self.assertEqual({a["href"] for a in index.select("#area-ai li a")},
+                             {f"/{lang}/problems/{slug}/" for slug in direct})
+            ideas_page = BeautifulSoup(self.outputs[f"/{lang}/ideas/"], "html.parser")
+            for slug, idea in direct.items():
+                heading = ideas_page.select_one(f'h3 a[href="/{lang}/problems/{slug}/"]')
+                group = heading.find_parent("section")
+                expected = direct.values() if slug == "ai-open-science" else [idea]
+                self.assertEqual({a["href"] for a in group.select("li a")},
+                                 {f"/{lang}/ideas/{key}/" for key in expected})
+        self.assertTrue(self.listed("/en/ideas/by-subject/science-hard-to-check/").isdisjoint(
+            {f"/en/ideas/{key}/" for key in direct.values()}))
 
     def test_farsi_and_original_finders(self):
         for name in ("problems", "ideas", "questions", "projects"):

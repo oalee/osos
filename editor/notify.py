@@ -341,7 +341,7 @@ def deliver(store, uid, now, mailer):
     msg = EmailMessage()
     msg["From"] = os.environ["OSOS_SMTP_FROM"]
     msg["To"] = address
-    msg["Subject"] = f"OSOS · {cadence} digest"
+    msg["Subject"] = f"Open Science · {cadence} digest"
     msg["List-Unsubscribe"] = f"<{stop}>"
     msg["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click"
     lines = [f"{KINDS[kind]} · {n}" for kind, n in Counter(pending.values()).items()]

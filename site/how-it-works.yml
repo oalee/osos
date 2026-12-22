@@ -24,11 +24,11 @@ provenance:
 
 en:
   dir: ltr
-  title: "How OSOS works"
-  description: "What open science means here, how OSOS is built to do it today, the system part by part, and how you can read and change the design itself."
-  kicker: "About OSOS"
-  h1: "How OSOS works"
-  lead: "OSOS is a place to do science in the open. This page is its system design for readers: what we mean by open, how the site is built today, each part of the system, and how the design itself can be changed."
+  title: "How it works"
+  description: "See how readers suggest corrections, how authors review them and how each version of a paper is recorded."
+  kicker: "About Open Science"
+  h1: "How it works"
+  lead: "When someone finds a mistake, papers here can be corrected and updated. You can see every change."
   ai: "AI draft (claude-fable-5-2, diagram and status update by GPT-6), not reviewed by a person."
   nav_label: "On this page"
   nav:
@@ -40,14 +40,16 @@ en:
 
   open:
     h: "What open science means here"
-    intro: "Open science is science that is open. The founder describes it in four parts:"
+    intro: "The founder describes open science in four parts."
     points:
       - {name: "Open to reach", text: "It is not closed science that only a few can access, or that sits behind a paywall."}
       - {name: "Open to understand", text: "Everyone can understand it, not only specialists."}
       - {name: "Open to take part", text: "It is collaborative, and the work is done in the open."}
       - {name: "Open all the way through", text: "Everything is transparent: the history, the changes, the arguments."}
-    tools: "Digital tools let us try this, and try new things. One of them is to treat a paper the way open-source software is treated: when someone finds a mistake, the paper can be updated, and everyone can see what changed and why."
-    some: "In practice OSOS can do only some of this today. The rest is the vision we work towards together."
+    tools: "We combine the methods of open science with those of open-source software. That means open access to papers, open data and methods, open review, and explanations everyone can understand."
+    technical: "The technical name for this approach is Open Source Open Science (OSOS). We keep each paper in Git, like source code. Git records every version, what changed and why. Anyone can propose a change. The author reviews it and, if they accept it, releases a new version."
+    try: "Suggest a correction to our first open paper"
+    some: "In practice Open Science can do only some of this today. The rest is the vision we work towards together."
     credit: "The definition is the author's (17 December 2026, put into plain English)."
     credit_link: {text: "The author's words in the record", href: "/en/decisions/#i-071"}
     deeper:
@@ -238,7 +240,7 @@ en:
             missing: "We still need to demonstrate a restore from another machine, arrange independent alerts and choose who keeps the keys."
     next_h: "What the design puts first"
     next:
-      - "A backup off the machine, and one tested restore. Until then “an idea outlives its bringer” is not a promise OSOS can keep."
+      - "A backup off the machine, and one tested restore. Until then “an idea outlives its bringer” is not a promise Open Science can keep."
       - "Review a proposal with a contributor. Try an error report with sample accounts before opening the form."
       - "“Checked by a person”, done once: one page read by the author and marked as checked."
       - "Then test access roles and the review queue with more contributors."
@@ -248,11 +250,11 @@ en:
       - {text: "The parts of the site", sub: "Every part: what it owns, what is built, what is missing", href: "/git/osos/osos/src/branch/main/docs/system/01-subsystems.md"}
       - {text: "The technical layer", sub: "Infrastructure for shared work: today, the target, the gaps, the steps", href: "/git/osos/osos/src/branch/main/docs/system/02-infrastructure.md"}
       - {text: "The seven kinds", sub: "The infrastructure by kind, and where the designer pushes back", href: "/git/osos/osos/src/branch/main/docs/system/03-infrastructure-kinds.md"}
-    docs_note: "The four design documents are AI drafts, in English. Neither the author nor anyone else has approved them yet. They are written for the people who build OSOS, so they are less plain than this page."
+    docs_note: "The four design documents are AI drafts, in English. Neither the author nor anyone else has approved them yet. They are written for the people who build Open Science, so they are less plain than this page."
 
   recursive:
     h: "The design is open too"
-    text: "OSOS is one of its own projects. What it asks of a paper, it asks of itself: its design, its code and its decisions are kept in the same record, and they are open to the same doubt and the same changes. A better design should be able to replace this one, with the reason on record."
+    text: "Open Science is one of its own projects. What it asks of a paper, it asks of itself: its design, its code and its decisions are kept in the same record, and they are open to the same doubt and the same changes. A better design should be able to replace this one, with the reason on record."
     read_h: "Where to read it"
     read:
       - {text: "The design, part by part", sub: "On this page, in plain words, with links to the four design documents", href: "#parts"}
@@ -276,15 +278,15 @@ en:
       - {text: "The problems", href: "/en/problems/"}
       - {text: "The vision", href: "/en/vision/"}
       - {text: "Ways to take part", href: "/en/contribute/"}
-      - {text: "About OSOS", href: "/en/about/"}
+      - {text: "About Open Science", href: "/en/about/"}
 
 fa:   # AI draft translation, not checked by a native speaker
   dir: rtl
-  title: "OSOS چگونه کار می‌کند"
-  description: "علم باز این‌جا چه معنایی دارد، OSOS امروز چطور برای آن ساخته شده، سامانه بخش به بخش، و چطور می‌توانید خودِ طراحی را بخوانید و تغییر بدهید."
-  kicker: "دربارهٔ OSOS"
-  h1: "OSOS چگونه کار می‌کند"
-  lead: "OSOS جایی برای علم‌ورزی در برابر چشم همه است. این صفحه طراحیِ سامانه را برای خواننده‌ها توضیح می‌دهد: منظور ما از «باز» چیست، سایت امروز چطور ساخته شده، هر بخشِ سامانه چه می‌کند، و خودِ طراحی چطور می‌تواند تغییر کند."
+  title: "علم باز چگونه کار می‌کند"
+  description: "ببینید خوانندگان چطور اصلاحی پیشنهاد می‌کنند، نویسنده چطور آن را بررسی می‌کند و هر نسخهٔ مقاله چطور ثبت می‌شود."
+  kicker: "دربارهٔ علم باز"
+  h1: "علم باز چگونه کار می‌کند"
+  lead: "اگر کسی اشتباهی پیدا کند، می‌توان مقاله را اصلاح و به‌روز کرد. شما می‌توانید همهٔ تغییرات را ببینید."
   ai: "ترجمهٔ پیش‌نویس هوش مصنوعی (claude-fable-5-2، نمودار با GPT-6)؛ هنوز هیچ فارسی‌زبانی آن را بازبینی نکرده است."
   nav_label: "در این صفحه"
   nav:
@@ -296,14 +298,16 @@ fa:   # AI draft translation, not checked by a native speaker
 
   open:
     h: "علم باز این‌جا یعنی چه"
-    intro: "علم باز علمی است که باز باشد. کسی که OSOS را شروع کرده آن را در چهار بخش توصیف می‌کند:"
+    intro: "بنیان‌گذار سایت علم باز را در چهار بخش توضیح می‌دهد."
     points:
       - {name: "باز برای دسترسی", text: "علمِ بسته‌ای نیست که فقط چند نفر به آن دسترسی داشته باشند یا پشت دیوار پرداخت باشد."}
       - {name: "باز برای فهمیدن", text: "همه می‌توانند آن را بفهمند، نه فقط متخصص‌ها."}
       - {name: "باز برای مشارکت", text: "کار گروهی است و در برابر چشم همه انجام می‌شود."}
       - {name: "باز از اول تا آخر", text: "همه‌چیز شفاف است: سرگذشت، تغییرها، استدلال‌ها."}
-    tools: "ابزارهای دیجیتال به ما امکان می‌دهند این را امتحان کنیم و چیزهای تازه هم بیازماییم. یکی از آن‌ها این است که با مقاله مثل نرم‌افزار متن‌باز رفتار کنیم: وقتی کسی اشتباهی پیدا می‌کند، مقاله به‌روز می‌شود و همه می‌بینند چه چیزی عوض شده و چرا."
-    some: "در عمل OSOS امروز فقط بخشی از این را می‌تواند انجام بدهد. بقیه چشم‌اندازی است که با هم به سمتش کار می‌کنیم."
+    tools: "روش‌های علم باز را با روش‌های نرم‌افزار متن‌باز ترکیب می‌کنیم. هدف ما دسترسی آزاد به مقاله‌ها، داده‌ها و روش‌های پژوهش، بازبینی آزاد و توضیح‌های فهمیدنی برای همه است."
+    technical: "نام فنی این روش Open Source Open Science (OSOS) است. هر مقاله را مثل کد برنامه در گیت نگه می‌داریم. هر نسخه، تغییرات و دلیل آن‌ها ثبت می‌شود. هر کسی می‌تواند تغییری پیشنهاد کند. نویسنده آن را بررسی می‌کند و اگر بپذیرد، نسخهٔ تازه‌ای منتشر می‌کند."
+    try: "برای نخستین مقالهٔ باز ما اصلاحی پیشنهاد کنید"
+    some: "در عمل علم باز امروز فقط بخشی از این را می‌تواند انجام بدهد. بقیه چشم‌اندازی است که با هم به سمتش کار می‌کنیم."
     credit: "این تعریف از نویسنده است (۱۷ دسامبر ۲۰۲۶، به زبان ساده برگردانده شده)."
     credit_link: {text: "حرف‌های نویسنده در سابقه (به انگلیسی)", href: "/fa/decisions/#i-071"}
     deeper:
@@ -316,7 +320,7 @@ fa:   # AI draft translation, not checked by a native speaker
         - {text: "علم باز چیست؟ معرفی به زبان ساده", href: "/fa/what-is-open-science/"}
 
   design:
-    h: "OSOS امروز چطور برای این ساخته شده"
+    h: "علم باز امروز چطور برای این ساخته شده"
     idea_steps:
       - {name: "مطرح‌شده", sub: "چه کسی و کِی"}
       - {name: "شواهد", sub: "به چه تکیه دارد"}
@@ -347,7 +351,7 @@ fa:   # AI draft translation, not checked by a native speaker
           sample: دست‌کم ۲۸٪ رایگان بود.
           next: امروز چه سهمی رایگان است؟
       other: صفحه‌ها، مقاله‌ها و نتایج را این‌طور منتشر می‌کنیم.
-      platform: "گردانندگان OSOS هم سایت را همین‌طور می‌سازند."
+      platform: "گردانندگان علم باز هم سایت را همین‌طور می‌سازند."
       href: /fa/how-it-works/#recursive
     state:
       h: "چه چیزی کار می‌کند و چه چیزی هنوز نه"
@@ -370,7 +374,7 @@ fa:   # AI draft translation, not checked by a native speaker
             - "هر کسی بتواند بدون دعوت خطا گزارش کند، پرسش بپرسد یا تغییری پیشنهاد بدهد. این کار گام‌به‌گام باز می‌شود، وقتی یک فهرست نوشته‌شده از شرط‌ها برآورده شود."
             - "نسخهٔ خودتان از یک مقاله، و درخواست تغییری که بگوید آن تغییر چه ادعایی دارد. این طراحی شده است؛ اولین نسخهٔ تمرینی در حال ساخت است."
             - "چهار گام در صفحهٔ موضوع‌ها و مقاله‌ها."
-            - "نسخه‌هایی از سابقه که دیگران نگه می‌دارند، تا سابقه بیشتر از گردانندگان OSOS عمر کند. هنوز کسی مسئول این کار نیست."
+            - "نسخه‌هایی از سابقه که دیگران نگه می‌دارند، تا سابقه بیشتر از گردانندگان علم باز عمر کند. هنوز کسی مسئول این کار نیست."
 
   system:
     h: "سامانه، بخش به بخش"
@@ -478,12 +482,12 @@ fa:   # AI draft translation, not checked by a native speaker
             missing: "جست‌وجو در درس‌ها، پرسش‌ها و مقاله‌ها به هر دو زبان. فارسی‌ای که فارسی‌زبان‌ها آن را بازبینی کرده باشند."
           - name: "پشتیبان‌گیری و بازیابی"
             state: part
-            for: "اگر دیسکی خراب شود کارتان از دست نمی‌رود، و سابقه بیشتر از گردانندگانِ OSOS عمر می‌کند."
+            for: "اگر دیسکی خراب شود کارتان از دست نمی‌رود، و سابقه بیشتر از گردانندگانِ علم باز عمر می‌کند."
             today: "یک نسخهٔ پشتیبان روی همان دستگاه، و یک نسخهٔ عمومی از کد در گیت‌هاب."
             missing: "نسخه‌ای رمزگذاری‌شده در جایی دیگر. بازیابی‌ای که آزموده شده باشد. پایش. کسی با نامِ مشخص که کلیدها را نگه دارد."
     next_h: "طراحی چه چیزی را اول می‌گذارد"
     next:
-      - "پشتیبانی بیرون از این دستگاه، و یک بازیابیِ آزموده. تا آن وقت «ایده بیشتر از آورنده‌اش عمر می‌کند» قولی نیست که OSOS بتواند به آن عمل کند."
+      - "پشتیبانی بیرون از این دستگاه، و یک بازیابیِ آزموده. تا آن وقت «ایده بیشتر از آورنده‌اش عمر می‌کند» قولی نیست که علم باز بتواند به آن عمل کند."
       - "یک درخواستِ تغییر و یک گزارشِ خطا روی مقالهٔ باز، با یک دعوت‌شده، از اول تا آخر."
       - "«بازبینی‌شده به دستِ آدم»، برای یک بار: نویسنده یک صفحه را بخواند و روی آن ثبت شود که بازبینی شده است."
       - "بعد حساب‌ها، نقش‌ها و صفِ بازبینی. بیشترِ نوع‌های بالا منتظرِ همین‌ها هستند."
@@ -493,11 +497,11 @@ fa:   # AI draft translation, not checked by a native speaker
       - {text: "بخش‌های سایت (به انگلیسی)", sub: "هر بخش: چه چیزی دارد، چه ساخته شده، چه کم است", href: "/git/osos/osos/src/branch/main/docs/system/01-subsystems.md"}
       - {text: "لایهٔ فنی (به انگلیسی)", sub: "زیرساختِ کارِ مشترک: امروز، هدف، کمبودها، گام‌ها", href: "/git/osos/osos/src/branch/main/docs/system/02-infrastructure.md"}
       - {text: "هفت نوع (به انگلیسی)", sub: "زیرساخت، نوع به نوع، و جاهایی که طراح مخالفت می‌کند", href: "/git/osos/osos/src/branch/main/docs/system/03-infrastructure-kinds.md"}
-    docs_note: "این چهار سندِ طراحی پیش‌نویسِ هوش مصنوعی و به انگلیسی‌اند. نه نویسنده و نه کسِ دیگری هنوز آن‌ها را تأیید نکرده است. برای سازندگانِ OSOS نوشته شده‌اند و به سادگیِ این صفحه نیستند."
+    docs_note: "این چهار سندِ طراحی پیش‌نویسِ هوش مصنوعی و به انگلیسی‌اند. نه نویسنده و نه کسِ دیگری هنوز آن‌ها را تأیید نکرده است. برای سازندگانِ علم باز نوشته شده‌اند و به سادگیِ این صفحه نیستند."
 
   recursive:
     h: "طراحی هم باز است"
-    text: "OSOS یکی از پروژه‌های خودش است. هر چه از یک مقاله می‌خواهد، از خودش هم می‌خواهد: طراحی، کد و تصمیم‌هایش در همین سابقه نگه داشته می‌شوند و در برابر همان تردید و همان تغییرها بازند. طراحیِ بهتر باید بتواند جای این یکی را بگیرد، و دلیلش ثبت شود."
+    text: "علم باز یکی از پروژه‌های خودش است. هر چه از یک مقاله می‌خواهد، از خودش هم می‌خواهد: طراحی، کد و تصمیم‌هایش در همین سابقه نگه داشته می‌شوند و در برابر همان تردید و همان تغییرها بازند. طراحیِ بهتر باید بتواند جای این یکی را بگیرد، و دلیلش ثبت شود."
     read_h: "کجا می‌شود آن را خواند"
     read:
       - {text: "طراحی، بخش به بخش", sub: "در همین صفحه، به زبان ساده، با پیوند به چهار سندِ طراحی", href: "#parts"}
@@ -506,18 +510,18 @@ fa:   # AI draft translation, not checked by a native speaker
     read_note: "سندهای طراحی پیش‌نویس هوش مصنوعی‌اند. نه نویسنده و نه کس دیگری هنوز آن‌ها را تأیید نکرده است."
     change_h: "امروز چطور می‌شود ایرادی مطرح کرد یا تغییری پیشنهاد داد"
     change:
-      - {name: "هر کسی", href: "/fa/contribute/#platform", link: "اوسوس را بهتر کنید", text: "می‌توانید همه‌اش را بخوانید و با کاری که سایت واقعاً می‌کند مقایسه کنید. هنوز نمی‌توانید از راه سایت چیزی بفرستید: فرم عمومی برای ایرادها وجود ندارد و ساخت حساب در میزبان گیت باز نیست."}
+      - {name: "هر کسی", href: "/fa/contribute/#platform", link: "علم باز را بهتر کنید", text: "می‌توانید همه‌اش را بخوانید و با کاری که سایت واقعاً می‌کند مقایسه کنید. هنوز نمی‌توانید از راه سایت چیزی بفرستید: فرم عمومی برای ایرادها وجود ندارد و ساخت حساب در میزبان گیت باز نیست."}
       - {name: "با دعوت", text: "می‌توانید در ویرایشگر مشترک خطا یا پرسشی را گزارش کنید و برای یک متن تغییری پیشنهاد بدهید. یک آدم تصمیم می‌گیرد و دلیلش را می‌نویسد، و هر دو نگه داشته می‌شوند."}
       - {name: "بعد چه می‌شود", text: "تغییرِ پذیرفته‌شده نسخهٔ تازه‌ای در گیت می‌شود. تغییری که پذیرفته نشود با دلیلش کنار گذاشته می‌شود، پاک نمی‌شود."}
-    honest: "این ضعیف‌ترین بخش OSOS در امروز است. طراحی می‌گوید هر کسی می‌تواند آن را زیر سؤال ببرد، ولی تا امروز فقط دعوت‌شده‌ها می‌توانند. یک نفر آن را نگه می‌دارد و هیچ‌کس از بیرون این طراحی را نیازموده است."
+    honest: "این ضعیف‌ترین بخش علم باز در امروز است. طراحی می‌گوید هر کسی می‌تواند آن را زیر سؤال ببرد، ولی تا امروز فقط دعوت‌شده‌ها می‌توانند. یک نفر آن را نگه می‌دارد و هیچ‌کس از بیرون این طراحی را نیازموده است."
     honest_link: {text: "تصمیم دربارهٔ این‌که نوشتن کِی باز می‌شود (به انگلیسی)", href: "/fa/decisions/#opening-writing"}
 
   together:
     h: "با هم بهترش کنیم"
-    text: "هیچ‌کس نمی‌تواند علم باز را تنها بسازد، و این اولین تلاش است. اگر چیزی این‌جا غلط، مبهم یا ناقص است، خودش یک یافته است و OSOS قرار است آن را نگه دارد و به آن عمل کند. با خواندن شروع کنید: ایده‌های پشت این سامانه، مسئله‌هایی که هنوز حل نکرده، و تصمیم‌هایی که تا امروز گرفته شده است."
+    text: "هیچ‌کس نمی‌تواند علم باز را تنها بسازد، و این اولین تلاش است. اگر چیزی این‌جا غلط، مبهم یا ناقص است، خودش یک یافته است و علم باز قرار است آن را نگه دارد و به آن عمل کند. با خواندن شروع کنید: ایده‌های پشت این سامانه، مسئله‌هایی که هنوز حل نکرده، و تصمیم‌هایی که تا امروز گرفته شده است."
     links:
       - {text: "ایده‌ها", href: "/explore/?lang=fa#/ideas"}
       - {text: "مسئله‌ها", href: "/fa/problems/"}
       - {text: "چشم‌انداز", href: "/fa/vision/"}
       - {text: "راه‌های مشارکت", href: "/fa/contribute/"}
-      - {text: "دربارهٔ OSOS", href: "/fa/about/"}
+      - {text: "دربارهٔ علم باز", href: "/fa/about/"}

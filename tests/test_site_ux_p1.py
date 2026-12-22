@@ -34,10 +34,11 @@ class Directory(unittest.TestCase):
         (root / "en/about-osos/index.html").write_text(
             '<main><h1>About OSOS</h1>Open science tour</main>')
         results = list(site_search.records(root, "en"))
-        self.assertEqual([(r["url"], r["title"]) for r in results], [(menu[0], "About OSOS")])
+        self.assertEqual([(r["url"], r["title"]) for r in results], [(menu[0], "About Open Science")])
         self.assertIn("open science", results[0]["text"].lower())
         directory = parse(source)
-        for route in ("vision", "how-it-works", "governance"):
+        self.assertEqual(len(directory.select('main a[href="/en/how-it-works/#method"]')), 1)
+        for route in ("vision", "governance"):
             self.assertEqual(len(directory.select(f'main a[href="/en/{route}/"]')), 1)
 
     def test_old_reader_retains_its_links_and_fragments(self):
@@ -56,6 +57,10 @@ class Directory(unittest.TestCase):
 
 
 class Actions(unittest.TestCase):
+    def setUp(self):
+        # Exercise the public forms independently of the signed-in pilot.
+        self.enterContext(patch.object(guide.door, "error_pilot", return_value=False))
+
     def test_static_and_dialog_examples_and_return_paths(self):
         doc = contribute()
         examples = papers.CONTRIBUTE["en"]["door"]["examples"]

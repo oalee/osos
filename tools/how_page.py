@@ -204,13 +204,14 @@ def page(cfg, lang):
         '<p class="ol-kicker">%s</p><h1 class="ol-h1">%s</h1><p class="ol-lead">%s</p>' % (E(t["kicker"]), E(t["h1"]), E(t["lead"]))
         + '<nav class="hw-nav" aria-label="%s"><ol>%s</ol></nav>' % (E(t["nav_label"]), nav)
         + '<section class="hw-sec" id="open" aria-labelledby="h-open"><h2 id="h-open">%s</h2><p>%s</p><ol class="hw-points">%s</ol>'
-          '<p>%s</p><p>%s</p><p class="hw-credit">%s <a href="%s">%s</a></p>'
+          '<div id="method"><p>%s</p><p>%s</p><p><a href="/%s/papers/open-science-civic-tech/">%s</a></p></div>'
+          '<p>%s</p><p class="hw-credit">%s <a href="%s">%s</a></p>'
           '<details class="hw-more"><summary>%s</summary>%s%s</details></section>' % (
-              E(o["h"]), E(o["intro"]), points, E(o["tools"]), E(o["some"]), E(o["credit"]), E(o["credit_link"]["href"]), E(o["credit_link"]["text"]),
+              E(o["h"]), E(o["intro"]), points, E(o["tools"]), E(o["technical"]), lang, E(o["try"]), E(o["some"]), E(o["credit"]), E(o["credit_link"]["href"]), E(o["credit_link"]["text"]),
               E(o["deeper"]["summary"]), "".join("<p>%s</p>" % E(x) for x in o["deeper"]["text"]), links(o["deeper"]["links"], "hw-links"))
         + '<section class="hw-sec" id="design" aria-labelledby="h-design"><h2 id="h-design">%s</h2>%s'
           '<h3>%s</h3><div class="hw-state">%s</div></section>' % (
-              E(d["h"]), diagram(t, lang), E(d["state"]["h"]), state)
+              E(d["h"]), gloss(diagram(t, lang), lang), E(d["state"]["h"]), state)
         + system(t["system"])
         + '<section class="hw-sec" id="recursive" aria-labelledby="h-rec"><h2 id="h-rec">%s</h2><p>%s</p>'
           '<h3>%s</h3><ul class="hw-cards">%s</ul><p class="hw-quiet">%s</p>'
@@ -273,7 +274,7 @@ def blocks(t):
     o, d, r, g, y = t["open"], t["design"], t["recursive"], t["together"], t["system"]
     out = [("#", t["title"]), ("p", t["lead"]), ("##", o["h"]), ("p", o["intro"])]
     out += [("p", "%s: %s" % (p["name"], p["text"])) for p in o["points"]]
-    out += [("p", o["tools"]), ("p", o["some"]), ("p", o["credit"])] + [("p", x) for x in o["deeper"]["text"]]
+    out += [("p", o["tools"]), ("p", o["technical"]), ("p", o["some"]), ("p", o["credit"])] + [("p", x) for x in o["deeper"]["text"]]
     out += [("##", d["h"])] + [("p", x) for x in diagram_words(d)] + [("###", d["state"]["h"])]
     for s in d["state"]["groups"]:
         out += [("p", "%s: %s" % (s["h"], " ".join(s["items"])))]

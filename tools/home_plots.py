@@ -51,12 +51,12 @@ def hbars(rows, unit_label, none_label):
 def commits():
     r = subprocess.run(["git", "-C", ROOT, "log", "--format=%ad", "--date=short"], capture_output=True, text=True)
     c = collections.Counter(r.stdout.split())
-    return days_bars(c, "saved changes", "saved changes", "Saved changes per day to OSOS itself, each one kept with who made it and why", "Saved changes per day")
+    return days_bars(c, "saved changes", "saved changes", "Saved changes per day to Open Science itself, each one kept with who made it and why", "Saved changes per day")
 
 def costs():
     try: d = json.load(open(fin, encoding="utf-8"))
     except Exception: return ""
-    names = {"osos": "OSOS platform", "wlf-propaganda": "Propaganda study", "video-explanations": "Videos", "collaborative-editor": "Editor", "dev-dashboard": "AI workbench"}
+    names = {"osos": "Open Science platform", "wlf-propaganda": "Propaganda study", "video-explanations": "Videos", "collaborative-editor": "Editor", "dev-dashboard": "AI workbench"}
     cur = d.get("settings", {}).get("currency", "EUR")
     rows = [(names.get(p["project"], p["title"]), p["total_eur_excl_server"]) for p in (d.get("tasks") or {}).get("projects", []) if p.get("total_eur_excl_server") is not None]
     if not rows: return ""

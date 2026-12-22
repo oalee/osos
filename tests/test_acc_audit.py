@@ -166,7 +166,7 @@ class Accounts(SignupFixture):
         self.assertFalse(page["about"] or page["listed"])
         html = people_index.member_profile("en", dict(page, work=[dict(project="river", kind="accepted",
             date="2026-01-01")], projects=[dict(slug="river", title="River")]))
-        self.assertIn("Left OSOS " + page["left"], html)
+        self.assertIn("Left Open Science " + page["left"], html)
         self.assertIn("Accepted change", html)
         self.assertIn(PERSON["name"], html)
 

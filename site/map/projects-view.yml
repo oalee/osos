@@ -60,7 +60,7 @@ projects:
     question: {en: "How can we check whether a narrated video explains the research accurately?"}
   dev-dashboard:
     family: platform
-    question: {en: "How can a maintainer track the work that AI agents do on OSOS?"}
+    question: {en: "How can a maintainer track the work that AI agents do on this site?"}
   qa:
     family: platform
     question: {en: "How can readers find the evidence behind an answer and ask a follow-up question?"}
@@ -78,7 +78,7 @@ projects:
     family: research
     question: {en: "What did the 2023 project explore about digital participation in Iran?"}
   landing-page:
-    question: {en: "What does a first-time visitor need to understand about OSOS?"}
+    question: {en: "What does a first-time visitor need to understand about Open Science?"}
   taiwan-vtaiwan:
     question: {en: "How did vTaiwan take a policy question from a proposal to a decision?"}
   taiwan-polis:
@@ -96,7 +96,7 @@ projects:
   taiwan-alignment-assemblies:
     question: {en: "How did Taiwan involve citizens in decisions about AI?"}
   taiwan-lessons-for-osos:
-    question: {en: "Which parts of Taiwan’s approach to public decisions could work on OSOS?"}
+    question: {en: "Which parts of Taiwan’s approach to public decisions could work on this site?"}
   video-explanations-farsi:
     question: {en: "Which voice and pronunciation make a spoken explanation easiest to follow?"}
   knowledge-tree-education-open-science:
@@ -114,7 +114,7 @@ words:
   parts: {en: "Parts of this project", fa: "بخش‌های این پروژه"}
 groups:
   - id: osos
-    title: {en: "The OSOS platform", fa: "پلتفرم OSOS"}
+    title: {en: "The Open Science platform", fa: "پلتفرم علم باز"}
     line: {en: "The open platform itself: where research is written, reviewed and explained, and the tools it is built from.", fa: "خود پلتفرم باز: جایی که پژوهش نوشته، بررسی و توضیح داده می‌شود، و ابزار‌هایی که از آن ساخته شده است."}
     main: osos
     parts: [osos-ideas, collaborative-editor, dev-dashboard, qa, levels-of-depth, landing-page]

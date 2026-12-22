@@ -15,7 +15,7 @@ const panel = gitPanel(el, ui, { url: 'https://git.example.test/sky/river.git', 
       both: [{ n: 2, mine: '<new>', paper: 'Old' }], preview: 'preview' };
   });
 const [summary, steps, check, external, output] = panel.items;
-assert.equal(summary.items[0], 'Work on this outside OSOS');
+assert.equal(summary.items[0], 'Work on this outside Open Science');
 assert.equal(steps.items.length, 3);
 assert.match(JSON.stringify(steps), /git clone https:\/\/git.example.test\/sky\/river.git/);
 const click = button => button.onclick({ currentTarget: button });

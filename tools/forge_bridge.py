@@ -22,7 +22,7 @@ ATOM = "{" + feeds.ATOM + "}"
 REPOSITORY = "/api/v1/repos/osos/paper-activity/contents/"
 WORDS = {
     "heading": {"en": "Paper activity"},
-    "notice": {"en": "Read-only copy from OSOS."},
+    "notice": {"en": "Read-only copy from Open Science."},
     "change": {"en": "Change accepted"},
     "error": {"en": "Error report made public"},
 }

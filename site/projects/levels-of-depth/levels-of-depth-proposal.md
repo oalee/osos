@@ -32,12 +32,12 @@ not do that. Most people have a minute, not an hour.
 
 ## The proposal
 
-Every explanation on OSOS is a ladder. The top rung is the idea in 30 seconds, in words a child can follow. Each
+Every explanation on this site is a ladder. The top rung is the idea in 30 seconds, in words a child can follow. Each
 rung below is one click deeper and one step harder: 1 minute, 5 minutes, the paper, the technical record. Each
 rung is complete on its own. Nobody has to go deeper to understand the rung they are on. Rungs are text first,
 with a short video where one exists.
 
-The ladder is built first on the landing page, for OSOS itself. Then the same ladder is shown on every project
+The ladder is built first on the landing page, for Open Science itself. Then the same ladder is shown on every project
 page, from the explanations each project already has in its package (idea, 1 minute, 5 minutes, details).
 
 ## How it relates to other work

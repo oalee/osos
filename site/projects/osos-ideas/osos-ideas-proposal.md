@@ -1,5 +1,5 @@
 ---
-title: "OSOS ideas: a shared idea bank with profiles: proposal"
+title: "Open Science ideas: a shared idea bank with profiles: proposal"
 proposer: "the author"
 answers:
   - ref: requirement/public-open-science
@@ -54,11 +54,11 @@ In the author's words, 2026-12-11 (close to verbatim): "I and everyone need a pr
 
 ## What will be made
 
-The seven deliverables in the table on the [project page](osos-ideas.md): personas and ideas as data; the ideas view with profiles; the layman screen in Farsi, tested with one layman; the OSOS project page that opens with vision, why, motivation, method and ideas; an invited person adds an idea, a criticism or a proposal; one account across the tools; discussion threads under an idea.
+The seven deliverables in the table on the [project page](osos-ideas.md): personas and ideas as data; the ideas view with profiles; the layman screen in Farsi, tested with one layman; the Open Science project page that opens with vision, why, motivation, method and ideas; an invited person adds an idea, a criticism or a proposal; one account across the tools; discussion threads under an idea.
 
 ## How it is judged
 
-By the acceptance criteria in the deliverables table, each tested and approved by a person. Three of them end with a real person other than the author: the layman says what OSOS is for; the expert adds something the author calls useful within 15 minutes; a member and the author hold a short discussion under an idea. If the first or the second fails twice, building stops and the plan is rethought.
+By the acceptance criteria in the deliverables table, each tested and approved by a person. Three of them end with a real person other than the author: the layman says what Open Science is for; the expert adds something the author calls useful within 15 minutes; a member and the author hold a short discussion under an idea. If the first or the second fails twice, building stops and the plan is rethought.
 
 ## Cost
 

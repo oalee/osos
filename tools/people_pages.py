@@ -61,7 +61,7 @@ def page(lg, title, desc, tail, body, *, draft=False):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>%s · OSOS</title>
+<title>%s · %s</title>
 <meta name="description" content="%s">
 <link rel="canonical" href="%s/%s/%s">%s
 <link rel="stylesheet" href="/assets/osos-learn.css"><link rel="stylesheet" href="/assets/osos-people.css">
@@ -73,7 +73,7 @@ def page(lg, title, desc, tail, body, *, draft=False):
 %s
 </main>
 </body></html>
-""" % (lg, "rtl" if lg == "fa" else "ltr", e(title), e(desc), SITE_URL, lg, tail,
+""" % (lg, "rtl" if lg == "fa" else "ltr", e(title), "علم باز" if lg == "fa" else "Open Science", e(desc), SITE_URL, lg, tail,
        '<meta name="robots" content="noindex">' if draft else alt(tail), body)
 
 
@@ -383,7 +383,7 @@ def projection(members, science, graph):
     """Project public credits before building either the static or the live browser."""
     nodes, topics, subjects, successors, works = pos.graph_index(graph)
     members = [p for p in members if public_member(p)]
-    founder = next((p["display_name"] for p in members if p["id"] == "maintainer"), "the OSOS founder")
+    founder = next((p["display_name"] for p in members if p["id"] == "maintainer"), "the Open Science founder")
 
     def year(fact):
         return ytxt("en", science["words"]["en"], fact["year"], fact.get("about"))
@@ -434,7 +434,7 @@ def projection(members, science, graph):
             does.add("Writes")
         if p["id"] == "maintainer" and not p.get("ai"):
             does.add("Maintains")
-        meta = ["On OSOS"]
+        meta = ["Active here"]
         joined = p.get("joined") or ""
         if re.fullmatch(r"[0-9]{4}-(0[1-9]|1[0-2])", joined):
             meta[0] += f" since {calendar.month_abbr[int(joined[5:])]} {joined[:4]}"
@@ -520,7 +520,7 @@ def directory(emit, rows):
             'aria-label="Search people" placeholder="Name, work or topic"><button>Search</button></div>'
             '<div class="picks"><fieldset><legend>When</legend>'
             '<label><input type="radio" name="when" value="" checked>All</label>'
-            '<label><input type="radio" name="when" value="now">On OSOS now</label>'
+            '<label><input type="radio" name="when" value="now">Active here now</label>'
             '<label><input type="radio" name="when" value="history">In history</label></fieldset>'
             '<fieldset><legend>Kind</legend><label><input type="checkbox" name="people" checked>People</label>'
             '<label><input type="checkbox" name="agents" checked>AI agents</label></fieldset></div>'

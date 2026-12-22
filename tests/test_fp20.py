@@ -87,7 +87,7 @@ class Receiver(AccountFixture):
         status, reply = self.receive()
         self.assertEqual(status, 0)
         url = '/account/propose/1/?lang=en'
-        self.assertEqual(reply, f'Review on OSOS only. https://{forge.propose.HOST}{url}')
+        self.assertEqual(reply, f'Review on Open Science only. https://{forge.propose.HOST}{url}')
         self.check.assert_called_once_with([DIFF])
         row, = self.rows
         self.assertTrue(row['private'])

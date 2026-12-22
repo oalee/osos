@@ -1,5 +1,5 @@
 ---
-title: "Why both: OSOS"
+title: "Why both: Open Science"
 options:
   provenance:
     made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
@@ -9,25 +9,25 @@ options:
 
 # Why both: open science and open source
 
-Where the ideas come from, step 4 of 4 · [OSOS on one page](/en/#schools)
+Where the ideas come from, step 4 of 4 · [Open Science on one page](/en/#schools)
 
-**This page explains why OSOS joins open science with open source, and what that means for you.**
+**This page explains why Open Science joins open science with open source, and what that means for you.**
 
 ## The idea in one sentence
 
-OSOS means Open Source Open Science. It is open science put into practice, and it is open itself.
+You can check the evidence behind a paper and suggest a correction.
 
 Open science asks research to be visible, understandable and shared. Open source gives the tools to do that: public text, public history and open licences. Put together, a paper can be treated like a living program. It has a full history, anyone can see every change, and anyone can suggest a fix.
 
 ## Open itself
 
-OSOS does not only talk about openness. Every page, paper, decision, design choice and cost has a public history in Git. Every page made with AI says which model made it and links the exact instructions it was given.
+Open Science does not only talk about openness. Every page, paper, decision, design choice and cost has a public history in Git. Every page made with AI says which model made it and links the exact instructions it was given.
 
-If you find an error, it can be corrected in the open, and the correction is recorded. Nobody has to trust OSOS blindly. You can check.
+If you find an error, it can be corrected in the open, and the correction is recorded. Nobody has to trust Open Science blindly. You can check.
 
 ## The five schools in plain words
 
-The previous pages named five ideas of open science. OSOS aims to do all five:
+The previous pages named five ideas of open science. Open Science aims to do all five:
 
 1. **Democratic.** Everything is free to read, with no account, and written so that everyone can understand it.
 2. **Pragmatic.** Anyone will be able to review, suggest corrections or become a co-author, with credit.
@@ -37,7 +37,7 @@ The previous pages named five ideas of open science. OSOS aims to do all five:
 
 ## Honest about what exists
 
-OSOS is an early draft. Some of this exists today, such as the public history and the record of decisions. Some is a direction, such as measured agreement among researchers. Each page says which is which. AI wrote much of the text, and a person has not checked it unless the page says so.
+Open Science is an early draft. Some of this exists today, such as the public history and the record of decisions. Some is a direction, such as measured agreement among researchers. Each page says which is which. AI wrote much of the text, and a person has not checked it unless the page says so.
 
 ## Where to go next
 

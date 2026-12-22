@@ -103,7 +103,10 @@ def idea_links_of(d, lang, dist):
     for l in idea_links.by_problem().get(d.get("id"), []):
         n = nodes.get("osos/" + l["idea"])
         if n:
-            row = ("/explore/#/r/" + n["id"], (n.get("title_fa") if lang == "fa" and n.get("title_fa") else n["title"]), lang == "fa" and not n.get("title_fa"), l["why"])
+            fa = lang == "fa"
+            title = n.get("title_fa") if fa else n["title"]
+            reason = l.get("why_fa", l["why"]) if fa else l["why"]
+            row = ("/explore/#/r/" + n["id"], title or n["title"], fa and not title, reason)
             (acc if l["state"] == "accepted" else prop).append(row)
     return acc, prop
 
@@ -250,8 +253,15 @@ def check_level(d, by_id, projects, papers, w, errs):
     level = d.get("level")
     if level not in LEVELS:
         errs.append(w + "level must be one of " + ", ".join(LEVELS))
-    if level != "open-science" and not d.get("parent"):
-        errs.append(w + "parent required outside open science")
+    # A world problem can point to an open-science root without joining its tree.
+    related = d.get("related", [])
+    roots = {"problem/" + r for r in ROOTS if r in by_id}
+    if "related" in d and (level != "world" or not isinstance(related, list) or not related or
+                           any(not isinstance(k, str) or k not in roots for k in related) or
+                           len(set(related)) != len(related)):
+        errs.append(w + "related must link a world problem to open-science roots")
+    if level != "open-science" and not d.get("parent") and not (level == "world" and related):
+        errs.append(w + "parent required outside open science unless linked to a root")
     if "parent" in d and (not isinstance(d["parent"], str) or not SLUG.fullmatch(d["parent"])):
         errs.append(w + "parent must be a single problem slug")
     parent = by_id.get(str(d.get("parent")), {})
@@ -543,7 +553,9 @@ def summary_line(d, ds, lang="en"):
         parts.append(pl(c["proposals"], len(pr)) + ", " + c["notfunded"])
     if d.get("case"):
         parts.append(pl(c["studies"], 1))
-    return " · ".join(parts)
+    from items_index import persian
+    text = " · ".join(parts)
+    return persian(text) if lang == "fa" else text
 
 
 # ---------- pages ----------
@@ -552,7 +564,7 @@ HEAD = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>%(title)s · OSOS</title>
+<title>%(title)s · %(brand)s</title>
 <meta name="description" content="%(desc)s">
 <link rel="alternate" hreflang="%(alt)s" href="%(alturl)s">
 <link rel="stylesheet" href="/en/_app/shell.css"><link rel="stylesheet" href="/en/_app/problem.css"><link rel="stylesheet" href="/en/_app/pcards.css"><link rel="stylesheet" href="/en/_app/projects.css">
@@ -565,7 +577,7 @@ HEAD = """<!DOCTYPE html>
 
 def head(title, desc, lang, path, section="problems"):
     alt = "fa" if lang == "en" else "en"
-    return HEAD % {"lang": lang, "dir": ' dir="rtl"' if lang == "fa" else ' dir="ltr"', "title": e(title), "desc": e(desc), "alt": alt, "alturl": f"/{alt}/{section}/{path}"}
+    return HEAD % {"lang": lang, "brand": e(words(lang)["site"]), "dir": ' dir="rtl"' if lang == "fa" else ' dir="ltr"', "title": e(title), "desc": e(desc), "alt": alt, "alturl": f"/{alt}/{section}/{path}"}
 
 
 def foot(lang="en"):
@@ -656,11 +668,12 @@ def answers_bar(st, rnd, W):
 
 
 def views_station(d, W, lang, views):
+    from items_index import number
     s3 = W["s3"]
     sts = d.get("statements") or []
     rnd = d.get("round") or {"state": "positions"}
     state = rnd["state"]
-    out = ['<section class="st" id="views" aria-labelledby="h-views"><p class="st-n">3</p><h2 id="h-views">%s</h2>' % e(W["stations"]["views"]["name"])]
+    out = ['<section class="st" id="views" aria-labelledby="h-views"><p class="st-n">%s</p><h2 id="h-views">%s</h2>' % (number(3, lang), e(W["stations"]["views"]["name"]))]
     idx = {"positions": 0, "invited": 1, "open": 2}[state]
     steps = "".join('<li%s>%s</li>' % (' class="now"' if i == idx else "", e(t)) for i, t in enumerate(s3["steps"]))
     if state == "positions":
@@ -935,6 +948,7 @@ def redirect(url, title):
 
 
 def page(d, projs, bugs, rows=(), ds=(), lang="en", tree=None, organized=False):
+    from items_index import number, persian
     W = words(lang)
     pid = d["id"]
     ms = messages(pid)
@@ -966,12 +980,12 @@ def page(d, projs, bugs, rows=(), ds=(), lang="en", tree=None, organized=False):
     for n, sid in enumerate(("problem", "known", "views", "proposals", "results"), 1):
         m, cnt = mk[sid]
         st = W["stations"][sid]
-        rail.append('<li class="pmk" data-s="%s"><a href="#%s" data-st="%s"><span class="pdot" aria-hidden="true"></span><span class="rn">%d</span><span class="rs">%s</span><span class="rf">%s</span><span class="rc"><bdi>%s</bdi></span><span class="psr">%s</span></a></li>' % (
-            m, st["id"], st["id"], n, e(st["short"]), e(st["name"]), e(cnt), e(W["mark"][m])))
+        rail.append('<li class="pmk" data-s="%s"><a href="#%s" data-st="%s"><span class="pdot" aria-hidden="true"></span><span class="rn">%s</span><span class="rs">%s</span><span class="rf">%s</span><span class="rc"><bdi>%s</bdi></span><span class="psr">%s</span></a></li>' % (
+            m, st["id"], st["id"], number(n, lang), e(st["short"]), e(st["name"]), e(persian(cnt) if lang == "fa" else cnt), e(W["mark"][m])))
     o.append('<div class="pbody"><nav class="prail" aria-label="%s"><ol>%s</ol></nav><div class="pstations">' % (e(W["rail_label"]), "".join(rail)))
     # 1 problem
     s1 = W["s1"]
-    o.append('<section class="st" id="problem" aria-labelledby="h-problem"><p class="st-n" id="h-problem">1 · %s</p>' % e(W["stations"]["problem"]["name"]))
+    o.append('<section class="st" id="problem" aria-labelledby="h-problem"><p class="st-n" id="h-problem">%s · %s</p>' % (number(1, lang), e(W["stations"]["problem"]["name"])))
     lay = ('<div class="layman"><p class="lbl">%s</p><p class="plainp">%s</p></div>' % (e(s1["layman"]), loc(d, "layman", lang, W))) if d.get("layman") else ""
     o.append('<h1>%s</h1><p class="ainote aid">%s</p>%s<p class="plainp">%s</p>' % (loc(d, "title", lang, W), e(W["ai_note"].format(who=d["made_by"].replace("AI: ", ""))), lay, loc(d, "plain", lang, W)))
     cr = related_projects(d, rows) if lang == "en" else case_rows(d, rows)
@@ -985,10 +999,18 @@ def page(d, projs, bugs, rows=(), ds=(), lang="en", tree=None, organized=False):
     meta = ['<span class="lbl">%s</span> %s' % (e(s1["raised_by"]), loc(d, "raised_by", lang, W, False))]
     if parent:
         meta.append('<span class="lbl">%s</span> <a href="%s%s/">%s</a>' % (e(s1["part_of"]), P, e(parent["id"]), loc(parent, "title", lang, W, False)))
+    for other in ds:
+        if ("problem/" + other["id"] in d.get("related", []) or
+                "problem/" + pid in other.get("related", [])):
+            label = "Related problem" if lang == "en" else "مسئلهٔ مرتبط"
+            meta.append('<span class="lbl">%s</span> <a href="%s%s/">%s</a>' %
+                        (label, P, e(other["id"]), loc(other, "title", lang, W, False)))
     o.append('<p class="pmeta">%s</p><div class="slot" data-slot="metoo"></div>' % '</p><p class="pmeta">'.join(meta))
     import life_strip
     lk_ = idea_links_of(d, lang, _DIST[0]) or ([], [])
-    ideas_ = [{"title": t, "href": u, "state": "accepted", "why": w_} for u, t, _, w_ in lk_[0]] + [{"title": t, "href": u, "state": "proposed", "why": w_} for u, t, _, w_ in lk_[1]]
+    ideas_ = [{"title": t, "title_fa": t if lang == "fa" and not untranslated else None,
+               "href": u, "state": state, "why": why}
+              for state, group in zip(("accepted", "proposed"), lk_) for u, t, untranslated, why in group]
     o.append(life_strip.render_html(life_strip.problem_strip(d, ideas_, {k: v.get("title") for k, v in projs.items()}), lang, problem=True))   # Brought, Evidence, Doubted, Carried on
     tp = topics()
     kn = []
@@ -1007,7 +1029,7 @@ def page(d, projs, bugs, rows=(), ds=(), lang="en", tree=None, organized=False):
         if (cs or ss) else '<p class="muted">%s <a href="/%s/learn/">%s ›</a></p>' % (e(s1["learn_none"]), lang, e(s1["learn_all"]))))
     ids = ideas_of(d, lang, _DIST[0])
     if ids is not None:
-        lk_acc, lk_prop = idea_links_of(d, lang, _DIST[0]) or ([], [])
+        lk_acc, lk_prop = lk_
         linked = {u for u, _, _, _ in lk_acc + lk_prop}
         ids = [x for x in ids if x[0] not in linked]
 
@@ -1046,8 +1068,8 @@ def page(d, projs, bugs, rows=(), ds=(), lang="en", tree=None, organized=False):
     o.append(next_link("known", W) + "</section>")
     # 2 what is known
     s2 = W["s2"]
-    o.append('<section class="st" id="known" aria-labelledby="h-known"><p class="st-n">2</p><h2 id="h-known">%s</h2><p class="muted">%s</p><ul class="facts2">%s</ul>' % (
-        e(W["stations"]["known"]["name"]), e(s2["lead"] if d["facts"] else ("No facts listed yet." if lang == "en" else "هنوز داده‌ای ثبت نشده است.")), "".join(fact_card(f, W, lang) for f in d["facts"])))
+    o.append('<section class="st" id="known" aria-labelledby="h-known"><p class="st-n">%s</p><h2 id="h-known">%s</h2><p class="muted">%s</p><ul class="facts2">%s</ul>' % (
+        number(2, lang), e(W["stations"]["known"]["name"]), e(s2["lead"] if d["facts"] else ("No facts listed yet." if lang == "en" else "هنوز داده‌ای ثبت نشده است.")), "".join(fact_card(f, W, lang) for f in d["facts"])))
     unk = d.get("unknown") or []
     o.append('<h3 class="sub">%s</h3>' % e(s2["unknown_h"]))
     if unk:
@@ -1060,7 +1082,7 @@ def page(d, projs, bugs, rows=(), ds=(), lang="en", tree=None, organized=False):
     o.append(views_station(d, W, lang, views))
     # 4 proposals
     s4 = W["s4"]
-    o.append('<section class="st" id="proposals" aria-labelledby="h-proposals"><p class="st-n">4</p><h2 id="h-proposals">%s</h2><p class="muted">%s</p>' % (e(W["stations"]["proposals"]["name"]), e(s4["lead"])))
+    o.append('<section class="st" id="proposals" aria-labelledby="h-proposals"><p class="st-n">%s</p><h2 id="h-proposals">%s</h2><p class="muted">%s</p>' % (number(4, lang), e(W["stations"]["proposals"]["name"]), e(s4["lead"])))
     if tree:
         o.append(tree.proposals(d, lang, 3 if organized else None))
     if props:
@@ -1071,7 +1093,7 @@ def page(d, projs, bugs, rows=(), ds=(), lang="en", tree=None, organized=False):
     o.append(next_link("results", W) + "</section>")
     # 5 results
     s5 = W["s5"]
-    o.append('<section class="st" id="results" aria-labelledby="h-results"><p class="st-n">5</p><h2 id="h-results">%s</h2>' % e(W["stations"]["results"]["name"]))
+    o.append('<section class="st" id="results" aria-labelledby="h-results"><p class="st-n">%s</p><h2 id="h-results">%s</h2>' % (number(5, lang), e(W["stations"]["results"]["name"])))
     import project_pages as pp
     t = pp.STR[lang]
     o.append('<h3 class="sub">%s</h3>' % e(s5["work_h"]))
@@ -1092,7 +1114,7 @@ def page(d, projs, bugs, rows=(), ds=(), lang="en", tree=None, organized=False):
         ow = [W["outcomes"][x] for x in d["outcomes"]]
         ow = [x.lower() for x in ow] if lang == "en" else ow
         o.append('<p>%s</p><dl class="who"><dt>%s</dt><dd>%s%s</dd><dt>%s</dt><dd>%s</dd></dl><p class="ainote"><a href="%s">%s</a></p>' % (
-            e(s5["answer_none"].format(words=", ".join(ow[:-1]) + " " + s5["or"] + " " + ow[-1])), e(s5["owner"]),
+            e(s5["answer_none"].format(words=("، " if lang == "fa" else ", ").join(ow[:-1]) + " " + s5["or"] + " " + ow[-1])), e(s5["owner"]),
             e("The founder" if role == "The maintainer of OSOS" else role), "", e(s5["date"]), e(s5["not_set"] if d["answer_by"] == "not set yet" else d["answer_by"]), e(s5["taiwan_url"]), e(s5["taiwan"])))
     if d.get("case") and lang == "en":
         o.append('<div class="slot" data-slot="say" data-project="%s" data-part="problem-%s"></div>' % (e(d["case"]), e(pid)))

@@ -86,7 +86,7 @@ def compose(db, catalog, item, params, t, wrap, error):
     # Search terms stay in the request. Results and submitted addresses always
     # come from the release, never from an echoed query.
     search = ('<form method="get" action="' + ROUTE + '">' + hidden(record=key, new="") +
-              '<label>' + t("Search by title or paste an OSOS address") +
+              '<label>' + t("Search by title or paste a page address") +
               '<input type="search" name="q" maxlength="250" required dir="auto"></label>'
               '<button>' + t("Find a record") + '</button></form>')
     if query:

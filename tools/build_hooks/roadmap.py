@@ -1,8 +1,9 @@
-"""Release-time views of the public inventory. No network or browser scripting."""
+"""Static plan and progress views, enhanced locally by roadmap.js."""
 from datetime import datetime, timedelta, timezone
 from html import escape
 from itertools import product
 from pathlib import Path
+import re
 import sys
 from urllib.parse import urlencode
 
@@ -11,7 +12,8 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools import board_sync as board
 
-BASE = "/en/roadmap/"
+PLAN = "/en/roadmap/"
+BASE = PLAN + "work/"
 FORGE = "/git" + board.REPO
 AREAS = {"contribute": "Contribute", "organize": "Organize", "people": "People",
          "learn": "Learn", "video": "Video", "release": "Release", "infra": "Infrastructure"}
@@ -162,12 +164,13 @@ def page(source, dates, numbers, today, area="", kind=""):
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Platform roadmap</title>{robots}
+<title>Work · Platform roadmap</title>{robots}
 <link rel="stylesheet" href="/en/_app/shell.css">
 <link rel="stylesheet" href="/en/_app/roadmap.css">
 </head><body><main class="rm" id="top">
 <header><p>Updated {short(today)} {today.year} · <a href="{FORGE}/projects/1">Forgejo board</a></p>
-<h1>Roadmap</h1>
+<h1>Work</h1>
+<a href="{PLAN}">Back to the roadmap</a>
 <nav aria-label="Work views"><a href="#milestones">Milestones</a>
 <a href="#iteration">This iteration ({len(current)})</a>
 <a href="#people">By person</a> <a href="#bugs">Bugs ({len(bugs)})</a></nav></header>
@@ -190,6 +193,213 @@ def page(source, dates, numbers, today, area="", kind=""):
 </main></body></html>"""
 
 
+STATES = {"planned": "Planned", "in-progress": "In progress", "waiting": "Waiting", "done": "Done"}
+FIELDS = ("item", "theme", "state", "start", "target", "owner")
+
+
+def keyed(rows):
+    result = {}
+    for row in rows:
+        key = row["id"]
+        board.require(re.fullmatch(r"[a-z][a-z0-9-]*", key) and key not in result,
+                      "Invalid or duplicate roadmap key")
+        result[key] = row
+    return result
+
+
+def overview(plan, year):
+    quarters = []
+    for i, q in enumerate(plan["quarters"], 1):
+        board.require(q["id"] == f"{year}-Q{i}")
+        results = "".join(f'<li>{escape(r)}</li>' for r in q["results"])
+        months = ("Jan – Mar", "Apr – Jun", "Jul – Sep", "Oct – Dec")[i-1]
+        quarters.append(f"""<article>
+<h3><span>Q{i} <small>{months}</small></span>{escape(q["title"])}</h3>
+<p>{escape(q["goal"])}</p><strong>Results</strong><ul>{results}</ul>
+<div class="rp-gate"><strong>◆ Gate</strong>{escape(q["gate"])}</div></article>""")
+    themes = "".join(f"""<li class="rp-c{int(t['color'])}"><h3>{escape(t['title'])}</h3>
+{escape(t['outcome'])}</li>""" for t in plan["themes"])
+    return f"""<header>
+<nav aria-label="Roadmap"><a href="#plan">Explore the plan ↓</a>
+<a href="#later">Later</a><a href="{BASE}">Work</a></nav>
+<h1>Roadmap <span>{year}</span></h1>
+<p class="rp-vision">{escape(plan['vision'])}</p>
+<p><strong>Capacity</strong> · {escape(plan['capacity'])}</p></header>
+<section><h2>The year by quarter</h2>
+<div class="rp-quarters">{''.join(quarters)}</div></section>
+<section><h2>Six outcomes</h2><ul class="rp-outcomes">{themes}</ul></section>"""
+
+
+def axis(first, end, today):
+    """Use one inclusive day scale for every zoom, including the December lead-in."""
+    days = (end - first).days + 1
+    marks, lines = [], []
+
+    def mark(offset, kind, label):
+        position = f' style="left:{100*offset/days:.5f}%"'
+        marks.append(f'<span class="rp-{kind}"{position}>{label}</span>')
+        lines.append(f'<span class="rp-{kind}"{position}></span>')
+    for offset in range(days):
+        day = first + timedelta(days=offset)
+        if day.day == 1:
+            if day.month in (1, 4, 7, 10):
+                label = f'Q{day.month // 3 + 1} · {day:%b} {day.year}'
+                kind = 'quarter'
+            else:
+                label = day.strftime("%b ’%y" if offset == 0 else "%b")
+                kind = 'month'
+            mark(offset, kind, label)
+        if day.day in (8, 15, 22):
+            mark(offset, "week", short(day))
+    now = (today - first).days
+    hidden = "" if 0 <= now < days else " hidden"
+    if now > days * .9:
+        hidden += " data-end"
+    marker = f'<span class="rp-now" style="left:{100*now/days:.5f}%"{hidden}>'
+    return f"""<div class="rp-axis"><b>{end.year} plan</b>
+<div class="rp-grid" aria-hidden="true">{''.join(marks)}{marker}<b>Today</b></span></div></div>
+<div class="rp-grid" aria-hidden="true">{''.join(lines)}{marker}</span></div>"""
+
+
+def resources(item, theme, inventory, numbers):
+    doc = "docs/" + item.get("design", theme["design"]) + ".md"
+    board.require(re.fullmatch(r"docs/(?:design|system)/[a-z0-9-]+\.md", doc)
+                  and (board.ROOT / doc).is_file(), "Missing roadmap design")
+    links = [f'<a href="{FORGE}/src/branch/main/{doc}">Design document</a>']
+    refs = item.get("board", [])
+    for ref in [refs] if isinstance(refs, str) else refs:
+        if ref in numbers:
+            n = numbers[ref]
+            links.append(f'<a href="{FORGE}/issues/{n}">Board issue #{n}</a>')
+        else:
+            title = inventory.get(ref, item)["title"]
+            query = urlencode(dict(state="all", q=title))
+            links.append(f'<a href="{FORGE}/issues?{escape(query)}">Find board issue</a>')
+    if not refs:
+        links.append(f'<a href="{FORGE}/projects/1">Work board</a>')
+    return " · ".join(links)
+
+
+def item_link(item):
+    return f'<a href="#item={item["id"]}">{escape(item["title"])}</a>'
+
+
+def detail(item, theme, owner, items, inventory, numbers):
+    def related(keys):
+        return "".join(item_link(items[k]) for k in keys) or "None"
+
+    key = item["id"]
+    blocked = [k for k, other in items.items() if key in other.get("depends", [])]
+    note = f'<p>{escape(item["note"])}</p>' if item.get("note") else ""
+    return f"""<article class="rp-detail" id="item={key}" tabindex="-1">
+<a class="rp-return" href="#plan">Back to plan</a>
+<p>{escape(theme['title'])} · {escape(item['quarter'].replace('-', ' '))}</p>
+<h2>{escape(item['title'])}</h2>
+<h3>Outcome</h3><p>{escape(theme['outcome'])}</p>
+<dl><dt>State</dt><dd>{STATES[item['state']]}{' · ◆ Gate' if item.get("gate") else ''}</dd>
+<dt>Start</dt><dd>{item['start']:%d %b %Y}</dd><dt>Target</dt><dd>{item['target']:%d %b %Y}</dd>
+<dt>Owner</dt><dd>{owner}</dd></dl>{note}
+<h3>Depends on</h3><div>{related(item.get("depends", []))}</div>
+<h3>Blocks</h3><div>{related(blocked)}</div>
+<p>{resources(item, theme, inventory, numbers)}</p></article>"""
+
+
+def views(plan, inventory, numbers, today):
+    themes, items = keyed(plan["themes"]), keyed(plan["items"])
+    first, end = plan["horizon"]["from"], plan["horizon"]["practical_until"]
+    days = (end - first).days + 1
+    for it in items.values():
+        board.require(it["theme"] in themes and it["state"] in STATES
+                      and first <= it["start"] <= it["target"] <= end
+                      and set(it.get("depends", [])) <= items.keys(), "Invalid roadmap item")
+    lanes, rows, details = [], [], []
+    for theme_id, theme in themes.items():
+        name = escape(theme["title"])
+        bars = []
+        for key, it in items.items():
+            if it["theme"] != theme_id:
+                continue
+            start, target = it["start"], it["target"]
+            left = (start - first).days / days * 100
+            width = ((target - start).days + 1) / days * 100
+            state = it["state"]
+            owner = escape(it.get("owner", "Unassigned"))
+            attrs = (f'data-key="{key}" data-theme="{theme_id}" data-state="{state}" '
+                     f'class="rp-c{int(theme["color"])}"')
+            gate = ' <b class="rp-flag">◆ Gate</b>' if it.get("gate") else ""
+            status = f'<span class="rp-status">{STATES[state]}</span>'
+            bars.append(f"""<a href="#item={key}" {attrs}>
+<span class="rp-label">{escape(it['title'])}{gate}
+<small>{status} · {short(start)} {start.year} – {short(target)} {target.year}</small></span>
+<span class="rp-track" aria-hidden="true"><i style="left:{left:.5f}%;width:{width:.5f}%"></i></span></a>""")
+            rows.append(f"""<tr {attrs}><th scope="row">{item_link(it)}{gate}</th>
+<td>{name}</td><td>{status}</td><td data-date="{start}">{short(start)} {start.year}</td>
+<td data-date="{target}">{short(target)} {target.year}</td><td>{owner}</td></tr>""")
+            details.append(detail(it, theme, owner, items, inventory, numbers))
+        lanes.append(f'<section><h3>{name} <small>{len(bars)}</small></h3>{"".join(bars)}</section>')
+    headings = "".join(f'<th scope="col" data-sort="{k}">{k.title()}</th>' for k in FIELDS)
+    options = "".join(f'<option value="{k}">{escape(t["title"])}</option>' for k, t in themes.items())
+    states = "".join(f'<option value="{k}">{v}</option>' for k, v in STATES.items())
+    board_cols = "".join(f'<section data-column="{k}"><h3>{v}</h3><div></div></section>'
+                         for k, v in STATES.items())
+    later = "".join(f"""<li data-theme="{r['theme']}"><strong>{escape(themes[r['theme']]['title'])}</strong>
+{escape(r['title'])}</li>""" for r in plan["later"])
+    return f"""<section id="plan" tabindex="-1">
+<h2>Explore the plan</h2>
+<p>Dates are targets. A ◆ gate marks a condition for moving ahead.</p>
+<nav class="rp-static"><a href="#timeline">Timeline</a> · <a href="#table">Table</a></nav>
+<div class="rp-tools" hidden>
+<div role="tablist" aria-label="Plan view">
+<button role="tab" id="tab-timeline" aria-controls="timeline">Timeline</button>
+<button role="tab" id="tab-table" aria-controls="table">Table</button>
+<button role="tab" id="tab-board" aria-controls="board">Board</button></div>
+<label>Group by <select id="group"><option value="theme">Theme</option>
+<option value="state">State</option><option value="owner">Owner</option>
+<option value="none">None</option></select></label>
+<label>Theme <select id="theme"><option value="">All themes</option>{options}</select></label>
+<label>State <select id="state"><option value="">All states</option>{states}</select></label>
+<button id="clear" hidden>Clear filters</button></div>
+<p id="count" role="status"></p>
+<div id="timeline"><h3 class="rp-static">Timeline</h3>
+<div class="rp-zoom" role="group" aria-label="Timeline zoom" hidden>
+<button data-zoom="month">Month</button><button data-zoom="quarter">Quarter</button>
+<button data-zoom="year">Year</button><span id="jump" role="group" aria-label="Jump to quarter" hidden>
+<button>Q1</button><button>Q2</button><button>Q3</button><button>Q4</button></span>
+<button id="today">Today</button></div>
+<div class="rp-scroll" role="region" aria-label="Timeline by date" tabindex="0">
+<div class="rp-canvas" data-first="{first}" data-days="{days}">
+{axis(first, end, today)}
+<div class="rp-lanes">{''.join(lanes)}</div></div></div></div>
+<div id="table"><h3 class="rp-static">Table</h3>
+<div class="rp-scroll" role="region" aria-label="Plan table" tabindex="0">
+<table aria-label="Roadmap items"><thead><tr>{headings}</tr></thead><tbody>{''.join(rows)}</tbody></table>
+</div></div>
+<div id="board" hidden>{board_cols}</div></section>
+<section id="later"><h2>Later · {plan['horizon']['to'].year}</h2>
+<p>Possible directions. We’ll revisit these at the end of {end.year}.</p>
+<ul>{later}</ul></section>
+<div id="item-details">{''.join(details)}</div>
+<dialog id="drawer" aria-labelledby="item-title"><button id="close">Close</button><div></div></dialog>"""
+
+
+def roadmap(plan, rows, numbers, today):
+    year = plan["horizon"]["practical_until"].year
+    content = views(plan, {r["id"]: r for r in rows}, numbers, today)
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap · {year}</title>
+<link rel="stylesheet" href="/en/_app/shell.css">
+<link rel="stylesheet" href="/en/_app/ds.css">
+<link rel="stylesheet" href="/en/_app/roadmap.css">
+<script defer src="/en/_app/roadmap.js"></script>
+</head><body class="ds-page"><div class="ds"><main class="rp" id="top">
+{overview(plan, year)}{content}
+<footer><a href="#top">Back to top</a> · <a href="{BASE}">Work</a>
+<p class="ai-line">AI draft, not reviewed by a person. Plan updated {plan['today']:%d %b %Y}.</p></footer>
+</main></div></body></html>"""
+
+
 def build(dist, today=None):
     if not (dist / "en").is_dir():
         return
@@ -200,6 +410,11 @@ def build(dist, today=None):
     css = dist / "en/_app/roadmap.css"
     css.parent.mkdir(parents=True, exist_ok=True)
     css.write_text((board.ROOT / "shell/roadmap.css").read_text())
+    (css.parent / "roadmap.js").write_text((board.ROOT / "shell/roadmap.js").read_text())
+    plan = yaml.safe_load((board.ROOT / "docs/board/roadmap.yml").read_text())
+    home = dist / PLAN.strip("/")
+    home.mkdir(parents=True, exist_ok=True)
+    home.joinpath("index.html").write_text(roadmap(plan, rows, numbers, today))
     # One small, bookmarkable page per combination, including empty results.
     for area, kind in product(["", *AREAS], ["", *board.OPTIONAL["type"]]):
         path = dist / url(area, kind).strip("/") / "index.html"

@@ -1,5 +1,5 @@
 ---
-title: "Video script (Farsi): What is OSOS and why (layman pilot)"
+title: "Video script (Farsi): What is Open Science and why (layman pilot)"
 lang: fa
 dir: rtl
 translates: site/projects/video-explanations/scripts/osos-pilot-layman-en.md
@@ -20,7 +20,7 @@ questions:
   - "Scene 11: «نوشتن در این سایت فعلاً فقط با دعوت ممکن است» avoids the word editor («ویرایشگر»)."
 ---
 
-# OSOS چیست و چرا؟
+# علم باز چیست و چرا؟
 
 **AI translation, not checked by a native speaker.** ترجمهٔ ماشینی؛ هنوز هیچ فارسی‌زبانی آن را بازبینی نکرده است. Translated by an AI from the English script `osos-pilot-layman-en.md`; the voice is a machine voice that no person has listened to. The status becomes `reviewed` only by a commit that names a native speaker's review and its date. This page is the text the Farsi video is made from: change a Narration line here, render again, and the voice and captions change. `_` stands for the zero-width non-joiner. The scene headings stay in English so that the scenes can be matched with the English script; the Visual idea and Source lines are in the English script and are not repeated here. The On-screen line lists the labels drawn on the diagram.
 

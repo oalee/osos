@@ -289,7 +289,7 @@ def signup(page, name, capture=None, controls=None):
     question = form.locator("label:has([name=answer]) bdi").inner_text()
     a, b = map(int, question.split("+"))
     controls.write(form.locator('[name=answer]'), str(a + b))
-    controls.activate(form.get_by_role("button", name="Join OSOS", exact=True))
+    controls.activate(form.get_by_role("button", name="Join Open Science", exact=True))
     controls.check(page.locator("[name=saved]"))
     if capture:
         capture(page, "recovery-confirmation")

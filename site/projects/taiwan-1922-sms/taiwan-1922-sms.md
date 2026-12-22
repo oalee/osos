@@ -57,11 +57,11 @@ From Audrey Tang and Sheau-Tyng Peng, "The Gold Standard: 1922 SMS", PDIS blog, 
 
 **Reading the dispute.** The NCC denied police use; the later government blog does not repeat the denial but describes steps to close the gap the judge found; TAHR states that police use happened. The sources read do not settle the facts of the single case. What is clear: the promise "only for disease control" rested on practice, not on a specific law, and that is what TAHR asked to fix: "Disease control and privacy do not need to be a zero-sum game."
 
-## What OSOS can take from it
+## What Open Science can take from it
 
-- **Collect the minimum and say who holds it.** 1922 stored three fields with a deletion date. OSOS's privacy rules (pseudonyms, no IP addresses, deletion dates) follow the same idea.
-- **Let people check who looked at their data.** The access-record service is a good pattern for any OSOS data about participants.
-- **Promises need rules, not only goodwill.** For OSOS, and above all for Iranian participants, a privacy promise must be backed by design (data that does not exist cannot be handed over), not only by policy.
+- **Collect the minimum and say who holds it.** 1922 stored three fields with a deletion date. Open Science's privacy rules (pseudonyms, no IP addresses, deletion dates) follow the same idea.
+- **Let people check who looked at their data.** The access-record service is a good pattern for any Open Science data about participants.
+- **Promises need rules, not only goodwill.** For Open Science, and above all for Iranian participants, a privacy promise must be backed by design (data that does not exist cannot be handed over), not only by policy.
 
 **Next:** [Cofacts and "humour over rumour"](../taiwan-cofacts/taiwan-cofacts.md) · **Up:** [Taiwan's digital democracy](../taiwan-digital-democracy/taiwan-digital-democracy.md)
 

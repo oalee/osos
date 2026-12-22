@@ -1,5 +1,5 @@
 ---
-title: "OSOS ideas: a shared idea bank with profiles: details"
+title: "Open Science ideas: a shared idea bank with profiles: details"
 placeholder: true
 ---
 

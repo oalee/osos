@@ -1,10 +1,10 @@
 ---
-title: "What is science? The vision of OSOS"
+title: "What is science? The vision of Open Science"
 lang: en
 status: ai-draft
 made_by: "AI, OpenAI Codex, 2026-12-17"
 ---
-# What is science? The vision of OSOS
+# What is science? The vision of Open Science
 
 Version 4 · English · AI draft awaiting human review. The graph uses invented numbers to illustrate why an exclusion needs justification. It does not report a study.
 

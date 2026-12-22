@@ -260,7 +260,12 @@ def dashboard(user, items, publication, code, t, wrap):
     hidden = note_form.hidden
     result = ('<p role="status">' + t("Report sent. Keep your receipt.") +
               f' <strong dir="ltr">{code}</strong></p>') if code else ""
-    result += ('<p>' + t("Check status or withdraw a waiting report here in your account.") + '</p>' +
+    if not items:
+        result += ('<p>' + t("No reports here yet.") + ' ' +
+                   f'<a href="{notes.PAPER}#reading">' + t("Open the paper") + '</a> ' +
+                   t("and choose Contribute beside a paragraph, then Report an error.") + '</p>')
+    result += ('<p>' + t("Return to All my reports to see decisions or withdraw a waiting report. "
+                         "Use a receipt to find one report.") + '</p>' +
                wrap("errors", hidden(op="lookup") + '<label>' + t("Receipt") +
                     '<input name="code" dir="ltr" autocomplete="off" required></label>', t("Check status")))
     labels = {"sent": t("Waiting for review"), "withdrawn": t("Withdrawn"),

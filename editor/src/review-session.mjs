@@ -32,7 +32,7 @@ export function reviewSession({ order, host, api, el, wordParts, back, ui }) {
     heading(ui('End of this list') + ' · ' + progress());
     host.append(line(rows.some(row => row.state === 'skipped')
       ? ui('Skipped proposals are still in your inbox.')
-      : ui('You’ve reached the end of these proposals.')),
+      : ui('Review complete. Accepted edits go into the manuscript. Releasing a new version is a separate step.')),
       button(ui('Back to the list'), exit));
   }
   async function read() {

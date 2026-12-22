@@ -1,0 +1,34 @@
+# English and Farsi are AI drafts, not reviewed by a person.
+id: ai-failures
+level: world
+area: ai
+parent: ai-open-science
+order: 2
+title: "AI failures are rarely recorded where people can learn from them"
+title_fa: "خطا‌های هوش مصنوعی به‌ندرت جایی ثبت می‌شوند که دیگران بتوانند از آن‌ها بیاموزند"
+summary: "When someone fixes a wrong answer and the original disappears, the next reader loses a chance to learn from it."
+summary_fa: "وقتی کسی پاسخی اشتباه را اصلاح می‌کند و پاسخ اول از بین می‌رود، خوانندهٔ بعدی فرصت یادگیری از آن را از دست می‌دهد."
+plain: >-
+  A reader spots a result that an AI summary invented. An editor corrects the sentence. If only the
+  corrected version survives, how can the next editor recognise the same mistake? A screenshot alone
+  leaves out what the AI was asked, what the paper said and what happened after someone reported the error.
+plain_fa: >-
+  خواننده‌ای در خلاصهٔ هوش مصنوعی به نتیجه‌ای برمی‌خورد که در مقاله نیامده است. ویراستار جمله را اصلاح می‌کند.
+  اگر فقط نسخهٔ اصلاح‌شده بماند، ویراستار بعدی چطور همان اشتباه را تشخیص دهد؟
+  یک عکس از پاسخ به‌تنهایی نشان نمی‌دهد از هوش مصنوعی چه خواسته‌اند، در مقاله چه آمده و پس از گزارش خطا چه اتفاقی افتاده است.
+raised_by: "The author, 2026-12-22"
+raised_by_fa: "نویسنده، ۱ دی ۱۴۰۵"
+made_by: "AI: gpt-6"
+human_reviewed: false
+stage: raised
+owner: {role: the maintainer of OSOS, named: false}
+answer_by: not set yet
+outcomes: [Adopt, Partly adopt, Set aside, Reject]
+knowledge: [artificial-intelligence, evidence]
+facts: []
+unknown:
+  - "What evidence can people share without revealing anyone’s private information?"
+  - "Did the same error come back when someone tried again after the fix?"
+unknown_fa:
+  - "چه شواهدی را می‌شود بدون افشای اطلاعات خصوصی افراد منتشر کرد؟"
+  - "آیا وقتی کسی پس از اصلاح دوباره امتحان کرد، همان خطا تکرار شد؟"

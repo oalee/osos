@@ -57,10 +57,10 @@ Method: every entry of `latex/ref.bib` was searched in Crossref by title and aut
 | `dahlberg2001extending` | A journal article, listed as a book |
 | `davis2005online` | Editors' names misspelled; the year is 2008 or 2010 in the catalogue, not 2005 |
 
-The rule OSOS uses now would have caught these: no reference without a check against the source.
+The rule Open Science uses now would have caught these: no reference without a check against the source.
 
 ## What was not done
 
-- The PDF and the LaTeX source were not copied into OSOS.
-- The repository was not mirrored into the OSOS Git host (reasons: proposal, section "Limits").
+- The PDF and the LaTeX source were not copied into Open Science.
+- The repository was not mirrored into the Open Science Git host (reasons: proposal, section "Limits").
 - No claim of the 2023 paper was checked against its source, except the ones used in the two research topics.

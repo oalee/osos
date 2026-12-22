@@ -542,7 +542,7 @@ def placement_graph(g, errors, questions=None, wording=None):
         if "parents" in row:
             errors.append(f"{key}: use one parent, never a parents list")
         # Keep the working set small. Public text, facts and legacy links stay in their sources.
-        fields = ("title", "level", "parent", "project", "nested_in", *PLACEMENT_LINKS)
+        fields = ("title", "level", "parent", "project", "nested_in", *TYPED_LINKS)
         items[key] = {"kind": kind, **{f: row[f] for f in fields if f in row}}
 
     for row in g.get("projects") or []:
@@ -635,6 +635,9 @@ PLACEMENT_LINKS = {
     "serves": ("problem", ("problem",)),
 }
 
+# A related problem can be followed, but never supplies a placement or a count.
+TYPED_LINKS = {**PLACEMENT_LINKS, "related": ("problem", ("problem",))}
+
 
 def check_placements(items, errors, levels):
     parents = {}
@@ -664,7 +667,7 @@ def check_placements(items, errors, levels):
                 errors.append(f"{key}: project problem must serve a world problem")
         elif "project" in row:
             errors.append(f"{key}: unexpected project field")
-        for field, (source, kinds) in PLACEMENT_LINKS.items():
+        for field, (source, kinds) in TYPED_LINKS.items():
             if field not in row:
                 continue
             targets = row[field]
@@ -676,6 +679,9 @@ def check_placements(items, errors, levels):
                     errors.append(f"{key}: {field} target {target} must be an existing {' or '.join(kinds)}")
                 elif field == "serves" and (level != "project" or items[target].get("level") != "world"):
                     errors.append(f"{key}: serves must connect a project problem to a world problem")
+                elif field == "related" and (level != "world" or items[target].get("level") != "open-science"
+                                             or "parent" in items[target]):
+                    errors.append(f"{key}: related must connect a world problem to an open-science root")
 
     # Walk each parent edge once, even on a branch deeper than Python's recursion limit.
     done = set()
@@ -730,7 +736,7 @@ def attach_placements(nodes, items):
     for key in nodes.keys() & items.keys():
         row = items[key]
         # Match the editor's typed relation names (asked-about, works-on, reports-on).
-        fields = ("level", "parent", "project", *PLACEMENT_LINKS)
+        fields = ("level", "parent", "project", *TYPED_LINKS)
         nodes[key]["placement"] = {"state": "proposed",
                                    **{f.replace("_", "-"): row[f] for f in fields if f in row}}
 
@@ -1322,7 +1328,7 @@ def page_md(nodes, links):
     keep = [k for k, n in nodes.items() if n["audience"] != "technical" and n["kind"] != "issue"]
     o = ["---\ntitle: \"Idea map\"\noptions:\n  provenance:\n    made_by: \"AI: claude-sonnet-5-5, coordinated by claude-opus-5-5\"\n"
          "    prompt: " + PROMPT + "\n    human_reviewed: false\n---\n\n# Idea map\n\n",
-         "**The idea map is interactive now. [Open it in OSOS Explorer](%s#/map): drag, zoom, search, and click any question, problem, idea, decision, proposal, project, topic or cited work.**\n\n" % EXPLORE,
+         "**The idea map is interactive now. [Open it in Open Science Explorer](%s#/map): drag, zoom, search, and click any question, problem, idea, decision, proposal, project, topic or cited work.**\n\n" % EXPLORE,
          "This page is the plain list of the same items and links. It works without scripts. The static pictures were retired because they were only a screenshot ([osos/P-007](decisions.md#p-007), [osos/D-023](decisions.md#d-023)).\n\n",
          "Anyone can [sign up](/account/signup/) for free with a pen name and no email. The author still [records new ideas with credit](decisions.md#q-013).\n\n",
          "## The items as text\n\n"]
@@ -1376,7 +1382,7 @@ def page_md(nodes, links):
                                               n["status"] if n["type"] != "exploration" else "exploration", extra,
                                               (" Links: " + rels + ".") if rels else " No links yet."))
         o.append("\n")
-    o.append("Next: open [OSOS Explorer](%s#/map), or read the full entries on [Ideas & decisions](decisions.md).\n" % EXPLORE)
+    o.append("Next: open [Open Science Explorer](%s#/map), or read the full entries on [Ideas & decisions](decisions.md).\n" % EXPLORE)
     o.append(FOOT % "idea-map")
     return "".join(o).replace("(  (", "(").replace("  (", " (")
 

@@ -3,7 +3,7 @@ project:
   parts:
     primary_sidebar_footer: _parts/sidebar-footer.md
   id: osos-site
-  title: "OSOS: Open Source Open Science"
+  title: "Open Science"
   description: Research written, reviewed, explained and reproduced in the open. Learn from the work at the depth you choose.
   license:
     content: CC-BY-4.0
@@ -22,7 +22,7 @@ project:
     - title: "Projects"
       file: projects.md
       children:
-        - title: "OSOS, the platform"
+        - title: "Open Science, the platform"
           hidden: true
           children:
             - title: "Overview"
@@ -110,7 +110,7 @@ project:
         - title: "Alignment Assemblies on AI"
           hidden: true
           file: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
-        - title: "What OSOS can learn from Taiwan"
+        - title: "What Open Science can learn from Taiwan"
           hidden: true
           file: projects/taiwan-lessons-for-osos/taiwan-lessons-for-osos.md
         - title: "Localization (Farsi first)"
@@ -128,7 +128,7 @@ project:
         - title: "Knowledge tree: education science and open science"
           hidden: true
           file: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
-        - title: "OSOS ideas: a shared idea bank with profiles"
+        - title: "Open Science ideas: a shared idea bank with profiles"
           hidden: true
           file: projects/osos-ideas/osos-ideas.md
         - title: "Digital democracy for Iran: open science research (2023)"
@@ -394,7 +394,7 @@ project:
       url: https://ososcience.duckdns.org/explore/
     - file: idea-map.md
       hidden: true
-    - title: "About OSOS"
+    - title: "About Open Science"
       children:
         - file: vision.md
         - file: roadmap.md
@@ -409,7 +409,7 @@ project:
 site:
   template: book-theme
   options:
-    logo_text: "OSOS"
+    logo_text: "Open Science"
   nav:
     - title: "Start here"
       url: /what-is-science/
@@ -423,4 +423,4 @@ site:
       url: /decisions/
     - title: "Take part"
       url: /contribute/
-  title: "OSOS"
+  title: "Open Science"

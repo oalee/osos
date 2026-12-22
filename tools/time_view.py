@@ -434,7 +434,7 @@ def document(lang, W, body, design, suffix, data=None):
         encoded = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
         payload = f'<script type="application/json" id="tv-data">{encoded}</script>'
     alternates = (lang,) if design in ("story", "evidence") else LANGS
-    return PAGE % dict(lang=lang, dir="rtl" if rtl else "ltr", title=E(W["title"]), desc=E(W["lead"]), body=body,
+    return PAGE % dict(lang=lang, brand="علم باز" if rtl else "Open Science", dir="rtl" if rtl else "ltr", title=E(W["title"]), desc=E(W["lead"]), body=body,
                        font='<link rel="stylesheet" href="/assets/vazirmatn.css">\n' if rtl else "",
                        routes='<script src="/en/_app/time-explorer.js" defer></script>' if data else "",
                        extra_css=f'<link rel="stylesheet" href="/en/_app/{extra}.css">' if extra else "",
@@ -448,7 +448,7 @@ PAGE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>%(title)s · OSOS</title>
+<title>%(title)s · %(brand)s</title>
 <meta name="description" content="%(desc)s">
 <!-- Science through time. AI draft, not reviewed by a person. -->
 %(font)s<link rel="stylesheet" href="/en/_app/shell.css">

@@ -34,17 +34,17 @@ consultation:
 
 ## What is wanted
 
-The author: "start the knowledge-db tree project for educational sciences and open science." The author's clarification of the same day: the tree starts only as a branch towards education science (what the OSOS videos need) and open science, with a few samples, not as full projects. This is Phase 1 of the [Human knowledge tree](../human-knowledge-tree/human-knowledge-tree-proposal.md) and its only funded part (the parent is partly funded: 1 of 4 parts). The author pays for this part alone, with his time and money.
+The author: "start the knowledge-db tree project for educational sciences and open science." The author's clarification of the same day: the tree starts only as a branch towards education science (what the Open Science videos need) and open science, with a few samples, not as full projects. This is Phase 1 of the [Human knowledge tree](../human-knowledge-tree/human-knowledge-tree-proposal.md) and its only funded part (the parent is partly funded: 1 of 4 parts). The author pays for this part alone, with his time and money.
 
 ## Why these two fields, and why so small
 
-- OSOS decisions already rest on them: the rules for videos rest on learning research, and the platform's purpose rests on what open science means. The sources for both were checked today (`dev/handoff/evidence-check-2026-12-11.md`, `site/references-learning.bib`, `site/references-openscience.bib`).
+- Open Science decisions already rest on them: the rules for videos rest on learning research, and the platform's purpose rests on what open science means. The sources for both were checked today (`dev/handoff/evidence-check-2026-12-11.md`, `site/references-learning.bib`, `site/references-openscience.bib`).
 - That check found that an AI's recalled summaries of 24 sources were confirmed for only 10. So the first thing to prove is the method, not the size.
 - Our critique of 2026-12-11 warns against producing pages that nobody reads. This part is three to five sample pages and ends with two real readers. Nothing more is written before they have read.
 
 ## What will be made
 
-1. **A short topic list and the data model** for the branch: the topics the OSOS videos rest on and the open science topics next to them, which broader topic each belongs to, and the fields for topics, claims, sources, prerequisite links and historical links (parent proposal, section 4.1). Stored in the existing map and wiki; no new system.
+1. **A short topic list and the data model** for the branch: the topics the Open Science videos rest on and the open science topics next to them, which broader topic each belongs to, and the fields for topics, claims, sources, prerequisite links and historical links (parent proposal, section 4.1). Stored in the existing map and wiki; no new system.
 2. **Three to five sample topic pages**, each in a plain and an expert version, written with the sources open, each claim with a recorded check. The first three are required; the last two are made only if the budget below allows:
    - open science and its five schools of thought (Fecher and Friesike, 2014);
    - multimedia learning (Mayer and Moreno, 2003; the Cambridge Handbook, cited per chapter);

@@ -109,7 +109,7 @@ class T(unittest.TestCase):
         self.assertIn("9 case studies", html)
         self.assertIn(">fork<", html)
         fa = pp.index_page(rows, pp.lead_card(rows, "fa"), "kind", "", "fa", ptitle)
-        self.assertIn("پلتفرم OSOS", fa)
+        self.assertIn("پلتفرم علم باز", fa)
         by = {r["s"]: r for r in rows}
         self.assertEqual(by["localization-farsi"]["p"], "video-explanations")
         # the filter views still render

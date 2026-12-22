@@ -67,7 +67,7 @@ class T(unittest.TestCase):
     def test_tree_and_project_boundary(self):
         ds = [d for _, d in pr.problems()]
         tree = pr.Tree(ds, [])
-        self.assertEqual(set(pr.ROOTS), {d["id"] for d in ds if not d.get("parent")})
+        self.assertEqual(set(pr.ROOTS), {d["id"] for d in ds if d["level"] == "open-science" and not d.get("parent")})
         parent = "science-hard-to-understand"
         self.assertEqual(len(tree.kids[parent]), 3)
         for d in [tree.by_id[parent], *tree.kids[parent]]:
@@ -94,6 +94,33 @@ class T(unittest.TestCase):
             self.assertNotIn("/edit", page)
         finally:
             shutil.rmtree(tmp)
+
+    def test_ai_problem_in_both_languages(self):
+        from bs4 import BeautifulSoup
+        import fa_check
+        ds = [d for _, d in pr.problems()]
+        tree = pr.Tree(ds, [])
+        world, root = "ai-open-science", "science-hard-to-check"
+        self.assertEqual(tree.by_id[world]["raised_by"], "The author, 2026-12-22")
+        self.assertEqual(set(tree.answers[world]), {"I-074", "I-075", "I-076"})
+        self.assertFalse(tree.answers[world].keys() & tree.answers[root].keys())
+        for lang in ("en", "fa"):
+            for pid, target in ((world, root), (root, world)):
+                html = pr.page(tree.by_id[pid], *pr.graph(), ds=ds, lang=lang, tree=tree, organized=True)
+                doc = BeautifulSoup(html, "html.parser")
+                link = f'a[href="/{lang}/problems/{target}/"]'
+                self.assertIsNotNone(doc.select_one(".pmeta " + link))
+                self.assertIsNone(doc.select_one(".crumb " + link))
+            for pid in (world, "ai-claims", "ai-failures"):
+                d = tree.by_id[pid]
+                self.assertIs(d["human_reviewed"], False)
+                html = pr.page(d, *pr.graph(), ds=ds, lang=lang, tree=tree)
+                self.assertIn(pr.words(lang)["ai_note"].format(who=d["made_by"].removeprefix("AI: ")), html)
+                self.assertNotIn(pr.words(lang)["not_translated"], html)
+                self.assertEqual(len(d["unknown"]), len(d["unknown_fa"]))
+                self.assertTrue(d["unknown"])
+                if lang == "fa":
+                    self.assertFalse(fa_check.check(html)["counts"])
 
     def test_large_area_has_only_the_three_latest_and_a_browse_link(self):
         ds = [d for _, d in pr.problems()]

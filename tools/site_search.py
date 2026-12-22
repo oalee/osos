@@ -293,9 +293,9 @@ def results_page(root, lang, rows, projection):
                       f'<p class="item-summary" dir="auto">{escape(row["text"][:150])}</p>'
                       f'<div class="item-meta">{escape(row["label"])}</div></div></li>')
         groups[kind].append(markup)
-    hints = '' if fa else (f'data-hint="{items.label(lang,"Type a word or a name to search OSOS.")}" '
+    hints = '' if fa else (f'data-hint="{items.label(lang,"Type a word or a name to search Open Science.")}" '
                            f'data-error="{items.label(lang,"Search unavailable")}" '
-                           f'placeholder="{items.label(lang,"Search OSOS")}"')
+                           f'placeholder="{items.label(lang,"Search Open Science")}"')
     body = (f'<h1>{title}</h1><input hidden type="search" id="all-query" maxlength="120" '
             f'{hints} aria-label="{items.label(lang,"Search")}" autocomplete="off" dir="auto">'
             '<nav class="item-tabs"></nav><p role="status" id="search-total"></p>'

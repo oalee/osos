@@ -81,7 +81,7 @@ Key claims (AI drafts, each with a source and counter-claims in the [details](vi
 - **C4** Open systems already generate explanatory video from papers (Paper2Video, Code2Video), so the project can reuse them.
 - **C5** The cost estimate rests on public list prices, which change often.
 
-**Related projects:** supports [OSOS](../osos/osos-overview.md), [Woman Life Freedom propaganda](../wlf-propaganda/wlf-overview.md) and [Explaining propaganda](../explaining-propaganda/explaining-propaganda.md).
+**Related projects:** supports [Open Science](../osos/osos-overview.md), [Woman Life Freedom propaganda](../wlf-propaganda/wlf-overview.md) and [Explaining propaganda](../explaining-propaganda/explaining-propaganda.md).
 
 **Subprojects:** [Farsi video explanations](../video-explanations-farsi/video-explanations-farsi.md), the Farsi voices, script and captions.
 

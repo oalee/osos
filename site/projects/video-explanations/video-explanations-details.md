@@ -39,7 +39,7 @@ Months are counted from the project start (M0). The start date is not set.
 | D4 | Video set | Each pipeline × 3 sources × 2 languages; every video 60 to 90 s with captions, transcript and a provenance file | M3 | Education (narrated video explanations) | Planned |
 | D5 | Accuracy and cost report | Sentence-level accuracy and measured cost and time per finished minute for every pipeline, compared with this estimate | M3 | Education (narrated video explanations) | Planned |
 | D6 | Learning pilot | Plan published before data; at least 30 participants for English and, if recruitable, 15 for Farsi; results published including null results | M5 | Education (narrated video explanations) | Planned |
-| D7 | Recommendation | A decision record naming the pipeline OSOS uses by default, with its claims and counter-claims; full report under CC-BY 4.0 | M6 | Education (narrated video explanations) | Planned |
+| D7 | Recommendation | A decision record naming the pipeline Open Science uses by default, with its claims and counter-claims; full report under CC-BY 4.0 | M6 | Education (narrated video explanations) | Planned |
 | D8 | Every video is generated from a platform text | Each video is generated from a specific text on the platform (its script page under `scripts/`). The author can rewrite that text word by word and anyone can propose changes to it; a changed text gives a changed video (voice, captions and scene pictures) without hand-written code per video |  | Education (narrated video explanations) | In progress, AI draft: requirement from the author, 2026-12-11. Narration partly built: the voice and captions are generated from the Narration lines of the script page, and the editor already opens that page. Scene pictures are still hand-coded per video (`video/common/visuals4_*.py`), so a rewritten word changes the voice but not the picture |
 
 0 of 8 approved by a person.
@@ -92,7 +92,7 @@ Pipeline D dominates the cost. If the money is short, D is tested on one source 
 
 ## Budget and funding
 
-The author pays for now. Every cost goes into the open ledger with its project, category and evidence reference, under the OSOS finance rules ([D-018](../../decisions.md#d-018)). Shared costs such as an existing AI subscription are not counted above; they are split by the shared-cost rule ([Q-015](../../decisions.md#q-015)). OSOS is open to grants and in-kind donations of API credit or GPU time; a donor would be named in the ledger and could not influence results. An outside fiscal host is an idea for later ([I-011](../../decisions.md#i-011)).
+The author pays for now. Every cost goes into the open ledger with its project, category and evidence reference, under the Open Science finance rules ([D-018](../../decisions.md#d-018)). Shared costs such as an existing AI subscription are not counted above; they are split by the shared-cost rule ([Q-015](../../decisions.md#q-015)). Open Science is open to grants and in-kind donations of API credit or GPU time; a donor would be named in the ledger and could not influence results. An outside fiscal host is an idea for later ([I-011](../../decisions.md#i-011)).
 
 ## Risks and ethics
 
@@ -135,7 +135,7 @@ Each claim is one sentence with its source and what speaks against it, and is a 
 | C4 | Open-source research systems already generate explanatory videos: Paper2Video (paper to slides, speech and talking head) and Code2Video (agents write Manim animation code). | [Paper2Video, arXiv 2510.05096](https://arxiv.org/abs/2510.05096); [Code2Video, arXiv 2510.01174](https://arxiv.org/abs/2510.01174) | Neither reports Farsi results or money cost per minute in the sources checked; Paper2Video needs a 48 GB GPU per its README. | [claim/open-video-generation-systems](https://ososcience.duckdns.org/explore/#/map?focus=claim/open-video-generation-systems) |
 | C5 | Claude Sonnet 5.5 costs \$2 / \$10 per million input / output tokens and Opus 5.5 \$4 / \$20; other prices used are in the cost table. | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing) | Prices change monthly (Gemini TTS doubles on 2027-01-01); costs will be reported as measured. | [claim/claude-prices-2026-12](https://ososcience.duckdns.org/explore/#/map?focus=claim/claude-prices-2026-12) |
 
-**Related projects:** supports [OSOS](../osos/osos-overview.md), [Woman Life Freedom propaganda](../wlf-propaganda/wlf-overview.md) and [Explaining propaganda](../explaining-propaganda/explaining-propaganda.md).
+**Related projects:** supports [Open Science](../osos/osos-overview.md), [Woman Life Freedom propaganda](../wlf-propaganda/wlf-overview.md) and [Explaining propaganda](../explaining-propaganda/explaining-propaganda.md).
 
 **Next:** [Propose an idea or a project](../../start-a-project.md)
 

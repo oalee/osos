@@ -30,7 +30,7 @@ control:
   loading: {en: "Loading", fa: "در حال بارگذاری"}
 release_title: {en: "{x} as it was on {d}", fa: "{x} در تاریخ {d}"}
 page:
-  title: {en: "Versions of OSOS", fa: "نسخه‌های اوسوس"}
+  title: {en: "Versions of Open Science", fa: "نسخه‌های علم باز"}
   h1: {en: Versions, fa: نسخه‌ها}
   intro: 
     en: "Open a page as it looks today, try an earlier version or compare two versions."

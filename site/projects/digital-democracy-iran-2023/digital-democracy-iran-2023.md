@@ -39,9 +39,9 @@ The author's research project of 2023, kept in a public GitHub repository. It is
 
 The third approach is OSOS. The paper's method section is titled "Open Source Open Science Methodology".
 
-## How it relates to OSOS today
+## How it relates to Open Science today
 
-| 2023, in the repository | 2026, on OSOS |
+| 2023, in the repository | 2026, on this site |
 |---|---|
 | Digital democracy for people under a dictatorship, Iran as the case (2023-03-23) | Idea [I-015](../../decisions.md#i-015) and the proposal [Digital democracy under dictatorship](../../proposals/digital-democracy-iran.md) |
 | People's concerns are collected and answered; a question and discussion platform (2023-03-23, 2023-03-30) | Idea [I-047](../../decisions.md#i-047); it is an early form of [I-021](../../decisions.md#i-021) (Moshkelat), which starts from people's problems and adds matching, proposals and funding |

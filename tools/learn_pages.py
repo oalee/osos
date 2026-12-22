@@ -248,7 +248,7 @@ def page_title(dist, lang, url_path):
     if not os.path.exists(f):
         return None
     m = re.search(r"<title>(.*?)</title>", open(f, encoding="utf-8").read(), re.S)
-    return html.unescape(re.sub(r"\s*·\s*OSOS\s*$", "", m.group(1))).strip() if m else None
+    return html.unescape(re.sub(r"\s*·\s*(?:Open Science|علم باز|OSOS)\s*$", "", m.group(1))).strip() if m else None
 
 
 def resolve(d, checks, dist):
@@ -304,7 +304,7 @@ def shell(lg, title, desc, tail, body, mode, data_json, words):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>%s · OSOS</title>
+<title>%s · %s</title>
 <meta name="description" content="%s">
 <link rel="canonical" href="%s/%s/%s">%s
 <link rel="stylesheet" href="/assets/osos-learn.css">
@@ -317,7 +317,7 @@ def shell(lg, title, desc, tail, body, mode, data_json, words):
 </main>
 <script>window.OSOS_LEARN=%s</script><script src="/assets/osos-learn.js"></script>
 </body></html>
-""" % (lg, "rtl" if rtl else "ltr", e(title), e(desc), SITE_URL, lg, tail, alt(lg, tail), mode, body, data_json)
+""" % (lg, "rtl" if rtl else "ltr", e(title), "علم باز" if lg == "fa" else "Open Science", e(desc), SITE_URL, lg, tail, alt(lg, tail), mode, body, data_json)
 
 
 def fmt(s, **k):

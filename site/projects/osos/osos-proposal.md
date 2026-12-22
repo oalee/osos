@@ -1,5 +1,5 @@
 ---
-title: "OSOS platform: proposal"
+title: "Open Science platform: proposal"
 placeholder: true
 proposer: "the author"
 answers:

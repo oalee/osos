@@ -34,7 +34,7 @@ Pol.is is a website where many people react to short statements: **agree, disagr
 
 1. Organisers write a question and 10–20 **seed statements** in plain language. In the Uber case, the vTaiwan community first "interpreted legal jargon to write the topic description and then posted default statements in plain language" ([Hsiao et al. 2018](https://doi.org/10.31235/osf.io/xyhft), accessed 2026-12-10).
 2. Participants see one statement at a time and vote. They may add a statement; moderators approve it before others see it.
-3. The software places each person on a map by their votes and finds groups. The 2018 paper names the methods: principal component analysis and k-means clustering. A peer-reviewed description is Small et al., *Polis: Scaling deliberation by mapping high dimensional opinion spaces* (2021), already in the OSOS map as `work/small2021polis`.
+3. The software places each person on a map by their votes and finds groups. The 2018 paper names the methods: principal component analysis and k-means clustering. A peer-reviewed description is Small et al., *Polis: Scaling deliberation by mapping high dimensional opinion spaces* (2021), already in the Open Science map as `work/small2021polis`.
 4. A live report shows the groups, what divides them, and the statements with broad agreement across groups.
 5. Because people see the map while voting, many write statements that might win the other side. In the Uber case this produced a short list of points nearly everyone accepted, such as rider safety and insurance ([MIT Technology Review, 2018](https://www.technologyreview.com/2018/08/21/240284/the-simple-but-ingenious-system-taiwan-uses-to-crowdsource-its-laws/), accessed 2026-12-10).
 
@@ -57,9 +57,9 @@ Four groups first appeared (taxi drivers, Uber drivers, Uber passengers, non-Ube
 ## Limits
 
 - **Self-selection.** Whoever turns up votes; results describe participants, not the population.
-- **Seeding and moderation shape the map.** Which statements are seeded and which are approved matters. OSOS's Q&A design already says every result must state self-selection and record seeds and moderation ([docs/QA.md §4.2](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/QA.md)).
-- **Manipulation.** Coordinated accounts could vote in blocks. This is the OSOS [bug "people can be manipulated"](https://ososcience.duckdns.org/explore/#/map?focus=bug/manipulation) in a new place.
-- **Hosting.** The hosted pol.is service sees participants' network data; for sensitive topics only a self-hosted instance after a threat model is acceptable (OSOS Q&A design, §6).
+- **Seeding and moderation shape the map.** Which statements are seeded and which are approved matters. Open Science's Q&A design already says every result must state self-selection and record seeds and moderation ([docs/QA.md §4.2](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/QA.md)).
+- **Manipulation.** Coordinated accounts could vote in blocks. This is the Open Science [bug "people can be manipulated"](https://ososcience.duckdns.org/explore/#/map?focus=bug/manipulation) in a new place.
+- **Hosting.** The hosted pol.is service sees participants' network data; for sensitive topics only a self-hosted instance after a threat model is acceptable (Open Science Q&A design, §6).
 
 **Next:** [Join, participation officers and the Presidential Hackathon](../taiwan-join/taiwan-join.md) · **Up:** [Taiwan's digital democracy](../taiwan-digital-democracy/taiwan-digital-democracy.md)
 

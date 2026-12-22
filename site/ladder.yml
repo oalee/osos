@@ -35,7 +35,7 @@ rungs:
       links:
         - {label: "Where the ideas come from: science, open science, open source · four short pages", url: /en/what-is-science/}
       go_separate: true     # the 'Go deeper' link is placed by <!-- ladder-go explanation --> after the case block
-      godeep: "Go deeper: the paper about OSOS"
+      godeep: "Go deeper: the paper about Open Science"
   - kind: paper
     label: "The paper"
     anchor: ladder-paper
@@ -52,7 +52,7 @@ rungs:
       anchor: paper
       godeep: "Go deeper: how it is built"
       links:
-        - {label: "The OSOS paper", url: /en/osos-paper/, line: "The full write-up, with its sources."}
+        - {label: "The paper about Open Science", url: /en/osos-paper/, line: "The full write-up, with its sources."}
         - {label: "Method", url: /en/osos-method/, line: "How the work is designed and tested."}
         - {label: "Data", url: /en/osos-data/, line: "What is published, and where."}
         - {label: "Process log", url: /en/osos-process-log/, line: "What was done, step by step."}
@@ -64,7 +64,7 @@ rungs:
       anchor: technical
       last: "This is the deepest level. Everything else is under All parts, at the foot of the page."
       links:
-        - {label: "Vision", url: /en/vision/, line: "What OSOS is for."}
+        - {label: "Vision", url: /en/vision/, line: "What Open Science is for."}
         - {label: "Design", url: "/git/osos/osos/src/branch/main/docs/DESIGN.md", line: "The design document, in Git."}
         - {label: "How it works", url: /en/how-it-works/, line: "The parts and how they fit."}
         - {label: "Code and history", url: /git/osos/osos, line: "Every file and every change."}

@@ -6,23 +6,23 @@ options:
     human_reviewed: false
 ---
 
-# OSOS explained
+# Open Science explained
 
-**This page explains in plain words what OSOS is and what you can do with it.**
+**This page explains in plain words what Open Science is and what you can do with it.**
 
 New to this? The [basics](../../what-is-science.md) come first. They take a few minutes.
 
 ## Four simple ideas
 
-OSOS is built on four ideas about knowledge. It is **transparent**: you can see how it was made. It is **accessible**: free to read, in plain words. It is **shared**: anyone can use it again. And it is **collaborative**: people build it together.
+Open Science is built on four ideas about knowledge. It is **transparent**: you can see how it was made. It is **accessible**: free to read, in plain words. It is **shared**: anyone can use it again. And it is **collaborative**: people build it together.
 
 ## A recipe notebook for research
 
 Think of a recipe notebook that the whole family can write in. Anyone can add a note: "less salt," or "bake ten minutes longer." Nothing is rubbed out. You can see who suggested what, and why the recipe changed.
 
-OSOS works like this, but for research. Researchers are people who study a question carefully, such as why prices rise or how the climate is changing. Normally they work in private and show only the final result. Most of us never see the doubts, the mistakes or the corrections along the way.
+Open Science works like this, but for research. Researchers are people who study a question carefully, such as why prices rise or how the climate is changing. Normally they work in private and show only the final result. Most of us never see the doubts, the mistakes or the corrections along the way.
 
-OSOS puts all of that in public. Researchers write together. Other experts read their work and point out problems. The writers answer and fix things. Every step is written down for anyone to see.
+Open Science puts all of that in public. Researchers write together. Other experts read their work and point out problems. The writers answer and fix things. Every step is written down for anyone to see.
 
 ## What you can do
 
@@ -32,11 +32,11 @@ If something is unclear, you can ask a question. If you think something is wrong
 
 ## Why it matters
 
-You should not have to take anyone's word for it. On OSOS you can see how an answer was reached, who checked it, and how sure people are today.
+You should not have to take anyone's word for it. Here you can see how an answer was reached, who checked it, and how sure people are today.
 
 ## Go deeper
 
-- How OSOS is designed and tested: [method](osos-method.md).
+- How Open Science is designed and tested: [method](osos-method.md).
 - The full write-up, with sources: [paper](osos-paper.md).
 - Why open science and open source belong together: [Why both](../../open-source-open-science.md).
 - Help out: [how to contribute](../../contribute.md).

@@ -268,3 +268,6 @@ msgstr ""
 "انسان بازبینی نشده · "
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/open-"
 "source-open-science.md) · [منشأ هوش مصنوعی](provenance.md)*\n"
+
+msgid "Why both: Open Science"
+msgstr "چرا هر دو: علم باز"

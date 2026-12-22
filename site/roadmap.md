@@ -9,7 +9,7 @@ options:
 
 # Roadmap
 
-OSOS is an early MVP, built in the open. The basics of the public record and this site are in place, and the writing editor and the first real readers are the next steps. This page says what is done, what is being worked on, and what comes later. The last phase is a direction, not a promise.
+Open Science is an early MVP, built in the open. The basics of the public record and this site are in place, and the writing editor and the first real readers are the next steps. This page says what is done, what is being worked on, and what comes later. The last phase is a direction, not a promise.
 
 ## Now: the MVP
 
@@ -33,7 +33,7 @@ OSOS is an early MVP, built in the open. The basics of the public record and thi
 
 - Choosing the writing editor through a hands-on comparison.
 - Testing the editor: writing with citations and an equation, comments and suggested edits, export to LaTeX.
-- Adding the first two projects: OSOS itself and the propaganda study.
+- Adding the first two projects: Open Science itself and the propaganda study.
 - Explainers at several levels, from child to expert.
 - Farsi versions, waiting for review of terms.
 - Plain-language basics pages and one simple explainer per project.
@@ -50,7 +50,7 @@ OSOS is an early MVP, built in the open. The basics of the public record and thi
 - Invite the supervisor, then two or three academics, as the first outside reviewers.
 - Public hosting.
 - Verification process ([I-005](decisions.md#i-005)).
-- [I-001](decisions.md#i-001): a read-only MCP server so AI assistants can navigate OSOS.
+- [I-001](decisions.md#i-001): a read-only MCP server so AI assistants can navigate Open Science.
 - [I-002](decisions.md#i-002): questions, ideas and decisions with version history for everything.
 :::
 ::::
@@ -75,7 +75,7 @@ These ideas come from the design document. Each would start only after the earli
 | Living papers with claim history | Papers stay alive. Every claim shows how it changed and how certain we are today, with ratings modelled on the IPCC ([I-004](decisions.md#i-004), [I-006](decisions.md#i-006)). |
 | Measured consensus (how many researchers accept, and why) | Consensus statistics over time, including for contested topics ([I-006](decisions.md#i-006)). |
 | Deliberative decisions | Short agree/disagree statements, Pol.is-style, to find common ground before deciding. |
-| Transparent funding | People fund proposals in steps, with a public ledger. OSOS itself never holds the money. |
+| Transparent funding | People fund proposals in steps, with a public ledger. Open Science itself never holds the money. |
 | More projects and languages | Open to any research idea, and more than English and Farsi. |
 
 ## How to help now

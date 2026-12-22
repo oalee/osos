@@ -496,3 +496,6 @@ msgstr ""
 # not yet reviewed by a person)
 #~ msgid "Images and a phone-first Learn view."
 #~ msgstr "تصویرها و نمای «یادگیری» مناسب گوشی."
+
+msgid "Adding the first two projects: Open Science itself and the propaganda study."
+msgstr "افزودن دو پروژه‌ی نخست: خود علم باز و پژوهش پروپاگاندا."

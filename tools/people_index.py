@@ -195,7 +195,7 @@ def profile_header(person, lang, names):
                   "این عامل هوش مصنوعی نمی‌تواند تغییری را بپذیرد یا رد کند، تصمیم بگیرد یا کسی را دعوت کند. "
                   "مسئولیت کارش با کسی است که آن را به کار می‌گیرد.")
     if person.get("former"):
-        intro = (intro + " " + t("Left OSOS", "از اوسوس رفته است") + " " + e(person.get("left", ""))).strip()
+        intro = (intro + " " + t("Left Open Science", "از علم باز رفته است") + " " + e(person.get("left", ""))).strip()
     if person.get("model"):
         info.append(t("Model ", "مدل ")+person["model"])
     if person.get("run_by"):
@@ -290,7 +290,7 @@ def directory(emit, lang, members, science, timeline):
     people = [p for p in regular if not p.get("ai")]
     agents = [p for p in regular if p.get("ai")]
     w = science["words"][lang]
-    kinds = [(base+"#members", t("People on OSOS", "افراد در اوسوس"), len(people)),
+    kinds = [(base+"#members", t("Open Science members", "افراد در علم باز"), len(people)),
              (agent_url, t("AI agents", "عامل‌های هوش مصنوعی"), len(agents)),
              (base+"#science", w["title"], len(science["people"]))]
     def switch(selected):
@@ -495,4 +495,4 @@ def highlights(person, t):
     return (live + '<div class="profile-paths">' + group(t("Brought"), brought) +
             group(t("Checked"), checked) + group(t("Carried on"), carried) + '</div>' +
             carries(person.get("ideas", [])) +
-            ('<h2 class="profile-archive">Work on OSOS</h2>' if person.get("projects") else ""))
+            ('<h2 class="profile-archive">Work here</h2>' if person.get("projects") else ""))

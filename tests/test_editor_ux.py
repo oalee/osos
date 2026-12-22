@@ -58,7 +58,15 @@ new Function("require", result.outputFiles[0].text)(require);
         self.assertIn('id="status-text" role="status"', shell)
         self.assertIn('<button id="people" aria-haspopup="dialog"', shell)
         self.assertIn('aria-pressed="true" data-view="rich"', shell)
-        self.assertFalse(any(v for k, v in json.loads((ROOT / "editor/config.json").read_text())["features"].items() if k not in {"open_copies", "proposal_pages", "proposal_rounds"}))
+        self.assertIn('<title>Open Science Writing</title>', shell)
+        self.assertIn('title="Open Science home">Open Science</a>', shell)
+        # Compare with the 22 December release, including the signed-in pilots.
+        features = json.loads((ROOT / "editor/config.json").read_text())["features"]
+        self.assertEqual({key for key, enabled in features.items() if enabled}, {
+            "open_copies", "proposal_pages", "proposal_rounds", "inbox", "inbox_invited",
+            "mentions", "issue_lists", "assignments", "proposal_links", "review_requests",
+            "review_session", "following", "error_pilot", "proposal_checks",
+        })
 
 
 if __name__ == "__main__":

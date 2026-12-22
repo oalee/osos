@@ -13,15 +13,15 @@ options:
 
 ## Summary
 
-OSOS wants every explanation to exist as a short narrated video, because understanding by everyone is its hardest requirement ([P-005](../../decisions.md#p-005)). This project builds and compares at least three open-source pipelines that turn a source text (a paper section or a wiki page) into a 60 to 90 second narrated video in English and Farsi, using either the user's own API keys or fully local open-weight models. The deliverable is research and development: measured learning effect, accuracy against the source, cost and time per finished minute, licences, Farsi quality, accessibility and provenance, plus the code, the videos and an honest report.
+Open Science wants every explanation to exist as a short narrated video, because understanding by everyone is its hardest requirement ([P-005](../../decisions.md#p-005)). This project builds and compares at least three open-source pipelines that turn a source text (a paper section or a wiki page) into a 60 to 90 second narrated video in English and Farsi, using either the user's own API keys or fully local open-weight models. The deliverable is research and development: measured learning effect, accuracy against the source, cost and time per finished minute, licences, Farsi quality, accessibility and provenance, plus the code, the videos and an honest report.
 
 ## Problem
 
-**Text alone does not reach everyone.** The OSOS explainers are text and still images. An early video exists but is outdated ([P-005](../../decisions.md#p-005)).
+**Text alone does not reach everyone.** The Open Science explainers are text and still images. An early video exists but is outdated ([P-005](../../decisions.md#p-005)).
 
-**Narrated video, done well, helps learning.** A systematic review of randomised trials in higher education found that replacing existing teaching with video gave a small learning gain (g = 0.28) and adding video to existing teaching gave a larger one (g = 0.80); the authors warn of possible experimental and publication bias [@noetel2021video]. "Done well" matters. Mayer's research on multimedia learning gives design principles with experimental support, among them coherence (leave out extra material), signalling (highlight the key structure), redundancy (do not add on-screen text that repeats the narration), segmenting (learner-paced parts), pre-training (key terms first) and modality (spoken words with pictures rather than printed words with pictures) [@mayer2020multimedia; @mayer2003nine]. Length matters too: in 6.9 million viewing sessions on edX, engagement dropped sharply for videos longer than about six minutes, and informal, hand-drawn styles held attention well [@guo2014video]. These findings are why OSOS limits videos to about six minutes with narration, captions and a transcript (design document, section 9, rule 5).
+**Narrated video, done well, helps learning.** A systematic review of randomised trials in higher education found that replacing existing teaching with video gave a small learning gain (g = 0.28) and adding video to existing teaching gave a larger one (g = 0.80); the authors warn of possible experimental and publication bias [@noetel2021video]. "Done well" matters. Mayer's research on multimedia learning gives design principles with experimental support, among them coherence (leave out extra material), signalling (highlight the key structure), redundancy (do not add on-screen text that repeats the narration), segmenting (learner-paced parts), pre-training (key terms first) and modality (spoken words with pictures rather than printed words with pictures) [@mayer2020multimedia; @mayer2003nine]. Length matters too: in 6.9 million viewing sessions on edX, engagement dropped sharply for videos longer than about six minutes, and informal, hand-drawn styles held attention well [@guo2014video]. These findings are why Open Science limits videos to about six minutes with narration, captions and a transcript (design document, section 9, rule 5).
 
-**Making such videos by hand is slow and expensive.** AI can now write scripts, draw diagrams with code, synthesise speech and even generate video. Nobody has shown which combination gives videos that are accurate, open, affordable, and good in Farsi as well as English. Commercial tools hide their methods and lock content in. OSOS needs a pipeline anyone can inspect, rerun and improve.
+**Making such videos by hand is slow and expensive.** AI can now write scripts, draw diagrams with code, synthesise speech and even generate video. Nobody has shown which combination gives videos that are accurate, open, affordable, and good in Farsi as well as English. Commercial tools hide their methods and lock content in. Open Science needs a pipeline anyone can inspect, rerun and improve.
 
 ## Research questions
 
@@ -30,7 +30,7 @@ OSOS wants every explanation to exist as a short narrated video, because underst
 - **RQ3 Cost and time.** What does one finished minute cost in money and in human time, per pipeline?
 - **RQ4 Farsi.** Which text-to-speech (TTS) gives Farsi narration that native speakers rate as acceptable? (Recorded as [Q-016](../../decisions.md#q-016).)
 - **RQ5 Openness.** Can a pipeline that runs only on open-weight models, on the user's own computer, reach quality close to the paid ones?
-- **RQ6 Accessibility and provenance.** Does every video meet the OSOS rules (captions, transcript, chapters, alt text for stills) and carry a complete provenance record (models, prompts, sources, costs)?
+- **RQ6 Accessibility and provenance.** Does every video meet the Open Science rules (captions, transcript, chapters, alt text for stills) and carry a complete provenance record (models, prompts, sources, costs)?
 
 ## Prior work
 
@@ -43,7 +43,7 @@ Several open-source research systems already generate explanatory video. This pr
 | TheoremExplainAgent [@ku2025theoremexplainagent] | Agents plan a story and write Manim code for long theorem explanations; TheoremExplainBench | Not verified | Code linked from the [project page](https://tiger-ai-lab.github.io/TheoremExplainAgent) |
 | Manim Community | Python library for drawing explanatory animations with code | MIT ([repo](https://github.com/ManimCommunity/manim)) | Basis of the two systems above |
 | Piper TTS voices | Fast local TTS; Persian voices (`fa_IR`, for example "amir") exist | Repository MIT; each voice has its own model card ([voices](https://huggingface.co/rhasspy/piper-voices/tree/main/fa/fa_IR)) | Per-voice licence to check |
-| Meta MMS-TTS Persian | Open-weight Persian TTS | CC-BY-NC 4.0 ([model](https://huggingface.co/facebook/mms-tts-fas)) | Non-commercial: allowed for OSOS, but limits reuse of the videos |
+| Meta MMS-TTS Persian | Open-weight Persian TTS | CC-BY-NC 4.0 ([model](https://huggingface.co/facebook/mms-tts-fas)) | Non-commercial: allowed for Open Science, but limits reuse of the videos |
 | Wan 2.2 TI2V-5B | Open-weight text/image-to-video, 720p at 24 fps | Apache 2.0 ([repo](https://github.com/Wan-Video/Wan2.2)) | Reported under 9 minutes per 5-second clip on one RTX 4090 ([the-decoder](https://the-decoder.com/alibaba-launches-wan2-2-its-improved-open-source-video-generation-model/)) |
 
 None of these systems reports Farsi results or money cost per minute in the sources checked, and none was evaluated with a learning test on lay audiences in the way RQ1 asks. That is the gap.
@@ -71,6 +71,6 @@ Then the pipelines differ in how pictures are made:
 
 **Bring your own key.** All code is open source in the repository `osos/video-explanations`. Paid services are called with the user's own API key, read from an environment variable and never stored or logged. Every run writes a cost log (tokens, characters, images, seconds of video) so that cost per minute is measured, not guessed.
 
-**Same inputs for everyone.** Three test sources (one Basics page, one OSOS decision record, one finding from the [Woman Life Freedom paper](../wlf-propaganda/wlf-overview.md)), each in English and Farsi. Outside pipelines and hand-made videos are judged on the same sources and rubric ([Q-014](../../decisions.md#q-014)).
+**Same inputs for everyone.** Three test sources (one Basics page, one Open Science decision record, one finding from the [Woman Life Freedom paper](../wlf-propaganda/wlf-overview.md)), each in English and Farsi. Outside pipelines and hand-made videos are judged on the same sources and rubric ([Q-014](../../decisions.md#q-014)).
 
 **Next:** the [details](video-explanations-details.md): deliverables with measures, cost, risks, open questions and claims. Or go back to the [overview](video-explanations.md).

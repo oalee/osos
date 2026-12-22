@@ -13,14 +13,14 @@ options:
 
 ## Summary
 
-Papers on OSOS are written and reviewed in the open, so OSOS needs a writing tool that feels like "GitHub plus Overleaf": easy enough for a supervisor with no technical background, but with full version history underneath. Four self-hosted open-source editors were installed side by side and tested with the same sample chapter. No editor does everything; the choice is still open.
+Papers on this site are written and reviewed in the open, so Open Science needs a writing tool that feels like "GitHub plus Overleaf": easy enough for a supervisor with no technical background, but with full version history underneath. Four self-hosted open-source editors were installed side by side and tested with the same sample chapter. No editor does everything; the choice is still open.
 
 ## Problem
 
 Social and computer scientists write together with co-authors, supervisors and reviewers. They need to:
 
 - write at the same time, with citations, equations, figures and footnotes;
-- comment on a sentence and suggest a change that the author accepts or rejects (OSOS decided that comments live inside the editor, [D-002](../../decisions.md#d-002));
+- comment on a sentence and suggest a change that the author accepts or rejects (Open Science decided that comments live inside the editor, [D-002](../../decisions.md#d-002));
 - keep every version, and export to Git and to journal formats;
 - write in Farsi and English, including mixed paragraphs;
 - take part without a GitHub account ([D-003](../../decisions.md#d-003)).

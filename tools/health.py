@@ -22,7 +22,7 @@ MARKERS = {
     f"/en/papers/{SLUG}/": (f'data-paper="{SLUG}"'.encode(), b'id="reading"'),
     PDF: (b"%PDF-",),
     ACTIVITY: (),
-    "/edit/": (b"The OSOS writing space (invite only)",),
+    "/edit/": (b"The Open Science writing space (invite only)",),
     "/git/": (b'class="osos-back"', b"/git/assets/"),
 }
 

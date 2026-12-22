@@ -156,7 +156,7 @@ details.ob-design{font-size:14px;color:var(--ob-muted);border-bottom:1px solid v
   #osos-bar .ob-addtx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   #osos-bar .ob-add{min-width:44px;justify-content:center;padding:0}
 }
-@media (min-width:761px) and (max-width:1279px), (max-width:374px){
+@media (min-width:761px) and (max-width:1440px), (max-width:599px){
   #osos-bar .ob-morebtn{display:inline-flex;justify-content:center;min-width:44px;padding:0}
   #osos-bar .ob-extra{display:none;position:absolute;top:100%;inset-inline-end:16px;flex-direction:column;gap:4px;padding:8px;background:var(--ob-panel);border:1px solid var(--ob-line);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.22);z-index:1002;min-width:180px}
   #osos-bar .ob-extra.ob-open{display:flex}
@@ -221,8 +221,11 @@ html:root{scroll-padding-block:var(--ob-top,56px) var(--ob-bottom,0px)}
   html:lang(en) #osos-bar .ob-brand{font-size:17px;margin-inline-end:0}
   html:lang(en) #osos-bar .ob-account .ob-btn,html:lang(en) #osos-bar .ob-lang{
     font-size:14px;min-width:44px;justify-content:center;padding-inline:4px}
-  html:lang(en) #osos-bar .ob-join-full{display:none}
-  html:lang(en) #osos-bar .ob-join-short{display:inline}
+  #osos-bar .ob-brand{line-height:1.15;max-width:4.7em}
+}
+@media(max-width:1440px){
+  #osos-bar .ob-join-full{display:none}
+  #osos-bar .ob-join-short{display:inline}
 }
 
 #osos-bar .ob-initial{display:grid;place-items:center;min-width:32px;height:32px;border-radius:50%;background:var(--ob-accent-bg)}

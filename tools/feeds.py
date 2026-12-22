@@ -118,7 +118,7 @@ def write(dist, lang, name, titles, target, events, since):
     ET.SubElement(feed, 'id').text = url
     ET.SubElement(feed, 'title').text = public(titles[i])
     ET.SubElement(feed, 'updated').text = max([since]+[e[1] for e in events])
-    ET.SubElement(ET.SubElement(feed, 'author'), 'name').text = 'OSOS'
+    ET.SubElement(ET.SubElement(feed, 'author'), 'name').text = ('Open Science', 'علم باز')[i]
     ET.SubElement(feed, 'link', rel='self', href=url, type='application/atom+xml')
     ET.SubElement(feed, 'link', rel='alternate', href=ORIGIN+(target if target.startswith('/') else f'/{lang}/'+target))
     seen = set()
@@ -168,7 +168,7 @@ def build(dist, snapshots, root=ROOT):
         for lang in ('en', 'fa'):
             write(dist, lang, slug, titles, target, events, since)
     for lang in ('en', 'fa'):
-        write(dist, lang, 'site', ('OSOS updates', 'تازه‌های اوسوس'), '', site,
+        write(dist, lang, 'site', ('Open Science updates', 'تازه‌های علم باز'), '', site,
               max((e[1] for e in site), default=stamp('1970-01-01')))
         # A partial shell build can reuse a previous staging directory.
         for file in (dist/lang/'feeds').glob('*.atom'):

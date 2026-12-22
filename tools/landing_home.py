@@ -72,10 +72,12 @@ def page(cfg, lang, vid, stem, G):
     links = "".join('<li><a href="%s">%s</a></li>' % (E(l["href"]), E(l["text"])) for l in C["links"])
     vlabel, h1 = vision(G, t, lang)
     script = '<p class="ld-script"><a href="/%s/video/%s/">%s</a></p>' % (lang, E(re.sub(r"(?:-v[0-9]+)?-%s$" % lang, "", stem)), E(t["script_link"])) if stem and t.get("script_link") else ""
+    actions = '<div class="ld-gos">' + (go(t["contribute"]) if t.get("contribute") else "")
+    actions += '<p class="ld-go">' + vlabel + '</p></div>'
     body = (
         '<section class="ld-hero"><div class="ld-htext"><p class="ld-kicker">%s</p><h1>%s</h1><p class="ld-lead">%s</p>%s</div>'
           '<div class="ld-video" id="video"><!-- landing-video %s -->%s<!-- /landing-video -->%s</div></section>' % (
-              vlabel, h1, E(t["lead"]), go(t["contribute"]) if t.get("contribute") else "", lang, vid, script)
+              E(t["kicker"]), h1, E(t["lead"]), actions, lang, vid, script)
         + '<section class="ld-sec" id="open-science" aria-labelledby="h-open"><h2 id="h-open">%s</h2><p>%s</p><ol class="ld-parts">%s</ol>'
           '<p class="ld-meta"><a href="%s">%s</a></p></section>' % (E(o["h"]), E(o["intro"]), parts, E(o["credit_link"]["href"]), E(o["credit_link"]["text"]))
         + '<section class="ld-sec" aria-labelledby="h-idea"><h2 id="h-idea">%s</h2><p>%s</p><ol class="ld-steps">%s</ol>'
@@ -158,7 +160,7 @@ def redirect(dist, lang):
     direction = "rtl" if lang == "fa" else "ltr"
     with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as page:
         page.write(
-            f'<!DOCTYPE html>\n<html lang="{lang}" dir="{direction}"><head><meta charset="utf-8"><title>OSOS</title>'
+            f'<!DOCTYPE html>\n<html lang="{lang}" dir="{direction}"><head><meta charset="utf-8"><title>{"علم باز" if lang == "fa" else "Open Science"}</title>'
             f'<meta name="robots" content="noindex"><link rel="canonical" href="/{lang}/">'
             f'<meta http-equiv="refresh" content="0; url=/{lang}/"></head>'
             f'<body><p><a href="/{lang}/">/{lang}/</a></p></body></html>\n')

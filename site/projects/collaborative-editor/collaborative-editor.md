@@ -41,7 +41,7 @@ Key claims (AI drafts, each with a source and counter-claims in the [details](co
 - **C3** Docmost offers comments with resolvable threads and is AGPL-licensed, with paid enterprise parts.
 - **C4** Nextcloud Collectives is a Markdown page editor for groups, built on the Text app.
 
-**Related projects:** supports [OSOS](../osos/osos-overview.md) and [Woman Life Freedom propaganda](../wlf-propaganda/wlf-overview.md).
+**Related projects:** supports [Open Science](../osos/osos-overview.md) and [Woman Life Freedom propaganda](../wlf-propaganda/wlf-overview.md).
 
 **Next:** [Propose an idea or a project](../../start-a-project.md)
 

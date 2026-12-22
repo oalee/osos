@@ -160,6 +160,10 @@
     }
   }
   const prefix='osos.follow.'
+  // The member pilot accepts errors on one paper, not the current item.
+  const paperReport=$('.actions a[href="/en/papers/open-science-civic-tech/#reading"]')
+  if (!fa && paperReport?.textContent.trim()==='Report an error')
+    paperReport.textContent='Report an error in the Open science paper'
   function following() {
     try {
       return new Map(Object.keys(localStorage).filter(k=>k.startsWith(prefix))
@@ -173,7 +177,14 @@
       try {
         if (on) localStorage.setItem(key,follow.dataset.version)
         else if (localStorage.getItem(key)!==null) localStorage.removeItem(key)
-        follow.textContent=on ? (fa?'توقف دنبال کردن':'Stop following') : (fa?'در همین مرورگر':'In this browser')
+        follow.textContent=on ? (fa?'توقف دنبال کردن':'Stop following in this browser') : (fa?'در همین مرورگر':'Follow in this browser')
+        const note=follow.parentElement.querySelector('.follow-note')
+        if (note && !fa) {
+          note.textContent=on ? 'Following in this browser only. ' : 'Anyone using this browser can see what you follow.'
+          const category=follow.dataset.follow.split('/')[2]
+          if (on && ['problems','ideas','questions'].includes(category))
+            note.append(link('/en/'+category+'/browse/all/?tab=following','See what you follow here'))
+        }
         follow.setAttribute('aria-pressed',String(on))
         follow.onclick=()=>update(!on)
       } catch {

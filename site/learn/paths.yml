@@ -32,7 +32,7 @@ words:
     next: "Next"
     back: "Back to the course"
     done: "Done"
-    progress: "OSOS progress"
+    progress: "Open Science progress"
     english: "English"
     check_title: "Check yourself"
     check_n: "Check yourself: {n} questions"
@@ -149,7 +149,7 @@ words:
     next: "بعدی"
     back: "بازگشت به دوره"
     done: "انجام شد"
-    progress: "پیشرفت اوسوس"
+    progress: "پیشرفت علم باز"
     english: "English"
     check_title: "خودتان را بسنجید"
     check_n: "خودتان را بسنجید: {n} پرسش"
@@ -267,7 +267,7 @@ paths:
       - {text: {en: "Name the parts of open science: open data, open access, review and replication.", fa: "اجزای علم باز را نام ببرید: داده باز، دسترسی آزاد، داوری و تکرارپذیری."}, check: what-is-open-science}
       - {text: {en: "Say why a result must be repeated before it is trusted.", fa: "بگویید چرا یک نتیجه پیش از اعتماد باید تکرار شود."}, check: null}
     title: {en: "What open science is", fa: "علم باز چیست"}
-    about: {en: "The idea, the pieces (open data, open access, review, replication) and a short video on OSOS.", fa: "ایده، اجزا (داده باز، دسترسی آزاد، داوری، تکرارپذیری) و یک ویدیوی کوتاه دربارهٔ اوسوس."}
+    about: {en: "The idea, the pieces (open data, open access, review, replication) and a short video on this site.", fa: "ایده، اجزا (داده باز، دسترسی آزاد، داوری، تکرارپذیری) و یک ویدیوی کوتاه دربارهٔ علم باز."}
     steps:
       - {page: what-is-open-science}
       - {page: wiki-open-science}

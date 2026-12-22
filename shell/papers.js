@@ -11,6 +11,13 @@ for (const hub of document.querySelectorAll('.rp-hub')) {
   const chooser = hub.querySelector('select')
   const twin = hub.querySelector('[hreflang]')
   const list = hub.querySelector('.rp-more ul')
+  const questions = document.getElementById('research-questions')
+  if (questions?.tagName === 'DETAILS') {
+    if (location.hash === '#research-questions') questions.open = true
+    for (const link of hub.querySelectorAll('a[href="#research-questions"]')) {
+      link.addEventListener('click', () => { questions.open = true })
+    }
+  }
   const rows = Array.from(list.children)
   const requested = new URLSearchParams(location.search).get('level')
   if (['new', 'background', 'expert'].includes(requested)) chooser.value = requested
@@ -69,8 +76,8 @@ function emptyButton(nav, tab, key, fa, invited) {
     ? ' مشارکت در نوشتن فعلاً با دعوت است. از کسی که مقاله را به شما معرفی کرده دعوت‌نامه بخواهید. '
     : ' Anyone can sign up for free. Sign in to make a private copy of an open paper and send a proposal. Co-writing requires an invitation. ')
   else access.append(fa
-    ? ' ویرایش گروهی این مقاله فعال نیست. برای مشارکت در دیگر کارهای اوسوس دعوت‌نامه لازم است. '
-    : ' This paper is open for reading only. Sign up for free to help elsewhere on OSOS. ')
+    ? ' ویرایش گروهی این مقاله فعال نیست. برای مشارکت در دیگر کارهای علم باز دعوت‌نامه لازم است. '
+    : ' This paper is open for reading only. Sign up for free to help with other projects here. ')
   panel.append(access, link)
   button.setAttribute('aria-controls', panel.id)
   button.setAttribute('aria-expanded', 'false')

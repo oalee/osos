@@ -29,7 +29,7 @@ E = html.escape
 def redirect_page(lang, url, title):
     t = E(title)
     direction = "rtl" if lang == "fa" else "ltr"
-    return (f'<!doctype html><html lang="{lang}" dir="{direction}"><head><meta charset="utf-8"><title>{t} · OSOS</title>'
+    return (f'<!doctype html><html lang="{lang}" dir="{direction}"><head><meta charset="utf-8"><title>{t} · {"علم باز" if lang == "fa" else "Open Science"}</title>'
             f'<meta name="robots" content="noindex"><link rel="canonical" href="{url}">'
             f'<meta http-equiv="refresh" content="0; url={url}"></head>'
             f'<body><main><p>Going to <a href="{url}">{t}</a>.</p></main></body></html>')
@@ -637,7 +637,7 @@ STR = {
         "n_funding": "Funding", "n_check": "Checking", "n_view": "Feedback",
         "examples": "Requests can cover hosting costs, checking a source or suggesting a clearer example.",
         "read_paper": "Read paper", "no_matches": "No project has this request. Choose All to clear the filter.",
-        "research": "Research", "platform": "Building OSOS", "noprob": "Problem not written yet", "kind_none": "Other",
+        "research": "Research", "platform": "Building Open Science", "noprob": "Problem not written yet", "kind_none": "Other",
         "answers": "Answers:", "spent": "Spent", "asked": "Asked", "funded": "Funded", "none": "none", "notwritten": "not written",
         "notmeasured": "not measured yet", "committed": "committed", "estimate": "estimate", "parts1": "1 part", "parts": "{n} parts",
         "allparts": "All parts on the project’s page ›", "open": "Open the project ›", "source": "Source", "norepo": "No repository yet",
@@ -652,7 +652,7 @@ STR = {
         "case": "مطالعهٔ موردی", "bykind": "بر اساس نوع", "byproblem": "بر اساس مسئله",
         "needs": "نیاز دارد:", "all": "همه",
         "n_funding": "بودجه", "n_check": "یک نفر برای بررسی", "n_view": "نظر شما",
-        "research": "پژوهش", "platform": "ساختن OSOS", "noprob": "مسئله هنوز نوشته نشده", "kind_none": "دیگر",
+        "research": "پژوهش", "platform": "ساختن علم باز", "noprob": "مسئله هنوز نوشته نشده", "kind_none": "دیگر",
         "answers": "پاسخ به:", "spent": "هزینه‌شده", "asked": "خواسته‌شده", "funded": "تأمین‌شده", "none": "هیچ", "notwritten": "نوشته نشده",
         "notmeasured": "هنوز اندازه‌گیری نشده", "committed": "تعهدشده", "estimate": "برآورد", "parts1": "۱ بخش", "parts": "{n} بخش",
         "allparts": "همهٔ بخش‌ها در صفحهٔ پروژه ›", "open": "باز کردن پروژه ›", "source": "منبع", "norepo": "هنوز مخزنی نیست",
@@ -946,7 +946,7 @@ def index_page(rows, lead=None, group="kind", needs="", lang="en", ptitle=None):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{E(t["title"])} · OSOS</title>
+<title>{E(t["title"])} · {'علم باز' if lang == 'fa' else 'Open Science'}</title>
 <meta name="description" content="{E(t["tag"])}">
 <link rel="alternate" hreflang="{alt}" href="/{alt}/projects/">
 <link rel="stylesheet" href="/en/_app/shell.css">

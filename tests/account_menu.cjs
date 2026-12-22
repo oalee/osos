@@ -51,8 +51,8 @@ async function open(info) {
   const guest = await open({signed_in:false, signup:'open'});
   assert.equal(guest.children.length, 2);
   assert.match(guest.lastChild.href, /signup.*next=%2Fen%2Fpapers%2F/);
-  assert.equal(guest.lastChild['aria-label'], 'Join OSOS');
-  assert.equal(guest.lastChild.firstChild.textContent, 'Join OSOS');
+  assert.equal(guest.lastChild['aria-label'], 'Join Open Science');
+  assert.equal(guest.lastChild.firstChild.textContent, 'Join Open Science');
   assert.equal(guest.lastChild.lastChild.textContent, 'Join');
   const restricted = await open({signed_in:false, signup:'invite'});
   assert.equal(restricted.children.length, 1);

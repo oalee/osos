@@ -500,6 +500,118 @@
   type: decision
   start: 2026-12-22
   due: 2026-12-27
+- id: JOURNEYS
+  title: Walk five paths from reading to contributing
+  goal: Exercise the combined opening settings on phone and desktop.
+  why: Separate feature checks miss gaps between reading, accounts and review.
+  owner: codex
+  area: contribute
+  kind: rehearse
+  milestone: Step 6
+  status: in-review
+  links:
+  - I-071
+  - docs/design/journeys-report.md
+  done-when: Run all five walks at both widths with step times, click counts, screenshots and ranked findings.
+  type: task
+  iteration: 2026-W52
+  priority: p2
+- id: JOURNEYS-EVIDENCE
+  title: Show what supports a claim and what remains uncertain
+  goal: Connect the plain claim to evidence and its limits.
+  why: A reference to a precedent cannot establish that the proposed design works.
+  owner: codex
+  area: learn
+  kind: build
+  milestone: Step 6
+  status: ready
+  links:
+  - I-068
+  - docs/design/journeys-report.md
+  done-when: A new reader finds the explanation, source and uncertainty within thirty seconds without a hint.
+  type: feature
+  iteration: 2026-W52
+  priority: p2
+- id: JOURNEYS-DEPTH
+  title: Keep the same question across reading levels
+  goal: Link plain examples to questions, methods and a way back.
+  why: Reordering format links leaves a learner to find the research section.
+  owner: codex
+  area: learn
+  kind: build
+  milestone: Step 6
+  status: ready
+  links:
+  - I-068
+  - docs/design/journeys-report.md
+  done-when: Carry one question from the plain text through the study design and back at both widths.
+  type: feature
+  iteration: 2026-W52
+  priority: p2
+- id: JOURNEYS-REPORT
+  title: Make paragraph reporting easier to find
+  goal: Give readers a direct route from the sentence to its private error form.
+  why: The paragraph menu hides the available action among closed options.
+  owner: codex
+  area: contribute
+  kind: build
+  milestone: Step 4
+  status: ready
+  links:
+  - I-071
+  - docs/design/journeys-report.md
+  done-when: One activation opens the eligible paragraph form and a returning member finds the private reason.
+  type: feature
+  iteration: 2026-W52
+  priority: p2
+- id: JOURNEYS-RELEASE
+  title: Preview a credited version after review
+  goal: Guide authorized authors from accepted edits to a separate release review.
+  why: Authors finish the queue without seeing what will ship or who will receive credit.
+  owner: codex
+  area: release
+  kind: build
+  milestone: Step 6
+  status: ready
+  links:
+  - I-069
+  - docs/design/journeys-report.md
+  done-when: Preview the next version with only eligible credits and require separate human approval to release.
+  type: feature
+  iteration: 2026-W52
+  priority: p2
+- id: JOURNEYS-FOLLOW
+  title: Connect account follows to the released problem catalogue
+  goal: Support broad and narrow problem follows from approved public records.
+  why: A browser follow cannot be recovered on a different device.
+  owner: codex
+  area: organize
+  kind: build
+  milestone: Step 5
+  status: ready
+  links:
+  - I-071
+  - docs/design/journeys-report.md
+  done-when: Verify the release mapping, follow and unfollow both levels and check isolation across accounts.
+  type: feature
+  iteration: 2026-W52
+  priority: p1
+- id: JOURNEYS-HELP
+  title: Show a named next step for helping with a problem
+  goal: Connect each need to its responsible person, intake state and correct destination.
+  why: Readers can reach a different paper when trying to report a problem.
+  owner: codex
+  area: contribute
+  kind: build
+  milestone: Step 6
+  status: ready
+  links:
+  - I-071
+  - docs/design/journeys-report.md
+  done-when: Show who can help, preserve the subject and offer a way back when joining or submitting is closed.
+  type: feature
+  iteration: 2026-W52
+  priority: p1
 - id: STEP5-REHEARSE
   title: Visibility and takedown rehearsal
   goal: Check following, counts and snapshot removal.
@@ -1288,6 +1400,22 @@
   - docs/design/organize-at-scale.md
   done-when: All 56 drafts stay labelled in the review queue.
   type: feature
+- id: AI-OPEN-SCIENCE
+  title: Make claims about AI easier to check
+  goal: Connect open tests, failure reports and human review of AI research to the problems they address.
+  why: Readers need ways to repeat tests and see which mistakes people caught.
+  owner: codex
+  area: organize
+  kind: build
+  milestone: Organize at scale
+  status: in-review
+  links:
+  - I-076
+  - docs/design/organize-at-scale.md
+  done-when: Show three problems and three proposed ideas in English and Farsi with explicit links and verified
+    list counts.
+  type: feature
+  iteration: 2026-W52
 - id: PEOPLE-ONE
   title: Unify the English people directory
   goal: Help readers find everyone through one list while distinguishing the roles they play.
@@ -4861,6 +4989,64 @@
   - docs/design/experience.md
   done-when: The guide shows every style and component in both themes and directions. Paper and problem previews
     pass contrast and link checks with phone and desktop screenshots.
+  type: feature
+  iteration: 2026-W52
+  priority: p2
+- id: BRAND-OPEN-SCIENCE
+  title: Introduce Open Science to readers
+  goal: Use Open Science in English and its Farsi name on public pages and in the editor.
+  why: Readers should know they can check a paper and suggest a correction.
+  owner: codex
+  area: learn
+  kind: build
+  milestone: Step 6
+  status: in-review
+  links:
+  - I-071
+  - docs/design/how-system.md
+  done-when: The landing explains the name. About links to the correction process and its technical name. Existing
+    addresses and historical records stay intact.
+- id: LANDING-NEXT
+  title: Check a claim on the landing preview
+  goal: Show how a reader can compare a claim with its source and propose a correction.
+  why: A newcomer should see what they can do on one real paper.
+  owner: codex
+  area: learn
+  kind: build
+  milestone: Organize at scale
+  status: in-review
+  links:
+  - I-071
+  - docs/design/landing-next.md
+  done-when: The unlisted preview shows five scenes with and without scripts. Check contrast, phone load time, screenshots
+    and a silent recording.
+- id: LANDING-NEXT-2
+  title: Show how people and AI work on open science
+  goal: Connect the correction example to the four open science problems and their linked work.
+  why: Readers can see where a contribution fits and follow a revision without losing the paragraph.
+  owner: codex
+  area: learn
+  kind: build
+  milestone: Organize at scale
+  status: in-review
+  links:
+  - I-071
+  - docs/design/landing-next.md
+  done-when: The English preview shows four public problem totals, a sticky desktop paragraph and compact static
+    steps. Check links, headings, contrast, weight, both themes at four widths and a silent recording.
+- id: ROADMAP-2
+  title: Show the year ahead on the platform roadmap
+  goal: Connect quarterly goals to outcomes and dated work with a second year of possible directions.
+  why: Readers need to see where the platform is going and what each next step depends on.
+  owner: codex
+  area: organize
+  kind: build
+  milestone: Organize at scale
+  status: in-review
+  links:
+  - I-072
+  - docs/design/experience.md
+  done-when: Check the timeline, table, board, shared views and item details offline. Keep progress under Work.
   type: feature
   iteration: 2026-W52
   priority: p2

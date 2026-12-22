@@ -268,7 +268,7 @@ class Inbox(unittest.TestCase):
         self.assertIn("[@source",changes["text.md"])
 
     def test_questions(self):
-        self.assertIn("اوسوس چیست",evidence.matches())
+        self.assertIn("علم باز چیست",evidence.matches())
         self.assertIn("Check one claim",evidence.choices())
         with self.assertRaises(notes.Private):
             notes.submit("/fixture/pending","fa","question","/fa/questions/",notes.validate(dict(text="پرسش @someone")))

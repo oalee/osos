@@ -42,11 +42,11 @@ options:
 
 g0v is not the government, but people moved between the two: Audrey Tang, who emerged "from Taiwan's open-source movement" ([Right Livelihood, 2025](https://rightlivelihood.org/news/taiwans-audrey-tang-honoured-with-right-livelihood-award-for-advancing-digital-democracy-and-social-trust/), seen in a search summary), became a minister in 2016. This closeness made fast cooperation possible (mask data in 2020), and is also a risk: when supportive officials leave, projects that depend on them can stall, as vTaiwan did ([Daily Beast via Yahoo, 2023](https://ca.news.yahoo.com/taiwan-tried-digitize-democracy-huge-084810185.html), accessed 2026-12-10).
 
-## What OSOS can take from it
+## What Open Science can take from it
 
-- **Fork, don't ask.** g0v builds a better public version first and invites the government to use it. OSOS already does the same with research: everything public, forkable, under open licences.
-- **Most contributors are not programmers.** Over 60% non-technical: writing, design, law, translation. OSOS's tasks for non-programmers (plain explanations, review, translation into Farsi) fit this model.
-- **Regular hackathons** (every two months) give a rhythm. OSOS has none yet.
+- **Fork, don't ask.** g0v builds a better public version first and invites the government to use it. Open Science already does the same with research: everything public, forkable, under open licences.
+- **Most contributors are not programmers.** Over 60% non-technical: writing, design, law, translation. Open Science's tasks for non-programmers (plain explanations, review, translation into Farsi) fit this model.
+- **Regular hackathons** (every two months) give a rhythm. Open Science has none yet.
 
 **Next:** [COVID mask map and open data](../taiwan-mask-map/taiwan-mask-map.md) · **Up:** [Taiwan's digital democracy](../taiwan-digital-democracy/taiwan-digital-democracy.md)
 

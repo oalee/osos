@@ -41,3 +41,6 @@ links:
   - {idea: I-073, problem: science-language, why: "The teacher could explain the same idea in the language the learner understands.", state: proposed, made_by: "ai:codex"}
   - {idea: I-073, problem: science-culture, why: "A teacher could choose examples from the learner’s culture.", state: proposed, made_by: "ai:codex"}
   - {idea: I-073, problem: science-background, why: "The teacher could find out what the learner knows before introducing a new term.", state: proposed, made_by: "ai:codex"}
+  - {idea: I-074, problem: ai-claims, why: "Another team could rerun the test and challenge the score for a particular answer.", why_fa: "گروهی دیگر می‌تواند آزمون را تکرار کند و نمرهٔ یک پاسخ را به چالش بکشد.", state: proposed, made_by: "ai:codex"}
+  - {idea: I-075, problem: ai-failures, why: "A reader could compare the original error with the result of a test after the fix.", why_fa: "خواننده می‌تواند خطای نخست را با نتیجهٔ آزمون پس از اصلاح مقایسه کند.", state: proposed, made_by: "ai:codex"}
+  - {idea: I-076, problem: ai-open-science, why: "Readers could compare an AI draft on OSOS with its sources and see which mistakes a person caught.", why_fa: "خوانندگان می‌توانند پیش‌نویس هوش مصنوعی را با منابعش بسنجند و ببینند بازبین کدام اشتباه‌ها را یافته است.", state: proposed, made_by: "ai:codex"}

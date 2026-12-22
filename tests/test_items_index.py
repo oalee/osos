@@ -93,7 +93,7 @@ class Items(unittest.TestCase):
                 self.assertNotIn(items.label('en',r['area']).removeprefix('The ').casefold(),
                                  [t.casefold() for t in r['topics']])
             problems = [r for r in rows if r['kind']=='problem' and r['status']=='raised']
-            self.assertEqual(len(problems),7)
+            self.assertEqual(len(problems),10)
             for problem in problems:
                 # The live list still shows two old ids until the author switches lists (problem-levels.md):
                 # a renamed problem (aliases) and a problem that became an idea (redirects_from).
@@ -101,11 +101,16 @@ class Items(unittest.TestCase):
                     continue
                 rec = items.read('site/problems/'+problem['id']+'.yml')
                 self.assertIs(rec['human_reviewed'],False)
+                if problem['area'] == 'ai':
+                    self.assertEqual(rec['facts'], [])
+                    self.assertTrue(rec['unknown'])
+                    self.assertEqual(problem['needs'], ['check'])
+                    continue
                 self.assertTrue(rec['facts'] and not all(f.get('checked') for f in rec['facts']))
                 self.assertEqual(problem['needs'],['sources','check'])
             help_html = (dist/'en/problems/browse/tab/help/index.html').read_text()
-            self.assertEqual(help_html.count('class="item-row"'),7)
-            self.assertIn('Needs help <span>7</span>',help_html)
+            self.assertEqual(help_html.count('class="item-row"'),len(problems))
+            self.assertIn(f'Needs help <span>{len(problems)}</span>',help_html)
             self.assertNotIn('Pinned by',help_html)
             self.assertIn('Pinned by',(dist/'en/problems/index.html').read_text())
             self.assertFalse(any(r['kind']!='idea' and r['url'] in (dist/'en/ideas/index.html').read_text() for r in rows))
@@ -123,6 +128,13 @@ class Items(unittest.TestCase):
             # Recompute from the source attached to each row, independently of the projection.
             _,detail = items.collect(dist)
             by_id = {r['id']:r for r in rows}
+            for key in ('i-074', 'i-075', 'i-076'):
+                row = by_id[key]
+                self.assertEqual(row['area'], 'ai')
+                for lang, field in (('en', 'body'), ('fa', 'body_fa')):
+                    url = items.href(row, lang)
+                    page = (dist/url.strip('/')/'index.html').read_text()
+                    self.assertIn(items.esc(detail[row['url']][field]), page)
             for link in items.read('site/map/idea-problem-links.yml')['links']:
                 if link['state'] == 'rejected':
                     continue

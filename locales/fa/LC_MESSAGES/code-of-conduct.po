@@ -346,3 +346,6 @@ msgstr ""
 " توسط انسان بازبینی نشده · "
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/code-"
 "of-conduct.md) · [منشأ هوش مصنوعی](provenance.md)*\n"
+
+msgid "Open Science runs in the open, so its rules and its moderation are public too."
+msgstr "علم باز در برابر چشم همه اداره می‌شود، پس قواعد و نظارتش هم عمومی است."

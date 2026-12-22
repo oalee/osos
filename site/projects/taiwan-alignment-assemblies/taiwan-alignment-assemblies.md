@@ -59,14 +59,14 @@ Note: the moda page reports both 447 and 436 participants in different sections.
 
 ## Deliberative polling versus Pol.is
 
-These are two different methods. Pol.is is open to whoever comes (self-selected, large, light). A deliberative poll picks a **random, representative sample**, gives balanced information, lets people talk in small moderated groups, and measures opinion before and after. OSOS already has a claim that deliberation changes considered opinions (`claim/deliberative-polls-change-views`). Taiwan used both: Pol.is for open mapping, a deliberative poll for a representative answer.
+These are two different methods. Pol.is is open to whoever comes (self-selected, large, light). A deliberative poll picks a **random, representative sample**, gives balanced information, lets people talk in small moderated groups, and measures opinion before and after. Open Science already has a claim that deliberation changes considered opinions (`claim/deliberative-polls-change-views`). Taiwan used both: Pol.is for open mapping, a deliberative poll for a representative answer.
 
-## What OSOS can take from it
+## What Open Science can take from it
 
-- **Random invitation** is a defence against manipulation: a small coordinated group cannot flood a sample drawn at random. OSOS cannot send government text messages, but it could invite a random sample from a list of people who opted in.
+- **Random invitation** is a defence against manipulation: a small coordinated group cannot flood a sample drawn at random. Open Science cannot send government text messages, but it could invite a random sample from a list of people who opted in.
 - **Measure before and after**, and publish drops as well as rises, as moda did.
 
-**Next:** [What OSOS can learn](../taiwan-lessons-for-osos/taiwan-lessons-for-osos.md) · **Up:** [Taiwan's digital democracy](../taiwan-digital-democracy/taiwan-digital-democracy.md)
+**Next:** [What Open Science can learn](../taiwan-lessons-for-osos/taiwan-lessons-for-osos.md) · **Up:** [Taiwan's digital democracy](../taiwan-digital-democracy/taiwan-digital-democracy.md)
 
 <!-- provenance-footer -->
 ---

@@ -300,3 +300,6 @@ msgid ""
 msgstr ""
 "**گام بعد:** [جزئیات](wiki-import-details.md) را بخوانید: روش، بودجه، خطرها "
 "و همه‌ی ادعاها با منبع‌هایشان.\n"
+
+msgid "Why Open Science wants to bring Wikipedia's science in, explained simply"
+msgstr "چرا علم باز می‌خواهد علم ویکی‌پدیا را بیاورد، به زبان ساده"

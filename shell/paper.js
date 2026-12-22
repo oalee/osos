@@ -313,7 +313,21 @@
   var reading = document.querySelector('.rp-paper #reading');
   if (reading) {
     var navigation = document.querySelector('.read-strip');
-    if (navigation) track(navigation, reading);
+    if (navigation) {
+      track(navigation, reading);
+      // Keep shortcuts beside the claim, outside the quoted text and sticky controls.
+      // Section numbers change between editions. Use the actual linked headings.
+      var summary = document.getElementById('paper-summary');
+      if (summary && document.documentElement.lang === 'en') {
+        Array.prototype.forEach.call(navigation.querySelectorAll('details a[href^="#"]'), function (link) {
+          var title = link.textContent.trim(), href = link.getAttribute('href');
+          var label = /^Lay summary$/i.test(title) ? 'In short' : /^(?:\d+\.\s*)?Limits\b/i.test(title) ? 'Limits' : '';
+          if (label && reading.contains(document.getElementById(href.slice(1)))) {
+            summary.appendChild(el('a', {href:href, text:label, 'class':'rp-shortcut'}));
+          }
+        });
+      }
+    }
     illustrations(reading);
   } else if (words.sections) {
     var main = document.querySelector('main');

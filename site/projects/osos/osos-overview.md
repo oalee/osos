@@ -6,14 +6,14 @@ options:
     human_reviewed: false
 ---
 
-# OSOS, the platform
+# Open Science, the platform
 
 [Explainer](osos-explainer.md) · [Paper](osos-paper.md) · [Data & code](osos-data.md) · [Questions & decisions](../../decisions.md#project-osos) · [History](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main)
 
 
-OSOS is a platform where research is written, reviewed, explained and reproduced in the open, assembled from existing open-source tools rather than built from scratch.
+Open Science is a platform where research is written, reviewed, explained and reproduced in the open, assembled from existing open-source tools rather than built from scratch.
 
-OSOS is itself a project on OSOS. Its hypothesis is that writing, reviewing and recording research in the open improves its quality and makes it more understandable to the public.
+The platform is also a research project in its own right. Its hypothesis is that writing, reviewing and recording research in the open improves its quality and makes it more understandable to the public.
 
 ## What you will find
 

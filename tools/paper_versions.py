@@ -136,7 +136,7 @@ def print_html(slug, ref):
     badge = f'<p class="pv-label">{esc(label)}</p>' if show_label else ''
     return f'''<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><title>{esc(title)}</title>
 <style>{css}</style></head><body class="rp-page pv-print"><main class="rp"><header class="pv-head">
-<p class="pv-venue">OSOS · version {esc(number)} · {esc(day)}</p><h1>{esc(title)}</h1>{sub}{badge}</header>
+<p class="pv-venue">Open Science · version {esc(number)} · {esc(day)}</p><h1>{esc(title)}</h1>{sub}{badge}</header>
 <article>{article}</article></main></body></html>''', label
 
 
@@ -275,7 +275,7 @@ def version_url(slug, v):
 
 def cite_line(slug, v):
     url = version_url(slug, v)
-    return f'{v["author"]}. {v["title"]}. OSOS, version {v["number"]}, {v["day"]}. {url}'
+    return f'{v["author"]}. {v["title"]}. Open Science, version {v["number"]}, {v["day"]}. {url}'
 
 
 def citation(slug, v, fa=False, *, working=False):
@@ -293,7 +293,7 @@ def citation(slug, v, fa=False, *, working=False):
   year = {{{day[:4]}}},
   date = {{{day}}},
   version = {{{n}}},
-  note = {{OSOS, version {n}, {day}}},
+  note = {{Open Science, version {n}, {day}}},
   url = {{{url}}}{how}
 }}"""
     heading = 'ارجاع به این نسخه' if fa else 'Cite this version'

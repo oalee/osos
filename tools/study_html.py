@@ -302,10 +302,10 @@ def money(s, ctx):
     m = ctx.get("money")
     if not m:
         return ""
-    body = (f'<div class="dtiles m3"><div class="ptile"><b>{m["spent"]}</b><span>Spent on OSOS so far</span></div>'
+    body = (f'<div class="dtiles m3"><div class="ptile"><b>{m["spent"]}</b><span>Spent here so far</span></div>'
             f'<div class="ptile"><b>{m["asked"]}</b><span>Asked, by the two proposals</span></div>'
             f'<div class="ptile"><b>{m["funded"]}</b><span>Funded</span></div></div>'
-            '<p class="study-cost"><b>Work on the initial study is excluded.</b> This is the time spent on this project on OSOS since December 2026.</p>')
+            '<p class="study-cost"><b>Work on the initial study is excluded.</b> This is the time spent on this project here since December 2026.</p>')
     return section("money", "Money and time", body)
 
 

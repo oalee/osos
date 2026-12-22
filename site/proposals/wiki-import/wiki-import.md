@@ -9,15 +9,15 @@ options:
 
 # Import scientific knowledge from Wikipedia
 
-**Fill the OSOS wiki and map with Wikipedia's scientific articles, add plain versions and learning material on top, and know what each size of import costs before anyone starts.**
+**Fill the Open Science wiki and map with Wikipedia's scientific articles, add plain versions and learning material on top, and know what each size of import costs before anyone starts.**
 
-**Status:** queued, not started (a small showcase seed exists) · **ID:** `proposal/wiki-import` · **Part of:** [OSOS](../../projects/osos/osos-overview.md) · **Addresses:** [osos/I-016](../../decisions.md#i-016) · [Show in map](https://ososcience.duckdns.org/explore/#/map?focus=proposal/wiki-import) · Funding: none yet; the author pays for now
+**Status:** queued, not started (a small showcase seed exists) · **ID:** `proposal/wiki-import` · **Part of:** [Open Science](../../projects/osos/osos-overview.md) · **Addresses:** [osos/I-016](../../decisions.md#i-016) · [Show in map](https://ososcience.duckdns.org/explore/#/map?focus=proposal/wiki-import) · Funding: none yet; the author pays for now
 
 This is an open proposal, drafted by AI from the author's direction of 2026-12-09. No person has reviewed it yet. The proposal text is CC-BY 4.0; pages imported from Wikipedia are CC BY-SA 4.0 and are marked as such. Every key statement is a numbered claim (C1, C2, ...) with its source, listed in the [details](wiki-import-details.md#claims), and each claim is a node on the map.
 
 ## In short
 
-The author wants one part of OSOS to work like a wiki, filled with everything scientific from Wikipedia, so that the map has topics to connect to and learners have something to read. Wikipedia's text may be reused under CC BY-SA 4.0 if OSOS credits it, says what it changed and shares its changes under the same licence (C1, C2). English Wikipedia has about 7.3 million articles (C3), of which roughly 1.1 to 1.8 million are about science, society, education or philosophy, by Wikipedia's own topic labels (C4). Copying the text costs nothing. What costs money is the work OSOS adds: AI-written plain versions, learning material, hosting at scale and, above all, people checking that the plain versions are right.
+The author wants one part of Open Science to work like a wiki, filled with everything scientific from Wikipedia, so that the map has topics to connect to and learners have something to read. Wikipedia's text may be reused under CC BY-SA 4.0 if Open Science credits it, says what it changed and shares its changes under the same licence (C1, C2). English Wikipedia has about 7.3 million articles (C3), of which roughly 1.1 to 1.8 million are about science, society, education or philosophy, by Wikipedia's own topic labels (C4). Copying the text costs nothing. What costs money is the work Open Science adds: AI-written plain versions, learning material, hosting at scale and, above all, people checking that the plain versions are right.
 
 - **Read the plain explanation:** [What this proposal is about, for everyone](wiki-import-explanation.md)
 - **Read the method, budget and risks:** [Details](wiki-import-details.md)
@@ -33,7 +33,7 @@ The author wants one part of OSOS to work like a wiki, filled with everything sc
 
 Getting the text from Wikipedia is free in every scope, through its public API or its database dumps (C7, C8). AI prices are Anthropic's list prices checked on 2026-12-09 (C9); hosting prices are Hetzner's (C12). Review hours are times; the hourly rate is **not yet set**. All figures are estimates, not quotes. How they were worked out is in the [details](wiki-import-details.md#budget).
 
-**Recommendation:** finish scope A (done as a seed, waiting for review), then do scope B only after the verification process ([osos/Q-011](../../decisions.md#q-011)) exists. Scope C should not copy everything: it should show Wikipedia's text on demand and add OSOS layers only where people actually read or ask.
+**Recommendation:** finish scope A (done as a seed, waiting for review), then do scope B only after the verification process ([osos/Q-011](../../decisions.md#q-011)) exists. Scope C should not copy everything: it should show Wikipedia's text on demand and add Open Science layers only where people actually read or ask.
 
 ## Deliverables
 

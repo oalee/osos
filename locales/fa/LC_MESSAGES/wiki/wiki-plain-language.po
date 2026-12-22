@@ -228,3 +228,9 @@ msgid ""
 msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
+
+msgid "Connections in Open Science"
+msgstr "پیوندها در علم باز"
+
+msgid "[Source for the Open Science definition](https://www.plainlanguage.gov/)"
+msgstr "[منبع تعریف علم باز](https://www.plainlanguage.gov/)"

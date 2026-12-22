@@ -22,6 +22,7 @@
 .rp-row .rp-version{margin-block:.35rem;font-size:.95em}
 .rp-version a,.rp-row .rp-note a{display:inline-flex;align-items:center;min-height:44px}
 #paper-summary{scroll-margin-block-start:6rem}
+.rp-paper .rp-hub .rp-shortcut{display:inline-flex;align-items:center;min-height:44px;margin-right:1rem;color:var(--rp-link)}
 .rp-meta,.rp-actions,.rp-ref,.rp #revisions{font:500 .92rem/1.65 system-ui,sans-serif}
 .rp-meta{letter-spacing:.025em;margin:1.25rem 0 .45rem}
 .rp :target{background:#d8903622}

@@ -8,7 +8,7 @@ options:
 
 # Method and experiments
 
-OSOS is run as a scientific project. This page states the hypothesis, the first experiment and what will be measured.
+Open Science is run as a scientific project. This page states the hypothesis, the first experiment and what will be measured.
 
 :::{important}
 There are no results yet. The first experiment has not been run. This page describes the plan.

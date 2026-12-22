@@ -20,7 +20,7 @@
     };
   }
   /* Words of the bar on the Farsi pages. AI draft (claude-sonnet-5-5), not reviewed by a native speaker. */
-  var FAW = { search: 'جستجو در اوسوس', theme: 'تغییر میان روشن و تاریک', themeBtn: 'پوسته', home: 'اوسوس، صفحهٔ اصلی', doors: 'بخش‌های اوسوس', parts: 'همهٔ بخش‌ها', partsLabel: 'همهٔ بخش‌های اوسوس', light: 'روشن', dark: 'تاریک', searchBtn: 'جستجو', source: 'متن در گیت', versions: 'نسخه‌ها', more: 'بیشتر' };
+  var FAW = { brand: 'علم باز', search: 'جستجو در علم باز', theme: 'تغییر میان روشن و تاریک', themeBtn: 'پوسته', home: 'علم باز، صفحهٔ اصلی', doors: 'بخش‌های علم باز', parts: 'همهٔ بخش‌ها', partsLabel: 'همهٔ بخش‌های علم باز', light: 'روشن', dark: 'تاریک', searchBtn: 'جستجو', source: 'متن در گیت', versions: 'نسخه‌ها', more: 'بیشتر' };
   /* Footer sections contain a heading, URL and bilingual links. */
   var GROUPS = [
     ['Learn', '/en/learn/', 'یادگیری', [['Basics', '/en/what-is-science/', 'مبانی'], ['Wiki', '/en/wiki/', 'ویکی'], ['Videos', '/en/video/', 'ویدیوها'], ['Knowledge', '/explore/#/knowledge', 'دانش'], ['People of science', '/en/people/#science', 'دانشمندان']]],
@@ -28,12 +28,12 @@
     ['Papers', '/en/papers/', 'مقاله‌ها', [['All papers', '/en/papers/', 'همهٔ مقاله‌ها']]],
     ['Ideas', '/en/ideas/', 'ایده‌ها', [['All ideas', '/en/ideas/', 'همهٔ ایده‌ها']]],
     ['Problems', '/en/problems/', 'مسئله‌ها', [['Problems and questions', '/en/problems/', 'مسئله‌ها و پرسش‌ها']]],
-    ['About', '/en/about/', 'درباره', [['Vision', '/en/vision/', 'چشم‌انداز'], ['How OSOS works', '/en/how-it-works/', 'اوسوس چگونه کار می‌کند'], ['Decisions', '/en/decisions/', 'تصمیم‌ها'], ['Costs', '/en/finances/', 'هزینه‌ها'], ['Who made what', '/en/provenance/', 'چه کسی چه ساخته'], ['Versions', '/versions/', 'نسخه‌ها'], ['Write and review', '/edit/', 'نوشتن و بازبینی'], ['Dashboard', '/en/dashboard/', 'داشبورد'], ['For programs', '/llms.txt', 'برای برنامه‌ها']]]
+    ['About', '/en/about/', 'درباره', [['Vision', '/en/vision/', 'چشم‌انداز'], ['How it works', '/en/how-it-works/', 'علم باز چگونه کار می‌کند'], ['Decisions', '/en/decisions/', 'تصمیم‌ها'], ['Costs', '/en/finances/', 'هزینه‌ها'], ['Who made what', '/en/provenance/', 'چه کسی چه ساخته'], ['Versions', '/versions/', 'نسخه‌ها'], ['Write and review', '/edit/', 'نوشتن و بازبینی'], ['Dashboard', '/en/dashboard/', 'داشبورد'], ['For programs', '/llms.txt', 'برای برنامه‌ها']]]
   ];
   function W(k, d) { return ROOT === '/fa' ? FAW[k] : d; }
 
   /* ---------- the bar ---------- */
-  var input = el('input', { type: 'search', maxlength: '120', 'aria-controls': 'ob-results', placeholder: W('search', 'Search OSOS'), 'aria-label': W('search', 'Search OSOS'), autocomplete: 'off', id: 'ob-q' });
+  var input = el('input', { type: 'search', maxlength: '120', 'aria-controls': 'ob-results', placeholder: W('search', 'Search Open Science'), 'aria-label': W('search', 'Search Open Science'), autocomplete: 'off', id: 'ob-q' });
   var results = el('ul', { 'class': 'ob-results', id: 'ob-results', 'aria-live': 'polite', hidden: 'hidden' });
   var themeWord = el('span', { 'class': 'ob-tx', text: W('themeBtn', 'Theme') });
   var themeBtn = el('button', { 'class': 'ob-btn ob-themebtn', type: 'button', 'aria-label': W('theme', 'Switch between light and dark'), id: 'ob-theme' }, [el('span', { 'class': 'ob-ic', 'aria-hidden': 'true', text: '\u25D0' }), themeWord]);
@@ -47,7 +47,7 @@
     var h = l.getAttribute('href') || ''; try { h = new URL(h, location.href).pathname; } catch (e) {}
     langBtn = el('a', { 'class': 'ob-btn ob-lang', id: 'ob-lang', href: h, hreflang: OTHER, lang: OTHER, dir: OTHER === 'fa' ? 'rtl' : 'ltr', rel: 'alternate', text: OTHER === 'fa' ? '\u0641\u0627\u0631\u0633\u06CC' : 'English' });
   })();
-  var brand = el('a', { 'class': 'ob-brand', href: ROOT + '/', id: 'ob-brand', 'aria-label': W('home', 'OSOS, home'), text: 'OSOS' });
+  var brand = el('a', { 'class': 'ob-brand', href: ROOT + '/', id: 'ob-brand', 'aria-label': W('home', 'Open Science, home'), text: W('brand', 'Open Science') });
   /* tools/inject_topbar.py supplies doors from site/map/views.yml. */
   var EXFA = location.pathname.indexOf('/explore') === 0 && /[?&]lang=fa/.test(location.search);   /* the Explorer's own ?lang=fa: door words in Farsi */
   var NAV = window.OSOS_NAV || { doors: [], add: null, status: null };
@@ -87,9 +87,9 @@
     if (cur && cur.scrollIntoView) { try { cur.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {} }
   }
   window.addEventListener('hashchange', mark); window.addEventListener('osos-route', mark);
-  var doorNav = el('nav', { 'class': 'ob-doors', 'aria-label': W('doors', 'Sections of OSOS') }, topDoors);
+  var doorNav = el('nav', { 'class': 'ob-doors', 'aria-label': W('doors', 'Sections of Open Science') }, topDoors);
   /* phone: the platforms are a strip at the bottom that scrolls sideways; Add is pinned at its end */
-  var dock = el('nav', { 'class': 'ob-dock', id: 'ob-dock', 'aria-label': W('doors', 'Sections of OSOS') },
+  var dock = el('nav', { 'class': 'ob-dock', id: 'ob-dock', 'aria-label': W('doors', 'Sections of Open Science') },
     [el('div', { 'class': 'ob-dockrow' }, dockDoors)].concat(addDock ? [addDock] : []));
   /* Load /osos-versions.json on demand. Keep a plain Versions link. */
   var versionsLabel = /^\/(en|fa)\/(papers|osos-paper|wlf-paper)\//.test(location.pathname)
@@ -316,9 +316,9 @@
         if (me && me.signed_in === false && me.signup === 'open') {
           const back = /^\/(en|fa)\/(?:[a-zA-Z0-9._-]+\/)*$/.test(location.pathname)
             ? (accountLang ? '&' : '?') + 'next=' + encodeURIComponent(location.pathname) : '';
-          var joinLabel = accountWord('Join OSOS', 'پیوستن به اوسوس');
+          var joinLabel = accountWord('Join Open Science', 'پیوستن به علم باز');
           var joinWords = [el('span', { 'class': 'ob-join-full', text: joinLabel })];
-          if (!accountLang) joinWords.push(el('span', { 'class': 'ob-join-short', text: accountWord('Join') }));
+          joinWords.push(el('span', { 'class': 'ob-join-short', text: accountWord('Join', 'پیوستن') }));
           account.appendChild(el('a', { 'class': 'ob-btn', href: '/account/signup/' + accountLang + back,
             'aria-label': joinLabel }, joinWords));
           applyAccountTheme();

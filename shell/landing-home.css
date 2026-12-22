@@ -12,8 +12,8 @@
 
 /* 1. the opening: the headline of the vision, what OSOS is, the video */
 .ld-hero{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding:6px 0 8px}
-.ld-kicker{margin:0!important}
-.ld-kicker a{display:inline-flex;align-items:center;min-height:44px;color:inherit}
+.ld .ld-kicker{margin:0!important;text-transform:none;letter-spacing:normal;line-height:1.5}
+.ld .ld-htext .ld-gos{margin-top:12px}
 .ld h1{max-width:16em}
 .ld-video .lad-video{margin:0;max-width:none}
 .ld-video .lad-player{margin:0}

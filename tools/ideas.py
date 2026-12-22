@@ -383,7 +383,7 @@ class Graph:
             if r["kind"] == "exploration" and r.get("started"):
                 hs = [{"date": str(r["started"])[:10], "text": "Started"}] + ([{"date": str(r["decided"])[:10], "text": str(r.get("outcome", "")).capitalize()}] if r.get("decided") else [])
             n = self.add(k, kind, o.get("title") or r["title"], o.get("sentence") or self.clean(sec["sentence"], 1, 400), stage=self.stage(status),
-                         area=area_for(m.about.get(k, []), o.get("area")), by=by, by_how="kept" if kept else None, why=why, tags=[str(t).strip().lstrip("#") for t in (o.get("tags") or []) if str(t).strip()], body=o.get("body"), history=[h for h in hs if h["text"]][:8],
+                         title_fa=o.get("title_fa"), area=area_for(m.about.get(k, []), o.get("area")), by=by, by_how="kept" if kept else None, why=why, tags=[str(t).strip().lstrip("#") for t in (o.get("tags") or []) if str(t).strip()], body=o.get("body"), history=[h for h in hs if h["text"]][:8],
                          file=("site/explorations.md" if r["kind"] == "exploration" else "site/decisions.md") if osos else None, audience=r.get("audience"), replies=len(field.replies_for(field.slug_of(r["scope"], r["id"]))) or None,
                          url="/en/record/%s/" % field.slug_of(r["scope"], r["id"]) if os.path.isdir(os.path.join(self.dist, "en", "record", field.slug_of(r["scope"], r["id"]))) else None)
             if r["kind"] == "idea":

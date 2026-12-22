@@ -45,10 +45,10 @@ Two answers to false rumours. **Cofacts** is a chatbot on LINE, the chat app mos
 - **Example.** In February 2020 a rumour said toilet paper would run out because its pulp was used for masks. Within hours the Premier posted a cartoon of himself wiggling his bottom, a pun on the Mandarin words for "stockpile" and "bum", with a table showing the pulp came from elsewhere ([GovInsider, 2020](https://govinsider.asia/intl-en/article/audrey-tang-digital-minister-how-taiwan-used-memes-to-fight-pandemic-rumours), accessed 2026-12-10). The health ministry also explained distancing in units of Shiba Inu dogs (GovInsider).
 - **Evidence.** The sources read give examples, not measurements. No study was found that measures whether humour-over-rumour reduced belief in rumours.
 
-## What OSOS can take from it
+## What Open Science can take from it
 
-- OSOS's [propaganda research](../../projects/wlf-propaganda/wlf-overview.md) studies manipulation; Cofacts shows a **public, open database of reported claims with replies** that people can query. OSOS claims with sources and counter-claims are a similar structure.
-- Fast, plain, friendly corrections fit OSOS's plain-language principle and its [Explaining propaganda](../../projects/explaining-propaganda/explaining-propaganda.md) project. Whether humour works for Persian-speaking audiences facing state propaganda is untested.
+- Open Science's [propaganda research](../../projects/wlf-propaganda/wlf-overview.md) studies manipulation; Cofacts shows a **public, open database of reported claims with replies** that people can query. Open Science claims with sources and counter-claims are a similar structure.
+- Fast, plain, friendly corrections fit Open Science's plain-language principle and its [Explaining propaganda](../../projects/explaining-propaganda/explaining-propaganda.md) project. Whether humour works for Persian-speaking audiences facing state propaganda is untested.
 
 **Next:** [Alignment Assemblies on AI](../taiwan-alignment-assemblies/taiwan-alignment-assemblies.md) · **Up:** [Taiwan's digital democracy](../taiwan-digital-democracy/taiwan-digital-democracy.md)
 

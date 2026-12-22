@@ -18,7 +18,7 @@ project:
 
 # Knowledge tree: education science and open science
 
-The first, small part of the [Human knowledge tree](../human-knowledge-tree/human-knowledge-tree.md): a branch towards education science (what the OSOS videos need) and open science, with three to five sample topics, each in a plain and an expert version, written only from sources that were checked, joined by what you need to know first, and read by two real people.
+The first, small part of the [Human knowledge tree](../human-knowledge-tree/human-knowledge-tree.md): a branch towards education science (what the Open Science videos need) and open science, with three to five sample topics, each in a plain and an expert version, written only from sources that were checked, joined by what you need to know first, and read by two real people.
 
 **Status:** active; the topic list, the data model and five sample topics are drafted and wait for the author's check · **Funding:** the author (own time and money), committed · **Opened:** 2026-12-11 · **Slug:** `knowledge-tree-education-open-science` · **Repository:** [osos/knowledge-tree-education-open-science](https://ososcience.duckdns.org/git/osos/knowledge-tree-education-open-science) · [Show in map](https://ososcience.duckdns.org/explore/#/map?focus=knowledge-tree-education-open-science)
 
@@ -30,20 +30,20 @@ The first, small part of the [Human knowledge tree](../human-knowledge-tree/huma
 
 ## What is wanted and why
 
-Before anyone pays for a large tree, a small one must show that the method works: sources first, claims checked against them, two versions, and a real reader who understands. The two fields are the ones OSOS already rests on: how people learn, and what open science is.
+Before anyone pays for a large tree, a small one must show that the method works: sources first, claims checked against them, two versions, and a real reader who understands. The two fields are the ones Open Science already rests on: how people learn, and what open science is.
 
 The plan is in [the proposal](knowledge-tree-education-open-science-proposal.md).
 
 ## How a project adds a topic
 
-Any OSOS project can add to the tree. When a project decides something on the basis of research, it writes one file `site/projects/<its slug>/research/<topic-id>.yml` with at least an id, a title, `from_project` (its own slug), a one-sentence summary, and one or more claims, each with a source (a BibTeX key) and a verdict that says what was actually read: confirmed, adjusted or cannot be checked. Under `grounds` it names the record that rests on the topic (for example `osos/D-026`), and under `needs` the topics a reader needs first, with the status proposed. `python3 tools/tree.py check` validates the file, and the next build collects all projects' topics into one tree (`api/tree.json`) and gives each a page. The fields are described in `tree.yml` in this project; `research/cognitive-load.yml` is the worked example. No claim is written from memory: open the abstract or the text first, and say which.
+Any Open Science project can add to the tree. When a project decides something on the basis of research, it writes one file `site/projects/<its slug>/research/<topic-id>.yml` with at least an id, a title, `from_project` (its own slug), a one-sentence summary, and one or more claims, each with a source (a BibTeX key) and a verdict that says what was actually read: confirmed, adjusted or cannot be checked. Under `grounds` it names the record that rests on the topic (for example `osos/D-026`), and under `needs` the topics a reader needs first, with the status proposed. `python3 tools/tree.py check` validates the file, and the next build collects all projects' topics into one tree (`api/tree.json`) and gives each a page. The fields are described in `tree.yml` in this project; `research/cognitive-load.yml` is the worked example. No claim is written from memory: open the abstract or the text first, and say which.
 
 ## Deliverables
 
 <!-- deliverables:table -->
 | ID | Deliverable | Acceptance criterion | Meets | Status |
 |---|---|---|---|---|
-| D1 | Short topic list and data model for the branch | A short list of the topics the OSOS videos rest on and the open science topics next to them, each with its broader topic, marking the three to five that this part writes; and a written data model (topic, claim, source, prerequisite link, historical link, with the statuses proposed, accepted, rejected) with one worked example, stored in the existing map and wiki with no new system | Open science, everyone understands (the structure that lets a reader find a topic and what comes before it) | Approved by the author on 2026-12-12 |
+| D1 | Short topic list and data model for the branch | A short list of the topics the Open Science videos rest on and the open science topics next to them, each with its broader topic, marking the three to five that this part writes; and a written data model (topic, claim, source, prerequisite link, historical link, with the statuses proposed, accepted, rejected) with one worked example, stored in the existing map and wiki with no new system | Open science, everyone understands (the structure that lets a reader find a topic and what comes before it) | Approved by the author on 2026-12-12 |
 | D2 | Three to five sample topic pages in two versions from checked sources | At least three pages (open science and its five schools; multimedia learning; cognitive load) and at most five (then also segmenting and the testing effect; video in learning), each with a plain and an expert version on one page; every claim in the expert version names its source and carries a check verdict (confirmed, adjusted, cannot be checked) and what was read; no claim rests on recall alone; every page is labelled as an AI draft with who checked what | Open science, everyone understands (explanations at two levels whose claims can be checked) | Approved by the author on 2026-12-12 |
 | D3 | Prerequisite links among the sample topics | Every pair of the sample topics has been considered; each proposed 'you need this first' link is recorded with who proposed it and is accepted or rejected with a one-line reason; the plain version of each page lists its accepted prerequisites; the links show on the map | Open science, everyone understands (what to read first) | Planned (Not started) |
 | D4 | A check with two real readers | Two people who are not the author and did not write the pages each read at least two plain versions on their own phone, unhelped, and then say in their own words what each topic is about and answer four questions written beforehand; the result is published per topic, failures included; at least one change to the pages or the method is recorded from what they said, or a written reason why none was needed | Open science, everyone understands (a published check that people understand) | Planned (Not started) |
@@ -58,7 +58,7 @@ Any OSOS project can add to the tree. When a project decides something on the ba
 
 **Meets:** Open science, everyone understands (the structure that lets a reader find a topic and what comes before it)
 
-**Criterion:** A short list of the topics the OSOS videos rest on and the open science topics next to them, each with its broader topic, marking the three to five that this part writes; and a written data model (topic, claim, source, prerequisite link, historical link, with the statuses proposed, accepted, rejected) with one worked example, stored in the existing map and wiki with no new system
+**Criterion:** A short list of the topics the Open Science videos rest on and the open science topics next to them, each with its broader topic, marking the three to five that this part writes; and a written data model (topic, claim, source, prerequisite link, historical link, with the statuses proposed, accepted, rejected) with one worked example, stored in the existing map and wiki with no new system
 
 **Test it** (about 8 minutes): in the workbench on the author's computer (not on the public site)
 

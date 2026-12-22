@@ -17,7 +17,7 @@ project:
 
 # Farsi video explanations
 
-Persian speakers should be able to watch and hear the OSOS explainers in Farsi, spoken by a voice they find clear and natural. This project builds and tests the Farsi side of the [video explanations](../video-explanations/video-explanations.md) pipeline: the translated script, the voice, the right-to-left captions and the listening tests with native speakers.
+Persian speakers should be able to watch and hear the Open Science explainers in Farsi, spoken by a voice they find clear and natural. This project builds and tests the Farsi side of the [video explanations](../video-explanations/video-explanations.md) pipeline: the translated script, the voice, the right-to-left captions and the listening tests with native speakers.
 
 **Status:** active, research and tests only. **One AI-draft Farsi video (the WLF propaganda explainer, machine translation and machine voice, not reviewed by any Persian speaker) was publicly reachable until 2026-12-11 and has been withdrawn; the voice samples were withdrawn too. Nothing Farsi is published now.** · **Opened:** 2026-12-11 · **Slug:** `video-explanations-farsi` · **Repository:** [osos/video-explanations-farsi](https://ososcience.duckdns.org/git/osos/video-explanations-farsi) · [Show in map](https://ososcience.duckdns.org/explore/#/map?focus=video-explanations-farsi)
 
@@ -29,7 +29,7 @@ Persian speakers should be able to watch and hear the OSOS explainers in Farsi, 
 
 ## The problem
 
-Many people who need these explanations speak Persian and will not read long English text. Text-to-speech in Farsi is much less developed than in English: open voices are few, they sound synthetic, they guess short vowels that the Persian script leaves out, they stumble on names and numbers, and several have unclear or non-commercial licences. Nobody on OSOS knows yet which voice is good enough ([Q-016](../../decisions.md#q-016)).
+Many people who need these explanations speak Persian and will not read long English text. Text-to-speech in Farsi is much less developed than in English: open voices are few, they sound synthetic, they guess short vowels that the Persian script leaves out, they stumble on names and numbers, and several have unclear or non-commercial licences. Nobody on this site knows yet which voice is good enough ([Q-016](../../decisions.md#q-016)).
 
 ## What exists already
 

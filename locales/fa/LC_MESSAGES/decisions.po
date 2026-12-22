@@ -15303,3 +15303,24 @@ msgstr ""
 #~ "منبع: [گزارش روند](projects/osos/osos-process-log.md): پژوهش درباره‌ی "
 #~ "ابزارها؛ PubPub کنار گذاشته شد چون سرویس قدیمی‌اش پس از 31 دسامبر 2026 "
 #~ "فقط‌خواندنی می‌شود."
+
+msgid "Open Science platform: general"
+msgstr "بستر علم باز: عمومی"
+
+msgid "Pages affected: [Open Science process log](projects/osos/osos-process-log.md)"
+msgstr "صفحه‌های مرتبط: [گزارش روند علم باز](projects/osos/osos-process-log.md)"
+
+msgid "**Current answer:** Open. Open Science stays the working name for now."
+msgstr "**پاسخ فعلی:** باز. فعلاً علم باز نام کاری می‌ماند."
+
+msgid "**How is Open Science governed democratically?**\n"
+msgstr "**علم باز چگونه به‌شکل دموکراتیک اداره می‌شود؟**\n"
+
+msgid "**Platform first; project #0 is Open Science itself**\n"
+msgstr "**اول بستر؛ پروژه‌ی شماره‌ی ۰ خود علم باز است**\n"
+
+msgid "**Exploring happens in a separate interactive app, Open Science Explorer**\n"
+msgstr "**کاوش در یک برنامه‌ی تعاملی جداگانه انجام می‌شود، کاوشگر علم باز**\n"
+
+msgid "Open Science engineering"
+msgstr "مهندسی علم باز"

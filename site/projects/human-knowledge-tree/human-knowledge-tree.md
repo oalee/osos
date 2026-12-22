@@ -31,7 +31,7 @@ The author, 2026-12-11: "One big project is building the human knowledge tree in
 ## Where it stands
 
 - **The proposal:** [a scientific proposal](human-knowledge-tree-proposal.md) with the problem, related work, research questions, method, evaluation with real learners, risks, ethics, phases and costs, and checked references.
-- **Funded, in progress (1 of 4 parts):** the subproject [Knowledge tree: education science and open science](../knowledge-tree-education-open-science/knowledge-tree-education-open-science.md): a branch towards what the OSOS videos need, three to five sample topics, two readers. Paid by the author.
+- **Funded, in progress (1 of 4 parts):** the subproject [Knowledge tree: education science and open science](../knowledge-tree-education-open-science/knowledge-tree-education-open-science.md): a branch towards what the Open Science videos need, three to five sample topics, two readers. Paid by the author.
 - **Paused (3 of 4 parts).** The whole tree is not feasible with current means ([D-025](../../decisions.md#d-025)). Each further part is funded separately and starts when someone pays its cost.
 
 ## Phases and costs (estimates; the method is in the proposal, section 8)

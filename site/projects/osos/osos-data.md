@@ -22,7 +22,7 @@ options:
 | [`build-sites.sh`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/build-sites.sh), [`publish.sh`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/publish.sh) | How the site is built, privacy-checked and published |
 | [`dashboard/`](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/dashboard) | The live plan tracker and the script that extracts the AI provenance log |
 
-OSOS follows the open-science rule that data and code are open where possible. This page lists what the platform project will publish and where.
+Open Science follows the open-science rule that data and code are open where possible. This page lists what the platform project will publish and where.
 
 ## What will be published
 

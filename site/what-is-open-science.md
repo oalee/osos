@@ -9,7 +9,7 @@ options:
 
 # What is open science?
 
-Where the ideas come from, step 2 of 4 · [OSOS on one page](/en/#schools)
+Where the ideas come from, step 2 of 4 · [Open Science on one page](/en/#schools)
 
 **This page explains open science in plain words: what it is, where the idea comes from, and what it asks for.**
 
@@ -17,7 +17,7 @@ Where the ideas come from, step 2 of 4 · [OSOS on one page](/en/#schools)
 
 Open science means doing research in a way that everyone can see, read, use and join in.
 
-There is no single official definition. One review of the research literature proposed this one: open science is "transparent and accessible knowledge that is shared and developed through collaborative networks" [@vicentesaez2018open]. OSOS uses it. It has four parts:
+There is no single official definition. One review of the research literature proposed this one: open science is "transparent and accessible knowledge that is shared and developed through collaborative networks" [@vicentesaez2018open]. Open Science uses it. It has four parts:
 
 - **Transparent.** You can see the whole process, not only the result. Think of a cook who shows the full recipe, including the failed tries.
 - **Accessible.** Anyone can read it, free of charge, and understand it.
@@ -44,13 +44,13 @@ Fecher and Friesike found that people use "open science" for five different idea
 4. **Public:** citizens can take part in science.
 5. **Measurement:** we need new ways to show that work is valuable.
 
-Most projects pursue one or two. A later page shows how OSOS aims at all five.
+Most projects pursue one or two. A later page shows how Open Science aims at all five.
 
 ## Go deeper
 
-In 2021 the 41st General Conference of UNESCO adopted a Recommendation on Open Science [@unesco2021recommendation]. It names four pillars: open scientific knowledge, open infrastructures, engagement of societal actors, and open dialogue with other knowledge systems. OSOS puts it into practice.
+In 2021 the 41st General Conference of UNESCO adopted a Recommendation on Open Science [@unesco2021recommendation]. It names four pillars: open scientific knowledge, open infrastructures, engagement of societal actors, and open dialogue with other knowledge systems. Open Science puts it into practice.
 
-Definitions do not all agree. Some authors say a definition about knowledge alone is too narrow, because open science also concerns the process, the people and the tools. How OSOS applies the definition is open to discussion too.
+Definitions do not all agree. Some authors say a definition about knowledge alone is too narrow, because open science also concerns the process, the people and the tools. How Open Science applies the definition is open to discussion too.
 
 ## References
 

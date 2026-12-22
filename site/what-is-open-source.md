@@ -9,7 +9,7 @@ options:
 
 # What is open source?
 
-Where the ideas come from, step 3 of 4 · [OSOS on one page](/en/#schools)
+Where the ideas come from, step 3 of 4 · [Open Science on one page](/en/#schools)
 
 **This page explains open source: what it is, what a licence is, and how Git keeps the history of every change.**
 
@@ -42,7 +42,7 @@ A project kept in Git is called a **repository**. Many people can copy a reposit
 
 Git works on any text. That means papers, decisions and web pages can have the same history. You can see who changed a sentence and why. If a mistake is found, the fix is a new commit, and nothing is hidden.
 
-You do not need to use Git to read OSOS. But every page on this site links to its history in Git, so you can check it if you want.
+You do not need to use Git to read Open Science. But every page on this site links to its history in Git, so you can check it if you want.
 
 
 <!-- provenance-footer -->

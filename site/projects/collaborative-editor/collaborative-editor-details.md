@@ -54,7 +54,7 @@ Self-hosting has no licence fees; the costs are hardware, disk, electricity and 
 
 | Item | Estimate | Basis |
 |---|---|---|
-| Server | Existing home server, no new purchase | Shared cost, split by the OSOS rule ([D-018](../../decisions.md#d-018), [Q-015](../../decisions.md#q-015)) |
+| Server | Existing home server, no new purchase | Shared cost, split by the Open Science rule ([D-018](../../decisions.md#d-018), [Q-015](../../decisions.md#q-015)) |
 | Disk for the test | About 9.7 GB (8.4 GB container images, 1.3 GB data), plus 2.5 GB for an automated browser used for checks | Measured in the comparison |
 | Disk for one chosen editor in use | A few GB plus documents | Overleaf about 4.5 GB, Nextcloud about 1.5 GB, Docmost about 0.5 GB of images |
 | Electricity | Not measured | To be logged |
@@ -63,8 +63,8 @@ Self-hosting has no licence fees; the costs are hardware, disk, electricity and 
 
 ## Risks
 
-- **No tool fits.** Then OSOS may combine tools (for example writing in one, reviewing in Git) or contribute the missing feature upstream.
-- **Paid-only features.** Comments and track changes in Overleaf, and Zotero sync, are in the paid edition only; OSOS uses only open-source editions.
+- **No tool fits.** Then Open Science may combine tools (for example writing in one, reviewing in Git) or contribute the missing feature upstream.
+- **Paid-only features.** Comments and track changes in Overleaf, and Zotero sync, are in the paid edition only; Open Science uses only open-source editions.
 - **Maintenance.** Each editor brings databases and updates to look after; a small team can run one, not four.
 - **Privacy.** Editors stay private while testing ([D-009](../../decisions.md#d-009)); account details are never published.
 - **Bias.** The first candidate was chosen before the comparison; the report keeps failures first and marks estimates as estimates.
@@ -81,7 +81,7 @@ Each claim is one sentence with its source and what speaks against it, and is a 
 | C3 | Docmost lists comments with resolvable threads and page history; its core is licensed AGPL 3.0 and enterprise features are under a separate licence. | [Docmost README](https://github.com/docmost/docmost) | Our test found comments but no version history and no suggestions. | [claim/docmost-comments-agpl](https://ososcience.duckdns.org/explore/#/map?focus=claim/docmost-comments-agpl) |
 | C4 | Nextcloud Collectives offers collaborative page editing through the Text app, with Markdown formatting and full-text search. | [Collectives README](https://github.com/nextcloud/collectives) | Our test found no suggestions, no citations and Markdown-only export. | [claim/nextcloud-collectives-markdown](https://ososcience.duckdns.org/explore/#/map?focus=claim/nextcloud-collectives-markdown) |
 
-**Related projects:** supports [OSOS](../osos/osos-overview.md) and [Woman Life Freedom propaganda](../wlf-propaganda/wlf-overview.md).
+**Related projects:** supports [Open Science](../osos/osos-overview.md) and [Woman Life Freedom propaganda](../wlf-propaganda/wlf-overview.md).
 
 **Next:** [Propose an idea or a project](../../start-a-project.md)
 

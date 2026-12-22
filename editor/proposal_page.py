@@ -507,7 +507,7 @@ def heading(lang, slug, change, state, accepted, count, tabs, tab, *, code=False
     back_link = ('<a href="/edit/?lang=fa&amp;paper=farsi-texts">متن‌های سادهٔ فارسی</a>'
                  if slug == plain_texts.SLUG else f'<a href="{back}">{kind}</a>')
     page = f"""<!doctype html><html lang="{lang}" dir="{direction}"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>{label} · OSOS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>{label} · {t("Open Science", "علم باز")}</title>
 <style>{STYLE}{OVERVIEW_STYLE if "overview" in tabs else ""}</style><main>{back_link}
 """
     if state == "withdrawn":

@@ -295,3 +295,15 @@ msgstr ""
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #~ msgid "Learn"
 #~ msgstr "بیاموزید"
+
+msgid "Open Science: Open Source Open Science"
+msgstr "OSOS: علم باز، متن‌باز"
+
+msgid "Open Science"
+msgstr "علم باز"
+
+msgid "About Open Science"
+msgstr "درباره‌ی علم باز"
+
+msgid "Open Science, the platform"
+msgstr "علم باز، بستر"

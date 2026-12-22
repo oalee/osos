@@ -38,7 +38,7 @@ class EditorLanguage(unittest.TestCase):
         labels = Labels()
         labels.feed((EDITOR / "static/index.html").read_text())
         fa = json.loads((EDITOR / "src/fa.json").read_text())
-        self.assertFalse(labels.labels - {"OSOS"} - fa.keys())
+        self.assertFalse(labels.labels - fa.keys())
         for s in [*fa.values(), *words["fa"].values()]:
             self.assertRegex(s, "[آ-ی]")
         self.assertIn('lang="en" dir="ltr" id="rich"', (EDITOR / "static/index.html").read_text())

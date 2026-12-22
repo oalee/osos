@@ -6,7 +6,7 @@ options:
     human_reviewed: false
 ---
 
-# Full paper: OSOS design document (the platform project)
+# Full paper: Open Science design document (the platform project)
 
 :::{note}
 Version 0.1, 2026-12-09. Licensed CC BY 4.0. This document changes through the open process: each change is a new version, recorded in the [process log](osos-process-log.md).
@@ -15,25 +15,25 @@ Version 0.1, 2026-12-09. Licensed CC BY 4.0. This document changes through the o
 
 ## Summary
 
-OSOS is a platform where research is written, reviewed, explained and reproduced in the open, assembled from existing open-source tools rather than built from scratch. It has two faces: a **collaborative workspace** for researchers, and a **public education site** where anyone can learn from the same work at the depth they choose.
+Open Science is a platform where research is written, reviewed, explained and reproduced in the open, assembled from existing open-source tools rather than built from scratch. It has two faces: a **collaborative workspace** for researchers, and a **public education site** where anyone can learn from the same work at the depth they choose.
 
-- **Neutral start.** OSOS begins as a general open-science platform. Civic and democracy work (Openroot) can come later, built on top of it.
-- **The platform project is OSOS itself.** Its design, decisions and code live on OSOS and follow the same open process. The study examines propaganda on Twitter around the Woman Life Freedom movement.
+- **Neutral start.** Open Science begins as a general open-science platform. Civic and democracy work (Openroot) can come later, built on top of it.
+- **The platform project is Open Science itself.** Its design, decisions and code live on this site and follow the same open process. The study examines propaganda on Twitter around the Woman Life Freedom movement.
 - **It is treated as science.** Hypothesis: writing, reviewing and recording research in the open improves its quality and makes it more understandable to the public. The platform's own history is the evidence, and a methodology paper reports it.
 - **Credit is explicit.** Contributors can become co-authors. Reviewers are acknowledged, and resolving a problem counts for more than finding it.
 
-## OSOS as open science
+## How we put open science into practice
 
-OSOS puts into practice the [UNESCO Recommendation on Open Science](https://aalto.fi/en/open-science-and-research/unesco-recommendation-on-open-science) (2021), the first internationally agreed definition of open science. It treats open science as making scientific knowledge openly available, accessible and reusable for everyone, and opening the process itself to society.
+Open Science puts into practice the [UNESCO Recommendation on Open Science](https://aalto.fi/en/open-science-and-research/unesco-recommendation-on-open-science) (2021), the first internationally agreed definition of open science. It treats open science as making scientific knowledge openly available, accessible and reusable for everyone, and opening the process itself to society.
 
-| UNESCO pillar | What it means | How OSOS does it |
+| UNESCO pillar | What it means | How Open Science does it |
 | --- | --- | --- |
 | Open scientific knowledge | Open-access publications, open data, open-source code, open educational resources | Papers, explainers, code and data are free to read and reuse under open licences (such as CC BY), each version with a DOI |
 | Open science infrastructures | Shared infrastructure, ideally not-for-profit, with permanent and unrestricted access | Built from open-source tools that anyone can self-host; archived on Zenodo; no single owner |
 | Open engagement of societal actors | Citizens, practitioners and policymakers take part: citizen science, crowdsourcing, crowdfunding | Public learners ask questions and flag errors; the ladder of participation; crowdfunded proposals; deliberation |
 | Open dialogue with other knowledge systems | Including marginalised scholars, local communities and Indigenous knowledge, with fair sharing of benefits | Several languages, Persian first; pseudonymous participation; safe ways for people inside Iran to contribute |
 
-OSOS also opens the **process**, not only the results. UNESCO lists transparency, scrutiny, critique and reproducibility among open science values. On OSOS that means open review, a public process log, and experiments anyone can rerun.
+Open Science also opens the **process**, not only the results. UNESCO lists transparency, scrutiny, critique and reproducibility among open science values. Here that means open review, a public process log, and experiments anyone can rerun.
 
 - **FAIR outputs.** Data and results follow the [FAIR principles](https://www.go-fair.org/fair-principles/): findable (DOIs and rich metadata), accessible, interoperable (standard formats such as JATS, LaTeX and notebooks) and reusable (clear licences and provenance). Private data stays private, but its metadata and code-to-data access are open.
 - **Accessible to everyone.** No paywall, plain-language explainers at several levels and in several languages, and pages that work on phones and slow connections.
@@ -41,7 +41,7 @@ OSOS also opens the **process**, not only the results. UNESCO lists transparency
 
 ## Who it is for
 
-OSOS has four kinds of user. The public are not an afterthought: the education site is the main way most people will meet the work.
+Open Science has four kinds of user. The public are not an afterthought: the education site is the main way most people will meet the work.
 
 | Persona | What they want | Where they work | Account needed |
 | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ The public use case shapes the design from day one:
 
 *Superseded on 2026-12-09, see [How it works](../../how-it-works.md).*
 
-Every project on OSOS, including OSOS itself, is published as the same six layers. The public mostly reads layers 1 and 2; researchers work mainly in layers 3 to 6. Each layer links to the next, so anyone can go as deep as they want.
+Every project here, including the platform itself, is published as the same six layers. The public mostly reads layers 1 and 2; researchers work mainly in layers 3 to 6. Each layer links to the next, so anyone can go as deep as they want.
 
 1. **One-liner:** the claim in a sentence.
 2. **Explainer:** plain language with visuals, in English and later Farsi and other languages. This is the education site.
@@ -120,7 +120,7 @@ Architecture: editor, public record (Git), public site, experiment runs and Zeno
 
 ## Governance and transparency
 
-OSOS is run in the open from day one. Its decisions, rules, money and moderation are public, just like the research on it.
+Open Science is run in the open from day one. Its decisions, rules, money and moderation are public, just like the research on it.
 
 | Question | Now (MVP) | Later |
 | --- | --- | --- |
@@ -211,7 +211,7 @@ These metrics test the platform project's hypothesis, so they are logged from th
 
 ## Vision and extensions
 
-In the long run, OSOS becomes a public commons for thinking, deciding and acting together, owned by no single company or state. Everything below is direction, not an MVP promise. Each extension starts only after the previous gate is met and a cheap test shows people need it.
+In the long run, Open Science becomes a public commons for thinking, deciding and acting together, owned by no single company or state. Everything below is direction, not an MVP promise. Each extension starts only after the previous gate is met and a cheap test shows people need it.
 
 ### Linked knowledge
 
@@ -223,7 +223,7 @@ In the long run, OSOS becomes a public commons for thinking, deciding and acting
 
 ### The history of what we know
 
-OSOS shows science as it really works: provisional and self-correcting. Every claim has a visible history, so anyone can see when a new argument or criticism appeared, when it was answered or accepted, and how certain we are today.
+Open Science shows science as it really works: provisional and self-correcting. Every claim has a visible history, so anyone can see when a new argument or criticism appeared, when it was answered or accepted, and how certain we are today.
 
 - **Claim timeline.** Each claim lists its events in order: first proposed, evidence added, criticism raised, criticism answered or accepted, certainty changed. Each event links to its source and to the people who made it.
 - **A certainty rating, modelled on the IPCC.** The IPCC rates findings on two separate scales, [evidence and agreement](https://www.ipcc.ch/site/assets/uploads/2017/08/AR5_Uncertainty_Guidance_Note.pdf). Evidence is limited, medium or robust; agreement is low, medium or high. Together they give a confidence level from very low to very high. Where the evidence allows numbers, a likelihood is added: *likely* means at least 66%, *very likely* at least 90%, *extremely likely* at least 95%, *virtually certain* at least 99%.
@@ -282,7 +282,7 @@ Democracy here means taking responsibility: people with skills volunteer to carr
 - **Proposals** link to an idea and state the goal, team, budget lines, dated deliverables and measurable KPIs.
 - **Judge the plan, not the result.** Following the registered-report approach, reviewers approve the plan before money moves. A deliverable is "carried out the agreed plan and published everything", null results included. This makes uncertain R&D verifiable.
 - **Money in tranches.** Funds are released milestone by milestone. Funders vote on whether visible deliverables showed up. Two or three paid, randomly drawn reviewers, who declare conflicts of interest, check the method. Each signed review gets a DOI.
-- **OSOS never holds money.** A fiscal host such as Open Collective Europe holds funds and keeps the public ledger; OSOS's milestone check is what approves each payout. This avoids becoming a regulated payment service.
+- **Open Science never holds money.** A fiscal host such as Open Collective Europe holds funds and keeps the public ledger; Open Science's milestone check is what approves each payout. This avoids becoming a regulated payment service.
 - **Quadratic funding**, so how many people back a project counts more than how much each gives. It needs proof that each backer is a unique person.
 - **Code-to-data runs** as small proposals: anyone can fund a script run on a private dataset, and only checked, aggregated results come back.
 - **Organisation profiles**, so verified labs and NGOs can run transparent projects.
@@ -335,7 +335,7 @@ The same graph can carry almost any shared project:
 - [ ] **Identity:** the pseudonym plan in the Openroot roadmap still applies. How does a pseudonymous author fit with ORCID and journal authorship?
 - [ ] **Hosting:** where does the server run, who pays, and what is the backup plan?
 - [ ] **Certainty ratings:** who assigns them, how are raters chosen, and how is the rating protected from gaming and from pressure by any camp?
-- [ ] **Name:** keep OSOS as the working name, or choose a public name now?
+- [x] **Name:** use [Open Science](../../how-it-works.md) as the public name.
 
 ## Sources
 

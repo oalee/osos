@@ -60,7 +60,7 @@ consultation:
 
 **AI draft (claude-fable-5-2), written on 2026-12-11 from the author's instruction of that day. Not reviewed by a person. Every reference was checked today against Crossref, DataCite or OpenAlex, or comes from the repository's own checked bibliographies; section 11 says which, and marks what could not be checked.**
 
-**Status: partly funded, 1 of 4 parts; the rest paused.** The author's clarification of 2026-12-11: the tree starts only as a branch towards education science (what the OSOS videos need) and open science, with a few sample topics. The author funds that one subproject, Phase 1 ([its own project](../knowledge-tree-education-open-science/knowledge-tree-education-open-science.md)), with his time and money. Each part is funded separately, with its own funder, amount and state. Phases 2 to 4 start only when someone pays their cost. This document says what would be built, why, how it would be tested and what it costs. It does not build it.
+**Status: partly funded, 1 of 4 parts; the rest paused.** The author's clarification of 2026-12-11: the tree starts only as a branch towards education science (what the Open Science videos need) and open science, with a few sample topics. The author funds that one subproject, Phase 1 ([its own project](../knowledge-tree-education-open-science/knowledge-tree-education-open-science.md)), with his time and money. Each part is funded separately, with its own funder, amount and state. Phases 2 to 4 start only when someone pays their cost. This document says what would be built, why, how it would be tested and what it costs. It does not build it.
 
 ## Abstract
 
@@ -74,9 +74,9 @@ A person who wants to understand a scientific idea needs four things that today 
 4. **Knowledge is shown as finished.** Encyclopedias and textbooks mostly present the accepted result. How it was reached, and which ideas lost, is in separate history articles or not there. A learner who never sees a rejected idea cannot see how science corrects itself.
 5. **AI can write explanations fast, and gets sources wrong.** On 2026-12-11 we checked a plan whose 24 source rows had been summarised by an AI from recall. Compared with the abstracts: 10 confirmed, 12 needed correction, 2 could not be checked (`dev/handoff/evidence-check-2026-12-11.md`). An AI-written knowledge base without a check against sources would spread such errors with confidence.
 
-**Why here.** OSOS already keeps topics, sources, claims and typed links in one graph (`site/map/graph.yml`), a wiki seed of about 100 topics, and a rule that a topic page has a plain and an expert version (DESIGN section 8, "the science base"). The tree is that rule carried out properly, not a new system.
+**Why here.** Open Science already keeps topics, sources, claims and typed links in one graph (`site/map/graph.yml`), a wiki seed of about 100 topics, and a rule that a topic page has a plain and an expert version (DESIGN section 8, "the science base"). The tree is that rule carried out properly, not a new system.
 
-**Why paused.** The author decided on 2026-12-11 (D-025) that the full vision, all human knowledge at every level in every language, is not feasible with current means. Our own critique of the same day says OSOS is already "four products with one name" and produces fast without any signal from a real reader. This proposal accepts both. It is therefore limited to: one small funded part with a few sample topics, a test with real readers inside that part, and a costed plan for the rest that waits for a funder and for evidence.
+**Why paused.** The author decided on 2026-12-11 (D-025) that the full vision, all human knowledge at every level in every language, is not feasible with current means. Our own critique of the same day says Open Science is already "four products with one name" and produces fast without any signal from a real reader. This proposal accepts both. It is therefore limited to: one small funded part with a few sample topics, a test with real readers inside that part, and a costed plan for the rest that waits for a funder and for evidence.
 
 ## 2. State of the art and related work
 
@@ -159,7 +159,7 @@ Prerequisite links are proposed by the writer and, from Phase 2, also by link-ba
 | Risk | What we do about it |
 |---|---|
 | **Scale.** English Wikipedia alone has over a million science-related articles (wiki-import proposal, C4). Full checking of everything is beyond any budget here. | The tree grows topic by topic, by field, only where funded. "All human knowledge" is a direction, not a deliverable, and is not costed. |
-| **Licences.** OSOS text is CC BY 4.0. Wikipedia text is CC BY-SA 4.0: anything adapted from it must be shared under the same licence. Mixing the two on one page would force the page to CC BY-SA. | Topic pages are written in our own words from primary sources and are CC BY 4.0. Wikipedia text is never copied into them; it is linked. Wikidata statements (CC0) may be reused. Abstracts are copyrighted by publishers: we summarise, we do not copy. Each other source's licence is read before any import. A person checks this rule before Phase 2 (same open item as D2 of the wiki-import proposal). |
+| **Licences.** Open Science text is CC BY 4.0. Wikipedia text is CC BY-SA 4.0: anything adapted from it must be shared under the same licence. Mixing the two on one page would force the page to CC BY-SA. | Topic pages are written in our own words from primary sources and are CC BY 4.0. Wikipedia text is never copied into them; it is linked. Wikidata statements (CC0) may be reused. Abstracts are copyrighted by publishers: we summarise, we do not copy. Each other source's licence is read before any import. A person checks this rule before Phase 2 (same open item as D2 of the wiki-import proposal). |
 | **Bias.** Sources in English, Western history of science, learning research on Western students. AI models add their own. | Stated on each page under "limits". Phase 3 includes a history-of-science reviewer; Phase 2 recruits readers beyond students. This reduces bias; it does not remove it. |
 | **Verification depth.** Abstracts leave out limits; full texts are often closed. Today 3 of 24 checks rested on secondary descriptions. | The verdict records what was read. Claims about effect sizes need the full text or are marked. |
 | **Maintenance.** Science changes; pages rot. | Each claim has a check date. A yearly re-check of a share of topics is costed (section 8). Unfunded maintenance means pages are marked "last checked on". |
@@ -170,7 +170,7 @@ Prerequisite links are proposed by the writer and, from Phase 2, also by link-ba
 ## 7. Ethics
 
 - **Readers in tests** take part voluntarily, after a plain explanation of what is recorded. No names, no recordings without consent; results are published per task, not per person. Payment for Phase 2 readers is budgeted so that taking part does not depend on being able to give time for free. If the work is run with a university, its ethics review applies first.
-- **AI authorship** is labelled on every page, with model and date, as everywhere on OSOS.
+- **AI authorship** is labelled on every page, with model and date, as everywhere on this site.
 - **Credit.** Every claim names its source. Authors are credited; nothing is presented as ours that is not.
 - **Rejected and disputed ideas** are described fairly, with the evidence that led to rejection. Living people are not labelled; ideas are.
 - **Health, law and safety topics** are not in Phases 1 and 2. Wrong plain-language claims there can hurt people, and they need professional review that is not budgeted.
@@ -196,7 +196,7 @@ Prerequisite links are proposed by the writer and, from Phase 2, also by link-ba
 
 **What is not promised.** That the tree will ever be complete; that readers will learn more than from existing resources (that is the question); dates for unfunded phases.
 
-## 9. Relation to other OSOS work
+## 9. Relation to other Open Science work
 
 - Ideas: [I-017](../../decisions.md#i-017) (a tree of science through time), [I-016](../../decisions.md#i-016) (Wikipedia import; its [proposal](../../proposals/wiki-import/wiki-import.md) has the cost analysis used above), [I-004](../../decisions.md#i-004) (a history of what we know, with certainty levels), [I-020](../../decisions.md#i-020) (prerequisites come with the topic).
 - Decisions: [D-025](../../decisions.md#d-025) (the full vision is not feasible now; two levels), [D-026](../../decisions.md#d-026) (judge by a real-people understanding test).

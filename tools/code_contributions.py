@@ -49,7 +49,7 @@ def guide(lang, intake):
         before_setup, route = route, ''
         setup_url = '/en/contribute/code/'
     if intake:
-        send = tr('Upload a patch with your OSOS account', 'بارگذاری فایل پچ با حساب اوسوس')
+        send = tr('Upload a patch with your Open Science account', 'بارگذاری فایل پچ با حساب علم باز')
         route = f'''<p>{tr("Or send the commits on your branch from the terminal. Run it again on the same branch for another round.",
                              "یا تغییرهای شاخه را از خط فرمان بفرستید. برای دور بعد همین فرمان را در همان شاخه اجرا کنید.")}</p>
 <pre dir="ltr" lang="en">python3 tools/propose.py --title "Alert when a backup is missing"</pre>

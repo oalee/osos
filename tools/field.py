@@ -259,7 +259,7 @@ HEAD = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>%(title)s · OSOS</title>
+<title>%(title)s · Open Science</title>
 <link rel="stylesheet" href="/en/_app/shell.css"><link rel="stylesheet" href="/en/_app/chipin.css">
 <script>(function(){try{var v=localStorage.getItem('osos.theme');if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v);}catch(e){}})();</script>
 </head>
@@ -323,12 +323,12 @@ def field_pages(m, dist):
         os.makedirs(d, exist_ok=True)
         o = ['<main class="chip" id="chip" data-field="%s">' % e(t),
              '<p class="whoami" id="whoami" hidden></p>',
-             '<h1>%s in OSOS</h1>' % e(title),
+             '<h1>%s in Open Science</h1>' % e(title),
              '<p class="lead">%s</p>' % e(m.topics[t].get("definition", "")),
              '<p id="startq" hidden></p>']
         o += [list_block(m, t, n, lab, lists[n]) for n, lab in LISTS]
         o.append('<p class="cfoot"><a href="/en/field/">Other fields</a> · <a href="/explore/">See how these connect</a></p></main>')
-        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(title + " in OSOS", "\n".join(o)))
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(title + " in Open Science", "\n".join(o)))
         for n, lab in LISTS:
             keys = lists[n]
             if len(keys) <= ROWS_FIRST:
@@ -465,8 +465,8 @@ def profile_pages(m, dist):
     lists = profile_lists(m)
     os.makedirs(base, exist_ok=True)
     o = ['<main class="chip" id="chip" data-profile="%s" data-profile-name="%s">' % (e(slug), e(name)), '<p class="whoami" id="whoami" hidden></p>',
-         "<h1>%s&rsquo;s ideas about OSOS</h1>" % e(name),
-         '<p class="lead">%s is a random name; the real name is not shown. These are the ideas, problems and open questions behind OSOS. Open any one and reply.</p>' % e(name),
+         "<h1>%s&rsquo;s ideas about Open Science</h1>" % e(name),
+         '<p class="lead">%s is a random name; the real name is not shown. These are the ideas, problems and open questions behind Open Science. Open any one and reply.</p>' % e(name),
          '<p id="startq" hidden></p>']
     for n, lab in PROFILE_GROUPS:
         keys = lists[n]
@@ -479,7 +479,7 @@ def profile_pages(m, dist):
             o.append('<p class="call"><a href="/en/profile/%s/%s/">All %d</a></p>' % (e(slug), n, len(keys)))
         o.append("</section>")
     o.append('<p class="cfoot"><a href="/en/field/">Browse by field</a> &middot; <a href="/explore/">See how these connect</a></p></main>')
-    open(os.path.join(base, "index.html"), "w", encoding="utf-8").write(page("%s's ideas about OSOS" % name, "\n".join(o)))
+    open(os.path.join(base, "index.html"), "w", encoding="utf-8").write(page("%s's ideas about Open Science" % name, "\n".join(o)))
     for n, lab in PROFILE_GROUPS:
         keys = lists[n]
         if len(keys) <= ROWS_FIRST:

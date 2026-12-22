@@ -76,6 +76,17 @@ class T(unittest.TestCase):
         self.assertIn("osos/I-048", s.records)
         self.assertIn("project/osos", s.records)
         out, _ = rules.validate(s)
+        world = "problems/ai-open-science"
+        self.assertEqual(s.record_links(world)[0]["type"], "relates-to")
+        self.assertEqual(s.record_links(world)[0]["to"], "problems/science-hard-to-check")
+        for idea, target in (("I-074", "ai-claims"), ("I-075", "ai-failures"), ("I-076", "ai-open-science")):
+            pid = "problems/" + target
+            self.assertFalse(mine(out, pid))
+            self.assertEqual(s.records[pid]["area"], "ai")
+            self.assertEqual(s.records[pid]["extra"]["facts"], [])
+            links = [l for l in s.record_links("osos/" + idea) if l["type"] == "addresses"]
+            self.assertEqual([l["to"] for l in links], [pid])
+            self.assertTrue(links[0]["note"].startswith("Proposed"))
         # what the old checks already guarantee must hold here too
         for t in ("link-type", "link-dangling", "link-self", "duplicate-id", "missing-in-graph", "missing-in-decisions", "kind-audience-differs"):
             self.assertEqual([d for d in out if d.type == t], [], t)

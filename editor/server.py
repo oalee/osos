@@ -157,7 +157,7 @@ def invite_error(reason):
 
 
 REFUSED = r"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>The OSOS writing space (invite only)</title>
+<meta name="robots" content="noindex,nofollow"><title>The Open Science writing space (invite only)</title>
 <style>
 :root{color-scheme:light dark;--bg:#fbfaf7;--fg:#1f2328;--mu:#5b6470;--ln:#d9d6cf;--ac:#2f5d8a;--pn:#fff}
 @media (prefers-color-scheme:dark){:root{--bg:#16181b;--fg:#e8e6e1;--mu:#a2a8b0;--ln:#34383d;--ac:#8fb7e0;--pn:#1d2024}}
@@ -175,7 +175,7 @@ p{margin:.7em 0}.mu{color:var(--mu)}
 .links a:hover,.links a:focus-visible{border-color:var(--ac)}
 a{color:var(--ac)}.note{border-left:3px solid var(--ln);padding-left:1em;margin-top:1.6em}
 </style></head><body>
-<div class="bar"><a href="/">OSOS</a><span aria-hidden="true">&rsaquo;</span><span>Writing space</span></div>
+<div class="bar"><a href="/">Open Science</a><span aria-hidden="true">&rsaquo;</span><span>Writing space</span></div>
 <main>
 <h1>This is the writing space for invited reviewers</h1>
 <p>The editor is where people write, comment and suggest changes together, and see each other type. Every change is kept in the history.</p>
@@ -447,10 +447,10 @@ class Store:
         body = ("#!/bin/sh\n# written by the OSOS editor: review marks (comments, suggestions) must not enter this public repository\n"
                 "# set OSOS_ALLOW_MARKS=1 to override on purpose\n[ -n \"$OSOS_ALLOW_MARKS\" ] && exit 0\n%s\n")
         pre_commit = ("if git diff --cached -U0 --diff-filter=AM -- '*.md' | grep -E '^\\+.*(" + HOOK_RE + ")' >/dev/null; then\n"
-                      "  echo 'Refused: review marks of the OSOS editor are in the staged text (private by default). Accept or reject them first.' >&2; exit 1; fi")
+                      "  echo 'Refused: review marks of the Open Science editor are in the staged text (private by default). Accept or reject them first.' >&2; exit 1; fi")
         pre_push = ("while read lref lsha rref rsha; do [ \"$lsha\" = 0000000000000000000000000000000000000000 ] && continue\n"
                     "  if git grep -E '" + HOOK_RE + "' \"$lsha\" -- '*.md' >/dev/null 2>&1; then\n"
-                    "    echo 'Refused: review marks of the OSOS editor are in the text being pushed (private by default).' >&2; exit 1; fi; done")
+                    "    echo 'Refused: review marks of the Open Science editor are in the text being pushed (private by default).' >&2; exit 1; fi; done")
         for name, b in (("pre-commit", pre_commit), ("pre-push", pre_push)):
             f = hooks / name
             if f.exists() and "written by the OSOS editor" not in f.read_text(errors="replace"):

@@ -61,9 +61,9 @@ The academic source is: Yuan, Hsu, Lee, Chen, Chou and Hwang, "Where to buy face
 - **Not shown:** Yuan et al. did not measure how much the apps were used or whether they made distribution fairer. Whether the map, as opposed to rationing itself, reduced queues was not measured in any source read.
 - **Not everyone could use eMask easily:** foreign residents needed a registered NHI card and a card reader (Taipei Times, search summary).
 
-## What OSOS can take from it
+## What Open Science can take from it
 
-- **Publish the raw numbers early and let others build.** OSOS's finances pages and idea map are open data in Git in the same spirit; an API that others can build on is the next step.
+- **Publish the raw numbers early and let others build.** Open Science's finances pages and idea map are open data in Git in the same spirit; an API that others can build on is the next step.
 - **Fix the data where people see the error**: a "report a correction" link on any number, routed back to the source file.
 
 **Next:** [1922 SMS contact tracing](../taiwan-1922-sms/taiwan-1922-sms.md) · **Up:** [Taiwan's digital democracy](../taiwan-digital-democracy/taiwan-digital-democracy.md)

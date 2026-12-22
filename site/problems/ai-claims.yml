@@ -1,0 +1,34 @@
+# English and Farsi are AI drafts, not reviewed by a person.
+id: ai-claims
+level: world
+area: ai
+parent: ai-open-science
+order: 1
+title: "Claims about AI can't be tested by others"
+title_fa: "دیگران نمی‌توانند ادعا‌ها دربارهٔ هوش مصنوعی را بیازمایند"
+summary: "A score tells you little if you cannot see the questions or how the answers were judged."
+summary_fa: "اگر پرسش‌ها و شیوهٔ ارزیابی پاسخ‌ها را نبینید، نمره به‌تنهایی چیز زیادی به شما نمی‌گوید."
+plain: >-
+  Suppose a company says its AI gets nine summaries out of ten right. Which ten papers did it use?
+  Did a summary count as right if it left out a warning? Without the papers, the instructions, the model
+  version and the scoring rules, another team can run a different test but cannot repeat this one.
+plain_fa: >-
+  فرض کنید شرکتی می‌گوید هوش مصنوعی‌اش از هر ده مقاله، نُه مقاله را درست خلاصه می‌کند. کدام ده مقاله را انتخاب کرده؟
+  اگر خلاصه هشداری را جا انداخته باشد، باز هم آن را درست حساب کرده‌اند؟
+  بدون مقاله‌ها، دستور‌ها، نسخهٔ مدل و روش نمره‌دهی، گروه دیگری می‌تواند آزمون تازه‌ای انجام دهد اما نمی‌تواند همین آزمون را تکرار کند.
+raised_by: "The author, 2026-12-22"
+raised_by_fa: "نویسنده، ۱ دی ۱۴۰۵"
+made_by: "AI: gpt-6"
+human_reviewed: false
+stage: raised
+owner: {role: the maintainer of OSOS, named: false}
+answer_by: not set yet
+outcomes: [Adopt, Partly adopt, Set aside, Reject]
+knowledge: [artificial-intelligence, replication]
+facts: []
+unknown:
+  - "Would another team give the same answers the same scores?"
+  - "How much would the score change on papers chosen by readers?"
+unknown_fa:
+  - "آیا گروهی دیگر به همین پاسخ‌ها همان نمره‌ها را می‌دهد؟"
+  - "اگر خوانندگان مقاله‌ها را انتخاب کنند، نمره چقدر تغییر می‌کند؟"

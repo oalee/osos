@@ -367,6 +367,9 @@ def collect(dist, scale_rows=None):
                 reviewed=r.get('human_reviewed') is True or r.get('reviewed_by_person') is True)
             if scope == 'osos' and r['id'] in bank['ideas']:
                 detail[key]['files'] = [detail[key]['path'],'site/map/ideas.yml']
+            # Explorer notes can contain wiki markup. Use paired plain readings on bilingual idea pages.
+            if kind == 'idea' and r.get('body') and r.get('body_fa'):
+                detail[key].update(body=plain(r['body']), body_fa=persian(plain(r['body_fa'])))
             detail[key]['why'] = [plain(x) for x in n.get('why', []) if not re.search(r'[/@]|\b[A-Z]-\d', x)]
 
     def add_problem(p):
@@ -572,7 +575,7 @@ def document(lang, title, body, mirror=None):
     alternate = f'<link rel="alternate" hreflang="{mirror[1:3]}" href="{esc(mirror)}">' if mirror else ''
     return f'''<!doctype html><html lang="{lang}" dir="{direction}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-{alternate}<title>{esc(title)} · OSOS</title>{THEME}{SHELL}{BAR}{ASSETS}</head><body>
+{alternate}<title>{esc(title)} · {'علم باز' if lang == 'fa' else 'Open Science'}</title>{THEME}{SHELL}{BAR}{ASSETS}</head><body>
 <main id="main" class="items">{body}</main></body></html>'''
 
 

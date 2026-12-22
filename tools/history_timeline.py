@@ -168,7 +168,7 @@ def wiki_title(dist, lg, w):
         if os.path.exists(f):
             m = re.search(r"<title>(.*?)</title>", open(f, encoding="utf-8", errors="replace").read(), re.S)
             if m:
-                return g, html.unescape(re.sub(r"\s*·\s*OSOS\s*$", "", m.group(1))).strip()
+                return g, html.unescape(re.sub(r"\s*·\s*(?:Open Science|علم باز|OSOS)\s*$", "", m.group(1))).strip()
     return "en", w.replace("-", " ").capitalize()
 
 

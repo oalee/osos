@@ -8,9 +8,9 @@ options:
 
 # Code of conduct
 
-**Version 0.1.** This is the first version. It is itself a document on OSOS. It can be changed through the same open process as the research: anyone can suggest an edit, and each decision is recorded.
+**Version 0.1.** This is the first version. It is itself a document on Open Science. It can be changed through the same open process as the research: anyone can suggest an edit, and each decision is recorded.
 
-OSOS runs in the open, so its rules and its moderation are public too.
+Open Science runs in the open, so its rules and its moderation are public too.
 
 ## Principles
 

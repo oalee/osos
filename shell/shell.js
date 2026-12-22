@@ -1,4 +1,4 @@
-/* The OSOS site shell (was variant A): read on the left, more opens beside it. Plain JS, no dependencies.
+/* The Open Science site shell (was variant A): read on the left, more opens beside it. Plain JS, no dependencies.
    State is the trail of columns, kept in the address: #/osos/propaganda/propaganda~map */
 (function () {
   'use strict';
@@ -91,7 +91,7 @@
       el('details', {}, [el('summary', { text: 'Read the transcript' }), renderText(v.transcript)])]);
   }
   function finBox(f) {
-    var rows = [['Cost of this project on OSOS so far (author time at the author\'s rate; AI is on a flat subscription, counted once for the platform), not the cost of the original study', f.total_amount.toFixed(2) + ' ' + f.currency + ' (' + f.total_hours.toFixed(1) + ' hours)']];
+    var rows = [['Cost of this project here so far (author time at the author\'s rate; AI is on a flat subscription, counted once for the platform), not the cost of the original study', f.total_amount.toFixed(2) + ' ' + f.currency + ' (' + f.total_hours.toFixed(1) + ' hours)']];
     if (f.month_amount !== f.total_amount) rows.push(['This month (' + f.month + ')', f.month_amount.toFixed(2) + ' ' + f.currency]);
     rows = rows.concat([['Paid by', f.payers.join('; ')],
       ['Not given yet', f.unknown + ' cost' + (f.unknown === 1 ? '' : 's') + ', never guessed']]);
@@ -242,7 +242,7 @@
   }
 
   var HOME_LINKS = [['Explore the map', '/explore/'], ['History of ideas', '/en/history/'], ['Finances', '/en/finances/'], ['Decisions', '/en/decisions/'],
-    ['Questions', '/en/questions/'], ['All projects', '/en/projects/'], ['How it works', '/en/how-it-works/'], ['About OSOS', '/en/about/']];
+    ['Questions', '/en/questions/'], ['All projects', '/en/projects/'], ['How it works', '/en/how-it-works/'], ['About Open Science', '/en/about/']];
 
 
   /* ---------- the one message box (shell/say.js): posts to /say, no e-mail program, no account ---------- */
@@ -606,7 +606,7 @@
         if (rt.top < 70 || rt.top > innerHeight - 120) last.scrollIntoView({ block: 'start' });
       }
     }
-    document.title = (trail.length > 1 ? title(trail[trail.length - 1]) + ' · OSOS' : 'OSOS: Open Source Open Science');
+    document.title = (trail.length > 1 ? title(trail[trail.length - 1]) + ' · Open Science' : 'Open Science');
   }
   window.addEventListener('resize', (function (t) { return function () { clearTimeout(t); t = setTimeout(render, 150); }; })());
 

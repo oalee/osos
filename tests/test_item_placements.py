@@ -107,6 +107,9 @@ class Placements(unittest.TestCase):
 
     def test_invalid_typed_links(self):
         for key, field, target in (("osos/I-073", "addresses", "osos/Q-011"),
+                                   ("problem/propaganda", "related", "problem/science-language"),
+                                   ("problem/propaganda", "related", "problem/taking-part-between-elections"),
+                                   ("problem/science-language", "related", "problem/science-hard-to-check"),
                                    ("osos/Q-011", "asked_about", "osos"),
                                    ("qa", "works_on", "paper/osos"),
                                    ("qa", "asked_about", "osos/I-005"),

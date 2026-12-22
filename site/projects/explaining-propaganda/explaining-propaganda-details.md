@@ -34,7 +34,7 @@ Not estimated yet. Writing the explainer is mainly the author's time (in-kind). 
 
 ## Open questions
 
-- Which definition, or which combination of definitions, should OSOS use? Not recorded.
+- Which definition, or which combination of definitions, should Open Science use? Not recorded.
 - Which examples are fair and safe to use, especially for Farsi readers? Not recorded.
 - Who reviews the explainer: a propaganda researcher, a media-literacy teacher, or both? Not recorded.
 - How is "understood" measured without collecting personal data? Related to the learning pilot of the video project.

@@ -296,7 +296,7 @@ def finances_item(nodes_by_item):
                generated_at=d["generated_at"],
                ledger_url=SITE + "/en/finances/#fin-" + FIN_PROJECT, per_task_url=SITE + "/en/finances/#per-task")
     # the number is shown once (in the box below); the words say what it is and what it is not
-    sentence = "What it has cost to put this study on OSOS so far: the author's active time and the AI subscription fee. It is not the cost of the initial study. Paid by %s." % "; ".join(payers)
+    sentence = "What it has cost to publish this study here so far: the author's active time and the AI subscription fee. It is not the cost of the initial study. Paid by %s." % "; ".join(payers)
     para = ("The author's active time is counted from the times of his own messages, at %.2f %s an hour, since December 2026 when the work moved to this platform; earlier work is not counted. AI work covered by the flat subscription is not added. %d cost%s not given yet; nothing is guessed."
             % (fin["rate"], cur, t["unknown"], "" if t["unknown"] == 1 else "s"))
     return dict(
@@ -618,7 +618,7 @@ def build():
                 seen_docs.add(d); it = case_doc_item(d)
                 if it: case_docs.append(it)
     return dict(extras=[fin] + docs, thread=THREAD, case=cases[0], cases=cases, cases_fa=cases_fa, case_docs=case_docs, generated_at=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                note="Text copied from existing OSOS pages; AI drafts, not reviewed by a person. Built by tools/variant_data.py.",
+                note="Text copied from existing Open Science pages; AI drafts, not reviewed by a person. Built by tools/variant_data.py.",
                 items=items)
 
 
@@ -706,7 +706,7 @@ FA_CHROME = [
     ('<a href="/en/projects/">Projects</a>', '<a href="/en/projects/">پروژه‌ها</a>'),
     ('<a href="/en/problems/">Problems</a>', '<a href="/en/problems/">مسئله‌ها</a>'),
     ('<a href="/en/finances/">Costs</a>', '<a href="/en/finances/">هزینه‌ها</a>'),
-    ('<a href="/en/about/">About OSOS</a>', '<a href="/en/about/">دربارهٔ اوسوس</a>'),
+    ('<a href="/en/about/">About Open Science</a>', '<a href="/en/about/">دربارهٔ علم باز</a>'),
     ('<a href="/git/osos/osos">Code</a>', '<a href="/git/osos/osos">کد</a>'),
     ('AI drafts, not reviewed by a person', 'پیش‌نویس‌های هوش مصنوعی؛ هیچ انسانی بررسی‌شان نکرده است'),
     ('This page needs JavaScript. The same study is on the <a href="/en/wlf-overview/">project page</a>.', 'این صفحه به جاوااسکریپت نیاز دارد. همین پژوهش در <a href="/en/wlf-overview/">صفحهٔ پروژه</a> هم هست.'),
@@ -763,12 +763,12 @@ def write_case_pages(dist):
             t = t.replace(tag, "<%s>%s</%s>" % (kind, body, kind), 1)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         open(path, "w", encoding="utf-8").write(t)
-    page(os.path.join(dist, "en/case/index.html"), "Cases · OSOS", "Real studies on OSOS, each from the problem to what was found, how we know, what comes next and what it cost.",
+    page(os.path.join(dist, "en/case/index.html"), "Cases · Open Science", "Real studies published here, each from the problem to what was found, how we know, what comes next and what it cost.",
          obj={"list": [{"project": c["project"], "question": c["question"], "n": len(c["parts"])} for c in data["cases"]]})
     for no, c in enumerate(data["cases"]):
-        page(os.path.join(dist, "en/case", c["project"], "index.html"), c["question"] + " · OSOS", c.get("description") or "One real study, from the problem to what was found, how we know, what comes next and what it cost, in %s short parts." % {3: "three", 4: "four", 5: "five", 6: "six", 7: "seven"}.get(len(c["parts"]), str(len(c["parts"]))), obj=meta(c, no, "en"))
+        page(os.path.join(dist, "en/case", c["project"], "index.html"), c["question"] + " · Open Science", c.get("description") or "One real study, from the problem to what was found, how we know, what comes next and what it cost, in %s short parts." % {3: "three", 4: "four", 5: "five", 6: "six", 7: "seven"}.get(len(c["parts"]), str(len(c["parts"]))), obj=meta(c, no, "en"))
     for slug, c in data.get("cases_fa", {}).items():
-        page(os.path.join(dist, "fa/case", slug, "index.html"), c["question"] + " · OSOS", c.get("description") or c["question"], "fa", obj=meta(c, [x["project"] for x in data["cases"]].index(slug) if slug in [x["project"] for x in data["cases"]] else 0, "fa"))
+        page(os.path.join(dist, "fa/case", slug, "index.html"), c["question"] + " · علم باز", c.get("description") or c["question"], "fa", obj=meta(c, [x["project"] for x in data["cases"]].index(slug) if slug in [x["project"] for x in data["cases"]] else 0, "fa"))
     fp = os.path.join(dist, "fa/index.html")      # the Farsi home links its own Farsi case, not the English variant page
     if os.path.exists(fp) and "wlf-propaganda" in data.get("cases_fa", {}):
         h = open(fp, encoding="utf-8").read()

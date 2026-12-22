@@ -1,0 +1,249 @@
+/* The document is the storyboard. The ordered list also works without script. */
+:root {
+  --bg: #f6f7fb;
+  --sheet: #ffffff;
+  --ink: #141825;
+  --soft: #4a5266;
+  --blue: #2248cd;
+  --wash: #dce5ff;
+  --rule: #c1c8da;
+  --shadow: rgba(25,42,99,.13);
+}
+:root[data-theme=dark] {
+  --bg: #0e1220;
+  --sheet: #191f32;
+  --ink: #f5f6ff;
+  --soft: #bcc5df;
+  --blue: #a7bfff;
+  --wash: #313f69;
+  --rule: #424e70;
+  --shadow: rgba(0,0,0,.37);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #0e1220;
+    --sheet: #191f32;
+    --ink: #f5f6ff;
+    --soft: #bcc5df;
+    --blue: #a7bfff;
+    --wash: #313f69;
+    --rule: #424e70;
+    --shadow: rgba(0,0,0,.37);
+  }
+}
+body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.5 system-ui,sans-serif }
+.next, .next * { box-sizing: border-box }
+.next { overflow-wrap: break-word; text-align: center }
+.next h1, .next h2, .next h3, .next p, .next blockquote, .next ol, .next ul { margin: 0; padding: 0 }
+.next a, body > noscript a { color: var(--blue); text-underline-offset: .22em; padding: .6em 0; display: inline-block }
+.next a:hover { text-decoration-thickness: .14em }
+.next a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px }
+.next h1, .next h2 {
+  font-size: 4rem;
+  font-size: clamp(3rem,5.6vw,5.5rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.next h1 { font-size: 5rem; font-size: clamp(3rem,7vw,6rem) }
+.next h1 span, .next .label, .next h3, .next ins { color: var(--blue) }
+.next h3 { font-size: 1.12rem; letter-spacing: -.015em }
+.next .label { font-size: .88rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; margin-bottom: 1.2rem }
+.next .lead { color: var(--soft); margin: 1.4rem auto 1.8rem; max-width: 39em; font-size: 1.3rem; text-wrap: balance }
+.next .wrap { width: 88%; max-width: 1180px; margin: auto }
+.next .scene {
+  display: -webkit-flex;
+  display: flex;
+  padding: 6rem 0;
+  min-height: 90vh;
+  min-height: calc(100svh - var(--ob-top,60px));
+}
+.next .try {
+  background: var(--blue);
+  color: var(--sheet);
+  text-decoration: none;
+  padding: .9rem 1.6rem;
+  border-radius: 2rem;
+  font-weight: 600;
+}
+.next .try span { padding-left: .55rem }
+.next .try:hover { box-shadow: 0 0 0 5px var(--wash) }
+.next .hero { padding: 7vh 0 9vh; background: radial-gradient(ellipse at 50% 120%, var(--wash), var(--bg) 68%) }
+.next .paper, .next .frame {
+  background: var(--sheet);
+  text-align: left;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  box-shadow: 0 22px 60px -16px var(--shadow);
+  padding: 2rem 2.5rem;
+}
+.next .hero .paper { max-width: 760px; margin: 6vh auto 0; padding-top: 1rem }
+.next figcaption, .next .split, .next .trio, .next footer {
+  display: -webkit-flex;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.next figcaption { flex-wrap: wrap; font-size: 1rem; border-bottom: 1px solid var(--rule); padding-bottom: .6rem; margin-bottom: 1.3rem }
+.next figcaption a { font-weight: 600; color: var(--ink); text-decoration-color: var(--rule) }
+.next figcaption span, .next small, .next .today, .next footer { color: var(--soft); font-size: .95rem }
+.next blockquote, .next .pdf p { font: 1.72rem/1.45 Georgia, 'Liberation Serif', serif }
+.next mark { background: var(--wash); color: var(--ink); box-shadow: .1em 0 var(--wash), -.1em 0 var(--wash) }
+.next .hero mark { font-size: 1.18em }
+.next .problem { background: #101933; color: #fff }
+.next .problem .lead { color: #c9d4ef; margin-left: 0 }
+.next .split { text-align: left; max-width: 1080px }
+.next .split > div { width: 48% }
+.next .pdf {
+  max-width: 20rem;
+  margin: 0 auto;
+  padding: 2.2rem;
+  background: linear-gradient(225deg, transparent 2rem, #b5bac6 2rem, #b5bac6 2.83rem, #f7f8ff 2.83rem, #c0c6d6);
+  color: #353d51;
+  transform: rotate(5deg);
+  box-shadow: 0 40px 42px -26px #050818;
+}
+.next .pdf b { letter-spacing: .14em; font-size: .9rem }
+.next .pdf p { margin: 2rem 0 3rem; padding-top: 1rem; border-top: 1px solid }
+.next .pdf strong { display: block; width: 6em; text-align: center; margin-left: auto; padding: .1em .45em; border: 3px double; font-size: 1.4rem; letter-spacing: .13em; text-transform: uppercase; transform: rotate(-14deg) }
+.next #check { padding: 6vh 0; scroll-margin-top: 1rem }
+.next .intro .lead { max-width: 32em }
+.next .walk { max-width: 46rem; margin: auto; text-align: left }
+.next .revision { display: none }
+.next .steps { list-style: none }
+.next .steps li { padding: .55rem 0 }
+.next .frame { padding: 1.5rem 2rem; font-size: 18px }
+.next .frame p { color: var(--soft); margin-top: .75rem }
+.next .frame blockquote { margin: .75rem 0; font-size: 1.45rem }
+.next .frame a { padding: .4rem 0 }
+.next .frame del, .next .frame ins { display: block; text-decoration: none }
+.next .frame del { color: var(--soft); margin-bottom: .6rem }
+.next .frame blockquote span { display: block; font: 600 1.0625rem/1.5 system-ui,sans-serif }
+.next .frame del span + span { font: inherit; text-decoration: line-through }
+
+@media screen and (min-width: 1024px) {
+  .next [data-step] .walk { display: flex; justify-content: space-between; align-items: flex-start; max-width: 1080px }
+  .next [data-step] .revision {
+    display: block;
+    position: -webkit-sticky;
+    position: sticky;
+    top: 29vh;
+    top: max(var(--ob-top,64px) + 1rem, 29vh);
+    width: 52%;
+    padding: 2rem;
+    margin: 6vh 0;
+  }
+  .next .revision blockquote { font-size: 1.4rem; font-size: clamp(1.2rem, 3vh, 1.65rem) }
+  .next .revision del { text-decoration: none }
+  .next .revision ins { text-decoration: none; display: none }
+  .next .meter { display: flex; align-items: center; margin-bottom: 1rem; font-weight: bold; color: var(--blue) }
+  .next .meter i { flex: 1; background: var(--rule); height: 4px; margin: 0 1rem; overflow: hidden }
+  .next .meter i::before { content: ''; display: block; height: 100%; background: var(--blue); width: var(--progress); transition: width .32s }
+  .next .meter b { color: var(--soft); font-weight: normal }
+  .next [data-step="1"] .revision del, .next [data-step="2"] .context, .next [data-step="5"] .revision ins {
+    background: var(--wash); color: var(--ink); animation: highlight .4s;
+  }
+  .next [data-step="3"] .revision del { text-decoration: line-through; color: var(--soft) }
+  .next [data-step="3"] .revision ins, .next [data-step="4"] .revision ins, .next [data-step="5"] .revision ins { display: inline }
+  .next [data-step="4"] .revision del, .next [data-step="5"] .revision del { display: none }
+  .next [data-step="4"] .revision ins { font-weight: bold }
+  .next [data-step="5"] .meter b { color: var(--blue); font-weight: bold }
+  .next [data-step="5"] .meter span { color: var(--soft); font-weight: normal }
+  .next [data-step] .steps { width: 41% }
+  .next [data-step] .steps li { display: flex; align-items: center; min-height: 48vh; padding: 2rem 0 }
+  .next [data-step] .frame { padding: .5rem 0 .5rem 1.6rem; border: 0; border-left: 3px solid var(--rule); border-radius: 0; background: none; box-shadow: none }
+  .next [data-step] .active .frame { border-color: var(--blue) }
+  .next [data-step] .frame h3 { font-size: 1.45rem }
+  /* Keep the same reading order for assistive technology. Source evidence stays visible. */
+  .next [data-step] li:not(:nth-child(2)) blockquote {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); clip-path: inset(50%);
+  }
+}
+@media screen and (min-width: 1024px) and (max-height: 580px) {
+  .next [data-step] .revision { top: var(--ob-top,64px); padding: 1.15rem }
+  .next .revision blockquote { font-size: 18px; line-height: 1.35 }
+}
+@keyframes highlight { from { background-color: transparent } }
+.next .levels { background: var(--sheet) }
+.next .trio { align-items: stretch; list-style: none; margin: 4rem 0; text-align: left }
+.next .trio li { width: 33.333%; position: relative; padding: 1.8rem 2rem 0 0; border-top: 1px solid var(--rule) }
+.next .trio li::before { position: absolute; content: ''; background: var(--blue); top: -6px; left: 0; width: 11px; height: 11px; border-radius: 50% }
+.next .trio h3 { margin-bottom: .8rem }
+.next .trio blockquote { font-size: 1.45rem; margin-bottom: .5rem }
+.next .levels a { margin: 0 1rem }
+.next .collective { background: linear-gradient(var(--bg), var(--wash)); padding: 4rem 0 }
+.next .collective h2 { max-width: 14em; margin: auto }
+.next .tiles { list-style: none; display: flex; flex-wrap: wrap; margin: 2.5rem -.5rem 2rem; text-align: left }
+.next .tiles li { display: flex; width: 25%; padding: .5rem }
+.next .tiles a {
+  display: flex; flex-direction: column; width: 100%; padding: 1.55rem;
+  background: var(--sheet); border: 1px solid var(--rule); border-radius: 1rem;
+  text-decoration: none; box-shadow: 0 14px 36px -16px var(--shadow);
+}
+.next .tiles svg { width: 2rem; height: 2rem; margin-bottom: 1.8rem }
+.next .tiles h3 { color: var(--ink); font-size: 1.42rem; line-height: 1.15; margin-bottom: 1rem }
+.next .tiles i { font-style: normal }
+.next .tiles span { margin-top: auto; font-size: 1.0625rem }
+.next .tiles a:hover { border-color: var(--blue) }
+.next .tiles a:hover h3 { text-decoration: underline }
+.next .team { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; color: var(--soft); margin-bottom: .75rem }
+.next .team span { margin: .6rem 1rem }
+.next .team b {
+  display: inline-block; margin-left: -.28rem; width: 2.65rem; line-height: 2.4rem; font-size: .92rem;
+  border-radius: 50%; border: 2px solid var(--sheet); background: var(--ink); color: var(--sheet);
+}
+.next .team b:nth-child(2) { background: var(--soft) }
+.next .team b:last-child { background: var(--blue); border-radius: .7rem; margin-left: .3rem }
+@media (max-width: 1100px) {
+  .next .tiles li { width: 50% }
+  .next .tiles svg { margin-bottom: 1rem }
+}
+.next .close h2 { max-width: 12em; margin: auto }
+.next .close strong { display: block; color: var(--blue); margin-bottom: 1.35rem; font-size: 1.45rem }
+.next .close h3 { color: var(--ink) }
+.next .close li p { color: var(--soft) }
+.next .close .try { margin-bottom: 1rem }
+.next .today { margin: 1.5rem auto 0; max-width: 35em }
+.next footer { padding: 1rem 6%; border-top: 1px solid var(--rule); flex-wrap: wrap }
+@media (max-width: 900px) {
+  .next h1, .next h2 { font-size: 3.5rem; font-size: clamp(3rem,8vw,4rem) }
+  .next .wrap { max-width: 41rem }
+  .next .split, .next .trio, .next footer { display: block }
+  .next .split > div, .next .steps, .next .trio li { width: 100% }
+  .next .problem .split, .next .intro { text-align: center }
+  .next .problem .lead, .next .intro .lead { margin-left: auto }
+  .next .problem .pdf { max-width: 16rem; margin-top: 3rem; text-align: left; padding: 1.5rem }
+  .next .pdf p { margin: 1rem 0 2rem; font-size: 1.4rem }
+  .next .trio { margin: 2.5rem 0 1.5rem }
+  .next .trio li { border-top: none; border-left: 1px solid var(--rule); padding: 0 0 2rem 1.5rem }
+  .next .trio li::before { top: .55rem; left: -6px }
+  .next .close strong { margin-bottom: .3rem }
+  .next footer span { display: block }
+}
+@media (max-width: 600px) {
+  .next .scene { padding: 4rem 0; min-height: 0 }
+  .next .hero { padding: 2.6rem 0 3.8rem }
+  .next .label { margin-bottom: 1rem; font-size: .8rem }
+  .next .lead { font-size: 1.1rem; margin: 1.15rem auto 1.5rem }
+  .next .paper, .next .frame { padding: 1.25rem }
+  .next .hero .paper { margin-top: 2.4rem; padding-top: .6rem }
+  .next figcaption { font-size: .92rem; margin-bottom: .9rem }
+  .next figcaption span { font-size: .85rem; display: block }
+  .next blockquote, .next .trio blockquote { font-size: 1.28rem }
+  .next .frame { font-size: 17px; padding: 1rem 1.15rem }
+  .next .frame blockquote { font-size: 1.18rem; line-height: 1.35; margin: .4rem 0 }
+  .next .frame p { margin-top: .4rem }
+  .next .tiles { margin: 1.5rem -.28rem 1rem }
+  .next .tiles li { padding: .28rem }
+  .next .tiles a { padding: 1rem .75rem }
+  .next .tiles h3 { font-size: 1.125rem }
+  .next .tiles span { font-size: .94rem }
+  .next .tiles i { display: none }
+  .next .tiles span span { display: block }
+  .next .team { font-size: 1.0625rem }
+  .next .levels a { margin: 0 .4rem; font-size: 1rem }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .next * { animation: none !important; transition: none !important }
+}

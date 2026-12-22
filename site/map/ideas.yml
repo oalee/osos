@@ -203,3 +203,31 @@ ideas:
           - text: "On who tutors, at what age and when: effects were stronger with teachers and trained assistants, in the earlier grades and during school hours."
             text_fa: "به اینکه چه کسی، در چه سنی و چه زمانی آموزش می‌دهد: اثر با آموزگاران و دستیاران آموزش‌دیده، در پایه‌های پایین‌تر و در ساعت مدرسه بیشتر بود."
             source: {label: "Nickow, Oreopoulos and Quan 2020, NBER working paper 27476", url: "https://doi.org/10.3386/w27476"}
+  # The author's proposals, 2026-12-22. English and Farsi are AI drafts.
+  I-074:
+    title: "Test claims about AI in the open"
+    title_fa: "آزمون ادعا‌ها دربارهٔ هوش مصنوعی در برابر چشم همگان"
+    area: ai
+    infrastructures: [ai, collaborative-problem-solving]
+    sentence: "Share the test, model version, results and scoring rules so anyone can rerun it, compare scores and propose corrections."
+    sentence_fa: "آزمون، نسخهٔ مدل، نتایج و روش نمره‌دهی را منتشر کنیم تا هرکس بتواند آزمون را تکرار کند، نمره‌ها را مقایسه کند و اصلاحی پیشنهاد دهد."
+    body: "Publish the papers, prompts, model version, answers and scoring code together. Let anyone rerun the test and flag a summary that earned a point despite missing a warning. Keep both scores and the reason for the change."
+    body_fa: "مقاله‌ها، دستور‌ها، نسخهٔ مدل، پاسخ‌ها و کد نمره‌دهی را با هم منتشر کنیم. اگر خلاصه‌ای هشدار مهمی را جا انداخته و باز هم امتیاز گرفته باشد، هرکس بتواند آزمون را تکرار کند و به نمره اعتراض کند. هر دو نمره و دلیل تغییر را نگه داریم."
+  I-075:
+    title: "AI failures as research records"
+    title_fa: "ثبت خطا‌های هوش مصنوعی به‌عنوان سوابق پژوهشی"
+    area: ai
+    infrastructures: [ai, collaborative-problem-solving]
+    sentence: "Record each incident with evidence and follow-up so readers can check what went wrong and whether it happened again after a fix."
+    sentence_fa: "هر خطا را با شواهد و نتیجهٔ پیگیری ثبت کنیم تا خوانندگان ببینند چه مشکلی پیش آمد و آیا پس از اصلاح دوباره رخ داد."
+    body: "Remove private details. Keep the question, the AI’s answer and the evidence that shows the error. Add what changed and the result of a repeat test, even when the error comes back."
+    body_fa: "اطلاعات خصوصی را حذف کنیم و پرسش، پاسخ هوش مصنوعی و شواهد خطا را کنار هم بگذاریم. بنویسیم چه چیزی تغییر کرد و آزمون بعدی چه نتیجه‌ای داشت، حتی اگر خطا دوباره رخ داد."
+  I-076:
+    title: "Humans and AI doing research together, in the open"
+    title_fa: "پژوهش مشترک انسان و هوش مصنوعی در برابر چشم همگان"
+    area: ai
+    infrastructures: [ai, software]
+    sentence: "On OSOS, save the model and prompt with every AI draft, have people check it and keep corrections so readers can see what changed."
+    sentence_fa: "در این سامانه برای هر پیش‌نویس هوش مصنوعی، مدل و دستور آن را ثبت کنیم تا افراد متن را بررسی کنند و سابقهٔ اصلاحات بماند."
+    body: "Try it first on OSOS. Save the model and prompt beside every AI draft. A person checks each claim against its source. Keep the draft, the review and every correction so another reader can see which errors the reviewer caught or missed."
+    body_fa: "از همین سامانه شروع کنیم. کنار هر پیش‌نویس هوش مصنوعی، مدل و دستور آن را ثبت کنیم. یک نفر هر ادعا را با منبعش بسنجد. پیش‌نویس، بازبینی و همهٔ اصلاحات را نگه داریم تا خوانندهٔ دیگری ببیند بازبین چه خطا‌هایی را پیدا کرده و کدام را ندیده است."

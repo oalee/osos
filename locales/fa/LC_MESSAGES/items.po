@@ -2141,3 +2141,51 @@ msgstr "این فهرست تغییر کرده است. از نو شروع کنی�
 # AI draft, not reviewed by a person.
 msgid "On this device"
 msgstr "در این دستگاه"
+
+msgid "Queued, not started: bring Wikipedia's scientific articles into the Open Science wiki and map (CC BY-SA, attributed per revision), add plain versions, lessons and…"
+msgstr "ورود مقاله‌های علمی ویکی‌پدیا هنوز آغاز نشده است"
+
+msgid "Keep Open Science as the working name, or choose a public name now?"
+msgstr "نام کنونی بماند یا نامی عمومی انتخاب شود؟"
+
+msgid "Before Open Science acts on something the author has only described, it looks up the research, acts on what the research supports, and writes what it found into the…"
+msgstr "پیش از اقدام، شواهد بررسی و در درخت دانش ثبت می‌شوند"
+
+msgid "The first words on the home page are what Open Science is for."
+msgstr "پس از چشم‌انداز، روش کار و راه پیوستن توضیح داده می‌شود"
+
+msgid "An idea is offered to a place that can take it up: today the Open Science platform, later any project."
+msgstr "فعلاً سرپرست تصمیم می‌گیرد و می‌توان تغییر این روش را پیشنهاد کرد"
+
+msgid "Papers are written on the Open Science platform itself, not in Overleaf; invited researchers review and contribute there"
+msgstr "نگارش مقاله در خود سامانه"
+
+msgid "The author's papers, starting with the Woman Life Freedom study, are written in Open Science, where invited researchers comment, suggest changes and discuss ideas; Git…"
+msgstr "پژوهشگران دعوت‌شده در نگارش و داوری مشارکت می‌کنند"
+
+msgid "Open Science is built to carry out all five schools of open science, and is open itself, so anyone can correct it."
+msgstr "سامانه برای اجرای هر پنج رویکرد ساخته می‌شود"
+
+msgid "Move decisions on Open Science from one steward to the people who take part, in steps, by an open proposal."
+msgstr "اختیار از سرپرست به مشارکت‌کنندگان منتقل می‌شود"
+
+msgid "Profiles and their ideas live on a small Open Science server that Mastodon users can follow and reply to."
+msgstr "کاربران ماستودون می‌توانند ایده‌ها را دنبال کنند"
+
+msgid "Open Science is civic technology, and open science can be viewed as civic technology too."
+msgstr "ابزارهای علم باز می‌توانند به مشارکت مدنی کمک کنند"
+
+msgid "People's AI assistants can connect to Open Science and search it."
+msgstr "دستیارهای هوش مصنوعی می‌توانند در سامانه جست‌وجو کنند"
+
+msgid "Would a small reading site built for Open Science fit the wiki layer better than MyST or MediaWiki?"
+msgstr "آیا خوانشگر اختصاصی برای ویکی مناسب‌تر است؟"
+
+msgid "Open Science ideas: a shared idea bank with profiles"
+msgstr "بانک ایده‌های علم باز"
+
+msgid "Open Science platform"
+msgstr "سامانهٔ علم باز"
+
+msgid "What Open Science can learn from Taiwan"
+msgstr "درس‌های تایوان برای علم باز"

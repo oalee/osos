@@ -22,7 +22,7 @@ options:
 
 # Taiwan's digital democracy
 
-Since 2014, Taiwan's government and its civic hackers have tried many ways for citizens to shape decisions online: open consultations, a petition platform, open data during COVID, crowd fact-checking and citizen assemblies on AI. This case study collects what was done, what worked, what is disputed, and what OSOS can learn.
+Since 2014, Taiwan's government and its civic hackers have tried many ways for citizens to shape decisions online: open consultations, a petition platform, open data during COVID, crowd fact-checking and citizen assemblies on AI. This case study collects what was done, what worked, what is disputed, and what Open Science can learn.
 
 **Status:** case study, being written · **Cost:** none so far beyond AI drafting · **Slug:** `taiwan-digital-democracy` · [Show in map](https://ososcience.duckdns.org/explore/#/map?focus=taiwan-digital-democracy)
 
@@ -44,7 +44,7 @@ Each part is its own small project page that can grow on its own.
 | [1922 SMS contact tracing](../taiwan-1922-sms/taiwan-1922-sms.md) | Check-in by text message in 2021: simple and widely used, with a real dispute about police access. |
 | [Cofacts and "humour over rumour"](../taiwan-cofacts/taiwan-cofacts.md) | A crowd fact-checking chatbot, and the government's fast, funny corrections. |
 | [Alignment Assemblies on AI](../taiwan-alignment-assemblies/taiwan-alignment-assemblies.md) | 2023–2024: citizen deliberation on AI, including a national online assembly of 447 people chosen by random text message. |
-| [What OSOS can learn](../taiwan-lessons-for-osos/taiwan-lessons-for-osos.md) | What transfers to an open science platform, what does not, and the safety limits for Iranian participants. |
+| [What Open Science can learn](../taiwan-lessons-for-osos/taiwan-lessons-for-osos.md) | What transfers to an open science platform, what does not, and the safety limits for Iranian participants. |
 
 ## The story in five steps
 
@@ -67,7 +67,7 @@ Each part is its own small project page that can grow on its own.
 
 **Next:** [vTaiwan and its four stages](../taiwan-vtaiwan/taiwan-vtaiwan.md)
 
-**Related in OSOS:** [Digital democracy under dictatorship: Iran](../../proposals/digital-democracy-iran.md) · the [bug "people can be manipulated"](https://ososcience.duckdns.org/explore/#/map?focus=bug/manipulation) · [design note: vTaiwan for OSOS](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/VTAIWAN-FOR-OSOS.md)
+**Related in Open Science:** [Digital democracy under dictatorship: Iran](../../proposals/digital-democracy-iran.md) · the [bug "people can be manipulated"](https://ososcience.duckdns.org/explore/#/map?focus=bug/manipulation) · [design note: vTaiwan for Open Science](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/VTAIWAN-FOR-OSOS.md)
 
 <!-- provenance-footer -->
 ---

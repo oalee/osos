@@ -186,8 +186,8 @@ def render(dist, skill, groups, intake=False, guides=None, starters='', addresse
         handoff = 'ذخیرهٔ وصله روی رایانهٔ خودتان' if fa else 'Save a patch locally'
         if intake:
             handoff = 'فرستادن وصله برای بازبینی' if fa else 'Send a patch for review'
-            intro = ('برای فرستادن وصله حساب اوسوس لازم است. اندازهٔ کار برای نخستین آزمون است.' if fa else
-                     'Send a private patch with your OSOS account. Sizes estimate the first check.')
+            intro = ('برای فرستادن وصله حساب علم باز لازم است. اندازهٔ کار برای نخستین آزمون است.' if fa else
+                     'Send a private patch with your Open Science account. Sizes estimate the first check.')
         start = '' if fa or skill else '<!--first-->' + starters + '<!--/first-->'
         body = [f'<nav class="hw-nav"><a href="/{lang}/contribute/">{back}</a></nav>'
                 f'<h1 class="ol-h1">{title}</h1>{start}']
@@ -235,7 +235,7 @@ def write_page(dist, lang, skill, title, body, section='tasks'):
     out.mkdir(parents=True, exist_ok=True)
     (out / 'index.html').write_text(f"""<!doctype html>
 <html lang="{lang}" dir="{'rtl' if fa else 'ltr'}"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} · OSOS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} · {'علم باز' if lang == 'fa' else 'Open Science'}</title>
 <link rel="stylesheet" href="/assets/vazirmatn.css">
 <link rel="stylesheet" href="/en/_app/shell.css">
 <link rel="stylesheet" href="/en/_app/how.css">

@@ -82,7 +82,7 @@ It also follows common authorship criteria: a substantial contribution, approval
 
 ## Before you start
 
-Please read the [code of conduct](code-of-conduct.md). To see how OSOS explains itself, read [OSOS explained](projects/osos/osos-explainer.md).
+Please read the [code of conduct](code-of-conduct.md). To see how Open Science explains itself, read [Open Science explained](projects/osos/osos-explainer.md).
 
 <!-- provenance-footer -->
 ---

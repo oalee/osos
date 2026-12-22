@@ -2329,3 +2329,12 @@ msgstr ""
 "انسان بازبینی نشده · "
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-"
 "paper.md) · [منشأ هوش مصنوعی](provenance.md)*\n"
+
+msgid "Full paper: Open Science design document (the platform project)"
+msgstr "مقاله‌ی کامل: سند طراحی علم باز (پروژه‌ی شماره‌ی ۰)"
+
+msgid "Open Science as open science"
+msgstr "علم باز به‌عنوان علم باز"
+
+msgid "| UNESCO pillar | What it means | How Open Science does it |\n"
+msgstr "| رکن یونسکو | یعنی چه | علم باز چگونه انجام می‌دهد |\n"

@@ -1,0 +1,41 @@
+# English and Farsi are AI drafts, not reviewed by a person.
+id: ai-open-science
+level: world
+area: ai
+related: [problem/science-hard-to-check]
+title: "AI is changing the world faster than people can check it"
+title_fa: "هوش مصنوعی جهان را سریع‌تر از آن تغییر می‌دهد که مردم بتوانند آن را بررسی کنند"
+summary: "What can AI do, where does it fail, and how can someone outside the company check?"
+summary_fa: "هوش مصنوعی از پس چه کار‌هایی برمی‌آید، کجا اشتباه می‌کند و کسی بیرون از شرکت چطور می‌تواند این‌ها را بررسی کند؟"
+layman: >-
+  Imagine you ask an AI to sum up a study. It says the treatment worked. You open the paper and find
+  that the researchers were still waiting for the results. Would you spot that mistake if you only saw the summary?
+layman_fa: >-
+  فرض کنید از هوش مصنوعی می‌خواهید پژوهشی را خلاصه کند. می‌گوید درمان مؤثر بوده است.
+  مقاله را باز می‌کنید و می‌بینید پژوهشگران هنوز منتظر نتیجه بوده‌اند. اگر فقط خلاصه را می‌دیدید، متوجه این اشتباه می‌شدید؟
+plain: >-
+  Many people are afraid of AI. Some risks are real. A wrong summary, for example, can change what someone
+  decides to do. The author worries that people outside the company that made the AI cannot check most
+  claims about what it can do. What would it take to repeat a test, see where the AI went wrong and
+  find out whether a person caught the mistake? Even a good result on one test leaves other risks open.
+plain_fa: >-
+  خیلی‌ها از هوش مصنوعی می‌ترسند. بعضی از خطر‌ها واقعی‌اند. مثلاً یک خلاصهٔ نادرست می‌تواند تصمیم کسی را عوض کند.
+  نگرانی نویسنده این است که بیشتر ادعا‌ها دربارهٔ توانایی‌های هوش مصنوعی را هیچ‌کس بیرون از شرکت سازنده نتواند بررسی کند.
+  برای اینکه آزمایشی را تکرار کنیم، ببینیم هوش مصنوعی کجا اشتباه کرده و بفهمیم آیا کسی متوجه اشتباه شده، به چه چیز‌هایی نیاز داریم؟
+  حتی اگر نتیجهٔ یک آزمایش خوب باشد، هنوز ممکن است خطر‌های دیگری وجود داشته باشد.
+raised_by: "The author, 2026-12-22"
+raised_by_fa: "نویسنده، ۱ دی ۱۴۰۵"
+made_by: "AI: gpt-6"
+human_reviewed: false
+stage: raised
+owner: {role: the maintainer of OSOS, named: false}
+answer_by: not set yet
+outcomes: [Adopt, Partly adopt, Set aside, Reject]
+knowledge: [artificial-intelligence, open-science]
+facts: []
+unknown:
+  - "How many claims could an independent team check with what the company has shared?"
+  - "When people review an AI draft, which mistakes do they catch and which do they miss?"
+unknown_fa:
+  - "یک گروه مستقل با اطلاعاتی که شرکت منتشر کرده چند ادعا را می‌تواند بررسی کند؟"
+  - "وقتی افراد پیش‌نویس هوش مصنوعی را می‌خوانند، کدام اشتباه‌ها را پیدا می‌کنند و کدام از چشمشان دور می‌ماند؟"

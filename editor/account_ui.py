@@ -179,8 +179,8 @@ def invitation_info(setup, t):
     roles = {"author": t("Owner", "مسئول متن"), "maintainer": t("Maintainer", "نگه‌دارنده"),
              "co_writer": t("Co-writer", "هم‌نویس"), "reviewer": t("Reviewer", "بازبین"), "reader": t("Reader", "خواننده")}
     titles = {"open-science-civic-tech": t("Open science and civic technology", "علم باز و فناوری مدنی"),
-              "osos": "OSOS"}
-    lines = [roles[role] + " · " + titles.get(ids.PUBLIC_PROJECTS.get(label), "OSOS") for label, role in rows]
+              "osos": t("Open Science", "علم باز")}
+    lines = [roles[role] + " · " + titles.get(ids.PUBLIC_PROJECTS.get(label), titles["osos"]) for label, role in rows]
     detail = ""
     if invitation:
         if invitation[0]:
@@ -810,7 +810,7 @@ def page(request, route, store, api_error):
                 f'{content}<button type="submit">{button}</button>{extra}</form>')
 
     login = t("Sign in", "ورود")
-    signup = t("Join OSOS", "پیوستن به اوسوس")
+    signup = t("Join Open Science", "پیوستن به علم باز")
     recover = t("Forgot password?", "رمز را فراموش کرده‌اید؟")
     logout = t("Sign out", "خروج")
     everywhere = t("Sign out everywhere", "خروج از همهٔ دستگاه‌ها")
@@ -956,11 +956,16 @@ def page(request, route, store, api_error):
             return request.send(404, {})
         import inbox
         title = t("Following") if inbox.available(store, user) else t("For you")
-        body = for_you.screen(store, user, route.query, t, csrf(nonce, session, action), api_error)
+        try:
+            body = for_you.screen(store, user, route.query, t, csrf(nonce, session, action), api_error)
+        except api_error as exc:
+            if exc.code != 503:
+                raise
+            return problem(request, 503, "Following is temporarily unavailable.", headers)
         body += link("", settings)
     elif action == "reviewers":
         request.member_budget(action, user)
-        title = t("Review for OSOS")
+        title = t("Review for Open Science", "بازبینی برای علم باز")
         target = ""
         try:
             with accounts.connect() as db:
@@ -1004,7 +1009,7 @@ def page(request, route, store, api_error):
         body += '<p>' + t("Otherwise, sign-in lasts until you close the browser or seven days, whichever comes first.") + '</p>'
         body += link("recover", recover) + " · " + link("signup", signup)
         if not fa and features.enabled(store.cfg, "reviewers"):
-            body += " · " + link("reviewers", t("Review for OSOS"))
+            body += " · " + link("reviewers", t("Review for Open Science", "بازبینی برای علم باز"))
     elif action == "signup":
         # A preview is a separate POST. Never put a password or invitation in it.
         preview = mode == "open" and request.command == "GET"
@@ -1178,7 +1183,7 @@ def page(request, route, store, api_error):
                 status = ' · Accepted · ' + esc(statuses[key]) if statuses.get(key) else ''
                 body += f'<p><a href="{patches.url(lang, number)}">' + t("Code proposal", "پیشنهاد کد") + f' {number}</a>{status}</p>'
         if not fa and features.enabled(store.cfg, "reviewers") and contributions.member(user):
-            body += link("reviewers", t("Review for OSOS")) + " · "
+            body += link("reviewers", t("Review for Open Science", "بازبینی برای علم باز")) + " · "
         if any(owner_invites.papers(store, user)):
             body += link("invitations", t("Paper invitations", "دعوت به همکاری در مقاله")) + " · "
         if for_you.enabled(store, user):
@@ -1380,8 +1385,8 @@ def page(request, route, store, api_error):
             back = f'<a class="entry-back" href="{esc(target)}">{caption}</a>'
     markup = f"""<!doctype html><html lang="{lang}" dir="{t('ltr','rtl')}"{theme}><head>
 <meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="referrer" content="same-origin"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} · OSOS</title><link rel="stylesheet" href="/account/style.css"></head>
-<body><header><a href="/{lang}/">OSOS</a>{navigation}{language_link}</header>
+<title>{title} · {t("Open Science", "علم باز")}</title><link rel="stylesheet" href="/account/style.css"></head>
+<body><header><a href="/{lang}/">{t("Open Science", "علم باز")}</a>{navigation}{language_link}</header>
 <main{main_attrs}>{back}<h1>{title}</h1>{message}{body}</main></body></html>"""
     request.send(400 if error else 200, markup.encode(), "text/html; charset=utf-8", headers)
 

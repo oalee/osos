@@ -10,7 +10,7 @@ options:
 
 # AI provenance
 
-Every instruction given to an AI worker while building OSOS, verbatim except for redactions (local paths, personal names). Coordinator model: claude-opus-5-5. Worker model `sonnet` = claude-sonnet-5-5. Human direction came from the project author in conversation; the coordinator turned it into these prompts.
+Every instruction given to an AI worker while building Open Science, verbatim except for redactions (local paths, personal names). Coordinator model: claude-opus-5-5. Worker model `sonnet` = claude-sonnet-5-5. Human direction came from the project author in conversation; the coordinator turned it into these prompts.
 
 See also: [the initial plan](/provenance/initial-plan.md) and [the author's instructions, verbatim](/provenance/direction.md).
 

@@ -13,7 +13,7 @@ project:
 
 # Levels of depth: from 30 seconds to the paper
 
-Every explanation on OSOS is offered as a ladder: the idea in 30 seconds, then one step deeper and harder at a time, down to the paper and the technical record. Going deeper is one click and is never required. The author asked for this on 2026-12-11.
+Every explanation on this site is offered as a ladder: the idea in 30 seconds, then one step deeper and harder at a time, down to the paper and the technical record. Going deeper is one click and is never required. The author asked for this on 2026-12-11.
 
 **Status:** proposal · **Opened:** 2026-12-11 · **Slug:** `levels-of-depth` · [Show in map](https://ososcience.duckdns.org/explore/#/map?focus=levels-of-depth)
 
@@ -21,7 +21,7 @@ This project was just opened. Everything on this page can change; every change i
 
 ## What is wanted and why
 
-Every explanation on OSOS is offered as a ladder: the idea in 30 seconds, then one step deeper and harder at a time, down to the paper and the technical record. Going deeper is one click and is never required. The author asked for this on 2026-12-11.
+Every explanation on this site is offered as a ladder: the idea in 30 seconds, then one step deeper and harder at a time, down to the paper and the technical record. Going deeper is one click and is never required. The author asked for this on 2026-12-11.
 
 ## How it relates to other projects
 
@@ -35,9 +35,9 @@ Every explanation on OSOS is offered as a ladder: the idea in 30 seconds, then o
 | ID | Deliverable | Acceptance criterion | Meets | Status |
 |---|---|---|---|---|
 | D1 | The ladder on the landing page | From the landing page a visitor reaches every rung (30 seconds, 1 minute, 5 minutes, the paper, the technical record) by following only the 'Go deeper' links, with no dead end, on a phone and on a desktop; a rung without a video shows text and no empty player | Open science, everyone understands (explanations that start with the idea and go deeper on request) | Ready to test, AI draft, not checked by a person |
-| D2 | One short video per school of open science | Five videos of 45 to 60 seconds, one per school, each showing the real part of OSOS on screen, with captions and the same words as text on the page; made with the Video explanations pipeline; a person has listened to each | Open science, everyone understands (narrated video at the 5-minute rung) | Approved by the author on 2026-12-12 |
+| D2 | One short video per school of open science | Five videos of 45 to 60 seconds, one per school, each showing the real part of Open Science on screen, with captions and the same words as text on the page; made with the Video explanations pipeline; a person has listened to each | Open science, everyone understands (narrated video at the 5-minute rung) | Approved by the author on 2026-12-12 |
 | D3 | The ladder on project pages | Every project page shows the same ladder, built from the project's own package (idea, 1 minute, 5 minutes, details, paper, records, code); no project name or id is written in the code; a project with a missing level shows the levels it has | Open science, everyone understands (the same depth ladder for every project) | Approved by the author on 2026-12-12 |
-| D4 | A measure of whether people understand | A test with at least 5 people who are not the author: after the 30-second rung each says in their own words what OSOS is, after the 1-minute rung each names 3 of the 5 things open science asks for; the result is published per rung, failures included | Open science, everyone understands (a published check that people understand) | Planned |
+| D4 | A measure of whether people understand | A test with at least 5 people who are not the author: after the 30-second rung each says in their own words what Open Science is, after the 1-minute rung each names 3 of the 5 things open science asks for; the result is published per rung, failures included | Open science, everyone understands (a published check that people understand) | Planned |
 
 2 of 4 approved by a person.
 
@@ -70,7 +70,7 @@ Every explanation on OSOS is offered as a ladder: the idea in 30 seconds, then o
 
 **Meets:** Open science, everyone understands (narrated video at the 5-minute rung)
 
-**Criterion:** Five videos of 45 to 60 seconds, one per school, each showing the real part of OSOS on screen, with captions and the same words as text on the page; made with the Video explanations pipeline; a person has listened to each
+**Criterion:** Five videos of 45 to 60 seconds, one per school, each showing the real part of Open Science on screen, with captions and the same words as text on the page; made with the Video explanations pipeline; a person has listened to each
 
 **Test it** (about 6 minutes): in the workbench on the author's computer (not on the public site)
 
@@ -95,7 +95,7 @@ Every explanation on OSOS is offered as a ladder: the idea in 30 seconds, then o
 
 **Test it** (about 3 minutes): in the workbench on the author's computer (not on the public site)
 
-1. Open the OSOS project page and the Levels of depth project page on a phone
+1. Open the Open Science project page and the Levels of depth project page on a phone
 2. Check each shows only the levels it has
 
 **Evidence:** Screenshot of the ladder on a project page

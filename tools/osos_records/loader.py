@@ -83,7 +83,7 @@ def provenance_of(made_by):
         return None
     s = str(made_by)
     if s.strip().lower().startswith("ai"):
-        m = re.search(r"claude-[\w.-]+", s)
+        m = re.search(r"\b(?:claude-[\w.-]+|gpt-[\w.-]+|codex)\b", s)
         p = {"by": "ai"}
         if m:
             p["model"] = m.group(0)
@@ -92,7 +92,7 @@ def provenance_of(made_by):
 
 
 def problem_fields(row):
-    return {k: row[k] for k in ("level", "parent", "project", "blocks", "serves", "aliases") if k in row}
+    return {k: row[k] for k in ("level", "parent", "related", "project", "blocks", "serves", "aliases") if k in row}
 
 
 class Loader:
@@ -131,7 +131,9 @@ class Loader:
         for k, v in top.items():
             if v is not None:
                 rec[k] = v
-        ex = {k: jsonable(v) for k, v in (extra or {}).items() if v not in (None, [], {})}
+        # A problem can start with open questions and an explicitly empty evidence list.
+        ex = {k: jsonable(v) for k, v in (extra or {}).items()
+              if v not in (None, [], {}) or (k == "facts" and v == [])}
         if ex:
             rec["extra"] = ex
         s.records[rid] = rec
@@ -527,14 +529,25 @@ class Loader:
             d = yamlines.load_file(path) or {}
             pid = d.get("id")
             rid = "problems/%s" % pid
-            self.add(rid, "problem", d, rel, title=d.get("title"), prov=provenance_of(d.get("made_by")),
+            self.add(rid, "problem", d, rel, title=d.get("title"), area=d.get("area"), prov=provenance_of(d.get("made_by")),
                      extra={**problem_fields(d), "plain": d.get("plain"), "stage": d.get("stage"), "owner": d.get("owner"), "answer_by": d.get("answer_by"),
                             "outcomes": d.get("outcomes"), "facts": d.get("facts"), "human_reviewed": d.get("human_reviewed"),
                             "case": "project/%s" % d["case"] if d.get("case") else None, "bug": "bug/%s" % d["bug"] if d.get("bug") else None,
                             "raised_by": d.get("raised_by")})
+            for target in lst(d.get("related")):
+                self.link(rid, "relates-to", str(target).replace("problem/", "problems/", 1),
+                          rel, line_of(d), "problems related")
             for p in lst(d.get("proposals")):
                 if isinstance(p, dict) and p.get("slug"):
                     self.link("proposal/%s" % p["slug"], "addresses", rid, rel, line_of(p, line_of(d)), "problems proposals")
+        # In the canonical store problem page ids have the plural scope.
+        f = "site/map/idea-problem-links.yml"
+        for row in (self.yml(f) or {}).get("links") or []:
+            if row.get("state") in ("proposed", "accepted"):
+                self.link("osos/%s" % row.get("idea"), "addresses", "problems/%s" % row.get("problem"),
+                          f, line_of(row), "idea-problem-links.yml",
+                          by="person" if row.get("made_by") == "person" else "ai",
+                          note=row["state"].capitalize() + ". " + str(row.get("why", "")))
 
     def load_deliverables_videos(self):
         s = self.s

@@ -9,9 +9,9 @@ options:
 
 # Wiki
 
-**Read about the main scientific topics: each page quotes Wikipedia's summary, adds a plain version and shows how the topic connects to OSOS projects, ideas, claims and proposals.**
+**Read about the main scientific topics: each page quotes Wikipedia's summary, adds a plain version and shows how the topic connects to Open Science projects, ideas, claims and proposals.**
 
-This is a first seed of 113 topics (scope A of the [Wikipedia import proposal](proposals/wiki-import/wiki-import.md)). The quoted summaries are from Wikipedia under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); every page links the exact revision. The plain versions are AI drafts that no person has checked yet. The same topics are on the [map in OSOS Explorer](https://ososcience.duckdns.org/explore/#/map).
+This is a first seed of 113 topics (scope A of the [Wikipedia import proposal](proposals/wiki-import/wiki-import.md)). The quoted summaries are from Wikipedia under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); every page links the exact revision. The plain versions are AI drafts that no person has checked yet. The same topics are on the [map in Open Science Explorer](https://ososcience.duckdns.org/explore/#/map).
 
 ## By discipline
 

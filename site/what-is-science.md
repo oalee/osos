@@ -9,7 +9,7 @@ options:
 
 # What is science?
 
-Where the ideas come from, step 1 of 4 · [OSOS on one page](/en/#schools)
+Where the ideas come from, step 1 of 4 · [Open Science on one page](/en/#schools)
 
 **Nobody invented science in one day. People in many countries built the idea piece by piece, over more than two thousand years. This is the short history.**
 

@@ -84,12 +84,12 @@ The description below follows Hsiao, Lin, Tang, Narayanan and Sarahe, *vTaiwan: 
 - **Faded after 2018.** A 2023 article reports that vTaiwan had not been used for a major government decision since 2018, that it was hard to use, that "legislators don't take it seriously", and that Join "made vTaiwan redundant" (quoting the same former legislator; [Daily Beast via Yahoo, 1 November 2023](https://ca.news.yahoo.com/taiwan-tried-digitize-democracy-huge-084810185.html)). That article relies mainly on one insider and one World Bank researcher.
 - **Revival as volunteers.** In 2023 vTaiwan worked with Chatham House and the AI Objectives Institute in OpenAI's "Democratic Inputs to AI" programme ([vTaiwan site](https://info.vtaiwan.tw/)). Since 2024 it is "fully volunteer-driven, with no direct government support", run by five to seven active contributors, with events of about 50 people; its input reached the National Human Rights Commission's comments on the draft AI Basic Act in March 2025 ([People Powered, 20 October 2025](https://www.peoplepowered.org/news-content/digital-participation-case-study-taiwan)).
 
-## What OSOS can take from it
+## What Open Science can take from it
 
 - The **accountability gate** in stage 1: no case starts unless someone with power to act has agreed to answer.
-- The **interpretation** step: rewrite jargon into plain statements before anyone votes. OSOS already writes plain explanations first.
-- **Documentation by default**: everything public, which OSOS does with Git.
-- See [What OSOS can learn](../taiwan-lessons-for-osos/taiwan-lessons-for-osos.md) for the full mapping.
+- The **interpretation** step: rewrite jargon into plain statements before anyone votes. Open Science already writes plain explanations first.
+- **Documentation by default**: everything public, which Open Science does with Git.
+- See [What Open Science can learn](../taiwan-lessons-for-osos/taiwan-lessons-for-osos.md) for the full mapping.
 
 **Next:** [Pol.is and opinion mapping](../taiwan-polis/taiwan-polis.md) · **Up:** [Taiwan's digital democracy](../taiwan-digital-democracy/taiwan-digital-democracy.md)
 

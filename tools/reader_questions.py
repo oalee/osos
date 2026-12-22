@@ -45,7 +45,7 @@ def build(dist):
     for lang, other in [('en', 'fa'), ('fa', 'en')]:
         fa = lang == 'fa'
         faq = f'/{lang}/faq/'
-        faq_label = 'پرسش‌های رایج دربارهٔ اوسوس' if fa else 'Common questions about OSOS'
+        faq_label = 'پرسش‌های رایج دربارهٔ علم باز' if fa else 'Common questions about Open Science'
         extra = []
         for entry in data['faq']:
             question, text, label = entry[lang]

@@ -990,3 +990,9 @@ msgstr ""
 #, fuzzy
 #~ msgid "Adult"
 #~ msgstr "بزرگسال"
+
+msgid "Open Science explained"
+msgstr "توضیح علم باز (OSOS)"
+
+msgid "How Open Science is designed and tested: [method](osos-method.md)."
+msgstr "علم باز چگونه طراحی و آزموده می‌شود: [روش](osos-method.md)."

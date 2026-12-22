@@ -9,7 +9,7 @@ options:
 
 # Propose an idea or a project
 
-**Anyone can propose an idea for OSOS. You do not need to be a scientist: if you can answer eight plain questions, you can write a proposal.**
+**Anyone can propose an idea for Open Science. You do not need to be a scientist: if you can answer eight plain questions, you can write a proposal.**
 
 :::{note}
 **Online submission is closed.** Save your answers locally. If you already know the author, you can share your idea directly and agree how to credit it.

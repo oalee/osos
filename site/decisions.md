@@ -2448,6 +2448,42 @@ Questions, problems, ideas and decisions about the platform that are not technic
 - **Status history:**
   - 2026-12-22 Reclassified from the author's learning problem. AI draft, not reviewed by a person.
 
+(i-074)=
+### I-074 · Idea · proposed (2026-12-22)
+
+**Test claims about AI in the open**
+
+`osos/I-074` · audience: general · Test claims about AI in the open
+
+- **Raised by:** The author, 2026-12-22
+- **Idea:** Publish the papers, prompts, model version, answers and scoring code together. Let anyone rerun the test and flag a summary that earned a point despite missing a warning. Keep both scores and the reason for the change.
+- **Status history:**
+  - 2026-12-22 Proposed by the author. AI draft, not reviewed by a person.
+
+(i-075)=
+### I-075 · Idea · proposed (2026-12-22)
+
+**AI failures as research records**
+
+`osos/I-075` · audience: general · AI failures as research records
+
+- **Raised by:** The author, 2026-12-22
+- **Idea:** Remove private details. Keep the question, the AI’s answer and the evidence that shows the error. Add what changed and the result of a repeat test, even when the error comes back.
+- **Status history:**
+  - 2026-12-22 Proposed by the author. AI draft, not reviewed by a person.
+
+(i-076)=
+### I-076 · Idea · proposed (2026-12-22)
+
+**Humans and AI doing research together, in the open**
+
+`osos/I-076` · audience: general · Humans and AI doing research together, in the open
+
+- **Raised by:** The author, 2026-12-22
+- **Idea:** Try it first on OSOS. Save the model and prompt beside every AI draft. A person checks each claim against its source. Keep the draft, the review and every correction so another reader can see which errors the reviewer caught or missed.
+- **Status history:**
+  - 2026-12-22 Proposed by the author. AI draft, not reviewed by a person.
+
 (project-osos-engineering)=
 ## OSOS engineering
 

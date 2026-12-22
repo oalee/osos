@@ -82,7 +82,7 @@ def page(dist, url, title, contents):
     lang, direction = ('fa', 'rtl') if url.startswith('/fa/') else ('en', 'ltr')
     file.write_text(f'''<!doctype html><html lang="{lang}" dir="{direction}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)} · OSOS</title>{stylesheet(contents)}
+<title>{esc(title)} · {'علم باز' if lang == 'fa' else 'Open Science'}</title>{stylesheet(contents)}
 <script>try{{if(localStorage.getItem('osos.theme')==='dark')document.documentElement.dataset.theme='dark'}}catch(e){{}}</script>
 </head><body class="rp-page"><main id="main" class="rp" data-pagefind-body>{contents}</main></body></html>''')
 
@@ -349,7 +349,7 @@ def hub(dist, slug, p, lang, videos, allowed, article="", changes=False, back=""
     follow = '' if not feed else f'''<details class="rp-follow"><summary>{tr('Follow','دنبال کردن')}</summary>
 <p>{tr('Add a feed link to your feed reader to get updates without an account or email.', 'پیوند خوراک را به خوراک‌خوان خود اضافه کنید تا بدون حساب کاربری یا ایمیل از تازه‌ها باخبر شوید.')}</p>
 <a type="application/atom+xml" href="/{lang}/feeds/{esc(slug)}.atom">{tr('This paper','این مقاله')} ({tr('Atom','اتم')})</a> ·
-<a type="application/atom+xml" href="/{lang}/feeds/site.atom">{tr('All OSOS news','اخبار اوسوس')} ({tr('Atom','اتم')})</a></details>'''
+<a type="application/atom+xml" href="/{lang}/feeds/site.atom">{tr('All Open Science news','اخبار علم باز')} ({tr('Atom','اتم')})</a></details>'''
     add(text_url, text_label, 'expert')
     for artifact in p.get('artifacts', []):
         kind, key = artifact['kind'], artifact['id']
@@ -367,7 +367,7 @@ def hub(dist, slug, p, lang, videos, allowed, article="", changes=False, back=""
                     continue
                 title = record['title']
                 if fa and edition == 'fa':
-                    title = 'اوسوس چیست و چرا؟' if key == 'osos-pilot-layman' else title
+                    title = 'علم باز چیست و چرا؟' if key == 'osos-pilot-layman' else title
                 label += ' · ' + title
             levels = artifact['levels']
             if not levels or not set(levels) <= {'new', 'background', 'expert'}:

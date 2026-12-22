@@ -8,7 +8,7 @@ options:
 
 # Governance and transparency
 
-OSOS is run in the open from day one. Its decisions, rules, money and moderation are public, just like the research on it.
+Open Science is run in the open from day one. Its decisions, rules, money and moderation are public, just like the research on it.
 
 ## Who decides, now
 

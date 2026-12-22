@@ -214,14 +214,14 @@ def readme(slug, i, sha, subject, parent=None, have=(), parts=(), connected=""):
     kind = "proposal" if i["kind"] == "proposal" else "project"
     d = readme_data(slug)
     fork = ("- **Fork of:** [osos/%s](%s/git/osos/%s)\n" % (parent, PUBLIC, parent)) if parent else ""
-    out = f"""# OSOS · {i['title']}
+    out = f"""# Open Science · {i['title']}
 
 {doors_line(slug)}
 
 {i['summary']}
 
 - **Status:** {i['status']} ({kind})
-{fork}- [Read on OSOS]({live_url(slug, i)}) · [Ways to contribute]({PUBLIC}/en/contribute/)
+{fork}- [Read on Open Science]({live_url(slug, i)}) · [Ways to contribute]({PUBLIC}/en/contribute/)
 
 ## Propose a code change
 
@@ -323,7 +323,7 @@ def topics_of(slug):
 
 def metadata(slug, i, parent=None):
     """Use the same project names and destinations in search and on the mirror."""
-    name = "OSOS · Open Source Open Science" if slug == "osos" else "OSOS · " + i["title"]
+    name = "Open Science" if slug == "osos" else "Open Science · " + i["title"]
     role = "Main repository" if slug == "osos" else "Read-only mirror"
     if parent:
         role += " (fork of osos/" + parent + ")"

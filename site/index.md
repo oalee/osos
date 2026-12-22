@@ -1,5 +1,5 @@
 ---
-title: "OSOS: Open Source Open Science"
+title: "Open Science"
 options:
   provenance:
     made_by: "AI: claude-sonnet-5-5, coordinated by claude-opus-5-5"
@@ -7,9 +7,9 @@ options:
     human_reviewed: false
 ---
 
-# OSOS: Open Source Open Science
+# Open Science
 
-**OSOS is open science, put into practice. It is open itself: every page, paper, decision and line of code has a public history. If you find an error, it can be corrected, and the correction is recorded for everyone to see.**
+**Here you can see how research takes shape. Every page, paper, decision and line of code has a public history. If you find an error, it can be corrected, and the correction is recorded for everyone to see.**
 
 Knowledge is more trustworthy when anyone can see how it was made, and more useful when anyone can understand it.
 
@@ -33,7 +33,7 @@ The research itself: papers, methods, data and code.
 :link: decisions.md
 **Ideas & decisions**
 
-The questions, ideas and decisions behind OSOS, in the open.
+The questions, ideas and decisions behind Open Science, in the open.
 :::
 
 :::{card}
@@ -53,7 +53,7 @@ Open the interactive map: search, zoom and click to see what depends on what.
 
 Read the [vision](vision.md) for what we want to make possible, or the [roadmap](roadmap.md) for what is done and what comes next.
 
-OSOS is an early draft. Some pages are placeholders, and nothing is reviewed by a person unless it says so.
+Open Science is an early draft. Some pages are placeholders, and nothing is reviewed by a person unless it says so.
 
 <!-- provenance-footer -->
 ---

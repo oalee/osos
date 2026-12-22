@@ -5,7 +5,7 @@ kind: question
 type: explanation
 status: drafted
 audience: general
-title: "Who pays for OSOS?"
+title: "Who pays for Open Science?"
 asked: 2026-12-10
 asked_by: "seed question for the OSOS FAQ (no reader asked it yet)"
 asks_about: [osos]
@@ -35,7 +35,7 @@ answers:
         source_title: "OSOS design document, section 10, Finances (public Git record)"
         quote: "shown openly and labelled in-kind (not paid)"
       - id: C3
-        statement: "OSOS plans for costs, donations and spending to appear in a public ledger from the first euro."
+        statement: "Open Science plans for costs, donations and spending to appear in a public ledger from the first euro."
         source_url: "https://ososcience.duckdns.org/en/about/"
         source_title: "About, governance and transparency, OSOS page"
         quote: "Costs, donations and spending are meant to appear in a public ledger from the first euro."
@@ -48,7 +48,7 @@ fa:
   made_by: 'AI: claude-sonnet-5-5'
   note: Farsi draft of the answer, translated from the English text in this file; no native speaker has checked it. Quotes of sources stay in their original language.
   date: '2026-12-10'
-  title: چه کسی هزینه‌ی اوسوس را می‌پردازد؟
+  title: چه کسی هزینه‌ی علم باز را می‌پردازد؟
   short: فعلاً نویسنده می‌پردازد. قرار است هزینه‌ها عمومی باشند، برای هر پروژه، و زمان نویسنده به‌صورت کار بی‌مزد نشان داده شود. یک دفتر کل عمومی برنامه‌ریزی شده اما هنوز منتشر نشده است.
   full: |
     طرح می‌گوید همه‌ی هزینه‌ها عمومی‌اند، برای هر پروژه و در مجموع، و نویسنده فعلاً هزینه‌ی پروژه‌ها را می‌پردازد [C1].
@@ -59,4 +59,4 @@ fa:
   claims:
     C1: قرار است همه‌ی هزینه‌ها عمومی باشند، برای هر پروژه و در مجموع، و فعلاً نویسنده هزینه‌ی پروژه‌ها را می‌پردازد.
     C2: زمان نویسنده آشکارا به‌صورت ساعت‌ها ضرب در نرخ ساعتی اعلام‌شده نشان داده می‌شود و غیرنقدی (بی‌مزد) برچسب می‌خورد.
-    C3: اوسوس برنامه دارد هزینه‌ها، کمک‌های مالی و خرج‌ها از نخستین یورو در یک دفتر کل عمومی ظاهر شوند.
+    C3: علم باز برنامه دارد هزینه‌ها، کمک‌های مالی و خرج‌ها از نخستین یورو در یک دفتر کل عمومی ظاهر شوند.

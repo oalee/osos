@@ -10,7 +10,7 @@ options:
 
 Software that helps people use AI to build software. An AI agent does the building work. A person stays in charge from one dashboard. The agent never has to stop and wait in a chat window. It leaves questions on the dashboard and keeps working on the next thing it can do. The person answers by clicking, whenever they have time.
 
-**Status:** being built, first version for OSOS itself · **Cost:** none beyond the existing home server · **Licence:** open source (MIT)
+**Status:** being built, first version for Open Science itself · **Cost:** none beyond the existing home server · **Licence:** open source (MIT)
 
 **Slug:** `dev-dashboard` · **Repository:** [osos/dev-dashboard](https://ososcience.duckdns.org/git/osos/dev-dashboard) (mirrored from osos/osos) · [Show in map](https://ososcience.duckdns.org/explore/#/map?focus=dev-dashboard)
 
@@ -38,7 +38,7 @@ Today an AI agent stops whenever it needs a decision, and the work waits until t
 | ID | Deliverable | Acceptance criterion | Meets | Status |
 |---|---|---|---|---|
 | D1 | Local dashboard with overview, questions, instructions, tickets, roadmap, architecture and activity |  | not linked yet | In progress, AI draft |
-| D2 | Used to build OSOS itself, with a record of which questions were asked and how long they waited |  | not linked yet | Planned |
+| D2 | Used to build Open Science itself, with a record of which questions were asked and how long they waited |  | not linked yet | Planned |
 | D3 | Own repository, setup guide and example configuration so any project can use it |  | not linked yet | Planned |
 
 0 of 3 approved by a person.

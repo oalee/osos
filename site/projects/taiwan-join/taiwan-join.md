@@ -54,10 +54,10 @@ options:
 - Advocacy groups unhappy with responses came to doubt the platform's role (a 2023 National Taiwan University thesis, seen in a search summary only).
 - A former legislator argued that Join confused people and "made vTaiwan redundant" ([Daily Beast via Yahoo, 2023](https://ca.news.yahoo.com/taiwan-tried-digitize-democracy-huge-084810185.html), accessed 2026-12-10).
 
-## What OSOS can take from it
+## What Open Science can take from it
 
-- A **clear threshold that obliges an answer** is simple and understandable. OSOS could use "me too" counts on a problem the same way: past a number, a named person must answer in public by a date.
-- An answer has **fixed outcomes** (adopt, partly adopt, set aside, reject) and reasons. OSOS records already have statuses; the answer could use these four words.
+- A **clear threshold that obliges an answer** is simple and understandable. Open Science could use "me too" counts on a problem the same way: past a number, a named person must answer in public by a date.
+- An answer has **fixed outcomes** (adopt, partly adopt, set aside, reject) and reasons. Open Science records already have statuses; the answer could use these four words.
 
 **Next:** [g0v civic tech](../taiwan-g0v/taiwan-g0v.md) · **Up:** [Taiwan's digital democracy](../taiwan-digital-democracy/taiwan-digital-democracy.md)
 
