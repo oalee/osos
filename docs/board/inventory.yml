@@ -11,6 +11,7 @@
   - I-072
   - docs/design/open-board.md
   done-when: A screened inventory plans offline and repeated sync preserves issue numbers.
+  type: feature
 - id: BOARD-RELEASE
   title: Open the board on Forgejo
   goal: Make the reviewed queue readable by anyone and reconcile changes at release time.
@@ -24,6 +25,9 @@
   - I-072
   - docs/design/open-board.md
   done-when: Verify five columns and one card per task then export at every release.
+  type: feature
+  iteration: 2026-W52
+  priority: p2
 - id: BOARD-DISCUSS
   title: Connect board issues to record discussions
   goal: Give each approved platform task a route back to its public discussion.
@@ -39,6 +43,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Link one approved platform issue to its released record thread after the discussion pilot.
     Reasons and how to undo it are in the decisions file of 22 December.
+  type: decision
 - id: GITHUB-HISTORY
   title: Decide whether to rewrite GitHub history
   goal: Choose how to restore the secondary mirror without losing the audit trail.
@@ -54,6 +59,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Reject rewriting and retain the sync script added in 64876338. Reasons and how to undo it are
     in the decisions file of 22 December.
+  type: decision
 - id: LIVE-LISTS
   title: Decide whether previews replace the live lists
   goal: Agree which directory layout should become the main entry point.
@@ -69,6 +75,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Promote problems, ideas, questions and projects individually in that order. Reasons and how
     to undo it are in the decisions file of 22 December.
+  type: decision
 - id: ORG-REVIEW
   title: Review the 56 proposed placements
   goal: Resolve missing parent links without letting a suggestion change a public record by itself.
@@ -82,6 +89,9 @@
   - I-066
   - docs/design/organize-at-scale.md
   done-when: Check 25 existing targets and 31 proposed problems and record each decision.
+  type: task
+  iteration: 2026-W52
+  priority: p2
 - id: CLASSROOM-LAB
   title: Choose how to describe the classroom and lab
   goal: Agree how learning and research meet on one record.
@@ -97,6 +107,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Use the metaphor once in the explanation. Reasons and how to undo it are in the decisions file
     of 22 December.
+  type: decision
 - id: LANDING-LEAD
   title: Review the landing lead draft
   goal: Choose an opening sentence that gives a first-time visitor something real to try.
@@ -112,6 +123,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Keep the English lead adopted in 64876338. Reasons and how to undo it are in the decisions
     file of 22 December.
+  type: decision
 - id: CLASSROOM-LAB-REVIEW
   title: Compare two independent readings of the learner and researcher paths
   goal: Check the proposed wording against what visitors can actually do.
@@ -125,6 +137,7 @@
   - I-071
   - docs/design/landing-preview.md
   done-when: Compare both analyses against Learn, the paper and the film and identify the missing test.
+  type: task
 - id: LEARN-TRIAL
   title: Watch a new reader move from a lesson to a claim
   goal: Find where a newcomer gets stuck between understanding a topic and checking its evidence.
@@ -140,6 +153,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Watch one outside reader start from an open science lesson. Reasons and how to undo it are
     in the decisions file of 22 December.
+  type: decision
 - id: LEARN-RETURN
   title: Show how a correction changes a lesson
   goal: Link a revised paper back to the material that teaches it.
@@ -153,6 +167,9 @@
   - I-071
   - docs/design/landing-preview.md
   done-when: Trace a version change back to the explanation and test the return link.
+  type: task
+  iteration: 2026-W52
+  priority: p2
 - id: VIDEO-V4-TEST
   title: Ask a new viewer to explain the current film
   goal: Learn whether the example makes sense before commissioning another script.
@@ -168,6 +185,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Show English v4 once to a new viewer before showing the landing text. Reasons and how to undo
     it are in the decisions file of 22 December.
+  type: decision
 - id: VIDEO-V5-SCRIPT
   title: Decide whether to commission video v5
   goal: Decide whether a new film would help people find their way into shared research.
@@ -183,6 +201,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Keep v4 on the page and commission no render. Reasons and how to undo it are in the decisions
     file of 22 December.
+  type: decision
 - id: STEP1
   title: Open private copies and revisions on the Open science paper
   goal: Let a reader propose a change without touching the released original.
@@ -196,6 +215,9 @@
   - I-069
   - docs/design/opening-plan.md
   done-when: Free signup preserves copy intent and a screened proposal can return under its original number.
+  type: feature
+  start: 2026-12-18
+  due: 2026-12-20
 - id: STEP1-FIX
   title: Second round submission test
   goal: Repair the second round browser fixture.
@@ -209,6 +231,7 @@
   - I-069
   - docs/design/opening-plan.md
   done-when: Resending round two passes at phone and desktop widths.
+  type: bug
 - id: PILOT-PEOPLE
   title: Choose the first invited contributors and reviewers
   goal: Verify a real contribution with participants who agree to take part.
@@ -222,6 +245,7 @@
   - I-069
   - docs/design/opening-plan.md
   done-when: Name participants privately and follow one correction through revision, decision and credit.
+  type: decision
 - id: STEP2
   title: Open the author inbox and focused review
   goal: Help a paper author review the oldest eligible proposal first.
@@ -235,6 +259,9 @@
   - I-067
   - docs/design/opening-plan.md
   done-when: Enable inbox followed by review_session on eligible papers.
+  type: feature
+  start: 2026-12-20
+  due: 2026-12-27
 - id: STEP2-BROWSER
   title: Check Step 2 in a browser
   goal: Verify the live feature combination in synthetic browser sessions.
@@ -249,6 +276,7 @@
   - docs/design/opening-plan.md
   done-when: Rehearse ordinary access, two sends, stale tabs and a decision on phone and desktop in eight browser
     cases.
+  type: task
 - id: STEP2-DEFAULTS
   title: Outdated inbox test defaults
   goal: Update test expectations for Step 2.
@@ -262,6 +290,9 @@
   - I-067
   - docs/design/opening-plan.md
   done-when: Check both current defaults and explicit closed fixtures for the seven affected suites.
+  type: bug
+  iteration: 2026-W52
+  priority: p1
 - id: STEP2-EXTRAS
   title: Choose additional review tools
   goal: Add evidence and release tracking to the review queue in separate trials.
@@ -277,6 +308,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Stage proposal_checks, then proposal_inbox, then release_status. Reasons and how to undo it
     are in the decisions file of 22 December.
+  type: decision
 - id: STEP3
   title: Approve the Step 3 switch order for invited work
   goal: Allow invited reviewers to coordinate one capability at a time.
@@ -292,6 +324,9 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Keep the six in release 64876338. Reasons and how to undo it are in the decisions file of 22
     December.
+  type: decision
+  start: 2026-12-21
+  due: 2026-12-27
 - id: STEP3-REHEARSE
   title: Invited reviewer rehearsal
   goal: Rehearse invited coordination.
@@ -305,6 +340,7 @@
   - I-067
   - docs/design/opening-plan.md
   done-when: Check issue links, assignments, mentions, requests and comment access with two reviewers at both widths.
+  type: task
 - id: STEP3-GRANTS
   title: Decide who can invite, write and accept sections
   goal: Separate permission to collaborate from permission to approve words.
@@ -319,6 +355,7 @@
   - docs/design/opening-plan.md
   done-when: Approve owner_invites, co_writers, rich_carets, part_maintainers and paragraph_restore separately after
     revocation and conflict drills.
+  type: decision
 - id: REVIEWERS-OPEN
   title: Decide whether to accept reviewer applications
   goal: Define a fair process for taking on new reviewers.
@@ -334,6 +371,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Pilot five applications for the English Open science paper after the invited round. Reasons
     and how to undo it are in the decisions file of 22 December.
+  type: decision
 - id: STEP4
   title: Decide whether to pilot one kind of error report
   goal: Test one correction from private report to a confirmed public answer.
@@ -349,6 +387,9 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Choose one signed-in English paragraph error. Reasons and how to undo it are in the decisions
     file of 22 December.
+  type: decision
+  start: 2026-12-21
+  due: 2026-12-27
 - id: STEP4-REHEARSE
   title: Error receipt rehearsal
   goal: Exercise report withdrawal and correction.
@@ -362,6 +403,7 @@
   - D-038
   - docs/design/opening-plan.md
   done-when: Test the error journey through withdrawal, human confirmation and rollback.
+  type: task
 - id: STEP4-FIX
   title: Redirects in report tests
   goal: Keep report redirects inside the browser fixture.
@@ -375,6 +417,7 @@
   - D-038
   - docs/design/opening-plan.md
   done-when: All twelve member and reviewer browser cases pass.
+  type: bug
 - id: NOTE-KINDS
   title: Set a review rule for each additional note kind
   goal: Give each report type a specific recipient and response policy.
@@ -390,6 +433,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Open one kind per successful seven-day cycle. Reasons and how to undo it are in the decisions
     file of 22 December.
+  type: decision
 - id: DATA-OFFERS
   title: Decide how to accept data
   goal: Make offered data usable and safe to share.
@@ -405,6 +449,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Take a public source link and description only. Reasons and how to undo it are in the decisions
     file of 22 December.
+  type: decision
 - id: HELP-OFFERS
   title: Choose who can follow up on resource offers
   goal: Accept practical help without promising access or payment.
@@ -420,6 +465,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Route private offers to the project lead. Reasons and how to undo it are in the decisions file
     of 22 December.
+  type: decision
 - id: MEDIATED
   title: Decide how helpers confirm consent
   goal: Protect the original contributor when someone else transcribes an idea.
@@ -435,6 +481,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Require separate confirmation of wording and credit from the contributor. Reasons and how to
     undo it are in the decisions file of 22 December.
+  type: decision
 - id: STEP5
   title: Approve visibility changes separately
   goal: Widen access only after checking what each change reveals.
@@ -450,6 +497,9 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Start with following, then follow_inbox, then record_watch. Reasons and how to undo it are
     in the decisions file of 22 December.
+  type: decision
+  start: 2026-12-22
+  due: 2026-12-27
 - id: STEP5-REHEARSE
   title: Visibility and takedown rehearsal
   goal: Check following, counts and snapshot removal.
@@ -463,6 +513,7 @@
   - I-066
   - docs/design/opening-plan.md
   done-when: Test unfollow, cleared copies, small counts and removal at both widths.
+  type: task
 - id: STEP5-FIX
   title: Browser policy in visibility tests
   goal: Run visibility checks from the correct page.
@@ -476,6 +527,7 @@
   - I-066
   - docs/design/opening-plan.md
   done-when: All sixteen visibility cases pass in both themes.
+  type: bug
 - id: PROFILE-RULES
   title: Set rules for public credit
   goal: Let people understand and control which contributions appear under their name.
@@ -491,6 +543,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Keep private receipts and ask separately for public pen and profile link. Reasons and how to
     undo it are in the decisions file of 22 December.
+  type: decision
 - id: STEP6
   title: Review additional channels one at a time
   goal: Keep costly or sensitive channels closed until individually approved.
@@ -505,6 +558,9 @@
   - docs/design/opening-plan.md
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Admit one trial at a time. Reasons and how to undo it are in the decisions file of 22 December.
+  type: decision
+  start: 2026-12-22
+  due: 2026-12-27
 - id: STEP6-REHEARSE
   title: Rehearse the optional channels together offline
   goal: Check feature combinations before opening additional channels.
@@ -518,6 +574,9 @@
   - D-038
   - docs/design/opening-plan.md
   done-when: Verify closed defaults, two independent logins, withdrawal and rollback across the chosen channels.
+  type: task
+  iteration: 2026-W52
+  priority: p2
 - id: DISCUSSION-PILOT
   title: Choose where public discussion belongs
   goal: Offer a place to raise doubts where a person can answer.
@@ -533,6 +592,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Choose one English question with an assigned moderator and appeal cover. Reasons and how to
     undo it are in the decisions file of 22 December.
+  type: decision
 - id: PATCH-PILOT
   title: Decide how to accept platform changes
   goal: Keep submitted code separate from running services and published releases.
@@ -547,6 +607,7 @@
   - docs/design/opening-plan.md
   done-when: Approve isolation, limits and reviewers for platform_proposals before considering forge_push and forge_bridge
     separately.
+  type: decision
 - id: DELIVERY
   title: Set limits for external alerts
   goal: Ensure that only consenting recipients receive updates.
@@ -562,6 +623,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Choose opt-in notifications in the account only. Reasons and how to undo it are in the decisions
     file of 22 December.
+  type: decision
 - id: AI-PILOT
   title: Set rules for AI review and drafts
   goal: Keep responsibility for final wording and evidence with a person.
@@ -577,6 +639,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Trial ai_review locally at EUR 0 for one consenting invited reviewer on released English text.
     Reasons and how to undo it are in the decisions file of 22 December.
+  type: decision
 - id: AGENT-PILOT
   title: Choose when a personal agent can help
   goal: Give a member control over which material an assistant may use.
@@ -592,6 +655,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Keep mcp_agent closed to private material. Reasons and how to undo it are in the decisions
     file of 22 December.
+  type: decision
 - id: IMPORT-PILOT
   title: Set terms for private LaTeX imports
   goal: Allow researchers to evaluate conversions without exposing manuscripts.
@@ -607,6 +671,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Pilot latex_import with one consenting member and one owned sample. Reasons and how to undo
     it are in the decisions file of 22 December.
+  type: decision
 - id: GIT-PILOT
   title: Decide whether to connect personal repositories
   goal: Keep a personal repository separate from an approved proposal.
@@ -622,6 +687,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Verify git_guide now on a disposable project and label closed routes. Reasons and how to undo
     it are in the decisions file of 22 December.
+  type: decision
 - id: LANGUAGE
   title: Decide when to resume Farsi work
   goal: Make the next translation pass reviewable by a fluent speaker.
@@ -635,6 +701,7 @@
   - D-038
   - docs/design/opening-plan.md
   done-when: Approve language checks for farsi_texts, the unified directory and pending translations.
+  type: decision
 - id: LOGIC-GUIDE
   title: Choose who checks the paper logic map
   goal: Keep the relationship between claims and evidence accurate across versions.
@@ -650,6 +717,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Assign the paper author the release check. Reasons and how to undo it are in the decisions
     file of 22 December.
+  type: decision
 - id: PROJECT-PILOT
   title: Choose how members start and join projects
   goal: Define how a group forms without granting editorial rights automatically.
@@ -665,6 +733,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Pilot project_join on one released project with a consenting lead first. Reasons and how to
     undo it are in the decisions file of 22 December.
+  type: decision
 - id: RECORD-RULES
   title: Set the first edit and stewardship rules
   goal: Assign responsibility for new and unclaimed records.
@@ -680,6 +749,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Give the first author seven days from creation. Reasons and how to undo it are in the decisions
     file of 22 December.
+  type: decision
 - id: RECORD-SLOTS
   title: Decide whether to reserve discovery slots
   goal: Give unfamiliar records a fair chance to reach a reader.
@@ -695,6 +765,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Try one fifth for 14 days on the default browse page. Reasons and how to undo it are in the
     decisions file of 22 December.
+  type: decision
 - id: WORLD-VIEW
   title: Check the overview against the intended vision
   goal: Describe present limits to science without overstating their reach.
@@ -710,6 +781,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Adopt the qualified wording and all four aims. Reasons and how to undo it are in the decisions
     file of 22 December.
+  type: decision
 - id: INTAKE-ORDER
   title: Choose whether platform issues or paper reports open first
   goal: Direct a limited moderation team to one manageable first queue.
@@ -724,6 +796,7 @@
   - docs/system/00-overview.md
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Choose paper errors first. Reasons and how to undo it are in the decisions file of 22 December.
+  type: decision
 - id: PUBLIC-RECORD
   title: Set the boundary between private review and public records
   goal: Keep sensitive evidence out of the public record while preserving review outcomes.
@@ -739,6 +812,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Choose existing claims and checks only. Reasons and how to undo it are in the decisions file
     of 22 December.
+  type: decision
 - id: NEXT-USERS
   title: Choose which contributors to support next
   goal: Focus the next contribution path on one clearly defined need.
@@ -753,6 +827,7 @@
   - docs/system/00-overview.md
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Choose problem reporters. Reasons and how to undo it are in the decisions file of 22 December.
+  type: decision
 - id: OWNERS
   title: Confirm subsystem ownership
   goal: Give each shared surface a named integration and review owner.
@@ -768,6 +843,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Keep the split in subsystems, level 1. Reasons and how to undo it are in the decisions file
     of 22 December.
+  type: decision
 - id: PAPER-SUMMARY
   title: Choose where a short paper explanation belongs
   goal: Offer one clear starting point for readers who want the short version.
@@ -783,6 +859,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Put In short on the paper home and link a Learn topic back to the same version. Reasons and
     how to undo it are in the decisions file of 22 December.
+  type: decision
 - id: FIRST-LOOK
   title: Staff screening and independent appeals
   goal: Ensure that no participant has to judge an appeal against their own action.
@@ -796,6 +873,7 @@
   - I-072
   - docs/system/01-subsystems.md
   done-when: Name a moderator, backup and independent appeal reviewer with targets for response and closure.
+  type: decision
 - id: RECORD-API
   title: Decide whether to open the records API for reading
   goal: Let readers retrieve the same approved facts across interfaces.
@@ -811,6 +889,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Keep static JSON public and the dynamic service private. Reasons and how to undo it are in
     the decisions file of 22 December.
+  type: decision
 - id: RECOVERY
   title: Assign independent recovery and schedule a restore
   goal: Prove that another person can restore the record after loss of the primary copy.
@@ -826,6 +905,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Choose an independent custodian and a witnessed drill on 29 December 2026. Reasons and how
     to undo it are in the decisions file of 22 December.
+  type: decision
 - id: HOSTING
   title: Choose an acceptable hosting arrangement
   goal: Keep reading and recovery available through an outage.
@@ -839,6 +919,7 @@
   - I-066
   - docs/system/02-infrastructure.md
   done-when: Review hosting and backup providers, costs, alerts and a reversible cutover.
+  type: decision
 - id: HISTORY-PRIVACY
   title: Set access rules for a private study
   goal: Limit further exposure of historical material.
@@ -854,6 +935,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Choose continued exclusion from collaboration. Reasons and how to undo it are in the decisions
     file of 22 December.
+  type: decision
 - id: PAPER-SCOPE
   title: Confirm eligibility and anonymous credit
   goal: Establish who may work on each manuscript and how they appear in public.
@@ -869,6 +951,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Choose the English Open science paper at v2 only. Reasons and how to undo it are in the decisions
     file of 22 December.
+  type: decision
 - id: CHALLENGES
   title: Assign independent review of disputed claims
   goal: Keep final judgement independent of the disputed work.
@@ -882,6 +965,7 @@
   - I-066
   - docs/system/02-infrastructure.md
   done-when: Name a human reviewer for challenges and specify when policy needs a second decision.
+  type: decision
 - id: RELEASE-PROOF
   title: Verify a complete release before promotion
   goal: Demonstrate a reversible release of one consistent set of artifacts.
@@ -895,6 +979,9 @@
   - I-066
   - docs/system/02-infrastructure.md
   done-when: Compare approved manifest, mirrors, PDF, languages and rollback in an isolated rehearsal.
+  type: task
+  iteration: 2026-W52
+  priority: p1
 - id: BUGHUNT-02
   title: Account for gaps in the editor review
   goal: Identify which assurances still need human review.
@@ -908,6 +995,7 @@
   - I-066
   - docs/system/02-infrastructure.md
   done-when: Review the recorded limits and assign remaining assurance work before widening access.
+  type: task
 - id: KINDS
   title: Confirm the seven infrastructure categories
   goal: Keep the design diagram and item categories consistent.
@@ -922,6 +1010,7 @@
   - docs/system/03-infrastructure-kinds.md
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Keep all seven data values. Reasons and how to undo it are in the decisions file of 22 December.
+  type: decision
 - id: SOCIAL
   title: Set the scope of social features
   goal: Agree what people can follow and what may leave the platform.
@@ -937,6 +1026,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Choose opt-in profiles, public Atom feeds and private subscriptions to people, papers and records.
     Reasons and how to undo it are in the decisions file of 22 December.
+  type: decision
 - id: GOVERNANCE
   title: Choose how people decide about OSOS
   goal: Give affected people a visible route to challenge a platform decision.
@@ -952,6 +1042,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Adopt a seven-day comment period for platform policy. Reasons and how to undo it are in the
     decisions file of 22 December.
+  type: decision
 - id: PRIORITIES
   title: Set the order for infrastructure trials
   goal: Decide which real-world verification should come first.
@@ -966,6 +1057,7 @@
   - docs/system/03-infrastructure-kinds.md
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Choose recovery and identity. Reasons and how to undo it are in the decisions file of 22 December.
+  type: decision
 - id: HUMAN-CHECK
   title: Record a real human check on an AI draft
   goal: Show what a person checked and when.
@@ -981,6 +1073,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Start with the English home page. Reasons and how to undo it are in the decisions file of 22
     December.
+  type: decision
 - id: RPR-01
   title: Browse proposals by paper
   goal: Help a researcher find the right change by outcome and kind.
@@ -994,6 +1087,9 @@
   - I-069
   - docs/design/researcher-pull-request.md
   done-when: Lists show counts, filters and change kinds.
+  type: feature
+  start: 2026-12-21
+  due: 2026-12-22
 - id: RPR-02
   title: Explain each proposal before a decision
   goal: Put the reason for a change beside the evidence for accepting it.
@@ -1007,6 +1103,7 @@
   - I-069
   - docs/design/researcher-pull-request.md
   done-when: Overview begins with the opening post and shows a decision box.
+  type: feature
 - id: RPR-03
   title: Collect review verdicts
   goal: Let a reviewer express a judgement without making the final decision.
@@ -1020,6 +1117,7 @@
   - I-069
   - docs/design/researcher-pull-request.md
   done-when: Reviewers can choose one of three verdicts and see recorded reviews.
+  type: feature
 - id: RPR-04
   title: Suggest wording on a paragraph
   goal: Allow a suggestion to become a private edit at the discretion of its author.
@@ -1033,6 +1131,7 @@
   - I-069
   - docs/design/researcher-pull-request.md
   done-when: The proposer can take a suggestion into their copy.
+  type: feature
 - id: RPR-05
   title: Show checks for each submitted round
   goal: Keep the evidence for each version attached to that version.
@@ -1046,6 +1145,7 @@
   - I-069
   - docs/design/researcher-pull-request.md
   done-when: Only rounds with results show the checks tab.
+  type: feature
 - id: ROUNDS-UX
   title: Revision round comparisons
   goal: Make revision rounds readable on their own.
@@ -1059,6 +1159,7 @@
   - I-069
   - docs/design/researcher-pull-request.md
   done-when: Each round shows the request and a comparison with earlier text.
+  type: feature
 - id: PROBLEM-LEVELS
   title: Three levels of problems
   goal: Separate open science, world and project problems.
@@ -1072,6 +1173,7 @@
   - I-066
   - docs/design/organize-at-scale.md
   done-when: Four roots and project problems appear in a preview tree.
+  type: feature
 - id: ORG-01
   title: Check placement of ideas, questions and projects
   goal: Give every record a verifiable place or flag it for review.
@@ -1085,6 +1187,9 @@
   - I-066
   - docs/design/organize-at-scale.md
   done-when: Validate kind, level and parent and list unplaced items.
+  type: feature
+  start: 2026-12-20
+  due: 2026-12-27
 - id: ORG-02
   title: Propose a move or a change of kind or level
   goal: Preserve the history of a record when its classification changes.
@@ -1098,6 +1203,7 @@
   - I-066
   - docs/design/organize-at-scale.md
   done-when: Reviewers see the proposal and history retains redirects.
+  type: feature
 - id: ORG-03
   title: Catch misplaced records during submission
   goal: Prevent duplicate or misplaced records before publication.
@@ -1111,6 +1217,7 @@
   - I-066
   - docs/design/organize-at-scale.md
   done-when: Show similar items, a kind hint and a required parent picker.
+  type: feature
 - id: ORG-04
   title: Give each area a tidy-up queue
   goal: Focus each maintainer on gaps in their area.
@@ -1124,6 +1231,7 @@
   - I-066
   - docs/design/organize-at-scale.md
   done-when: Run five placement checks and label machine suggestions.
+  type: feature
 - id: ORG-05
   title: Filter by kind, level and parent
   goal: Make large collections navigable from broad problems down to individual records.
@@ -1137,6 +1245,7 @@
   - I-066
   - docs/design/organize-at-scale.md
   done-when: Facets and detail counts reflect the same records.
+  type: feature
 - id: ORG-06
   title: Preview a common layout for the other three lists
   goal: Let visitors compare the proposed directories with the current ones.
@@ -1150,6 +1259,7 @@
   - I-066
   - docs/design/organize-at-scale.md
   done-when: Ideas, questions and projects have separate previews alongside current lists.
+  type: feature
 - id: ORG-06-FIX
   title: Count only explicit placements
   goal: Keep records with no explicit parent out of the totals for that parent.
@@ -1163,6 +1273,7 @@
   - I-066
   - docs/design/organize-at-scale.md
   done-when: Unplaced records stay visible outside root counts.
+  type: bug
 - id: ORG-07
   title: Draft placements for unlinked items
   goal: Provide reviewers with a candidate placement for every unlinked item.
@@ -1176,6 +1287,7 @@
   - I-066
   - docs/design/organize-at-scale.md
   done-when: All 56 drafts stay labelled in the review queue.
+  type: feature
 - id: PEOPLE-ONE
   title: Unify the English people directory
   goal: Help readers find everyone through one list while distinguishing the roles they play.
@@ -1189,6 +1301,7 @@
   - I-070
   - docs/design/people-one-directory.md
   done-when: One layout distinguishes participants, labelled agents and historical figures.
+  type: feature
 - id: PEOPLE-01
   title: Public contribution profiles
   goal: Build public contribution profiles.
@@ -1202,6 +1315,7 @@
   - I-070
   - docs/design/people-one-directory.md
   done-when: Profile pages connect people with recorded contributions.
+  type: feature
 - id: PEOPLE-FIX
   title: People directory links
   goal: Correct directory navigation.
@@ -1215,6 +1329,7 @@
   - I-070
   - docs/design/people-one-directory.md
   done-when: Older links resolve to the intended entries.
+  type: bug
 - id: SCI-PEOPLE
   title: Scientific biographies
   goal: Introduce people in science.
@@ -1228,6 +1343,7 @@
   - I-070
   - docs/design/people-one-directory.md
   done-when: Biographical pages connect to their sources.
+  type: feature
 - id: PROFILE-UX
   title: Credit for accepted passages
   goal: Show credit for accepted wording.
@@ -1241,6 +1357,7 @@
   - I-070
   - docs/design/people-one-directory.md
   done-when: Check private receipts separately from public passages.
+  type: feature
 - id: LINKS-FIX
   title: Broken internal links
   goal: Repair 23 missing link targets.
@@ -1254,6 +1371,7 @@
   - I-072
   - docs/system/02-infrastructure.md
   done-when: All targets resolve and the build rejects broken internal links.
+  type: bug
 - id: DOORS-FIX
   title: Renamed problem links
   goal: Preserve old problem addresses.
@@ -1267,6 +1385,7 @@
   - I-072
   - docs/system/02-infrastructure.md
   done-when: Older entries resolve and pass the page index check.
+  type: bug
 - id: VERSIONS-FIX
   title: Page version build failure
   goal: Restore bilingual page version builds.
@@ -1280,6 +1399,7 @@
   - I-072
   - docs/system/02-infrastructure.md
   done-when: The version builder completes in both languages.
+  type: bug
 - id: STANDIN
   title: Outstanding integration handoffs
   goal: Reconcile outstanding builder handoffs.
@@ -1293,6 +1413,7 @@
   - I-072
   - docs/system/02-infrastructure.md
   done-when: Review incoming work once and report test gaps.
+  type: task
 - id: FAILOVER-01
   title: Builder queue and handoff
   goal: Keep a queue and structured handoff.
@@ -1306,6 +1427,7 @@
   - I-072
   - docs/system/02-infrastructure.md
   done-when: Offline checks cover pausing and resuming a task.
+  type: feature
 - id: INFRA-01
   title: Backup and release checks
   goal: Check backup and release evidence.
@@ -1319,6 +1441,7 @@
   - I-072
   - docs/system/02-infrastructure.md
   done-when: Reject incomplete evidence in offline tests.
+  type: feature
 - id: INFRA-09
   title: Release consistency gate
   goal: Check candidate releases before promotion.
@@ -1332,6 +1455,7 @@
   - I-072
   - docs/system/02-infrastructure.md
   done-when: Reject inconsistent release fixtures.
+  type: feature
 - id: TESTFIX
   title: Integration test repairs
   goal: Repair the integration test set.
@@ -1345,6 +1469,7 @@
   - I-072
   - docs/system/02-infrastructure.md
   done-when: Run corrected fixtures against current controls.
+  type: bug
 - id: PW-FIX
   title: Browser fixture repairs
   goal: Repair browser checks.
@@ -1358,6 +1483,7 @@
   - I-072
   - docs/system/02-infrastructure.md
   done-when: Fixture walks use current controls.
+  type: bug
 - id: INFRA-03
   title: Recovery rehearsal
   goal: Rehearse recovery from encrypted copies.
@@ -1371,6 +1497,7 @@
   - I-066
   - docs/system/02-infrastructure.md
   done-when: A fixture detects missing state.
+  type: feature
 - id: INFRA-04
   title: Public history checks
   goal: Check public history and isolate previews.
@@ -1384,6 +1511,7 @@
   - I-066
   - docs/system/02-infrastructure.md
   done-when: Reject unsafe fixture history and preview writes.
+  type: feature
 - id: INFRA-05
   title: Service health reports
   goal: Report service health.
@@ -1397,6 +1525,7 @@
   - I-066
   - docs/system/02-infrastructure.md
   done-when: Test degraded and healthy reports.
+  type: feature
 - id: INFRA-06
   title: Member and agent permissions
   goal: Separate member and agent grants.
@@ -1410,6 +1539,7 @@
   - I-066
   - docs/system/02-infrastructure.md
   done-when: Exercise redemption and revocation.
+  type: feature
 - id: INFRA-07
   title: Manuscript decision journal
   goal: Journal manuscript decisions.
@@ -1423,6 +1553,7 @@
   - I-066
   - docs/system/02-infrastructure.md
   done-when: Test replay of an interrupted change.
+  type: feature
 - id: INFRA-08
   title: Private report queue
   goal: Build a private reader report queue.
@@ -1436,6 +1567,7 @@
   - I-066
   - docs/system/02-infrastructure.md
   done-when: Test private intake and appeals with intake closed by default.
+  type: feature
 - id: INFRA-10
   title: Bilingual search index
   goal: Index public content for search.
@@ -1449,6 +1581,7 @@
   - I-066
   - docs/system/02-infrastructure.md
   done-when: Find released text in both languages.
+  type: feature
 - id: BACKUP-01
   title: Backup evidence
   goal: Automate backup evidence.
@@ -1462,6 +1595,7 @@
   - I-066
   - docs/system/02-infrastructure.md
   done-when: Check archived state against required components.
+  type: feature
 - id: MONITOR-01
   title: Service alerts
   goal: Check service monitoring.
@@ -1475,6 +1609,7 @@
   - I-066
   - docs/system/02-infrastructure.md
   done-when: Detect stale health signals in fixtures.
+  type: feature
 - id: PERF-01
   title: Build timing
   goal: Measure build performance.
@@ -1488,6 +1623,7 @@
   - I-066
   - docs/system/02-infrastructure.md
   done-when: Record repeatable timings.
+  type: feature
 - id: PERF-WEB
   title: Page size budgets
   goal: Check page performance.
@@ -1501,6 +1637,7 @@
   - I-066
   - docs/system/02-infrastructure.md
   done-when: Measure page budgets and flag overruns.
+  type: feature
 - id: LOAD-01
   title: Concurrent use rehearsal
   goal: Exercise concurrent use.
@@ -1514,6 +1651,7 @@
   - I-066
   - docs/system/02-infrastructure.md
   done-when: Record limits and stop conditions.
+  type: task
 - id: LOAD-FIX
   title: Load fixture repairs
   goal: Repair load rehearsal fixtures.
@@ -1527,6 +1665,7 @@
   - I-066
   - docs/system/02-infrastructure.md
   done-when: Run corrected scenarios offline.
+  type: bug
 - id: SEC-OPEN
   title: Signup review
   goal: Review signup safeguards.
@@ -1540,6 +1679,7 @@
   - I-066
   - docs/system/02-infrastructure.md
   done-when: Document coverage and limits.
+  type: task
 - id: SEC-RECHECK
   title: Signup regression checks
   goal: Recheck signup protections.
@@ -1553,6 +1693,7 @@
   - I-066
   - docs/system/02-infrastructure.md
   done-when: Verify defensive regression cases.
+  type: task
 - id: SEC-DAY
   title: Access review
   goal: Review the latest access changes.
@@ -1566,6 +1707,7 @@
   - I-066
   - docs/system/02-infrastructure.md
   done-when: Document the review and remaining checks.
+  type: task
 - id: BUGHUNT-01
   title: Reader and release review
   goal: Review release and reader workflows.
@@ -1579,6 +1721,7 @@
   - I-066
   - docs/system/02-infrastructure.md
   done-when: Hand over reproducible findings and limits.
+  type: task
 - id: SYSDESIGN-01
   title: Shared paper interfaces
   goal: Review subsystem contracts.
@@ -1592,6 +1735,7 @@
   - I-066
   - docs/system/02-infrastructure.md
   done-when: Record ownership and interface agreements.
+  type: task
 - id: DOCS-SYSTEM
   title: System documentation
   goal: Refresh system documentation.
@@ -1605,6 +1749,7 @@
   - I-066
   - docs/system/02-infrastructure.md
   done-when: Separate available work from planned access.
+  type: task
 - id: DOCS-DAY
   title: Operating notes
   goal: Update operating notes.
@@ -1618,6 +1763,7 @@
   - I-066
   - docs/system/02-infrastructure.md
   done-when: Reconcile documented settings with implementation.
+  type: task
 - id: FP-01+02
   title: Copy after signup
   goal: Preserve copy intent through registration.
@@ -1631,6 +1777,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: Return to the requested copy after joining.
+  type: feature
 - id: FP-03+04+12
   title: Numbered proposal rounds
   goal: Number proposals and revisions.
@@ -1644,6 +1791,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: Returned work keeps its number and inbox state.
+  type: feature
 - id: FP-06
   title: Private copy updates
   goal: Update a private copy.
@@ -1657,6 +1805,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: Compare three versions and allow undo.
+  type: feature
 - id: FP-14
   title: Full browser rehearsal
   goal: Walk the contribution journey in a browser.
@@ -1670,6 +1819,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: Verify the round trip in both themes and widths.
+  type: task
 - id: REVIEW-W1
   title: Practice workspace review
   goal: Review the practice workspace.
@@ -1683,6 +1833,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: Deliver findings on saving, review and wording.
+  type: task
 - id: OPEN-SIGNUP
   title: Free signup
   goal: Allow free registration.
@@ -1696,6 +1847,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: Test signup limits and personal access.
+  type: feature
 - id: SIGNUP-COPY
   title: Registration return path
   goal: Connect registration and copy controls.
@@ -1709,6 +1861,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: Verify the return after signup.
+  type: feature
 - id: OPEN-STEP1
   title: First opening rehearsal
   goal: Prepare the first opening rehearsal.
@@ -1722,6 +1875,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: Exercise copies, holds, rounds and decisions offline.
+  type: feature
 - id: STEP1-POLISH
   title: First proposal instructions
   goal: Clarify the first proposal journey.
@@ -1735,6 +1889,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: Keep the next action visible through the return path.
+  type: feature
 - id: GUEST-01
   title: Guest isolation
   goal: Separate practice access.
@@ -1748,6 +1903,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: Check isolated guest sessions.
+  type: feature
 - id: INVITE-ERR-01
   title: Invitation errors
   goal: Explain failed invitations safely.
@@ -1761,6 +1917,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: Show a useful recovery action.
+  type: feature
 - id: WRITER-01
   title: Paragraph suggestions
   goal: Open paragraph suggestions in a copy.
@@ -1774,6 +1931,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: Display submitted decisions beside edits.
+  type: feature
 - id: WRITER-02
   title: Private suggestion storage
   goal: Keep suggested changes private.
@@ -1787,6 +1945,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: Test suggestion storage through shared editing.
+  type: feature
 - id: WRITER-03
   title: Invited paper comments
   goal: Add invited paper comments.
@@ -1800,6 +1959,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: Show eligible discussions on the paper and in the editor.
+  type: feature
 - id: WRITER-04
   title: Inline word differences
   goal: Compare wording inline.
@@ -1813,6 +1973,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: Align blocks and highlight changed words.
+  type: feature
 - id: MARKS-01
   title: Review mark protection
   goal: Protect review marks.
@@ -1826,6 +1987,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: Test preservation through edits.
+  type: feature
 - id: BLAME-01
   title: Paragraph authorship
   goal: Trace paragraph authorship.
@@ -1839,6 +2001,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: Associate wording with revision history.
+  type: feature
 - id: LINDEN-FIX
   title: Invited writing repair
   goal: Correct the invited writing path.
@@ -1852,6 +2015,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: Recheck the affected path with a fixture.
+  type: bug
 - id: COLLABAUDIT
   title: Collaboration audit
   goal: Audit collaborative writing.
@@ -1865,6 +2029,7 @@
   - I-067
   - docs/design/collaboration-layer.md
   done-when: Document gaps and exercise invited discussions.
+  type: task
 - id: COLLAB-P0A
   title: Private work inbox
   goal: Build the private work inbox.
@@ -1878,6 +2043,7 @@
   - I-067
   - docs/design/collaboration-layer.md
   done-when: List authorized waiting work.
+  type: feature
 - id: COLLAB-P0B
   title: Return links to passages
   goal: Resume work at its source.
@@ -1891,6 +2057,7 @@
   - I-067
   - docs/design/collaboration-layer.md
   done-when: Test role-aware jumps and replies.
+  type: feature
 - id: COLLAB-P1A
   title: Paper assignments and restoration
   goal: Track paper work and restoration.
@@ -1904,6 +2071,7 @@
   - I-067
   - docs/design/collaboration-layer.md
   done-when: Test assignments, links and paragraph restoration.
+  type: feature
 - id: COLLAB-P1B
   title: Review and release states
   goal: Build review sessions and release checks.
@@ -1917,6 +2085,7 @@
   - I-067
   - docs/design/collaboration-layer.md
   done-when: Exercise sequential review and publication state.
+  type: feature
 - id: COLLAB-P1C
   title: Paper invitations
   goal: Manage invitations per paper.
@@ -1930,6 +2099,7 @@
   - I-067
   - docs/design/collaboration-layer.md
   done-when: Verify limited grants and revocation.
+  type: feature
 - id: FP-05+C8
   title: Proposal checks and mentions
   goal: Check proposals and deliver mentions.
@@ -1943,6 +2113,7 @@
   - I-067
   - docs/design/collaboration-layer.md
   done-when: Only eligible colleagues receive mentions on the paper.
+  type: feature
 - id: C14
   title: Paragraph history
   goal: Show a paragraph trail.
@@ -1956,6 +2127,7 @@
   - I-067
   - docs/design/collaboration-layer.md
   done-when: Follow wording through earlier versions.
+  type: feature
 - id: C20+C21
   title: Shared carets and sentence decisions
   goal: Show shared carets and allow partial decisions.
@@ -1969,6 +2141,7 @@
   - I-067
   - docs/design/collaboration-layer.md
   done-when: Check cursor alignment and sentence selection.
+  type: feature
 - id: C24+CJ-15
   title: Section review and workload limits
   goal: Limit section review and measure workload.
@@ -1982,6 +2155,7 @@
   - I-067
   - docs/design/collaboration-layer.md
   done-when: Check section grants and aggregate intake limits.
+  type: feature
 - id: REVIEW-QUEUE
   title: Focused review queue
   goal: Work through proposals one at a time.
@@ -1995,6 +2169,7 @@
   - I-067
   - docs/design/collaboration-layer.md
   done-when: Test skip, return and partial decisions.
+  type: task
 - id: REVIEW-PANEL
   title: Shared review panel
   goal: Use a common review panel.
@@ -2008,6 +2183,7 @@
   - I-067
   - docs/design/collaboration-layer.md
   done-when: Display relevant review evidence together.
+  type: task
 - id: DECIDE-ONE
   title: One decision form
   goal: Unify decision forms.
@@ -2021,6 +2197,7 @@
   - I-067
   - docs/design/collaboration-layer.md
   done-when: Use consistent decisions across work queues.
+  type: feature
 - id: FOR-YOU-NAV
   title: Personal work navigation
   goal: Complete personal work navigation.
@@ -2034,6 +2211,7 @@
   - I-067
   - docs/design/collaboration-layer.md
   done-when: Link each available queue from one place.
+  type: feature
 - id: FP-07+08+09
   title: Public copies and attribution
   goal: Compare, credit and branch from public copies.
@@ -2047,6 +2225,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: Test opt-in snapshots, comparison and independent attribution.
+  type: feature
 - id: FORK-TREE
   title: Paper family tree
   goal: Show the family of a paper.
@@ -2060,6 +2239,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: Display only cleared relationships.
+  type: feature
 - id: FOLLOW-01
   title: Private following
   goal: Allow private following.
@@ -2073,6 +2253,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: Test follow and unfollow without public disclosure.
+  type: feature
 - id: FEEDS-01
   title: Public feeds
   goal: Publish feeds for readers.
@@ -2086,6 +2267,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: Verify feeds against public records.
+  type: feature
 - id: FP-10+11
   title: Private patch submission
   goal: Submit a platform patch with a single-use code.
@@ -2099,6 +2281,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: Verify submission and prevent code reuse.
+  type: feature
 - id: FP-20
   title: Git proposal adapter
   goal: Route proposed Git changes into review.
@@ -2112,6 +2295,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: Exercise a disposable proposal adapter.
+  type: feature
 - id: C16
   title: Farsi room and Git guide
   goal: Prepare the Farsi text room and English Git guide.
@@ -2125,6 +2309,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: Plain text access is gated and the guide maps copies to Git actions.
+  type: feature
 - id: GIT-SYNC
   title: Git updates for private copies
   goal: Bring private Git edits into a copy.
@@ -2138,6 +2323,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: Compare changes before a separate proposal.
+  type: feature
 - id: LATEX-IMPORT
   title: Private LaTeX imports
   goal: Import a private LaTeX manuscript.
@@ -2151,6 +2337,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: Report conversion limits and preserve the original.
+  type: feature
 - id: MCP-AGENT
   title: Personal research assistants
   goal: Scope personal assistant access to one paper.
@@ -2164,6 +2351,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: Check expiry and human approval.
+  type: feature
 - id: AI-REVIEW
   title: AI review prototype
   goal: Offer labelled first-pass review.
@@ -2177,6 +2365,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: Test a local example with spending disabled.
+  type: feature
 - id: C23
   title: External alert adapter
   goal: Prepare an external alert adapter.
@@ -2190,6 +2379,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: A fake outbox removes repeated messages.
+  type: feature
 - id: C25
   title: Forge activity bridge
   goal: Prepare a one-way forge bridge.
@@ -2203,6 +2393,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: Test a sanitized release through a fake transport.
+  type: feature
 - id: NOTIFY
   title: Optional notifications
   goal: Prepare opt-in notifications.
@@ -2216,6 +2407,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: Recheck permission before delivery.
+  type: feature
 - id: REHEARSE
   title: Optional journey rehearsals
   goal: Exercise optional contributions offline.
@@ -2229,6 +2421,7 @@
   - I-069
   - docs/design/fork-and-pr.md
   done-when: Run the eight available fixture journeys.
+  type: task
 - id: CJ-01
   title: Private contribution index
   goal: Index pending contributions privately.
@@ -2242,6 +2435,7 @@
   - D-038
   - docs/design/contribution-journeys.md
   done-when: Restrict results to authorized reviewers.
+  type: feature
 - id: CJ-02+07
   title: Receipt status wording
   goal: Explain contribution status safely.
@@ -2255,6 +2449,7 @@
   - D-038
   - docs/design/contribution-journeys.md
   done-when: Check status wording and safe outcomes.
+  type: feature
 - id: CJ-03+04
   title: Contribution choices and forms
   goal: Route contributions to the right form.
@@ -2268,6 +2463,7 @@
   - D-038
   - docs/design/contribution-journeys.md
   done-when: Show six entry choices and validate notes.
+  type: feature
 - id: CJ-05+06
   title: Scheduled decisions
   goal: Review submissions and batch replies.
@@ -2281,6 +2477,7 @@
   - D-038
   - docs/design/contribution-journeys.md
   done-when: Test scheduled outcomes and undo.
+  type: feature
 - id: CJ-P1
   title: Personal contribution queue
   goal: Extend the personal contributions queue.
@@ -2294,6 +2491,7 @@
   - D-038
   - docs/design/contribution-journeys.md
   done-when: Exercise receipt claims and grouped decisions.
+  type: feature
 - id: CJ-12+16
   title: Source checks and shared drafts
   goal: Connect source checks and invited writing.
@@ -2307,6 +2505,7 @@
   - D-038
   - docs/design/contribution-journeys.md
   done-when: Anchor checks and limit editing to granted sections.
+  type: feature
 - id: CJ-17+18
   title: Structured research reports
   goal: Collect review and reproduction reports.
@@ -2320,6 +2519,7 @@
   - D-038
   - docs/design/contribution-journeys.md
   done-when: Verify structured findings against versions.
+  type: feature
 - id: CJ-19
   title: Human confirmation for drafts
   goal: Require confirmation of assistant drafts.
@@ -2333,6 +2533,7 @@
   - D-038
   - docs/design/contribution-journeys.md
   done-when: Only a human can confirm a submission.
+  type: feature
 - id: CJ-20
   title: Safety queue and appeals
   goal: Build a private safety queue.
@@ -2346,6 +2547,7 @@
   - D-038
   - docs/design/contribution-journeys.md
   done-when: Test reversible holds and independent appeals.
+  type: feature
 - id: CJ-21
   title: Volunteer offers
   goal: Accept private offers of help in fixtures.
@@ -2359,6 +2561,7 @@
   - D-038
   - docs/design/contribution-journeys.md
   done-when: Keep offers out of public output.
+  type: feature
 - id: CJ-22
   title: Design feedback intake
   goal: Collect design feedback safely.
@@ -2372,6 +2575,7 @@
   - D-038
   - docs/design/contribution-journeys.md
   done-when: Check review and attachment handling.
+  type: feature
 - id: CJ-23
   title: Recipient checks before delivery
   goal: Recheck recipients of external alerts.
@@ -2385,6 +2589,7 @@
   - D-038
   - docs/design/contribution-journeys.md
   done-when: Deny delivery after access changes.
+  type: feature
 - id: CONTRIB-KINDS
   title: Additional note types
   goal: Prepare additional submission types.
@@ -2398,6 +2603,7 @@
   - D-038
   - docs/design/contribution-journeys.md
   done-when: Exercise consent and evidence rules.
+  type: feature
 - id: ERR-PILOT
   title: Member error reports
   goal: Build a member error pilot.
@@ -2411,6 +2617,7 @@
   - D-038
   - docs/design/contribution-journeys.md
   done-when: Test a private receipt and a confirmed public fix.
+  type: feature
 - id: DISCUSS
   title: Moderated record discussion
   goal: Prepare moderated discussion under records.
@@ -2424,6 +2631,7 @@
   - D-038
   - docs/design/contribution-journeys.md
   done-when: Check moderation with public intake closed.
+  type: feature
 - id: JOIN-01
   title: Requests to join
   goal: Prepare a request to join.
@@ -2437,6 +2645,7 @@
   - I-070
   - docs/design/contributor-path.md
   done-when: Check the private request queue.
+  type: feature
 - id: CONTRIB-02
   title: Contributor entry links
   goal: Clarify how to contribute.
@@ -2450,6 +2659,7 @@
   - I-070
   - docs/design/contributor-path.md
   done-when: Check links from the contribution page.
+  type: feature
 - id: CONTRIB-MATRIX
   title: Roles and actions
   goal: Map contributor roles and actions.
@@ -2463,6 +2673,7 @@
   - I-070
   - docs/design/contributor-path.md
   done-when: Compare role and access combinations.
+  type: feature
 - id: GAPS-01
   title: Missing contributor steps
   goal: Identify missing contributor steps.
@@ -2476,6 +2687,7 @@
   - I-070
   - docs/design/contributor-path.md
   done-when: Report gaps and priorities.
+  type: task
 - id: CONTRIB-AUDIT
   title: First contribution audit
   goal: Audit the full contribution path.
@@ -2489,6 +2701,7 @@
   - I-070
   - docs/design/contributor-path.md
   done-when: List reproducible breaks.
+  type: task
 - id: AUDIT-FIX-1
   title: Contribution entry repairs
   goal: Repair the first set of contribution gaps.
@@ -2502,6 +2715,7 @@
   - I-070
   - docs/design/contributor-path.md
   done-when: Recheck the affected paths.
+  type: bug
 - id: AUDIT-FIX-2
   title: Returning contributor fixes
   goal: Correct follow-up contribution gaps.
@@ -2515,6 +2729,7 @@
   - I-070
   - docs/design/contributor-path.md
   done-when: Verify updated controls and wording.
+  type: bug
 - id: JOURNEY-FIX
   title: Journey navigation repair
   goal: Reconnect the contribution walk.
@@ -2528,6 +2743,7 @@
   - I-070
   - docs/design/contributor-path.md
   done-when: Exercise the repaired sequence.
+  type: bug
 - id: CONTRIB-AUDIT-2
   title: Second contribution audit
   goal: Repeat the contribution audit.
@@ -2541,6 +2757,7 @@
   - I-070
   - docs/design/contributor-path.md
   done-when: Document remaining barriers.
+  type: task
 - id: CONTRIB-WALK-3
   title: First submission walkthrough
   goal: Walk the first contribution again.
@@ -2554,6 +2771,7 @@
   - I-070
   - docs/design/contributor-path.md
   done-when: Test entry through submission.
+  type: task
 - id: CONTRIB-WALK-4
   title: Returning contributor walkthrough
   goal: Walk the return journey.
@@ -2567,6 +2785,7 @@
   - I-070
   - docs/design/contributor-path.md
   done-when: Test the return to pending work.
+  type: task
 - id: FIRST-CONTRIB
   title: First available action
   goal: Simplify the first contribution.
@@ -2580,6 +2799,7 @@
   - I-070
   - docs/design/contributor-path.md
   done-when: Identify one available action.
+  type: feature
 - id: FIRST-TASKS
   title: Starter tasks with evidence
   goal: Offer concrete starting tasks.
@@ -2593,6 +2813,7 @@
   - I-070
   - docs/design/contributor-path.md
   done-when: Link suggestions to candidate passages.
+  type: feature
 - id: CONTRIB-TRIM
   title: Shorter contribution page
   goal: Lead with the open contribution route.
@@ -2606,6 +2827,7 @@
   - I-070
   - docs/design/contributor-path.md
   done-when: Keep other paths available behind details.
+  type: feature
 - id: SWITCHES-PLAN
   title: Opening plan
   goal: Document the opening order.
@@ -2619,6 +2841,7 @@
   - I-070
   - docs/design/contributor-path.md
   done-when: Describe six steps and stop conditions.
+  type: task
 - id: ACCOUNTS-01
   title: Personal account controls
   goal: Build personal account controls.
@@ -2632,6 +2855,7 @@
   - I-070
   - docs/design/contributor-path.md
   done-when: Test registration and member access.
+  type: feature
 - id: ACC-AUDIT
   title: Account review
   goal: Review the account journey.
@@ -2645,6 +2869,7 @@
   - I-070
   - docs/design/contributor-path.md
   done-when: Check role boundaries and stale sessions.
+  type: task
 - id: CLAIM-NAME
   title: Public name ownership
   goal: Connect a chosen name to contributions.
@@ -2658,6 +2883,7 @@
   - I-070
   - docs/design/contributor-path.md
   done-when: Verify name ownership before linking.
+  type: feature
 - id: REVIEWERS
   title: Volunteer applications
   goal: Prepare applications for volunteer review.
@@ -2671,6 +2897,7 @@
   - I-070
   - docs/design/contributor-path.md
   done-when: Check private review and withdrawal.
+  type: feature
 - id: UXFIX-03
   title: Developer submission receipts
   goal: Connect developer submissions to private review.
@@ -2684,6 +2911,7 @@
   - I-070
   - docs/design/contributor-path.md
   done-when: Verify the submission path.
+  type: bug
 - id: DEV-01
   title: Developer task list
   goal: List developer tasks.
@@ -2697,6 +2925,7 @@
   - I-070
   - docs/design/contributor-path.md
   done-when: Index tasks and check search.
+  type: feature
 - id: DEV-GUIDE
   title: Developer guide
   goal: Explain developer contributions.
@@ -2710,6 +2939,7 @@
   - I-070
   - docs/design/contributor-path.md
   done-when: Document available submission routes.
+  type: feature
 - id: TASKS-STYLE
   title: Task list layout
   goal: Improve task readability.
@@ -2723,6 +2953,7 @@
   - I-070
   - docs/design/contributor-path.md
   done-when: Check compact task layouts.
+  type: feature
 - id: CJ-14
   title: Private task reservations
   goal: Reserve a developer task privately.
@@ -2736,6 +2967,7 @@
   - I-070
   - docs/design/contributor-path.md
   done-when: A quiet reservation expires after fourteen days.
+  type: feature
 - id: UTFIX-COLLAB
   title: Save feedback
   goal: Repair shared writing interactions.
@@ -2749,6 +2981,7 @@
   - I-067
   - docs/design/editor-ux-review.md
   done-when: Exercise invited editing controls.
+  type: bug
 - id: COMMENT-FIX
   title: Comment anchors
   goal: Repair paragraph discussion controls.
@@ -2762,6 +2995,7 @@
   - I-067
   - docs/design/editor-ux-review.md
   done-when: Test a reply on the correct paragraph.
+  type: bug
 - id: WRITE-COLLAB
   title: Shared editing awareness
   goal: Show shared selections and revision comparisons.
@@ -2775,6 +3009,7 @@
   - I-067
   - docs/design/editor-ux-review.md
   done-when: Compare saves and show discussion context.
+  type: feature
 - id: WRITE-COLLAB-FIX
   title: Presence during saves
   goal: Keep presence updates timely.
@@ -2788,6 +3023,7 @@
   - I-067
   - docs/design/editor-ux-review.md
   done-when: Check polling during active editing.
+  type: bug
 - id: EDITOR-UX
   title: Editor usability review
   goal: Review editor usability.
@@ -2801,6 +3037,7 @@
   - I-067
   - docs/design/editor-ux-review.md
   done-when: Document the main obstacles.
+  type: feature
 - id: EDITOR-UX-2
   title: Editor controls
   goal: Simplify the editor after review.
@@ -2814,6 +3051,7 @@
   - I-067
   - docs/design/editor-ux-review.md
   done-when: Recheck changed controls.
+  type: feature
 - id: TEST-SUGGEST
   title: Suggestion test imports
   goal: Restore suggestion tests.
@@ -2827,6 +3065,7 @@
   - I-067
   - docs/design/editor-ux-review.md
   done-when: Exercise suggestion transactions and attribution.
+  type: task
 - id: SCENARIOS-01
   title: Scenario collection
   goal: Collect contribution scenarios.
@@ -2840,6 +3079,7 @@
   - I-069
   - docs/design/opening-plan.md
   done-when: Run an offline scenario suite.
+  type: task
 - id: E2E-01
   title: Connected reader and editor test
   goal: Build a full journey test.
@@ -2853,6 +3093,7 @@
   - I-069
   - docs/design/opening-plan.md
   done-when: Connect reader and editor steps in a fixture.
+  type: task
 - id: E2E-JOURNEY
   title: Opening journey automation
   goal: Automate the opening journey.
@@ -2866,6 +3107,7 @@
   - I-069
   - docs/design/opening-plan.md
   done-when: Test signup through a proposed change.
+  type: task
 - id: E2E-KEYS
   title: Keyboard review tests
   goal: Check keyboard review actions.
@@ -2879,6 +3121,7 @@
   - I-069
   - docs/design/opening-plan.md
   done-when: Verify actions after confirmation.
+  type: task
 - id: E2E-STEP2
   title: Review focus restoration
   goal: Test the focused review journey.
@@ -2892,6 +3135,7 @@
   - I-069
   - docs/design/opening-plan.md
   done-when: Check keyboard focus and the review queue.
+  type: task
 - id: E2E-STEP4
   title: Report sign-in continuity
   goal: Test the signed-in report journey.
@@ -2905,6 +3149,7 @@
   - I-069
   - docs/design/opening-plan.md
   done-when: Preserve the target through receipt creation.
+  type: task
 - id: E2E-STEP5
   title: Following without inbox access
   goal: Test returning to followed work.
@@ -2918,6 +3163,7 @@
   - I-069
   - docs/design/opening-plan.md
   done-when: Verify the fallback navigation.
+  type: task
 - id: TEST-ACCTS
   title: Synthetic test members
   goal: Provide synthetic member fixtures.
@@ -2931,6 +3177,7 @@
   - I-069
   - docs/design/opening-plan.md
   done-when: Separate test activity from public output.
+  type: task
 - id: ITEMS-01
   title: Shared record index
   goal: Index ideas, problems and questions.
@@ -2944,6 +3191,7 @@
   - I-066
   - docs/design/items-at-scale-v3.md
   done-when: Produce a shared item index.
+  type: feature
 - id: ITEMS-02
   title: Large list pagination
   goal: Paginate large lists.
@@ -2957,6 +3205,7 @@
   - I-066
   - docs/design/items-at-scale-v3.md
   done-when: Check static output against a large fixture.
+  type: feature
 - id: ITEMS-FIX
   title: List navigation repairs
   goal: Correct list behavior.
@@ -2970,6 +3219,7 @@
   - I-066
   - docs/design/items-at-scale-v3.md
   done-when: Verify pagination and detail links.
+  type: bug
 - id: ITEMS-03
   title: Browse and reader views
   goal: Add browse and reading views.
@@ -2983,6 +3233,7 @@
   - I-066
   - docs/design/items-at-scale-v3.md
   done-when: Test query-based reading.
+  type: feature
 - id: ITEMS-04
   title: Search and feed integration
   goal: Connect browsing to search and feeds.
@@ -2996,6 +3247,7 @@
   - I-066
   - docs/design/items-at-scale-v3.md
   done-when: Check canonical item addresses.
+  type: feature
 - id: ITEMS-05
   title: Topic filters and ordering
   goal: Show topics, order and counts above results.
@@ -3009,6 +3261,7 @@
   - I-066
   - docs/design/items-at-scale-v3.md
   done-when: Exercise both sort orders at scale.
+  type: feature
 - id: ITEMS-BUDGET
   title: Item page size limit
   goal: Set a size budget for item pages.
@@ -3022,6 +3275,7 @@
   - I-066
   - docs/design/items-at-scale-v3.md
   done-when: Check output size against the budget.
+  type: feature
 - id: SEARCH-01
   title: Item discovery
   goal: Connect item search and feeds.
@@ -3035,6 +3289,7 @@
   - I-066
   - docs/design/items-at-scale-v3.md
   done-when: Exercise discovery and feed links.
+  type: feature
 - id: SEARCH-02
   title: Search destinations
   goal: Improve search discovery.
@@ -3048,6 +3303,7 @@
   - I-066
   - docs/design/items-at-scale-v3.md
   done-when: Verify released result links.
+  type: feature
 - id: SCALE-LIVE
   title: Large collection browsing
   goal: Build browsing for large collections.
@@ -3061,6 +3317,7 @@
   - I-066
   - docs/design/items-at-scale-v3.md
   done-when: Measure search and filtering on large fixtures.
+  type: feature
 - id: PHONE-FIND
   title: Phone filters
   goal: Put filters within reach on phones.
@@ -3074,6 +3331,7 @@
   - I-066
   - docs/design/items-at-scale-v3.md
   done-when: Check discovery at phone width.
+  type: feature
 - id: RECORD-EDIT
   title: Proposed record edits
   goal: Propose record edits.
@@ -3087,6 +3345,7 @@
   - I-066
   - docs/design/collaborate-on-records.md
   done-when: Test revision checks and decisions.
+  type: feature
 - id: RECORD-MAINTAIN
   title: Record stewards
   goal: Assign record stewardship.
@@ -3100,6 +3359,7 @@
   - I-066
   - docs/design/collaborate-on-records.md
   done-when: Exercise adoption and review rights.
+  type: feature
 - id: RECORD-LINK
   title: Evidence for record links
   goal: Propose links with evidence.
@@ -3113,6 +3373,7 @@
   - I-066
   - docs/design/collaborate-on-records.md
   done-when: Require a target decision.
+  type: feature
 - id: RECORD-MERGE
   title: Record merges and splits
   goal: Combine or split records.
@@ -3126,6 +3387,7 @@
   - I-066
   - docs/design/collaborate-on-records.md
   done-when: Preserve references and attribution.
+  type: feature
 - id: RECORD-WATCH
   title: Changes since last visit
   goal: Surface changes since the last visit.
@@ -3139,6 +3401,7 @@
   - I-066
   - docs/design/collaborate-on-records.md
   done-when: Group unseen changes in the inbox.
+  type: feature
 - id: PROJECT-JOIN
   title: Project membership
   goal: Prepare project membership and tasks.
@@ -3152,6 +3415,7 @@
   - I-066
   - docs/design/collaborate-on-records.md
   done-when: Test a request and task completion.
+  type: feature
 - id: PROJ-START
   title: Member project creation
   goal: Prepare member project creation.
@@ -3165,6 +3429,7 @@
   - I-066
   - docs/design/collaborate-on-records.md
   done-when: Check project creation behind its switch.
+  type: feature
 - id: PAPERS-01
   title: Paper question links
   goal: Connect the paper and its questions.
@@ -3178,6 +3443,7 @@
   - I-068
   - docs/design/paper-reading.md
   done-when: Link the manuscript and questions in both directions.
+  type: feature
 - id: PAPERS-UX-01
   title: Paper home pages
   goal: Introduce a paper home page.
@@ -3191,6 +3457,7 @@
   - I-068
   - docs/design/paper-reading.md
   done-when: Check summaries and reading links.
+  type: feature
 - id: PAPERS-TAB-01
   title: Paper navigation tabs
   goal: Organize the paper tabs.
@@ -3204,6 +3471,7 @@
   - I-068
   - docs/design/paper-reading.md
   done-when: Verify tab destinations.
+  type: feature
 - id: RESULTS-01
   title: Research results and checks
   goal: Present results and evidence.
@@ -3217,6 +3485,7 @@
   - I-068
   - docs/design/paper-reading.md
   done-when: Generate result entries for the paper.
+  type: feature
 - id: RESULTS-02
   title: Incorrect result count
   goal: Show the correct result count.
@@ -3230,6 +3499,7 @@
   - I-068
   - docs/design/paper-reading.md
   done-when: Match the activity count to the results tab.
+  type: feature
 - id: FIX-01
   title: Repeated paper status
   goal: Remove repeated paper status wording.
@@ -3243,6 +3513,7 @@
   - I-068
   - docs/design/paper-reading.md
   done-when: Preserve one accurate status.
+  type: bug
 - id: PAPER-UX
   title: Paper section navigation
   goal: Improve manuscript navigation.
@@ -3256,6 +3527,7 @@
   - I-068
   - docs/design/paper-reading.md
   done-when: Verify section and reference links.
+  type: feature
 - id: PAPER-READ
   title: Reading citations and figures
   goal: Make the paper easier to read.
@@ -3269,6 +3541,7 @@
   - I-068
   - docs/design/paper-reading.md
   done-when: Check citations and figure navigation.
+  type: feature
 - id: PAPER-FIRST
   title: First screen of a paper
   goal: Show text on the first screen.
@@ -3282,6 +3555,7 @@
   - I-068
   - docs/design/paper-reading.md
   done-when: Verify the start of the manuscript is visible.
+  type: feature
 - id: LOGIC-MAP
   title: Claim reading guide
   goal: Build an optional guide to claims.
@@ -3295,6 +3569,7 @@
   - I-068
   - docs/design/paper-reading.md
   done-when: Link claims to evidence and unresolved questions.
+  type: feature
 - id: STUDY-ACCESS
   title: Access to a private study
   goal: Check access boundaries for a private study.
@@ -3308,6 +3583,7 @@
   - I-068
   - docs/design/paper-reading.md
   done-when: Verify exclusion from shared editing.
+  type: task
 - id: THESIS-SWEEP
   title: Public status terminology
   goal: Review public status descriptions.
@@ -3321,6 +3597,7 @@
   - I-068
   - docs/design/paper-reading.md
   done-when: Check page titles and summaries for unsupported wording.
+  type: feature
 - id: LEARN-01
   title: Learning paths
   goal: Organize learning entry points.
@@ -3334,6 +3611,7 @@
   - I-073
   - docs/design/learn-ux.md
   done-when: Connect topics to lessons.
+  type: feature
 - id: LEARN-UX
   title: Reading level choices
   goal: Offer a choice of starting level.
@@ -3347,6 +3625,7 @@
   - I-073
   - docs/design/learn-ux.md
   done-when: Show different reading orders on one topic.
+  type: feature
 - id: FA-QA-01
   title: First Farsi review
   goal: Check Farsi learning material.
@@ -3360,6 +3639,7 @@
   - I-073
   - docs/design/learn-ux.md
   done-when: Record reviewed entries and gaps.
+  type: feature
 - id: FA-QA-02
   title: Second Farsi review
   goal: Complete the follow-up language checks.
@@ -3373,6 +3653,7 @@
   - I-073
   - docs/design/learn-ux.md
   done-when: Verify the revised set.
+  type: feature
 - id: FAQ-FA-01
   title: Common questions in Farsi
   goal: Improve common questions in Farsi.
@@ -3386,6 +3667,7 @@
   - I-073
   - docs/design/learn-ux.md
   done-when: Check translated answers.
+  type: feature
 - id: TIME-FIX-01
   title: Timeline navigation fixes
   goal: Repair timeline navigation.
@@ -3399,6 +3681,7 @@
   - I-068
   - docs/design/science-through-time.md
   done-when: Verify movement between moments.
+  type: bug
 - id: TIME-DATA-02
   title: Early science moments
   goal: Expand the early timeline.
@@ -3412,6 +3695,7 @@
   - I-068
   - docs/design/science-through-time.md
   done-when: Check new moments against sources.
+  type: feature
 - id: TIME-DATA-03
   title: Cross-field timeline entries
   goal: Add another group of science moments.
@@ -3425,6 +3709,7 @@
   - I-068
   - docs/design/science-through-time.md
   done-when: Validate dates and attribution.
+  type: feature
 - id: TIME-DATA-04
   title: 42 additional moments
   goal: Add 42 timeline moments.
@@ -3438,6 +3723,7 @@
   - I-068
   - docs/design/science-through-time.md
   done-when: Check links and people credits.
+  type: feature
 - id: TIME-DATA-05
   title: 30 further moments
   goal: Add 30 more moments.
@@ -3451,6 +3737,7 @@
   - I-068
   - docs/design/science-through-time.md
   done-when: Check sources and updated totals.
+  type: feature
 - id: TIME-UX-02
   title: Finding timeline events
   goal: Improve event discovery.
@@ -3464,6 +3751,7 @@
   - I-068
   - docs/design/science-through-time.md
   done-when: Check timeline navigation.
+  type: feature
 - id: TIME-UX-03
   title: Reading timeline events
   goal: Refine the event reading view.
@@ -3477,6 +3765,7 @@
   - I-068
   - docs/design/science-through-time.md
   done-when: Verify movement to related events.
+  type: feature
 - id: TIME-UX-04
   title: Timeline controls
   goal: Simplify timeline controls.
@@ -3490,6 +3779,7 @@
   - I-068
   - docs/design/science-through-time.md
   done-when: Check control behavior across views.
+  type: feature
 - id: TIME-VARIANTS
   title: Timeline alternatives
   goal: Compare timeline layouts.
@@ -3503,6 +3793,7 @@
   - I-068
   - docs/design/science-through-time.md
   done-when: Test alternative views in both languages.
+  type: feature
 - id: TIME-STORY
   title: Guided history readings
   goal: Build guided timeline readings.
@@ -3516,6 +3807,7 @@
   - I-068
   - docs/design/science-through-time.md
   done-when: Connect moments into a story.
+  type: feature
 - id: STORY-MORE
   title: Four more stories
   goal: Add four guided readings.
@@ -3529,6 +3821,7 @@
   - I-068
   - docs/design/science-through-time.md
   done-when: Check every new story link.
+  type: feature
 - id: TIME-POLISH
   title: Timeline presentation
   goal: Refine timeline presentation.
@@ -3542,6 +3835,7 @@
   - I-068
   - docs/design/science-through-time.md
   done-when: Verify details and navigation.
+  type: feature
 - id: TREE-MAIN
   title: Tree as primary view
   goal: Make the tree the main timeline.
@@ -3555,6 +3849,7 @@
   - I-068
   - docs/design/science-through-time.md
   done-when: Keep the story and trial views reachable.
+  type: feature
 - id: TREE-SIZE
   title: Timeline page size
   goal: Reduce the timeline payload.
@@ -3568,6 +3863,7 @@
   - I-068
   - docs/design/science-through-time.md
   done-when: Check the page budget.
+  type: feature
 - id: TIME-LINKS
   title: Timeline sources
   goal: Strengthen timeline sources.
@@ -3581,6 +3877,7 @@
   - I-068
   - docs/design/science-through-time.md
   done-when: Check supporting links.
+  type: bug
 - id: TIME-PEOPLE
   title: Historical contributors
   goal: Connect moments with people.
@@ -3594,6 +3891,7 @@
   - I-068
   - docs/design/science-through-time.md
   done-when: Add six sourced profiles.
+  type: feature
 - id: LANDING-VISION-01
   title: Landing page vision
   goal: Explain the vision on the landing page.
@@ -3607,6 +3905,7 @@
   - I-070
   - docs/design/site-ux-review.md
   done-when: Connect the introduction to learning and research.
+  type: feature
 - id: LANDING-PREVIEW
   title: First screen preview
   goal: Preview a revised first screen.
@@ -3620,6 +3919,7 @@
   - I-070
   - docs/design/site-ux-review.md
   done-when: Keep the alternative beside the current page.
+  type: feature
 - id: HOW-DIAGRAM-01
   title: Process diagram
   goal: Illustrate how OSOS works.
@@ -3633,6 +3933,7 @@
   - I-070
   - docs/design/site-ux-review.md
   done-when: Provide a readable process diagram.
+  type: feature
 - id: HOW-SYSTEM
   title: How OSOS works
   goal: Explain the system behind the diagram.
@@ -3646,6 +3947,7 @@
   - I-070
   - docs/design/site-ux-review.md
   done-when: Connect the diagram to working examples.
+  type: feature
 - id: OSF-STUDY
   title: Lessons from OSF
   goal: Review another open research workflow.
@@ -3659,6 +3961,7 @@
   - I-070
   - docs/design/site-ux-review.md
   done-when: Document useful lessons and differences.
+  type: task
 - id: UX-REVIEW-01
   title: Independent design comparison
   goal: Compare the first experience designs.
@@ -3672,6 +3975,7 @@
   - I-070
   - docs/design/site-ux-review.md
   done-when: Record agreements and objections.
+  type: task
 - id: SITE-UX
   title: First visit review
   goal: Review the site as a newcomer.
@@ -3685,6 +3989,7 @@
   - I-070
   - docs/design/site-ux-review.md
   done-when: Prioritize observed obstacles.
+  type: feature
 - id: SITE-UX-P1
   title: About and search fixes
   goal: Fix priority entry and search problems.
@@ -3698,6 +4003,7 @@
   - I-070
   - docs/design/site-ux-review.md
   done-when: Check About, problems and search.
+  type: feature
 - id: SITE-UX-P2
   title: Directory navigation
   goal: Align navigation across directories.
@@ -3711,6 +4017,7 @@
   - I-070
   - docs/design/site-ux-review.md
   done-when: Check people, items and member navigation.
+  type: feature
 - id: SITE-UX-P3
   title: Learning and project page fixes
   goal: Refine learning and project pages.
@@ -3724,6 +4031,7 @@
   - I-070
   - docs/design/site-ux-review.md
   done-when: Verify paper and project links.
+  type: feature
 - id: RESEARCH-UX
   title: Research navigation
   goal: Simplify the research area.
@@ -3737,6 +4045,7 @@
   - I-070
   - docs/design/site-ux-review.md
   done-when: Verify research navigation.
+  type: feature
 - id: DECISIONS-UX
   title: Decision history
   goal: Improve decision browsing.
@@ -3750,6 +4059,7 @@
   - I-070
   - docs/design/site-ux-review.md
   done-when: Check access to decisions and history.
+  type: feature
 - id: UX-REVIEW-2
   title: Follow-up experience review
   goal: Repeat the site experience review.
@@ -3763,6 +4073,7 @@
   - I-070
   - docs/design/site-ux-review.md
   done-when: Document remaining issues.
+  type: task
 - id: UX2-ACCOUNT
   title: Personal navigation
   goal: Refine personal navigation.
@@ -3776,6 +4087,7 @@
   - I-070
   - docs/design/site-ux-review.md
   done-when: Check entry and return controls.
+  type: feature
 - id: UX2-PAPERS
   title: Finding papers
   goal: Improve paper discovery.
@@ -3789,6 +4101,7 @@
   - I-070
   - docs/design/site-ux-review.md
   done-when: Check the paper list and detail pages.
+  type: feature
 - id: UX2-ITEMS
   title: Item details
   goal: Refine item details.
@@ -3802,6 +4115,7 @@
   - I-070
   - docs/design/site-ux-review.md
   done-when: Verify item navigation and links.
+  type: feature
 - id: FORGE-UX
   title: Forge navigation
   goal: Connect the forge to OSOS.
@@ -3815,6 +4129,7 @@
   - I-070
   - docs/design/site-ux-review.md
   done-when: Check repository navigation.
+  type: feature
 - id: UTFIX-EN
   title: English labels
   goal: Repair English page wording.
@@ -3828,6 +4143,7 @@
   - I-070
   - docs/design/site-ux-review.md
   done-when: Check people and paper labels.
+  type: bug
 - id: UTFIX-FA
   title: Farsi layout
   goal: Repair Farsi page presentation.
@@ -3841,6 +4157,7 @@
   - I-070
   - docs/design/site-ux-review.md
   done-when: Verify layout and translated labels.
+  type: bug
 - id: UTFIX-A11Y
   title: Accessible focus fixes
   goal: Repair accessibility regressions.
@@ -3854,6 +4171,7 @@
   - I-070
   - docs/design/site-ux-review.md
   done-when: Check focus and readable text.
+  type: bug
 - id: A11Y-01
   title: Keyboard navigation
   goal: Review accessible navigation.
@@ -3867,6 +4185,7 @@
   - I-070
   - docs/design/site-ux-review.md
   done-when: Test keyboard paths.
+  type: feature
 - id: A11Y-02
   title: Control names
   goal: Improve accessible controls.
@@ -3880,6 +4199,7 @@
   - I-070
   - docs/design/site-ux-review.md
   done-when: Check labels and focus order.
+  type: feature
 - id: A11Y-03
   title: Accessibility regression checks
   goal: Recheck accessibility after updates.
@@ -3893,6 +4213,7 @@
   - I-070
   - docs/design/site-ux-review.md
   done-when: Exercise navigation across updated screens.
+  type: feature
 - id: DARK-PASS
   title: Dark theme legibility
   goal: Check the dark theme.
@@ -3906,6 +4227,7 @@
   - I-070
   - docs/design/site-ux-review.md
   done-when: Verify contrast on key screens.
+  type: feature
 - id: MOBILE-PASS
   title: Phone layouts
   goal: Review narrow layouts.
@@ -3919,6 +4241,7 @@
   - I-070
   - docs/design/site-ux-review.md
   done-when: Check small screens for overflow.
+  type: feature
 - id: COPY-PASS
   title: Public terminology
   goal: Simplify public wording.
@@ -3932,6 +4255,7 @@
   - I-070
   - docs/design/site-ux-review.md
   done-when: Check revised labels in context.
+  type: feature
 - id: POLISH-3
   title: Paper and contribution entry
   goal: Refine contribution and paper entry points.
@@ -3945,6 +4269,7 @@
   - I-070
   - docs/design/site-ux-review.md
   done-when: Verify changed controls and page order.
+  type: feature
 - id: POLISH-4
   title: Joining on a phone
   goal: Clarify joining and mobile menus.
@@ -3958,6 +4283,7 @@
   - I-070
   - docs/design/site-ux-review.md
   done-when: Check the copy action and menu cue.
+  type: feature
 - id: POLISH-4-FIX
   title: Paper shortcut repairs
   goal: Repair dock size and history fallback.
@@ -3971,6 +4297,7 @@
   - I-070
   - docs/design/site-ux-review.md
   done-when: Test dock and history navigation.
+  type: bug
 - id: WORDS-TIDY
   title: Decision vocabulary
   goal: Use consistent decision words.
@@ -3984,6 +4311,7 @@
   - I-070
   - docs/design/site-ux-review.md
   done-when: Check shared decision labels.
+  type: feature
 - id: OSF-ACCESS
   title: Credit and editing permissions
   goal: Verify credit separately from edit access.
@@ -3997,6 +4325,9 @@
   - I-069
   - docs/design/learning-from-osf.md
   done-when: Test citation order, uncredited writing and revocation without disclosing identities.
+  type: task
+  iteration: 2026-W52
+  priority: p2
 - id: OSF-TRACE
   title: Decision to release rehearsal
   goal: Trace a partial decision to release.
@@ -4010,6 +4341,9 @@
   - I-069
   - docs/design/learning-from-osf.md
   done-when: Replay twice, remove the copy and fail one inbox source with a single released event.
+  type: task
+  iteration: 2026-W52
+  priority: p2
 - id: OSF-CITE
   title: Local version citations
   goal: Build a local version citation.
@@ -4023,6 +4357,9 @@
   - I-069
   - docs/design/learning-from-osf.md
   done-when: Test bilingual files, byte changes, withdrawal and reuse rights.
+  type: feature
+  iteration: 2026-W52
+  priority: p2
 - id: OSF-PLAN
   title: Research plans and deviations
   goal: Compare one plan and result.
@@ -4036,6 +4373,9 @@
   - I-069
   - docs/design/learning-from-osf.md
   done-when: Check amended and withdrawn versions against the original plan.
+  type: feature
+  iteration: 2026-W52
+  priority: p2
 - id: OSF-IMPORT
   title: Offline OSF citation checks
   goal: Validate saved OSF citations offline.
@@ -4049,6 +4389,9 @@
   - I-069
   - docs/design/learning-from-osf.md
   done-when: Test synthetic identifiers, embargo, withdrawal and malformed pages.
+  type: feature
+  iteration: 2026-W52
+  priority: p2
 - id: OSF-DEPOSIT
   title: Archive and credit consent
   goal: Choose terms for permanent credit and deposit.
@@ -4064,6 +4407,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Rehearse locally with a synthetic package only. Reasons and how to undo it are in the decisions
     file of 22 December.
+  type: decision
 - id: CJ-RECEIPTS
   title: Contributions without signup
   goal: Decide which small acts can use a receipt alone.
@@ -4079,6 +4423,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Allow guest paragraph errors first after STEP4 and the public-writing checks. Reasons and how
     to undo it are in the decisions file of 22 December.
+  type: decision
 - id: CJ-DELEGATE
   title: Maintainer authority
   goal: Set the boundary for maintainer decisions.
@@ -4092,6 +4437,7 @@
   - D-038
   - docs/design/contribution-journeys.md
   done-when: Define training, permitted decisions and a period to reopen them.
+  type: decision
 - id: CJ-MONEY
   title: Financial offers
   goal: Decide whether financial offers belong on OSOS.
@@ -4107,6 +4453,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Decline both payments and pledges. Reasons and how to undo it are in the decisions file of
     22 December.
+  type: decision
 - id: CJ-13
   title: Sentence translation review
   goal: Review the sentence translation workflow.
@@ -4122,6 +4469,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Use the LANGUAGE reviewer for a side-by-side pass. Reasons and how to undo it are in the decisions
     file of 22 December.
+  type: decision
 - id: TIME-CHECK
   title: Human checks for historical dates
   goal: Assign human review of the science timeline.
@@ -4137,6 +4485,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Check the Canon's asserted completion in 1025 and al-Khwarizmi's work around 820 first. Reasons
     and how to undo it are in the decisions file of 22 December.
+  type: decision
 - id: TIME-SCOPE
   title: Timeline display choices
   goal: Choose the timeline categories and time scale.
@@ -4152,6 +4501,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Keep Tree first and Story for guided reading. Reasons and how to undo it are in the decisions
     file of 22 December.
+  type: decision
 - id: TIME-EXPLORER
   title: Timeline in the Explorer
   goal: Decide how the timeline fits in the Explorer.
@@ -4167,6 +4517,7 @@
   done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
     wait. Decision - Link to Tree today and defer a new route. Reasons and how to undo it are in the decisions file
     of 22 December.
+  type: decision
 - id: TIME-SCHEMA
   title: Shared historical events
   goal: Unify the historical events used in three views.
@@ -4180,6 +4531,9 @@
   - I-068
   - docs/design/science-through-time.md
   done-when: Map the science lesson, vision tree and timeline to common event identifiers.
+  type: task
+  iteration: 2026-W52
+  priority: p2
 - id: ITEMS-SERVICE
   title: Threshold for a query service
   goal: Define when browsing needs a query service.
@@ -4193,6 +4547,9 @@
   - I-066
   - docs/design/items-at-scale.md
   done-when: Measure the threshold and demonstrate identical first results before proposing a service.
+  type: task
+  iteration: 2026-W52
+  priority: p3
 - id: RELEASE-LOCK
   title: Release promotion lock
   goal: Bind promotion to a successful build.
@@ -4206,6 +4563,7 @@
   - I-072
   - docs/system/02-infrastructure.md
   done-when: Check locking, failure handling and the privacy gate.
+  type: bug
 - id: RECORD-LOCK
   title: Record update lock
   goal: Serialize record updates.
@@ -4219,6 +4577,7 @@
   - I-072
   - docs/system/02-infrastructure.md
   done-when: Compare originals and retain a lock through commit.
+  type: bug
 - id: RECORD-SCHEMA
   title: Record schema alignment
   goal: Reconcile existing records with one schema.
@@ -4232,6 +4591,7 @@
   - I-072
   - docs/system/02-infrastructure.md
   done-when: Resolve the 118 reported disagreements and verify the loader.
+  type: feature
 - id: RECORD-READ
   title: Read API prototype
   goal: Prepare the read side of the records API.
@@ -4245,6 +4605,7 @@
   - I-072
   - docs/system/02-infrastructure.md
   done-when: Include fixtures and a request limit with deployment deferred.
+  type: feature
 - id: WORKSPACE
   title: Practice proposals
   goal: Introduce proposals in the practice room.
@@ -4258,6 +4619,7 @@
   - I-067
   - docs/design/collaboration-layer.md
   done-when: Test a copy, claim, paragraph decision and credit.
+  type: feature
 - id: WORKSPACE-FIX
   title: Practice workflow repairs
   goal: Resolve the practice review findings.
@@ -4271,6 +4633,7 @@
   - I-067
   - docs/design/collaboration-layer.md
   done-when: Recheck the seventeen reported corrections.
+  type: bug
 - id: REVIEW-WALK
   title: Invited reviewer walkthroughs
   goal: Walk the invited reviewer journey twice.
@@ -4284,6 +4647,7 @@
   - I-067
   - docs/design/collaboration-layer.md
   done-when: Record both sets of ten findings and recheck fixes.
+  type: task
 - id: REVIEW-STATE
   title: Outcomes for review threads
   goal: Give reviewer threads an outcome.
@@ -4297,6 +4661,7 @@
   - I-067
   - docs/design/collaboration-layer.md
   done-when: Support open, answered, accepted and declined with reason.
+  type: feature
 - id: REVIEW-SCAN
   title: Review privacy checks
   goal: Screen review text before publication.
@@ -4310,6 +4675,7 @@
   - I-067
   - docs/design/collaboration-layer.md
   done-when: Report counts without showing private text.
+  type: feature
 - id: EDITOR-GIT
   title: Paper versions in Git
   goal: Keep versions and authorship beside the text.
@@ -4323,6 +4689,7 @@
   - I-067
   - docs/design/collaboration-layer.md
   done-when: Trace wording and publish a named paper version in fixtures.
+  type: feature
 - id: PAPER-EXPORT
   title: Manuscript print exports
   goal: Export chapters with citations and equations.
@@ -4336,6 +4703,7 @@
   - I-067
   - docs/design/collaboration-layer.md
   done-when: Check tables, numbering and Farsi text in print output.
+  type: feature
 - id: PAPER-REVISION
   title: Civic technology paper revision
   goal: Revise the civic technology manuscript.
@@ -4349,6 +4717,7 @@
   - I-067
   - docs/design/collaboration-layer.md
   done-when: Connect the four aims with supporting literature and label the draft.
+  type: task
 - id: KNOWLEDGE-LINKS
   title: Learning and problem links
   goal: Connect problems with the learning library.
@@ -4362,6 +4731,7 @@
   - I-071
   - docs/design/how-system.md
   done-when: Link 17 new topics in both directions and check translations.
+  type: feature
 - id: PROBLEM-PATH
   title: Five stages of a problem
   goal: Give each problem a reading path.
@@ -4375,6 +4745,7 @@
   - I-071
   - docs/design/how-system.md
   done-when: Show five stages and cite sources for facts.
+  type: feature
 - id: PLATFORM-BAR
   title: Shared section navigation
   goal: Connect the main sections through common navigation.
@@ -4388,6 +4759,7 @@
   - I-071
   - docs/design/how-system.md
   done-when: Check the bar and footer in both languages and three widths.
+  type: feature
 - id: SCIENCE-BIOS
   title: Historical contributor profiles
   goal: Build a sourced directory of historical contributors.
@@ -4401,6 +4773,7 @@
   - I-071
   - docs/design/how-system.md
   done-when: Connect biographies to topics and contributions in both languages.
+  type: feature
 - id: VISION-REVIEW
   title: Vision alternatives
   goal: Compare alternative vision statements.
@@ -4414,6 +4787,7 @@
   - I-071
   - docs/design/how-system.md
   done-when: Document three candidates and their tradeoffs.
+  type: task
 - id: LANDING-LEAD-DRAFT
   title: Revised landing preview
   goal: Revise the landing preview after both reviews.
@@ -4427,6 +4801,7 @@
   - I-071
   - docs/design/how-system.md
   done-when: Keep the revised wording available for comparison with the current home page.
+  type: task
 - id: DECIDE-DEFAULTS
   title: Draft decisions for the 59 waiting tasks
   goal: Give each waiting task a recommended decision grounded in the existing design and release.
@@ -4441,3 +4816,34 @@
   - docs/design/open-board.md
   done-when: The 22 December guide covers every waiting task with options, reasons, dependencies, people, costs
     and a way back.
+  type: task
+- id: ROADMAP
+  title: Follow milestones and weekly work on the public board
+  goal: Show progress by milestone, week and owner and list open bugs.
+  why: Readers can see what needs attention and open the relevant issue.
+  owner: codex
+  area: infra
+  kind: build
+  milestone: Step 6
+  status: in-review
+  links:
+  - I-072
+  - docs/design/open-board.md
+  done-when: Build four linked views with area and type filters and check the weekly sync offline.
+  type: feature
+  iteration: 2026-W52
+  priority: p2
+- id: PREVIEWS-LIVE
+  title: Make the grouped previews the live lists
+  goal: Lead Problems, Ideas, Questions and Projects with the four open science problems.
+  why: Readers need counts backed by explicit public links and a way to find items with no link yet.
+  owner: codex
+  area: organize
+  kind: build
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-066
+  - docs/design/organize-at-scale.md
+  done-when: The four lists replace the previews, preserve old links and filters, and use Farsi data where available.
+    Redirects, project doors and internal links pass offline checks.

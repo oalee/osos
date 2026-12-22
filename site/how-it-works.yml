@@ -257,6 +257,7 @@ en:
     read:
       - {text: "The design, part by part", sub: "On this page, in plain words, with links to the four design documents", href: "#parts"}
       - {text: "The decisions", sub: "What was asked, decided and tried, with reasons", href: "/en/decisions/"}
+      - {text: "The roadmap", sub: "Follow milestones, weekly work and open bugs", href: "/en/roadmap/"}
       - {text: "The code", sub: "Every file and every change, in Git", href: "/git/osos/osos"}
     read_note: "The design documents are AI drafts. Neither the author nor anyone else has approved them yet."
     change_h: "How to raise an issue or propose a change today"

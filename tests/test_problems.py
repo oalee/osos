@@ -100,7 +100,7 @@ class T(unittest.TestCase):
         extra = [prob("sample-%02d" % i, title="Example %02d" % i, level="world",
                       parent="science-hard-to-check", updated="2026-12-%02d" % i)
                  for i in range(1, 22)]
-        html = pr.preview(pr.Tree(ds + extra, []))
+        html = pr.problem_list(pr.Tree(ds + extra, []), dict.fromkeys(pr.ROOTS, (0, 0)), "en")
         self.assertIn('href="/en/problems/browse/area/education/">All 21', html)
         self.assertLess(html.index("Example 21"), html.index("Example 20"))
         self.assertLess(html.index("Example 20"), html.index("Example 19"))
@@ -115,13 +115,13 @@ class T(unittest.TestCase):
         self.assertEqual(pr.live_target("osos/I-017", "science-hard-to-understand"),
                          "personal-learning-at-scale")
 
-    def test_preview_and_live_membership(self):
+    def test_redirect_and_legacy_membership(self):
         tmp = self.build_tmp()
         try:
             preview = self.read(tmp, "en/problems-preview/index.html")
             self.assertIn('name="robots" content="noindex"', preview)
-            self.assertEqual(preview.count('class="root"'), 4)
-            self.assertEqual(preview.count('data-state='), 3)
+            self.assertIn('http-equiv="refresh" content="0; url=/en/problems/"', preview)
+            self.assertIn('rel="canonical" href="/en/problems/"', preview)
             for forbidden in ("The WLF tweet data", "P-001", "I-073", "personal-learning-at-scale", "/home/"):
                 self.assertNotIn(forbidden, preview)
             for lang in ("en", "fa"):

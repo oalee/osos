@@ -1248,6 +1248,23 @@ def details(dist, rows, detail, discuss=False):
     return live
 
 
+def problem_doors(dist, rows):
+    """Register routes generated after the early project doors check."""
+    target = dist / 'api/doors.json'
+    if not target.is_file():
+        return
+    data = json.loads(target.read_text())
+    routes = {'/en/problems/browse/': 'osos'}
+    for row in rows:
+        url = row['url']
+        if row['kind'] == 'problem' and url not in data['index'] and url.startswith('/en/problems/'):
+            routes[url] = next((p for p in row['project'] if p in data['projects']), 'osos')
+    for url, owner in routes.items():
+        data['index'][url] = owner
+        data['door_of'][url] = 'problems'
+    write(dist, '/api/doors.json', dump(data))
+
+
 def doors(dist):
     graph = json.loads((dist/'api/graph-views.json').read_text())
     for lang in ('en','fa'):
@@ -1339,6 +1356,7 @@ def build(dist, rows=None, preview=False, scale=False):
         rows = details(dist,rows,detail,discussion.enabled())
         link_pages(dist)
         doors(dist)
+        problem_doors(dist, rows)
     else:
         rows = problems.live_items(rows)
     rows = sorted((r for r in rows if r['status']!='duplicate'),key=lambda r:r['updated'] or '',reverse=True)

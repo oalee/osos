@@ -146,6 +146,8 @@ The design, part by part: On this page, in plain words, with links to the four d
 
 The decisions: What was asked, decided and tried, with reasons
 
+The roadmap: Follow milestones, weekly work and open bugs
+
 The code: Every file and every change, in Git
 
 The design documents are AI drafts. Neither the author nor anyone else has approved them yet.

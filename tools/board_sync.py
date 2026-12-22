@@ -2,6 +2,7 @@
 """Plan offline, reconcile the public OSOS board, or snapshot managed issues."""
 import argparse
 import base64
+from datetime import date
 import http.client
 from http.cookies import SimpleCookie
 import json
@@ -31,9 +32,12 @@ MILESTONES = [f"Step {i}" for i in range(1, 7)] + ["Organize at scale", "Researc
 FACETS = {"owner": "claude codex author".split(),
           "area": "contribute organize people learn video release infra".split(),
           "kind": "build fix rehearse design decision".split()}
+OPTIONAL = {"type": ["bug", "feature", "task", "decision"], "priority": ["p1", "p2", "p3"]}
+ALL_FACETS = FACETS | OPTIONAL
 LABELS = {f"{field}:{name}": color
-          for field, color in zip(FACETS, ("7957a8", "21766a", "285a9b"))
-          for name in FACETS[field]}
+          for field, color in zip(ALL_FACETS, ("7957a8", "21766a", "285a9b", "a04858", "916018"))
+          for name in ALL_FACETS[field]}
+PLAN = re.compile(r"Milestone: ([A-Za-z0-9 ]+)(?: · Start: ([0-9-]+))?(?: · Due: ([0-9-]+))?")
 TEXT = ("title", "goal", "why", "done-when")
 MARK = re.compile(r"<!-- osos-board:([A-Z][A-Z0-9+-]{0,49}) -->")
 PRIVATE = re.compile(r"wlf|localhost|password|passwd|secret|api[ _-]?key|bearer|token|"
@@ -86,29 +90,70 @@ def links(row):
 
 
 def body(row):
+    # Forgejo has one milestone slot. Preserve the long-term milestone in
+    # the issue when the slot is occupied by a week, including on export.
+    plan = ""
+    if any(k in row for k in ("iteration", "start", "due")):
+        plan = "Milestone: " + row["milestone"]
+        for key in ("start", "due"):
+            if key in row:
+                plan += f" · {key.title()}: {row[key]}"
+        plan += "\n\n"
     return (f"**Goal**\n\n{row['goal']}\n\n**Why**\n\n{row['why']}\n\n"
-            f"**Done when**\n\n{row['done-when']}\n\n{links(row)}\n\n"
+            f"**Done when**\n\n{row['done-when']}\n\n{plan}{links(row)}\n\n"
             f"<!-- osos-board:{row['id']} -->")
 
 
 def labels(row):
-    return [f"{k}:{row[k]}" for k in FACETS]
+    return [f"{k}:{row[k]}" for k in ALL_FACETS if k in row]
+
+
+def week_day(week, day):
+    require(isinstance(week, str) and re.fullmatch(r"[0-9]{4}-W[0-9]{2}", week))
+    try:
+        return date.fromisocalendar(int(week[:4]), int(week[-2:]), day)
+    except ValueError:
+        raise BoardError("Invalid ISO week") from None
+
+
+def calendar(rows):
+    """Dates belong to the whole milestone. Declare once or repeat consistently."""
+    dates = {name: {} for name in MILESTONES}
+    for row in rows:
+        if "iteration" in row:
+            week = row["iteration"]
+            dates[week] = dict(start=week_day(week, 1), due=week_day(week, 7))
+        span = dates[row["milestone"]]
+        for key in ("start", "due"):
+            if key in row:
+                value = row[key]
+                require(type(value) is date or isinstance(value, str))
+                try:
+                    parsed = date.fromisoformat(str(value))
+                except ValueError:
+                    raise BoardError("Invalid milestone date") from None
+                require(str(value) == parsed.isoformat() and span.setdefault(key, parsed) == parsed,
+                        "Invalid or conflicting milestone dates")
+        require(span.get("start", date.min) <= span.get("due", date.max), "Reversed milestone dates")
+    return dates
 
 
 def validate(rows):
     require(isinstance(rows, list) and rows)
     seen = set()
     for r in rows:
-        require(set(r) == {*TEXT, *FACETS, "id", "status", "milestone", "links"})
+        required = {*TEXT, *FACETS, "id", "status", "milestone", "links"}
+        require(isinstance(r, dict) and required <= set(r) <= required | {*OPTIONAL, "iteration", "start", "due"})
         require(MARK.fullmatch(f"<!-- osos-board:{r['id']} -->") and r["id"] not in seen
                 and not PRIVATE.search(r["id"]))
         seen.add(r["id"])
         for key in TEXT:
             plain(r[key])
         require(r["status"] in COLUMNS and r["milestone"] in MILESTONES)
-        require(all(r[k] in values for k, values in FACETS.items()))
+        require(all(r[k] in values for k, values in ALL_FACETS.items() if k in r))
         require(isinstance(r["links"], list) and len(r["links"]) == 2)
         require(not PRIVATE.search(" ".join(r["links"])))
+    calendar(rows)
     screen("\n".join(r["title"] + "\n" + body(r) for r in rows))
     screen(yaml.safe_dump(rows))
 
@@ -286,14 +331,21 @@ def setup(api, path):
 
 def ensure(api, route, key, wanted):
     query = "?state=all" if route == "/milestones" else ""
-    existing = {v[key]: v["id"] for v in items(api, route + query)}
+    existing = {}
+    for item in items(api, route + query):
+        require(item[key] not in wanted or item[key] not in existing, "Ambiguous managed name")
+        existing[item[key]] = item
     for name in wanted:
+        fields = {}
+        if route == "/labels":
+            fields["color"] = "#" + LABELS[name]
+        elif due := wanted[name].get("due"):
+            fields["due_on"] = f"{due}T00:00:00Z"
         if name not in existing:
-            fields = {key: name}
-            if route == "/labels":
-                fields["color"] = "#" + LABELS[name]
-            existing[name] = api.request("POST", route, fields)["id"]
-    return existing
+            existing[name] = api.request("POST", route, {key: name, **fields})
+        elif "due_on" in fields and (existing[name].get("due_on") or "")[:10] != str(due):
+            api.request("PATCH", f"{route}/{int(existing[name]['id'])}", fields)
+    return {name: item["id"] for name, item in existing.items()}
 
 
 def apply(api, rows):
@@ -302,11 +354,12 @@ def apply(api, rows):
     path = project(api, True)
     columns, cards = setup(api, path)
     tags = ensure(api, "/labels", "name", LABELS)
-    milestones = ensure(api, "/milestones", "title", MILESTONES)
+    milestones = ensure(api, "/milestones", "title", calendar(rows))
     targets = {}
     for r in rows:
         issue = existing.get(r["id"])
-        fields = dict(title=r["title"], body=body(r), milestone=milestones[r["milestone"]])
+        target = r.get("iteration", r["milestone"])
+        fields = dict(title=r["title"], body=body(r), milestone=milestones[target])
         wanted = {tags[k] for k in labels(r)}
         if not issue:
             issue = api.request("POST", "/issues", dict(fields, labels=sorted(wanted)))
@@ -348,17 +401,31 @@ def snapshot(api):
         # Reconstruct the public fields, never serialize a Forgejo response.
         content = issue["body"].replace("\r\n", "\n")
         parts = content.split("\n\n")
+        plan = {}
+        milestone = issue["milestone"]["title"]
+        if len(parts) == 9:
+            match = PLAN.fullmatch(parts.pop(6))
+            require(match, "Unexpected milestone information")
+            if milestone != match[1]:
+                plan["iteration"] = milestone
+            milestone = match[1]
+            for name, value in zip(("start", "due"), match.groups()[1:]):
+                if value:
+                    plan[name] = date.fromisoformat(value)
         require(len(parts) == 8)
         record = re.search(r"\[([IDQ]-\d{3})\]", parts[6])
         doc = re.search(r"main/(docs/[^)]+)\)", parts[6])
         require(record and doc)
         row = dict(id=key, title=issue["title"], goal=parts[1], why=parts[3],
-                   milestone=issue["milestone"]["title"], status=statuses[cards[issue["id"]]],
-                   links=[record[1], doc[1]])
+                   milestone=milestone, status=statuses[cards[issue["id"]]],
+                   links=[record[1], doc[1]], **plan)
         row["done-when"] = parts[5]
-        for facet in FACETS:
-            row[facet], = [t["name"].split(":")[1] for t in issue["labels"]
-                           if t["name"] in LABELS and t["name"].startswith(facet + ":")]
+        for facet in ALL_FACETS:
+            values = [t["name"].split(":")[1] for t in issue["labels"]
+                      if t["name"] in LABELS and t["name"].startswith(facet + ":")]
+            if values or facet in FACETS:
+                require(len(values) == 1, "Missing or ambiguous issue label")
+                row[facet] = values[0]
         require(content == body(row), "Unexpected issue body")
         require(issue["state"] in ("closed", "open"))
         result.append(dict(number=int(issue["number"]), state=issue["state"], **row))
@@ -380,11 +447,12 @@ def plan(rows, source=EXPORT):
     print("Offline comparison with last export" if previous else "Offline plan assuming an empty board")
     print("Ensure board", BOARD, " / ".join(COLUMNS.values()))
     print("Ensure labels", ", ".join(LABELS))
-    print("Ensure milestones", ", ".join(MILESTONES))
+    print("Ensure milestones", ", ".join(name + (" due " + str(d["due"]) if "due" in d else "")
+                                         for name, d in calendar(rows).items()))
     for r in rows:
         old = by_id.get(r["id"])
         state = "closed" if r["status"] == "done" else "open"
-        if old and all(old.get(k) == v for k, v in dict(r, state=state).items()):
+        if old and {k: v for k, v in old.items() if k != "number"} == dict(r, state=state):
             continue
         print("Update" if old else "Create", r["id"], "→", COLUMNS[r["status"]], r["title"])
 

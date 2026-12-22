@@ -24,7 +24,6 @@ en:
         - {text: "Who decides, and the rules", sub: "Who makes decisions and how we handle reports", href: "/en/governance/"}
     - h: "What is happening"
       items:
-        - {text: "Roadmap", sub: "What is done and what is next", href: "/en/roadmap/"}
         - {text: "Status of the data", sub: "What information is available", href: "/explore/#/status"}
         - {text: "Decisions", sub: "What was asked, decided and tried", href: "/en/decisions/"}
         - {text: "Contribute", sub: "How to help, report an error or ask a question", href: "/en/contribute/"}

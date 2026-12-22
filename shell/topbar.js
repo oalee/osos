@@ -28,7 +28,7 @@
     ['Papers', '/en/papers/', 'مقاله‌ها', [['All papers', '/en/papers/', 'همهٔ مقاله‌ها']]],
     ['Ideas', '/en/ideas/', 'ایده‌ها', [['All ideas', '/en/ideas/', 'همهٔ ایده‌ها']]],
     ['Problems', '/en/problems/', 'مسئله‌ها', [['Problems and questions', '/en/problems/', 'مسئله‌ها و پرسش‌ها']]],
-    ['About', '/en/about/', 'درباره', [['Vision', '/en/vision/', 'چشم‌انداز'], ['How OSOS works', '/en/how-it-works/', 'اوسوس چگونه کار می‌کند'], ['Roadmap', '/en/roadmap/', 'نقشهٔ راه'], ['Decisions', '/en/decisions/', 'تصمیم‌ها'], ['Costs', '/en/finances/', 'هزینه‌ها'], ['Who made what', '/en/provenance/', 'چه کسی چه ساخته'], ['Versions', '/versions/', 'نسخه‌ها'], ['Write and review', '/edit/', 'نوشتن و بازبینی'], ['Code and history', '/git/osos/osos', 'کد و تاریخچه'], ['Dashboard', '/en/dashboard/', 'داشبورد'], ['For programs', '/llms.txt', 'برای برنامه‌ها']]]
+    ['About', '/en/about/', 'درباره', [['Vision', '/en/vision/', 'چشم‌انداز'], ['How OSOS works', '/en/how-it-works/', 'اوسوس چگونه کار می‌کند'], ['Decisions', '/en/decisions/', 'تصمیم‌ها'], ['Costs', '/en/finances/', 'هزینه‌ها'], ['Who made what', '/en/provenance/', 'چه کسی چه ساخته'], ['Versions', '/versions/', 'نسخه‌ها'], ['Write and review', '/edit/', 'نوشتن و بازبینی'], ['Dashboard', '/en/dashboard/', 'داشبورد'], ['For programs', '/llms.txt', 'برای برنامه‌ها']]]
   ];
   function W(k, d) { return ROOT === '/fa' ? FAW[k] : d; }
 
@@ -485,6 +485,11 @@
       GROUPS.splice(GROUPS.length - 1, 0, [people.label, people.target, '', science]);
     }
   }
+  var codeLinks = [['Code and history', '/git/osos/osos', 'کد و تاریخچه']];
+  if (ROOT === '/fa' || !/^\/(?:en\/?)?(?:index\.html)?$/.test(location.pathname)) {
+    codeLinks.push(['Roadmap', '/en/roadmap/', 'نقشهٔ راه']);
+  }
+  GROUPS.push(['Code', '/git/osos', 'کد', codeLinks]);
   GROUPS.forEach(function (g) {
     var fa = ROOT === '/fa', ul = el('ul', {});
     g[3].forEach(function (p) { ul.appendChild(el('li', {}, [el('a', { href: fa ? fhref(p[1]) : p[1], text: fa ? p[2] : p[0] })])); });

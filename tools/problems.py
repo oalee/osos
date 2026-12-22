@@ -563,9 +563,9 @@ HEAD = """<!DOCTYPE html>
 """
 
 
-def head(title, desc, lang, path):
+def head(title, desc, lang, path, section="problems"):
     alt = "fa" if lang == "en" else "en"
-    return HEAD % {"lang": lang, "dir": ' dir="rtl"' if lang == "fa" else ' dir="ltr"', "title": e(title), "desc": e(desc), "alt": alt, "alturl": "/%s/problems/%s" % (alt, path)}
+    return HEAD % {"lang": lang, "dir": ' dir="rtl"' if lang == "fa" else ' dir="ltr"', "title": e(title), "desc": e(desc), "alt": alt, "alturl": f"/{alt}/{section}/{path}"}
 
 
 def foot(lang="en"):
@@ -689,8 +689,7 @@ def views_station(d, W, lang, views):
     return "".join(out)
 
 
-# Until the author switches lists, both existing list builders use the old
-# membership and hierarchy. Read the actual wording and evidence in one place.
+# Preserve membership and hierarchy for existing filters, pagination and feeds.
 def live_items(rows):
     if any(r["url"] == "/en/problems/personal-learning-at-scale/" for r in rows):
         return [r for r in rows if r["url"] != idea_url("I-073", "en")]
@@ -810,59 +809,94 @@ def activity(d):
     return max(dates + [str(m["date"]) for m in messages(d["id"], False)])
 
 
-def preview(tree):
-    top = head("Problems", "Why science is not open yet and problems research works on.", "en", "")
-    top = re.sub(r'<link rel="alternate"[^>]+>', '<meta name="robots" content="noindex">', top)
-    out = [top.replace('</head>', '<link rel="stylesheet" href="/en/_app/problems-preview.css"></head>'),
-           '<main class="levels"><header><h1 class="ol-h1">Problems</h1>'
-           '<p class="quiet">Preview · AI draft, awaiting human review</p></header>',
-           '<h2>Why science is not open yet</h2><div class="roots">']
-    for pid, (label, icon) in zip(ROOTS, CARDS):
-        d = tree.by_id[pid]
-        counts = [(len(tree.kids[pid]), "narrower"), (len(tree.answers[pid]), "idea"), (len(tree.projects[pid]), "project")]
-        line = " · ".join(f'<span>{n} {name}{"s" if n != 1 and name != "narrower" else ""}</span>' for n, name in counts)
-        out.append(f'<a class="root" href="/en/problems/{pid}/">'
-                   '<div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
-                   f'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{icon}"/></svg><span>→</span></div>'
-                   f'<h3>{e(label)}</h3><p>{e(d.get("card") or d["summary"])}</p><div class="counts">{line}</div></a>')
-    out.append('</div><h2>Problems research works on</h2>')
+CARD_LABELS_FA = ("دور از دسترس", "دشوار برای فهمیدن", "دشوار برای بررسی", "ایده‌ها گم می‌شوند")
+
+
+def root_card(d, index, url, counts, lang):
+    label, icon = CARDS[index]
+    if lang == "fa":
+        label = CARD_LABELS_FA[index]
+        summary = d.get("card_fa") or d["summary_fa"]
+    else:
+        summary = d.get("card") or d["summary"]
+    return (f'<a class="root" href="{e(url)}">'
+            '<div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            f'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{icon}"/></svg>'
+            f'<span>{"←" if lang == "fa" else "→"}</span></div>'
+            f'<h3>{e(label)}</h3><p>{e(summary)}</p><div class="counts">{counts}</div></a>')
+
+
+def science_heading(lang):
+    title = "چرا علم هنوز باز نیست؟" if lang == "fa" else "Why science is not open yet"
+    return f'<h2 id="area-science">{title}</h2><div class="roots">'
+
+
+def problem_list(tree, counts, lang):
+    """Use the same screened idea and project totals as the other directories."""
+    from items_index import number
+    fa = lang == "fa"
+    base = f"/{lang}/problems/"
+    out = [science_heading(lang)]
+    for i, pid in enumerate(ROOTS):
+        ideas, projects = counts[pid]
+        totals = [(len(tree.kids[pid]), "narrower", "زیرمسئله"), (ideas, "idea", "ایده"), (projects, "project", "پروژه")]
+        labels = [f"{number(n, lang)} {local}" if fa else f'{n} {name}{"s" if n != 1 and name != "narrower" else ""}'
+                  for n, name, local in totals]
+        line = " · ".join(f'<span>{label}</span>' for label in labels)
+        out.append(root_card(tree.by_id[pid], i, base + pid + "/", line, lang))
+    heading = "مسئله‌هایی که پژوهش به آن‌ها می‌پردازد" if fa else "Problems research works on"
+    out.append(f'</div><h2>{heading}</h2>')
     groups = defaultdict(list)
     for d in tree.by_id.values():
         if d["level"] == "world":
             groups[tree.area(d)].append(d)
     # Open science is the four cards above, not an area of world problems.
     areas_ = [a for a in areas() if a["id"] != "science"]
-    options = "".join(f'<option value="{e(a["id"])}">{e(a["title"])}</option>' for a in areas_)
+    def title(a):
+        return e(a["title_fa"] if fa else a["title"])
+
+    options = "".join(f'<option value="{e(a["id"])}">{title(a)}</option>' for a in areas_)
     states = sorted({d["stage"] for group in groups.values() for d in group})
-    state_opts = "".join(f'<option value="{s}">{s.capitalize()}</option>' for s in states)
+    names = dict(zip(STAGES, ("مطرح‌شده", "واکنش‌ها", "جمع‌بندی", "پاسخ")))
+    state_opts = "".join(f'<option value="{s}">{names[s] if fa else s.capitalize()}</option>' for s in states)
     if any(len(group) > 20 for group in groups.values()):
-        out.append('<p class="quiet">Search covers the problems shown here. Open an area for its full list.</p>')
-    out.append('<div class="filters" hidden><label>Search problems<input type="search" placeholder="Search by title or summary"></label>'
-               f'<label>Area<select><option value="">All areas</option>{options}</select></label>'
-               f'<label>State<select><option value="">All states</option>{state_opts}</select></label></div>'
+        hint = ("جست‌وجو در همین صفحه است. برای دیدن فهرست کامل، حوزه را باز کنید." if fa else
+                "Search covers the problems shown here. Open an area for its full list.")
+        out.append(f'<p class="quiet">{hint}</p>')
+    search, placeholder, area, any_area, state, any_state, empty, all_label = (
+        ("جست‌وجوی مسئله‌ها", "جست‌وجو در عنوان یا خلاصه", "حوزه", "همهٔ حوزه‌ها", "وضعیت", "همهٔ وضعیت‌ها", "هنوز مسئله‌ای نیست", "همهٔ") if fa else
+        ("Search problems", "Search by title or summary", "Area", "All areas", "State", "All states", "No problems yet", "All"))
+    out.append(f'<div class="filters" hidden><label>{search}<input type="search" placeholder="{placeholder}"></label>'
+               f'<label>{area}<select><option value="">{any_area}</option>{options}</select></label>'
+               f'<label>{state}<select><option value="">{any_state}</option>{state_opts}</select></label></div>'
                '<p role="status"></p>')
     for a in areas_:
         key = e(a["id"])
         group = sorted(groups[a["id"]], key=activity, reverse=True)
         n = len(group)
-        out.append(f'<section class="area" data-area="{key}" data-count="{n}"><h3>{e(a["title"])} <span>({n})</span></h3>')
+        out.append(f'<section class="area" id="area-{key}" data-area="{key}" data-count="{n}"><h3>{title(a)} <span>({number(n, lang)})</span></h3>')
         if not n:
-            out.append('<p class="quiet">No problems yet</p>')
+            out.append(f'<p class="quiet">{empty}</p>')
         else:
             out.append(f'<ul id="in-{key}">')
             for d in group[:3] if n > 20 else group:
-                out.append(f'<li data-state="{d["stage"]}" data-summary="{e(d["summary"])}">'
-                           f'<a href="/en/problems/{e(d["id"])}/">{e(d["title"])}</a></li>')
+                summary = d["summary_fa"] if fa else d["summary"]
+                name = d["title_fa"] if fa else d["title"]
+                out.append(f'<li data-state="{d["stage"]}" data-summary="{e(summary)}">'
+                           f'<a href="{base}{e(d["id"])}/">{e(name)}</a></li>')
             out.append('</ul>')
             if 3 < n <= 20:
-                out.append(f'<button hidden class="all" aria-expanded="false" aria-controls="in-{key}">All {n}</button>')
+                out.append(f'<button hidden class="all" aria-expanded="false" aria-controls="in-{key}">{all_label} {number(n, lang)}</button>')
             else:
-                out.append(f'<a class="all" href="/en/problems/browse/area/{key}/">All {n} →</a>')
+                out.append(f'<a class="all" href="{base}browse/area/{key}/">{all_label} {number(n, lang)} →</a>')
+        if key == "platform":
+            words_ = words(lang)["list"]
+            out.append(f'<a href="{e(words_["platform_url"])}">{e(words_["platform_go"])}</a>')
         out.append('</section>')
-    out.append('<p class="project-note">For problems inside a project, see <strong>What this needs</strong> '
-               'on the <a href="/en/projects/">project page</a>.</p></main>'
-               '<script src="/en/_app/problems-preview.js"></script>')
-    return "".join(out) + foot()
+    note = ('مسئله‌های هر پروژه را در <a href="/fa/projects/">صفحهٔ پروژه</a> ببینید.' if fa else
+            'For problems inside a project, see <strong>What this needs</strong> on the <a href="/en/projects/">project page</a>.')
+    out.append(f'<p class="project-note">{note}</p>')
+    return "".join(out)
 
 
 def project_needs(dist, tree):
@@ -1148,7 +1182,7 @@ def build(dist):
     project_needs(dist, tree)
     preview_dir = Path(dist, "en/problems-preview")
     preview_dir.mkdir(parents=True, exist_ok=True)
-    (preview_dir / "index.html").write_text(preview(tree))
+    (preview_dir / "index.html").write_text(pp.redirect_page("en", "/en/problems/", "Problems"))
     for ext in ("css", "js"):
         shutil.copy(Path(ROOT, "site/problems/preview." + ext), Path(dist, "en/_app/problems-preview." + ext))
     for lang in ("en", "fa"):
@@ -1159,7 +1193,7 @@ def build(dist):
             organized = idea_map.placement_enabled()
         if organized:
             # Match ORG-01 in the station counts and child links as well as
-            # the SCALE-LIVE breadcrumb. Leave the comparison page intact.
+            # the SCALE-LIVE breadcrumb.
             page_ds = [dict(d) for d in ds]
             for d in page_ds:
                 if d.get("level") == "world" and d.get("parent") in ROOTS:

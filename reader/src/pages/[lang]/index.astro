@@ -117,7 +117,7 @@ const tiles = fa ? faCards.map((c) => ({ b: '', t: c.title, s: c.sub, href: c.hr
       <p set:html={LT.steps.replace('{total}', total).replace('{done}', `<b>${count('Done')}</b>`).replace('{ip}', count('In progress')).replace('{todo}', count('To do')).replace('{paused}', count('Paused')).replace('{blocked}', count('Blocked'))} />
       <div class="bar" role="img" aria-label={LT.bar}>{seg.map(([w, c, l]) => <i style={`width:${count(w) / total * 100}%;background:${c}`} title={`${l}: ${count(w)}`}></i>)}</div>
       <div class="legend">{seg.map(([w, c, l]) => <span><span style={`display:inline-block;width:.7rem;height:.7rem;background:${c};border-radius:2px;margin-inline-end:.3rem`}></span>{l} <b>{count(w)}</b></span>)}</div>
-      <p style="margin-bottom:0"><a href={L('goal')}>{LT.progress}</a> · <a href={L('roadmap')}>{LT.roadmap}</a> · <a href={L('decisions')}>{LT.records}</a> · <a href={L('explorations')}>{LT.explorations}</a></p>
+      <p style="margin-bottom:0"><a href={L('goal')}>{LT.progress}</a> {fa && <>· <a href={L('roadmap')}>{LT.roadmap}</a> </>}· <a href={L('decisions')}>{LT.records}</a> · <a href={L('explorations')}>{LT.explorations}</a></p>
     </section>
     </div>
   </main>

@@ -11,7 +11,7 @@ const rtl = lang === 'fa';
 const other = lang === 'fa' ? 'en' : 'fa';
 const placeHref = (p) => (p.href ? p.href : `/${lang}/${p.main}/`);
 const subLabel = (s) => (s === 'wiki' ? T.allTopics : pageTitle(s, lang));
-const subItems = (p) => [...(p.key === 'explore' ? [{ href: EXPLORE, text: T.explorerSub }] : []), ...p.subs.map((s) => ({ href: `/${lang}/${s}/`, text: subLabel(s), slug: s }))];
+const subItems = (p) => [...(p.key === 'explore' ? [{ href: EXPLORE, text: T.explorerSub }] : []), ...p.subs.filter((s) => rtl || s !== 'roadmap').map((s) => ({ href: `/${lang}/${s}/`, text: subLabel(s), slug: s }))];
 const cur = PLACES.find((p) => p.key === place);
 ---
 <!doctype html>

@@ -764,7 +764,9 @@ def card_html(r, t, kids=(), kind_label=False, goals=None, folded=None):
 
 
 def vurl(lang, group, needs):
-    return f"/{lang}/projects/" + ("" if (group, needs) == ("kind", "") else f"view/{group}-{needs or 'all'}/")
+    if lang == "fa" and (group, needs) == ("kind", ""):
+        return "/fa/projects/"
+    return f"/{lang}/projects/view/{group}-{needs or 'all'}/"
 
 
 def problem_link(ref):
@@ -995,7 +997,9 @@ def index(dist):
                 shutil.copyfile(src, dst)
         for group in GROUPS:
             for needs in ("",) + NEEDS_KINDS:
-                path = vurl(lang, group, needs)
+                # The final browse hook moves this finder (with optional enhancements)
+                # to view/kind-all/ before installing the grouped directory.
+                path = f"/{lang}/projects/" if (group, needs) == ("kind", "") else vurl(lang, group, needs)
                 d = os.path.join(dist, path.lstrip("/"))
                 os.makedirs(d, exist_ok=True)
                 open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(index_page(rows, lead, group, needs, lang, ptitle))

@@ -1,6 +1,7 @@
 """Offline repository REST and project web API fixtures. No server or login."""
 from contextlib import redirect_stdout
 from copy import deepcopy
+from datetime import date
 from io import StringIO
 from pathlib import Path
 import sys
@@ -84,6 +85,11 @@ class ForgeFixture:
             values = getattr(self, path[1:])
             values.append(dict(data, id=len(values) + 1))
             return values[-1]
+        if path.startswith("/milestones/"):
+            assert method == "PATCH"
+            item = self.milestones[int(path.split("/")[-1])-1]
+            item.update(data)
+            return item
         assert path.startswith("/issues")
         if method == "POST":
             self.issues.append(dict(number=len(self.issues)+1, id=1001+len(self.issues),
@@ -115,7 +121,7 @@ class BoardTest(unittest.TestCase):
             board.main()
         self.assertIn("Ensure board", out.getvalue())
         rows = {r["id"]: r for r in self.rows}
-        for key in ["RPR-01", "ORG-07", "STEP1", "STEP2", "PEOPLE-ONE", "LINKS-FIX"]:
+        for key in ["RPR-01", "ORG-07", "STEP1", "STEP2", "PEOPLE-ONE", "LINKS-FIX", "PREVIEWS-LIVE"]:
             self.assertEqual(rows[key]["status"], "done")
         # decided by Claude on 2026-12-22 (docs/board/decisions-2026-12-22.md); rows needing a trusted person stay with the author
         for key in ["STEP3", "STEP4", "STEP5", "STEP6", "GITHUB-HISTORY",
@@ -130,18 +136,67 @@ class BoardTest(unittest.TestCase):
         board.apply(self.api, self.rows)
         self.assertEqual(list(self.api.columns.values()), list(board.COLUMNS.values()))
         self.assertEqual(len(self.api.issues), len(self.rows))
-        self.assertEqual(len(self.api.milestones), 8)
+        self.assertEqual(len(self.api.milestones), len(board.calendar(self.rows)))
         self.assertEqual(len(self.api.labels), len(board.LABELS))
         self.api.writes.clear()
         board.apply(self.api, self.rows)
         self.assertEqual(self.api.writes, [])
-        self.assertEqual(len(board.snapshot(self.api)), len(self.rows))
+        restored = board.snapshot(self.api)
+        for row, item in zip(sorted(self.rows, key=lambda x: x["id"]), restored, strict=True):
+            self.assertEqual(row, {k: v for k, v in item.items() if k not in ("number", "state")})
+
+    def test_schedule_and_templates(self):
+        for r in self.rows:
+            if r["status"] in ("ready", "in-progress"):
+                self.assertEqual(r["iteration"], "2026-W52")
+            if r["status"] == "waiting-author":
+                self.assertNotIn("iteration", r)
+        names = set()
+        for source in (board.ROOT / ".forgejo/issue_template").glob("*.md"):
+            self.assertEqual(source.read_bytes(), (board.ROOT / ".github/ISSUE_TEMPLATE" / source.name).read_bytes())
+            front = yaml.safe_load(source.read_text().split("---")[1])
+            self.assertIn(front["labels"], board.LABELS)
+            names.add(front["name"])
+        self.assertEqual(names, {"Bug report", "Idea for the platform"})
+
+    def test_week_milestone_survives_year_boundary_and_export(self):
+        r = dict(self.rows[0], type="bug", priority="p1", iteration="2026-W53",
+                 start=date(2026, 12, 21), due=date(2027, 1, 10))
+        other = dict(r, id="OTHER", milestone="Step 3")
+        board.apply(self.api, [r, other])
+        first, second = self.api.issues
+        self.assertEqual(first["milestone"], second["milestone"])
+        self.assertEqual(first["milestone"]["title"], "2026-W53")
+        self.assertEqual(first["milestone"]["due_on"], "2027-01-03T00:00:00Z")
+        self.assertIn("type:bug", [v["name"] for v in first["labels"]])
+        self.assertEqual(board.snapshot(self.api)[0], dict(r, number=1, state="open"))
+        for key in ("iteration", "priority", "type"):
+            del r[key]
+        r.update(due=date(2027, 1, 12))
+        board.apply(self.api, [r, other])
+        self.assertEqual(first["milestone"]["title"], r["milestone"])
+        self.assertEqual(first["milestone"]["due_on"], "2027-01-12T00:00:00Z")
+        self.assertEqual(board.snapshot(self.api)[0], dict(r, number=1, state="open"))
+        with redirect_stdout(StringIO()) as out:
+            target = MagicMock()
+            target.read_text.return_value = board.dump([dict(r, number=1, state="open", priority="p3")])
+            board.plan([r], target)
+        self.assertIn("Update OPEN-BOARD", out.getvalue())
+
+    def test_invalid_schedule_stops_before_writes(self):
+        r = dict(self.rows[0], start="2026-12-01")
+        for extra in [dict(iteration="2025-W53"), dict(iteration="2026-W1"), dict(type="issue"),
+                      dict(priority="high"), dict(due="2026-11-30"), dict(due="2026-12-32"),
+                      dict(start="2026-12-02"), dict(start=123)]:
+            with self.subTest(extra=extra), self.assertRaises(board.BoardError):
+                board.apply(self.api, [r, dict(r, id="OTHER", **extra)])
+        self.assertFalse(self.api.writes)
 
     def test_update_move_close_reopen_and_preserve_unmanaged(self):
         r = self.rows[0]
         board.apply(self.api, [r])
         issue = self.api.issues[0]
-        self.api.labels.append(dict(id=16, name="other"))
+        self.api.labels.append(dict(id=len(self.api.labels)+1, name="other"))
         issue["labels"].append(self.api.labels[-1])
         self.api.issues.append(dict(id=500, body="unrelated"))
         self.api.cards[500] = 35

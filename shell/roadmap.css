@@ -1,0 +1,59 @@
+/* The shared shell supplies type, theme colors and keyboard focus. */
+.rm{max-width:1160px;padding-top:24px;padding-bottom:32px;overflow-wrap:break-word}
+.rm [id]{scroll-margin-top:74px}
+.rm p,.rm small,.rm h3 span,.rm-axis{color:var(--muted)}
+.rm p{margin:0 0 14px;font-size:16px}
+.rm h1{margin:0;font-size:38px;line-height:1.15;letter-spacing:-.03em}
+.rm h2{margin:28px 0 4px;font-size:25px;line-height:1.25}
+.rm h3{margin:0;font-size:17px}
+.rm h3 span{float:right;font-weight:400;font-variant-numeric:tabular-nums}
+.rm nav a,.rm summary{display:inline-block;min-height:44px;padding:10px 0;font-weight:600;line-height:24px}
+.rm header nav a{margin-right:18px;text-underline-offset:4px}
+.rm #filters{margin-top:8px;padding:4px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:15px}
+.rm #filters b{display:inline-block;min-width:60px}
+.rm #filters a{padding:10px;text-decoration:none}
+.rm #filters a[aria-current]{background:var(--accent-bg);color:var(--text);border-radius:8px}
+.rm #filters a:hover,.rm summary:hover{text-decoration:underline}
+.rm #filters div{padding:3px 0}
+.rm #filters div+div{border-top:1px solid var(--line)}
+.rm-chart{font-size:16px;font-variant-numeric:tabular-nums}
+.rm-axis,.rm-milestone,.rm-lanes{display:-webkit-flex;display:flex}
+.rm-axis,.rm-milestone{align-items:center;-webkit-align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.rm-axis{padding-right:112px;font-size:14px}
+.rm-axis b,.rm-milestone>div:first-child{width:265px}
+.rm-axis div,.rm-track,.rm-lane{-webkit-flex:1 1 0;flex:1 1 0;min-width:0}
+.rm-axis span{display:inline-block;border-left:1px solid var(--line);padding-left:6px}
+.rm-track{background:linear-gradient(to right,var(--line) 1px,transparent 1px);padding:5px 0}
+.rm-track div{border-radius:5px;overflow:hidden;background:var(--accent-bg);box-shadow:inset 0 0 0 1px var(--accent)}
+.rm-track i{display:block;height:18px;background:var(--accent)}
+.rm-score{width:112px;text-align:right;margin-left:auto}
+.rm small{display:block;font-size:14px;line-height:1.45}
+.rm-lanes{margin:0 -6px;-webkit-flex-wrap:wrap;flex-wrap:wrap;align-items:flex-start;-webkit-align-items:flex-start}
+.rm-lane{margin:0 6px 12px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.rm ul{list-style:none;padding:0;margin:0}
+.rm li,.rm details{border-top:1px solid var(--line);margin-top:10px}
+.rm li a{display:block;padding:12px 0 8px;font-size:16px;line-height:1.5;font-weight:600}
+.rm summary{display:list-item;cursor:pointer;color:var(--accent);font-size:16px}
+.rm .rm-empty{margin:10px 0 0;font-size:15px}
+.rm #bugs{margin-bottom:28px}
+.rm #bugs li{border-left:4px solid var(--warn);padding:0 14px 14px;background:var(--panel)}
+@media(max-width:900px){
+ .rm-lane{-webkit-flex-basis:42%;flex-basis:42%}
+ .rm-milestone>div:first-child,.rm-axis b{width:240px}
+}
+@media(max-width:700px){
+ .rm h1{font-size:32px}
+ .rm header nav a{margin-right:5px;font-size:14px}
+ .rm #filters{padding:6px 8px}
+ .rm #filters b{min-width:44px;padding-left:4px}
+ .rm #filters a{padding:10px 7px}
+ .rm-lanes{display:block}
+ .rm-axis{display:block;padding-right:0}
+ .rm-axis b{display:block;margin-bottom:4px}
+ .rm-milestone{display:block;position:relative}
+ .rm-milestone>div:first-child{width:auto;padding-right:100px}
+ .rm-score{position:absolute;right:0;top:8px}
+ .rm-score small{font-size:13px}
+ .rm-track{margin-top:4px}
+ .rm-track i{height:14px}
+}
