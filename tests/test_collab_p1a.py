@@ -47,9 +47,9 @@ class Tasks(unittest.TestCase):
 
     def test_guards(self):
         cfg = json.loads((ROOT / "editor/config.json").read_text())
-        self.assertFalse(any(v for k, v in cfg["features"].items() if k not in {"open_copies", "proposal_pages", "proposal_rounds"}))
+        self.assertTrue(cfg["features"]["issue_lists"])
         for route, key in SWITCHES.items():
-            self.assertFalse(cfg["features"][key])
+            self.assertEqual(cfg["features"][key], key in {"assignments", "proposal_links"})
             data = dict(id=FID, action="link", ai=False)
             self.flags[key] = False
             self.call(route, OWNER, data, 404)

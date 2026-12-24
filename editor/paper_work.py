@@ -1,4 +1,5 @@
 """Private, per-paper navigation and lists. The public route returns only a count."""
+from collections import Counter
 import re
 
 import comments
@@ -150,3 +151,17 @@ def inline(store, user, fid, text, rows):
                            text=(t.get("new_plain") or t.get("new") or quote) if change else
                            (messages.pop(0)["text"] if messages else quote), replies=messages))
     return result
+
+
+def comment_links(store, user, fid, text):
+    """Pin only shared editor thread references at submission, before the
+    suggestion replaces the paragraph. Never read notes from a private copy."""
+    rows = comments.paragraphs(text)
+    by_anchor = {p["anchor"]: store.plain(p["text"]) for p in rows}
+    counts = Counter(by_anchor.values())
+    links = {}
+    for item in inline(store, user, fid, text, rows):
+        wording = by_anchor.get(item["anchor"])
+        if item["kind"] == "comment" and wording and counts[wording] == 1:
+            links.setdefault(wording, []).append(item["id"])
+    return links

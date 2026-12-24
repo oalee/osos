@@ -463,7 +463,10 @@ class Loop(unittest.TestCase):
                                 path = PAGE.replace("/en/", f"/{language}/") + "?tab=" + tab
                                 page.set_content(self.call(user, path))
                                 self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), 375)
-                                self.assertGreaterEqual(page.locator("button").bounding_box()["height"], 40)
+                                buttons = page.locator("button:visible").all()
+                                self.assertTrue(buttons)
+                                for button in buttons:
+                                    self.assertGreaterEqual(button.bounding_box()["height"], 40)
             finally:
                 browser.close()
 

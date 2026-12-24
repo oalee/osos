@@ -32,7 +32,7 @@ async function checkComment() {
   if (root.lang !== (fa ? 'fa' : 'en') || root.dir !== (fa ? 'rtl' : 'ltr') ||
       getComputedStyle(paper).direction !== 'ltr' || !paper.textContent.includes('Alpha and beta.') ||
       document.querySelector('#btn-more').textContent !== (fa ? 'بیشتر' : 'More')) return;
-  if (!owner && !document.querySelector('#cp-send').textContent.startsWith(fa ? 'ارسال' : 'Send')) return;
+  if (!owner && document.querySelector('#cp-send').textContent !== (fa ? 'این تغییرها را پیشنهاد کنید' : 'Propose these changes')) return;
   const buttons = document.querySelectorAll('.paper-comment');
   if (buttons.length !== 1 || !calls.includes('api/file?id='+encodeURIComponent(current))) return;
   buttons[0].click();
@@ -46,8 +46,13 @@ async function checkComment() {
   editor.focus();
   // Headless screenshot windows can update activeElement without a native focus event.
   editor.dispatchEvent(new FocusEvent('focus'));
-  const node = editor.querySelectorAll('p')[1].firstChild;
-  getSelection().setBaseAndExtent(node, 4, node, 9);
+  // The reader target can wrap text in a highlight.
+  const words = document.createTreeWalker(editor.querySelectorAll('p')[1], NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = words.nextNode()) && !node.data.includes('other')) {}
+  if (!node) return;
+  const start = node.data.indexOf('other');
+  getSelection().setBaseAndExtent(node, start, node, start + 5);
   document.dispatchEvent(new Event('selectionchange'));
   await new Promise(requestAnimationFrame);
   if (!buttons[0].getClientRects().length) return;

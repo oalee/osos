@@ -12,21 +12,19 @@ The decision of 16 December still holds: we write in our own platform, not in Ov
 has no Git bridge and no shared accounts, and its comments are kept in its own database. They could never be the
 platform's conversations.
 
-## What exists (seen in a browser on 24 December, `tests/pw_collab_journey.py`)
+## What exists (24 December 2026)
 
-| Step | Works? |
+We ran `tests/run_collab_walk.sh` in Chromium at 390 and 1440 pixels on a sample Markdown paper.
+We tried both the original editor review and the switches in `editor/config.json`.
+
+| Step | What we saw |
 |---|---|
-| Two people type in the same text live and see each other | yes |
-| Suggesting mode marks additions for review | yes |
-| A comment on selected words, a reply and a resolve | yes |
-| Send the suggestions as a proposal, with a summary and "only wording" | yes |
-| The owner accepts one change and declines another with a reason | yes |
-| The paper shows the accepted change, and credit goes to the proposer | yes |
-| History of saves, and "who wrote this" for each paragraph | yes |
-| Restore an old version | **no: the restore is never saved** |
-| Credit for a co-writer typing on a shared line | **no: the line goes to whoever saved** |
-| LaTeX source with a PDF beside it | **no: the editor works on Markdown only; a LaTeX upload is converted** |
-| Comments in the editor appear on the proposal page and the paper's lists | to check with the live switches on |
+| Write together | Ari and Ola saw each other type on one line. The save named both as co-authors and “Who wrote this” showed both. Credit covers the save as a whole. |
+| Comment | Ari selected words, Ola replied and the thread was resolved. Both messages appeared in Proposal 1’s private Discussion with the live switches. |
+| Suggest and send | Dana marked two changes and sent a summary. With the live switches the editor opened Proposal 1. |
+| Decide | The owner accepted one change and declined the other with a reason on that page. The paper showed only the accepted wording and credited Dana. |
+| Restore | The old text returned as a new save. The file, Git history and reopened editor agreed. |
+| Limits | Only shared editor threads matched to a unique changed paragraph at submission are linked. The walk did not check paper lists or LaTeX and PDF editing. |
 
 ## The target, in one walk
 

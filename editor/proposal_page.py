@@ -583,13 +583,20 @@ def paragraph_ref(row):
         return sent, para
 
 
-def discussion_events(change, rows, words, english, *, private=True):
+def discussion_events(change, rows, words, english, *, private=True, threads=None):
     """Derive decisions from the current edits so undo and replacement leave no stale events."""
     for message in change.get("messages", []) if private else ():
         yield Event(message["t"], message["who"], message["text"])
     outcomes = {"accepted": "accepted", "rejected": "declined", "partial": "partial"}
     for row in rows:
         ref = paragraph_ref(row) if english else None
+        # Fetch current messages, so replies and withdrawals follow the editor.
+        if private and threads:
+            for tid in row.get("editor_threads", []):
+                thread = threads.get(tid, {})
+                if thread.get("kind") == "comment" and thread.get("status") in ("open", "resolved"):
+                    for message in thread["messages"]:
+                        yield Event(message["t"], message["who"], message["text"], paragraph=ref)
         for message in row.get("messages", []) if private else ():
             yield Event(message["t"], message["who"], message["text"], paragraph=ref)
         if english and (decision := outcomes.get(row["status"])) and row.get("closed"):
@@ -761,7 +768,9 @@ def render(store, user, lang, slug, fid, threads, change, role, tab, *, linked=N
         # Keep the current receipt, without exposing earlier requests or private threads.
         events = []
     elif (overview and not public) or (private and tab == "discussion"):
-        events.extend(discussion_events(change, rows, words, lang == "en", private=private))
+        linked_threads = threads if private and features.enabled(store.cfg, "proposal_links") else None
+        events.extend(discussion_events(change, rows, words, lang == "en",
+                                        private=private, threads=linked_threads))
     if state in ("declined", "accepted", "partial"):
         step(max(r["closed"] for r in rows), status)
     edition = None
@@ -860,7 +869,7 @@ def render(store, user, lang, slug, fid, threads, change, role, tab, *, linked=N
                      f'<label>{t("Comment for signed-in members")}<textarea dir="auto" name="text" required maxlength="2000"></textarea></label>'
                      f'<button name="action" value="comment">{t("Send comment")}</button></form>')
         if overview:
-            html += '<ol class="timeline">'
+            html += '<h2>' + words["discussion"] + '</h2><ol class="timeline">'
         else:
             html += comment_form
         # Preserve round order for events recorded in the same second.

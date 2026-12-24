@@ -203,7 +203,12 @@ function connect(ws, d, user, access) {
     const ids = d.conns.get(ws); d.conns.delete(ws);
     perUser.set(user.uid, Math.max(0, (perUser.get(user.uid) || 1) - 1));
     if (ids && ids.size) awarenessProtocol.removeAwarenessStates(d.awareness, [...ids], null);
-    if (!d.conns.size) { clearTimeout(d.timer); write(d).catch(() => {}); }   // dropped inside write() once saved; retried with backoff if it fails
+    if (!d.conns.size) {
+      // A flushed file may already have been renamed. Do not retry a clean
+      // snapshot under its former path or keep an empty room alive forever.
+      if (!d.writing && !d.dirty.size && !d.flushes?.size && d.base.text === d.ytext.toString()) dropIfIdle(d);
+      else { clearTimeout(d.timer); write(d).catch(() => {}); }
+    }
   });
 }
 server.listen(PORT, '127.0.0.1', () => console.log(`collab on 127.0.0.1:${PORT} -> ${PY}`));

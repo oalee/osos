@@ -33,6 +33,7 @@ import plain_texts as fa_room
 import mcp_agent
 import account_ui, accounts, auth, identity, review, pseudonym, sandbox, outside, proposals, comments
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+import latex_write
 try:
     import privacy_scan
 except Exception:   # the word list is optional for the editor; publishing refuses without it
@@ -248,6 +249,7 @@ EMPTY_ROUND = "No wording changed. Revise a paragraph or reply to the author’s
 
 
 class Store:
+    latex = {}  # Some read-only adapters construct a Store without loading configuration.
     require_decider = staticmethod(require_decider)
     IMG = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp"}
 
@@ -256,6 +258,9 @@ class Store:
         if isinstance(cfg.get("proposals"), dict):
             cfg["proposals"] = dict(cfg["proposals"], wlf_text=False)
         self.roots = {r["label"]: Path(r["path"]).resolve() for r in cfg["roots"]}
+        self.latex = {r["label"]: r["latex_main"] for r in cfg["roots"] if "latex_main" in r}
+        self.tex_writers = {}
+        self.tex_tree = {}
         self.extra_bib = {r["label"]: [Path(b) for b in r.get("bib", [])] for r in cfg["roots"]}
         self.private = set(cfg.get("private_roots", []))
         self.review_dir = Path(cfg.get("review_dir") or HERE.parent.parent / "osos-review")
@@ -635,7 +640,11 @@ class Store:
         root = self.roots.get(label)
         if self.plain_root(label) and (not root or rel != fa_room.DOC or not fa_room.canonical(root)):
             raise Api(404, "Unknown file")
-        if (not root or not rel or not rel.endswith(".md") or "\\" in rel or "\0" in rel
+        if label in self.latex:
+            if (not latex_write.enabled(self, label, user) or not latex_write.valid(rel)
+                    or not latex_write.safe(root, rel)):
+                raise Api(404, "Unknown source file")
+        elif (not root or not rel or not rel.endswith(".md") or "\\" in rel or "\0" in rel
                 or any(not part or part.startswith(".") for part in rel.split("/"))):
             raise Api(404, "Unknown file")
         if user is not None and (not self.can_open(user, label) or self.hidden_for(user, label, rel)):
@@ -670,6 +679,8 @@ class Store:
         return label == fa_room.LABEL or self.copies.get(label, {}).get("root") == fa_room.LABEL
 
     def can_open(self, user, label):
+        if label in self.latex and not latex_write.enabled(self, label, user):
+            return False
         copy = self.copies.get(label)
         if copy and (copy["uid"] != user.get("id") or copy.get("root") in user.get("blocked_papers", ())):
             return False
@@ -760,6 +771,13 @@ class Store:
         out = []
         for label, root in self.roots.items():
             if not root.is_dir() or not self.can_open(user, label):
+                continue
+            if label in self.latex:
+                main = self.latex[label]
+                if latex_write.safe(root, main):
+                    for rel in latex_write.paths(root, Api):
+                        if rel.endswith(latex_write.SOURCE):
+                            out.append(dict(id=label + "/" + rel, root=label, path=rel, title=rel, latex=main))
                 continue
             r = git(root, "ls-files", "-co", "--exclude-standard", "--", "*.md", check=False)
             if r.returncode == 0:
@@ -871,7 +889,12 @@ class Store:
                 raise Api(400, "Bad revision")
             v = self.vcs(label, p)
             self.own_revision(label, v, rev)
-            r = git(v[0], *v[1], "show", f"{rev}:{v[2]}")
+            name = v[2]
+            if label in self.latex:
+                name = latex_write.revision_paths(self, label, p).get(rev)
+                if name is None:
+                    raise Api(404, "No such save")
+            r = git(v[0], *v[1], "show", f"{rev}:{name}")
             return {"text": r.stdout, "version": hashlib.sha1(r.stdout.encode()).hexdigest(), "rev": rev}
         data = self.document(fid, p).encode()
         v = self.vcs(label, p)
@@ -992,8 +1015,8 @@ class Store:
             self.record_edit(fid, cur_t, text, e)
             e["last"] = time.time()
         res = {"version": ver, "text": text if merged else None, "merged": merged, "git": bool(self.top(label))}
-        if named:
-            res["commit"] = self.flush(fid, user["id"], named=message)
+        if named or label in self.latex:
+            res["commit"] = self.flush(fid, user["id"], named=message if named else None)
         return res
 
     # ---- live typing: the websocket service (editor/collab) keeps the shared text and calls these over localhost ----------
@@ -1032,7 +1055,7 @@ class Store:
                 k = self.known.get(fid)
                 by = k["by"] if k and k["version"] == cur_v and k["by"] else None
                 out, c = self.merge3(base_text or "", text, cur_t)
-                if c and label in self.review_papers:
+                if c and (label in self.review_papers or label in self.latex):
                     raise Api(409, "Overlapping paper changes. Reload before saving.")
                 if c:
                     out, conflict = self.union(base_text or "", text, cur_t), True
@@ -1054,12 +1077,20 @@ class Store:
                 e["last"] = time.time()
                 self.record_edit(fid, cur_t, text, e)
                 if data != cur:
+                    if label not in self.review_papers or e.get("canonical"):
+                        e["live"] = True
                     self.note_threads(fid, cur_t, text, u, owners)
+            if label in self.latex and uids:
+                self.flush(fid)
+                if self.g(label, p, "diff", "--quiet", "HEAD", "--", self.vcs(label, p)[2], check=False).returncode:
+                    raise Api(503, "The file has not been committed. Retrying the save.")
             self.known[fid] = {"version": ver, "by": ", ".join(names) or by, "at": review.now(), "external": False}
         return {"version": ver, "text": text, "merged": merged, "conflict": conflict, "by": by, "external": merged and not by}
 
     def note_threads(self, fid, old, new, user, owners=None):
         """Suggestion marks with an id get a thread record (who, when); marks that vanished without a decision are withdrawn."""
+        if fid.partition("/")[0] in self.latex:
+            return
         sg = suggestions_in(new)
         oldids = review.mark_ids(old)
         newids = review.mark_ids(new)
@@ -1134,7 +1165,7 @@ class Store:
                     with SAVE_LOCK:
                         commit = self.commit_file(f, ks, named) or commit
                 except Api as e:
-                    if fid is not None and f == fid:
+                    if e.code >= 500 or (fid is not None and f == fid):
                         raise
                     for k in ks: self.pending.pop(k, None)
                     sys.stderr.write(f"flush: {f} skipped ({e.msg})\n")
@@ -1146,6 +1177,11 @@ class Store:
         if not v:
             for k in keys: self.pending.pop(k, None)
             return None
+        # A leave, timer or named save can select just one writer. Git takes
+        # the whole file, so consume the other live edits in this same commit.
+        live = [k for k, e in self.pending.items() if k[0] == fid and e.get("live")]
+        selected = set(keys)
+        keys.extend(k for k in live if k not in selected)
         if label in self.review_papers:
             self.document(fid, p)  # refuses unmigrated marks even on a thread-only flush
             # A private save must never commit an unrelated working-tree edit.
@@ -1159,6 +1195,10 @@ class Store:
         ents = [(k, self.pending[k]) for k in keys]
         main_k, main = ents[0]
         others = [e["name"] for k, e in ents[1:] if e["name"] != main["name"]]
+        if len(live) > 1:
+            # Keep the entire writing group in the trailers, even when the
+            # primary Git author also typed. Blame deduplicates the names.
+            others.extend(self.pending[k]["name"] for k in live)
         parts = []
         for e in [main]:
             if e["comments"]: parts.append(f"{e['comments']} comment" + ("s" if e["comments"] != 1 else ""))
@@ -1201,17 +1241,17 @@ class Store:
         ident = {"GIT_AUTHOR_NAME": main["name"], "GIT_AUTHOR_EMAIL": f"{slug}@editor.osos.local", **COMMITTER}
         if label in self.private:
             self.sync_outside(label, self.pending_paths(label))   # G1: other people's changes first, as their own commit
-        git(v[0], *v[1], "add", "--", v[2], check=False)
+        git(v[0], *v[1], "add", "--", v[2])
         if not named and git(v[0], *v[1], "diff", "--cached", "--quiet", "--", v[2], check=False).returncode == 0:
             for k in keys:
                 self.pending.pop(k, None)
             return None
         r = git(v[0], *v[1], "-c", "commit.gpgsign=false", "commit", "-q", "-m", msg, "--only", "--allow-empty", "--", v[2], env=ident, check=False)
-        for k in keys:
-            self.pending.pop(k, None)
         if r.returncode != 0 and "nothing to commit" not in (r.stdout + r.stderr) and "no changes added" not in (r.stdout + r.stderr):
             sys.stderr.write("commit failed: " + (r.stderr or r.stdout)[:200] + "\n")
-            return None
+            raise Api(500, PUBLIC_500)
+        for k in keys:
+            self.pending.pop(k, None)
         return self.hide_commit(label, self.last_commit(label, p, anywhere=bool(named)))
 
     def marks_or_edit(self, v):
@@ -1260,11 +1300,15 @@ class Store:
         cs.sort(key=when, reverse=True)
         pens = self.author_pens()
         th = self.threads.load(fid) if any(c["change"] == "raise" and c["thread"] for c in cs) else {}
+        peers = latex_write.coauthors(self, label, p) if label in self.latex else {}
         for c in cs:
             t = th.get(c["thread"]) if c["change"] == "raise" else None
             c["raised"] = (t.get("type") if t else None) or None
             c["author"] = self.hide_author(label, c["author"]); c["subject"] = self.hide_names(label, c["subject"])
             c["role"] = "author" if c["author"] in pens else None
+            if c["hash"] in peers:
+                names = [c["author"], *(self.hide_author(label, n) for n in peers[c["hash"]])]
+                c["author"] = ", ".join(dict.fromkeys(names))
         return {"commits": cs, "note": self.reveal_note(label)}
 
     def diff(self, fid, rev, user=None):
@@ -1273,12 +1317,17 @@ class Store:
             raise Api(400, "Bad revision")
         v = self.vcs(label, p)
         self.own_revision(label, v, rev)
+        names = None
+        if label in self.latex:
+            names = latex_write.revision_paths(self, label, p)
+            if rev not in names:
+                raise Api(404, "No such save")
         r = git(v[0], *v[1], "show", "-s", "--format=%H%x1f%an%x1f%aI%x1f%B%x1e", "--follow", rev, "--", v[2])
         if not r.stdout.strip():   # an empty commit (a named version saved with nothing changed) touches no file: git prints nothing for it with a path
             r = git(v[0], *v[1], "show", "-s", "--no-color", "--format=%H%x1f%an%x1f%aI%x1f%B%x1e", rev, check=False)
         head, _, _ = r.stdout.partition("\x1e")
         h, an, ad, body = (head.strip().split("\x1f") + ["", "", "", ""])[:4]
-        changes, patch = self.history_diff(v, rev)
+        changes, patch = self.history_diff(v, rev, names=names)
         ids = [x for m in re.findall(r"^Thread: (.*)$", body, re.M) for x in m.split(",") if x.strip()]
         th = self.threads.load(fid) if ids else {}
         links = [{"id": x, "type": (th[x].get("type") or ("suggestion" if th[x]["kind"] == "suggestion" else "comment")), "state": self.thread_state(th[x])} for x in ids if x in th and th[x].get("kind") != "discussion"]
@@ -1304,18 +1353,35 @@ class Store:
         visible = {c["hash"] for c in self.history(fid, user)["commits"]}
         if base not in visible or rev not in visible:
             raise Api(404, "No such save")
-        changes, _ = self.history_diff(self.vcs(label, path), rev, base)
+        names = latex_write.revision_paths(self, label, path) if label in self.latex else None
+        changes, _ = self.history_diff(self.vcs(label, path), rev, base, names)
         return {"changes": changes}
 
-    def history_diff(self, v, rev, base=None):
+    def history_diff(self, v, rev, base=None, names=None):
         """The paragraphs a save changed, before and after, as plain words (marks and Markdown signs removed)."""
         def text(r):
-            x = git(v[0], *v[1], "show", f"{r}:{v[2]}", check=False)
+            name = v[2]
+            if names is not None:
+                if r.endswith("^"):
+                    keys = list(names)
+                    i = keys.index(rev) + 1
+                    if i == len(keys):
+                        return ""
+                    r = keys[i]
+                if r not in names:
+                    raise Api(404, "No such save")
+                name = names[r]
+            x = git(v[0], *v[1], "show", f"{r}:{name}", check=False)
             if base and x.returncode:
                 raise Api(404, "No such save")
+            if names is not None:
+                return x.stdout
             return self.without_metadata(x.stdout) if x.returncode == 0 else ""
         new, old = text(rev), text(base or rev + "^")
-        split = lambda t: [x for x in (self.plain(p) for p in re.split(r"\n\s*\n", t)) if x]
+        def split(t):
+            if v[2].endswith(latex_write.SOURCE):
+                return t.splitlines()
+            return [x for x in (self.plain(p) for p in re.split(r"\n\s*\n", t)) if x]
         a, b = split(old), split(new)
         out = []
         for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
@@ -1445,14 +1511,23 @@ class Store:
         changes no line (see blame_lines) and so credits nobody."""
         label, root, p = self.resolve(fid, user)
         v = self.vcs(label, p)
+        if label in self.latex:
+            return latex_write.blame(self, label, p)
         limit = "40" if label in self.copies else "400"
-        r = git(v[0], *v[1], "log", "--first-parent", "--follow", "--reverse", "-n", limit, "--format=%H%x1f%an%x1f%at%x1f%s%x1f%(trailers:key=Thread,key=Change-request,valueonly,separator=%x2c)%x1f%(trailers:key=Suggested-by,valueonly,separator=%x2c)", rev, "--", v[2], check=False)
-        commits = [(x.split("\x1f") + ["", ""])[:6] for x in r.stdout.splitlines() if x.strip()]
+        r = git(v[0], *v[1], "log", "--first-parent", "--follow", "--reverse", "-n", limit, "--format=%H%x1f%an%x1f%at%x1f%s%x1f%(trailers:key=Thread,key=Change-request,valueonly,separator=%x2c)%x1f%(trailers:key=Suggested-by,valueonly,separator=%x2c)%x1f%(trailers:key=Co-authored-by,valueonly,separator=%x00)", rev, "--", v[2], check=False)
+        commits = [(x.split("\x1f") + ["", "", ""])[:7] for x in r.stdout.splitlines() if x.strip()]
         if r.returncode != 0 or not commits:
             return {"paragraphs": [], "note": "Nothing is saved for this file yet."}
         meta, prev, attr = {}, None, []
         credit = {}   # commit -> thread ids, when the commit carries "Suggested-by:" (an accepted change request, W4)
-        for h, an, at, sub, tids, sb in commits:
+        for h, an, at, sub, tids, sb, coauthors in commits:
+            # Only the display names from editor trailers, never addresses.
+            names = [an]
+            for trailer in coauthors.split("\0"):
+                match = re.fullmatch(r"([^<>]+) <[^<>]+@editor\.osos\.local>", trailer.strip())
+                if match:
+                    names.append(match[1].strip())
+            an = ", ".join(dict.fromkeys(self.hide_author(label, name) for name in names))
             if sb.strip(): credit[h] = [x.strip() for x in tids.replace("\n", ",").split(",") if x.strip()]
             x = git(v[0], *v[1], "show", f"{h}:{v[2]}", check=False)
             if x.returncode != 0:
@@ -1481,7 +1556,7 @@ class Store:
             c = max((c for c, _ in b), key=lambda x: meta[x].get("time", 0))
             m = meta[c]
             subj = self.hide_names(label, m.get("summary", ""))
-            author = self.hide_author(label, m.get("author", ""))
+            author = m["author"]
             proposer = None; ai_paragraph = False
             sentence_credit = None
             if c in credit:   # W4: the paragraph that an accepted suggestion of a change request brought in names the proposer, not the person who pressed Accept
@@ -1609,6 +1684,7 @@ class Store:
                                     for s in t.get("submissions") or []]
             t["type"] = t.get("type") or ("suggestion" if t["kind"] == "suggestion" else "comment")
             t.pop("mark", None)   # the exact submitted mark stays on the server
+            t.pop("editor_threads", None)
             t.pop("proposer_reason", None)  # shown only on private numbered pages
             t.pop("account_credit", None)
             t.pop("restore", None)
@@ -1621,6 +1697,9 @@ class Store:
             if t["id"] in allowed:
                 t["can_accept_part"] = True
             t["anchored"] = t["id"] in present
+            if label in self.latex and "sourceVersion" in t:
+                t["startAt"] = latex_write.locate(t, text)
+                t["anchored"] = t["startAt"] is not None
             t["state"] = self.thread_state(t)
             out.append(t)
         return out
@@ -1632,6 +1711,13 @@ class Store:
             require_decider(user, fid)
         label, root, p = self.resolve(fid, user)
         act = d.get("action")
+        source_anchor = None
+        if label in self.latex:
+            if act not in ("new", "reply", "resolve", "reopen", "withdraw"):
+                raise Api(400, "Unknown source comment action")
+            if act == "new":
+                self.flush(fid)
+                source_anchor = latex_write.anchor(self.document(fid, p), d, self.last_commit(label, p), Api)
         tid = d.get("tid") or ""
         text = (d.get("text") or "").strip()
         if len(text) > 2000:
@@ -1656,6 +1742,8 @@ class Store:
                 change_of[0] = "comment" if ty == "comment" else "raise"
                 th[tid] = {"id": tid, "kind": "comment", "type": ty, **({"extra": ex} if ex else {}), "status": "open", "uid": user["id"], "author": self.nm(user, fid), "created": me["t"],
                            "quote": q, "before": (d.get("before") or "")[-40:], "after": (d.get("after") or "")[:40], "messages": [{**me, "text": text}]}
+                if source_anchor:
+                    th[tid].update(source_anchor)
                 counters["comments"] = 1
                 return
             if act == "flush":
@@ -1783,6 +1871,10 @@ class Store:
         self.threads.update(fid, fn, self.nm(user, fid), f"{self.nm(user, fid)}: {act} {tid} in {fid}",
                             lambda: trailers(fid.partition("/")[2], change_of[0], d.get("tid") or tid or None) + self.credit_lines(cr))   # read after fn ran: it sets the kind of change and the id of a new thread
         tid = d.get("tid") or tid
+        if label in self.latex:
+            # The sidecar has its own commit. There is no inline mark to save.
+            inbox.record(self, fid, changed)
+            return {"threads": self.thread_list(fid, self.document(fid, p)), "commit": None}
         with self.lock:
             e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": self.nm(user, fid), "comments": 0, "replies": 0, "suggestions": 0})
             for k, n in counters.items(): e[k] += n
@@ -2599,6 +2691,8 @@ class Store:
         ver = hashlib.sha1(current.encode()).hexdigest()
         if new_text != current:
             self.save(fid, new_text, ver, None, user)
+        linked = (paper_work.comment_links(self, user, fid, cur_t)
+                  if pages and features.enabled(self.cfg, "proposal_links") else {})
         for it in items: it["n"] += n0
         id_of = {it["key"]: it["id"] for it in items}
         now = review.now()
@@ -2619,6 +2713,8 @@ class Store:
                 t.update({"change": cid, "para": it["n"], "key": it["key"], "old_plain": it["old"], "new_plain": it["new"], "proposer": name, "conflict": bool(it["conflict"]),
                           "solo": bool(it["solo"]), "unplaced": bool(it["unplaced"]), "beside": bool(it.get("beside")), "mark": it["mark"], "ai": form["ai"], "ai_model": form["ai_model"],
                           "links_before": it["links_before"], "links_after": it["links_after"], "sent_n": ((prev or {}).get("sent") or 0) + 1})
+                if ids := linked.get(it.get("theirs") or it["old"]):
+                    t["editor_threads"] = ids
                 if it["conflict"]:
                     t["theirs"], t["mine"] = it["theirs"], it["mine"]
             if numbered:
@@ -3196,6 +3292,9 @@ def make_handler(store, port, public_host):
                 target = data.get(key)
                 if isinstance(target, str):
                     label = target.partition("/")[0]
+                    if (key == "id" and label in getattr(store, "latex", {})
+                            and path not in latex_write.ROUTES):
+                        raise Api(404, "Unknown call")
                     if (self.command == "POST" or path == "/api/collab/auth"
                             or store.isolated(auth.user_for_cookie(self.session_cookie()))) and proposals.forbidden(
                             target, getattr(store, "projects", {}).get(label), getattr(store, "roots", {}).get(label)):
@@ -3572,7 +3671,15 @@ def make_handler(store, port, public_host):
                     label, root, p = store.resolve(q.get("id"), usr)
                     if usr["role"] != "author" or label in store.copies or proposals.forbidden(label, root, p, store.projects.get(label)):
                         raise Api(403, "Live typing is for authors")
+                    if label in store.latex:
+                        store.tex_writers.setdefault(q["id"], {})[usr["id"]] = time.monotonic()
                     return self.send(200, {"uid": usr["id"], "name": store.byline(usr, q.get("id")), "color": usr["color"], "role": usr["role"], "port": store.collab_port})
+                if u.path == "/api/latex":
+                    self.member_budget("latex", usr)
+                    if q.get("action") not in ("tree", "pdf"):
+                        raise Api(400, "Unknown request")
+                    data = latex_write.request(store, usr, q, Api)
+                    return self.send(200, data, "application/pdf") if isinstance(data, bytes) else self.send(200, data)
                 if u.path == "/api/files":
                     return self.send(200, {"files": store.list(usr), "roots": [r for r in store.roots if store.can_open(usr, r)]})
                 if u.path == "/api/file":
@@ -3751,7 +3858,7 @@ def make_handler(store, port, public_host):
                     return self.send(200, {"ok": True}, headers=[
                         ("Set-Cookie", f"osos_ed=; Path={self.prefix()}/; Max-Age=0; HttpOnly; SameSite=Lax")])
                 n = int(self.headers.get("Content-Length", "0"))
-                size = MAX_BYTES * 2 if path in ("/api/save", "/api/merge", "/api/copyupdate") else 256_000
+                size = MAX_BYTES * 2 if path in ("/api/save", "/api/merge", "/api/copyupdate", "/api/latex") else 256_000
                 d = self.json_body(size)
                 if any(key in d and not isinstance(d[key], str) for key in ("id", "label", "root", "copy", "paper", "doc")):
                     raise Api(400, "Invalid request")
@@ -3785,6 +3892,10 @@ def make_handler(store, port, public_host):
                 if not (limits.ok(("presence", usr["id"]), 120) if path == "/api/presence"
                         else limits.ok(("w", usr["id"]), 60)):
                     raise Api(429, "Too many changes in a minute. Wait a few seconds.")
+                if path == "/api/latex":
+                    if d.get("action") not in ("compile", "sync", "rename", "add", "upload"):
+                        raise Api(400, "Unknown request")
+                    return self.send(200, latex_write.request(store, usr, d, Api))
                 if path in ("/api/follow", "/api/following"):
                     self.member_budget("following", usr)
                     if (origin != "https://" + self.headers.get("Host", "")
@@ -3860,6 +3971,10 @@ def make_handler(store, port, public_host):
                     if act in ("check", "send"): return self.send(200, store.send_change(usr, d))
                     raise Api(400, "Unknown action")
                 if path == "/api/thread":
+                    if (d.get("id") or "").partition("/")[0] in store.latex:
+                        with store.lock:
+                            result = store.thread_action(d.get("id"), usr, d)
+                        return self.send(200, result)
                     return self.send(200, store.thread_action(d.get("id"), usr, d))
                 if path == "/api/publish":
                     return self.send(200, store.publish(d.get("id"), usr, d.get("message"), dry=not d.get("write")))

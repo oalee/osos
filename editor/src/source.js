@@ -6,7 +6,7 @@ import * as Y from 'yjs';
 import { prefixSuffix } from './live.js';
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
 import { markdown } from '@codemirror/lang-markdown';
-import { syntaxHighlighting, HighlightStyle, bracketMatching } from '@codemirror/language';
+import { StreamLanguage, syntaxHighlighting, HighlightStyle, bracketMatching } from '@codemirror/language';
 import { tags as t } from '@lezer/highlight';
 import { findCritic, criticToHtml } from './critic.js';
 import { splitFront } from './docmodel.js';
@@ -31,7 +31,25 @@ const criticDecos = ViewPlugin.fromClass(class {
   }
 }, { decorations: (v) => v.decorations });
 
-export function createSource(parent, { onChange, onSelect }) {
+const latex = StreamLanguage.define({
+  token(s) {
+    if (s.eatSpace()) return null;
+    if (s.match(/^%.*/)) return 'comment';
+    if (s.match(/^\\(?:[A-Za-z@]+\*?|.)/) || s.match(/^@[\w-]+/)) return 'keyword';
+    if (s.match(/^\$\$?|^[&_^#]/)) return 'operator';
+    if (s.match(/^[{}\[\]]/)) return 'bracket';
+    if (s.match(/^[\w-]+(?=\s*=)/)) return 'propertyName';
+    s.match(/^[^\s%\\@$&_^#{}\[\]]+/) || s.next();
+    return null;
+  },
+  languageData: { commentTokens: { line: '%' } }
+});
+const texStyle = HighlightStyle.define([
+  { tag: t.keyword, class: 'tk-heading' }, { tag: t.comment, class: 'tk-meta' },
+  { tag: [t.operator, t.bracket, t.propertyName], class: 'tk-code' },
+]);
+
+export function createSource(parent, { onChange, onSelect, tex = false }) {
   const mode = new Compartment();   // plain editing history, or the shared text of live typing
   const plain = [history(), keymap.of(historyKeymap)];
   const view = new EditorView({
@@ -41,7 +59,8 @@ export function createSource(parent, { onChange, onSelect }) {
       extensions: [
         lineNumbers(), mode.of(plain), drawSelection(), highlightActiveLine(), bracketMatching(),
         keymap.of([...defaultKeymap, indentWithTab]),
-        markdown(), syntaxHighlighting(hl), criticDecos, EditorView.lineWrapping,
+        tex ? [latex, syntaxHighlighting(texStyle)] : [markdown(), syntaxHighlighting(hl), criticDecos],
+        EditorView.lineWrapping,
         EditorView.updateListener.of((u) => { if (u.docChanged) onChange && onChange(); if (u.selectionSet || u.docChanged) onSelect && onSelect(); }),
       ],
     }),

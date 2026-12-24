@@ -214,7 +214,7 @@ check("scope: the config cannot name another root", server.Store({**cfg, "review
 check("scope: a path in 'doc' cannot leave the room", st.copy_start(A, "../site/a.md")["start"].endswith("/" + sandbox.START))
 check("scope: a copy's folder is a worktree of the practice room only", all(Path(c["root_path"]).resolve() == room.resolve() for c in proposals.load(W / "rev").values()))
 
-# ---- errors: a constant message, the details only in the log
+# ---- errors: a constant message, only the exception type in the log
 import threading, urllib.request, urllib.error, io, contextlib
 from http.server import ThreadingHTTPServer
 try:
@@ -234,7 +234,7 @@ log = io.StringIO()
 def call(method, path, body=None):
     if not srv:
         payload = json.dumps(body).encode() if body else b""
-        raw = (f"{method} {path} HTTP/1.0\r\nHost: 127.0.0.1:{port}\r\nX-OSOS-Editor: 1\r\n"
+        raw = (f"{method} {path} HTTP/1.0\r\nHost: 127.0.0.1:{port}\r\nOrigin: http://127.0.0.1:{port}\r\nX-OSOS-Editor: 1\r\n"
                f"Content-Type: application/json\r\nContent-Length: {len(payload)}\r\n\r\n").encode() + payload
         response = io.BytesIO()
         class Request:
@@ -243,7 +243,7 @@ def call(method, path, body=None):
         H(Request(), ("127.0.0.1", 1), None)
         head, data = response.getvalue().split(b"\r\n\r\n", 1)
         return int(head.split()[1]), data.decode()
-    req = urllib.request.Request(f"http://127.0.0.1:{port}{path}", data=json.dumps(body).encode() if body is not None else None, method=method, headers={"X-OSOS-Editor": "1", "Content-Type": "application/json"})
+    req = urllib.request.Request(f"http://127.0.0.1:{port}{path}", data=json.dumps(body).encode() if body is not None else None, method=method, headers={"X-OSOS-Editor": "1", "Content-Type": "application/json", "Origin": f"http://127.0.0.1:{port}"})
     try:
         with urllib.request.urlopen(req) as r: return r.status, r.read().decode()
     except urllib.error.HTTPError as e: return e.code, e.read().decode()
@@ -251,7 +251,8 @@ with contextlib.redirect_stderr(log):
     g = call("GET", "/api/files"); p = call("POST", "/api/save", {"id": DOC, "text": "x", "base_version": "v"})
 check("errors: GET returns 500 with a constant message and no marker or type", g[0] == 500 and "xyzzy" not in g[1] and "RuntimeError" not in g[1] and json.loads(g[1])["error"] == server.PUBLIC_500, g)
 check("errors: POST returns 500 with a constant message and no marker or type", p[0] == 500 and "xyzzy" not in p[1] and "RuntimeError" not in p[1] and json.loads(p[1])["error"] == server.PUBLIC_500, p)
-check("errors: the details went to the private log", log.getvalue().count("xyzzy") >= 2)
+check("errors: the private log records both failure types without paths",
+      "xyzzy" not in log.getvalue() and all(f"Editor {verb} failed: RuntimeError" in log.getvalue() for verb in ("GET", "POST")))
 if srv: srv.shutdown()
 
 
@@ -540,7 +541,7 @@ r2 = st2.copy_start(REV); lr = r2["copy"]
 check("2A the copy uses the same pen name as the paper", lr == "Copy by " + st2.nm(REV, "Open science paper"))
 check("2A her copy starts at the paper's document, in a repository of its own", r2["created"] and r2["start"].endswith("/open-paper.md") and (W / "copies3" / "_mirror" / "open-paper" / ".git").exists(), r2)
 check("2A the main repository got no branch and no working folder", sh("git", "-C", str(main), "branch", "--list") == branches0 and "copies3" not in sh("git", "-C", str(main), "worktree", "list"))
-check("2A the copy is hers alone", st2.can_open(REV, lr) and not st2.can_open(OWNER, lr) is False and not st2.can_open(STRANGER, lr))
+check("2A the copy is hers alone", st2.can_open(REV, lr) and not st2.can_open(OWNER, lr) and not st2.can_open(STRANGER, lr))
 frv = r2["start"]; fm = "Open science paper/open-paper.md"
 vv = st2.read(frv, user=REV)["version"]
 p0 = st2.roots[lr] / "open-paper.md"

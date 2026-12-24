@@ -1,4 +1,4 @@
-"""After integrating the writer bundles, run python3 -B tests/pw_collab_journey.py
+"""Run tests/run_collab_walk.sh or python3 -B tests/pw_collab_journey.py
 with cached editor/node_modules, Node, Playwright and Chromium. --offline runs
 the same fixture through Store without sockets or browser dependencies.
 No target URL is accepted. Screenshots go to a fresh temporary directory.
@@ -14,7 +14,6 @@ import subprocess
 import sys
 import tempfile
 import threading
-import time
 from http.server import ThreadingHTTPServer
 from urllib.parse import quote
 
@@ -39,7 +38,8 @@ WHY = "Keep the original wording here."
 
 
 class Fixture:
-    def __init__(self, work, *, label=LABEL, slug=SLUG, doc=DOC, reports=False):
+    def __init__(self, work, *, label=LABEL, slug=SLUG, doc=DOC, reports=False, live=False):
+        self.live = live
         self.slug, self.fid = slug, label + "/" + doc
         self.work = work
         words = work / "words"
@@ -60,12 +60,16 @@ class Fixture:
         self.git("init", "-q", "-b", "main")
         self.git("add", ".")
         self.git("commit", "-qm", "Fixture paper. AI draft, not reviewed by a person.")
-        self.store = server.Store(dict(
+        # Bring across switches only. All paths, accounts and ports are local fixtures.
+        config = dict(
             osos_root=str(self.repo), reader_reports=reports,
             roots=[dict(label=label, path=str(self.path.parent))],
             review_dir=str(work / "review"), paragraph_comments=True, collab_start=False,
             proposals=dict(dir=str(work / "copies"), allow=[label],
-                           papers={label: dict(slug=slug, doc=doc)})))
+                           papers={label: dict(slug=slug, doc=doc)}))
+        if live:
+            config["features"] = json.loads((EDITOR / "config.json").read_text())["features"]
+        self.store = server.Store(config)
         assert self.store.review_papers.keys() == {label}
 
     def git(self, *args):
@@ -74,8 +78,8 @@ class Fixture:
     def render(self):
         import papers
         accepted = self.git("show", "HEAD:" + self.path.relative_to(self.repo).as_posix())
-        return f'<div id="paper-bar" data-paper="{self.slug}"></div><main id="reading">' + (
-            papers.manuscript(accepted) + '</main><script src="/bar.js"></script>')
+        return f'<div id="paper-bar" data-paper="{self.slug}"></div><article id="reading">' + (
+            papers.manuscript(accepted) + '</article><script src="/bar.js"></script>')
 
     def check_credit(self):
         body = self.git("log", "-1", "--grep=^Change: accept$", "--format=%B")
@@ -188,7 +192,15 @@ def serve(f, callback):
             def do_GET(self):
                 if self.path in (f"/en/papers/{f.slug}/", f"/fa/papers/{f.slug}/"):
                     lang = self.path.split("/")[1]
-                    return self.send(200, (f'<html lang="{lang}">' + ('<div id="paper-lists" hidden></div>' if lang == "fa" else "") + f.render() + '</html>').encode(), "text/html")
+                    css = "\n".join((ROOT / "shell" / name).read_text() for name in
+                                    ("ds.css", "look.css", "papers.css", "paper.css", "paper-bar.css"))
+                    lists = '<div id="paper-lists" hidden></div>' if lang == "fa" else ""
+                    html = (f'<!doctype html><html lang="{lang}"><meta charset="utf-8">'
+                            '<meta name="viewport" content="width=device-width">'
+                            f'<style>{css}</style><body class="rp-page"><main class="rp">'
+                            f'<section class="rp-paper"><h1>River study</h1>{lists}{f.render()}'
+                            '</section></main></body></html>')
+                    return self.send(200, html.encode(), "text/html")
                 if self.path == "/bar.js":
                     return self.send(200, bar.encode(), "application/javascript")
                 if self.path == f"/api/papers/{f.slug}/activity.json":
@@ -200,6 +212,12 @@ def serve(f, callback):
                 super().do_GET()
 
             def do_POST(self):
+                if self.path.startswith("/edit/en/papers/"):
+                    # Model TLS termination only for same-origin fixture forms.
+                    assert self.headers["Origin"] == origin
+                    self.headers.replace_header("Origin", origin.replace("http:", "https:"))
+                    self.headers["X-Forwarded-Proto"] = "https"
+                    self.headers["X-Forwarded-Prefix"] = "/edit"
                 if self.path.startswith("/edit/"):
                     self.path = self.path[5:]
                 super().do_POST()
@@ -259,20 +277,24 @@ def discussion_action(page, panel, name):
         page.remove_listener("dialog", confirm)
 
 
-def drive(pw, f, origin):
+def drive(pw, f, origin, width=1440, shots=None):
     from playwright.sync_api import expect
-    shots = Path(tempfile.mkdtemp(prefix="collab-shots-"))
+    shots = shots or Path(tempfile.mkdtemp(prefix="collab-shots-"))
     print("Screenshots", shots, flush=True)
     reading = origin + "/en/papers/river-study/"
     rich = "#rich .ProseMirror"
     expect.set_options(timeout=15000)
 
     def shot(page, name):
-        page.screenshot(path=shots / (name + ".png"))
+        print(name, flush=True)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), name
+        page.screenshot(path=shots / (name + ".png"), animations="disabled", full_page=True)
 
     def sign(name, role):
         browser = pw.chromium.launch()
-        page = browser.new_page(viewport={"width": 1440, "height": 940})
+        page = browser.new_page(viewport={"width": width, "height": 844 if width == 390 else 940},
+                                has_touch=width == 390)
+        page.context.set_default_timeout(12000)
         page.context.route("**/*", lambda route: route.continue_()
                            if route.request.url.startswith(origin + "/") else route.abort())
         page.add_init_script("localStorage.setItem('osos-editor-view','rich')")
@@ -291,20 +313,54 @@ def drive(pw, f, origin):
     rev.goto(reading)
     target = rev.locator("#p-abstract-1")
     expect(target).to_contain_text("Water flows")
+    target.locator(".pb-suggest a").wait_for(state="attached")
+    if width == 390:
+        target.locator(".pb-suggest button").click()
+    else:
+        target.hover()
     shot(rev, "01-reading")
     owner = sign("Ola Owner", "author")
     peer = sign("Ari Writer", "author")
     for page in (owner, peer):
         expect(page.locator("#live-ind")).to_have_text("Live")
-    insert(owner, "field team", "Today ")
-    insert(peer, "field team", "Here ")
+    insert(owner, "field team", "Field notes. ")
+    insert(peer, "field team", "Day one. ")
     for page in (owner, peer):
-        expect(page.locator(rich)).to_contain_text("Today")
-        expect(page.locator(rich)).to_contain_text("Here")
+        expect(page.locator(rich)).to_contain_text("Field notes.")
+        expect(page.locator(rich)).to_contain_text("Day one.")
         expect(page.locator("#people .av:not(.me)").first).to_be_visible()
         expect(page.locator("#bars .pbar").first).to_be_attached()
-        page.keyboard.press("Control+s")
+    with owner.expect_response("**/api/thread") as saved:
+        owner.keyboard.press("Control+s")
+    assert saved.value.ok
+    message = f.git("log", "-1", "--format=%B")
+    for writer in ("Ari Writer", "Ola Owner"):
+        assert message.count("Co-authored-by: " + writer + " <") == 1, message
     shot(owner, "02-live")
+    if f.live:
+        # The checked-in switches use inline marks on the shared manuscript.
+        # Resolve the mark before proposing a replacement for the same words.
+        peer.locator(rich + " > p").first.click()
+        peer.keyboard.press("Home")
+        peer.keyboard.press("Control+Shift+ArrowRight")
+        peer.keyboard.press("Control+Alt+m")
+        peer.fill(".draft-in", "Check this description.")
+        peer.keyboard.press("Enter")
+        card = peer.locator(".card.type-comment:not(.draft)").filter(has_text="Check this description.")
+        expect(card).to_be_visible()
+        shot(peer, "02a-comment")
+        owner.reload()
+        expect(owner.locator("#live-ind")).to_have_text("Live")
+        if width == 390:
+            owner.click("#toolbar .review-list-open")
+        card = owner.locator(".card.type-comment:not(.draft)").filter(has_text="Check this description.")
+        card.locator(".reply-in").fill("Checked.")
+        owner.keyboard.press("Enter")
+        expect(card).to_contain_text("Checked.")
+        shot(owner, "02b-reply")
+        card.get_by_role("button", name="Resolve", exact=True).click()
+        expect(owner.locator("#toast")).to_contain_text("Comment resolved")
+        shot(owner, "02c-resolved")
     peer.close()
     target.locator(".pb-suggest a").click()
     expect(rev.locator("#rich .reading-target")).to_contain_text("Water flows")
@@ -313,62 +369,114 @@ def drive(pw, f, origin):
     insert(rev, "Several observers", "Secondly, ")
     expect(rev.locator("#rich .sg-add").first).to_contain_text("Firstly")
     shot(rev, "03-copy")
-    # Quote saved words even though this paragraph now has a suggested prefix.
-    rev.locator(rich + " > p").filter(has_text="Water flows").click()
-    rev.keyboard.press("Home")
-    for _ in "Firstly, ":
-        rev.keyboard.press("ArrowRight")
-    for _ in range(8):  # a suggestion boundary can absorb one key press
-        if rev.evaluate("getSelection().toString()") == "Water":
-            break
-        rev.keyboard.press("Shift+ArrowRight")
-    panel = discussion(rev)
-    expect(panel.locator("blockquote")).to_have_text("Water")
-    panel.get_by_label("Start a thread").fill("Check this description.")
-    discussion_action(rev, panel, "Send comment")
-    expect(panel.locator("article")).to_contain_text("Check this description.")
-    panel.get_by_text("Close", exact=True).click()
-    owner.locator(rich + " > p").filter(has_text="Water flows").click()
-    panel = discussion(owner)
-    expect(panel.locator("blockquote").first).to_have_text("Water flows through the narrow channel into the river.")
-    card = panel.locator("article").filter(has_text="Check this description.")
-    card.locator("summary").click()
-    expect(card.locator("blockquote")).to_have_text("Water")
-    card.get_by_label("Reply", exact=True).fill("Checked.")
-    discussion_action(owner, panel, "Reply")
-    expect(card).to_contain_text("Checked.")
-    card.locator("summary").click()
-    discussion_action(owner, panel, "Resolve")
-    expect(card).to_contain_text("Resolved")
-    shot(owner, "04-thread")
-    panel.get_by_text("Close", exact=True).click()
+    if not f.live:
+        # Quote saved words even though this paragraph now has a suggested prefix.
+        rev.locator(rich + " > p").filter(has_text="Water flows").click()
+        rev.keyboard.press("Home")
+        for _ in "Firstly, ":
+            rev.keyboard.press("ArrowRight")
+        for _ in range(8):  # a suggestion boundary can absorb one key press
+            if rev.evaluate("getSelection().toString()") == "Water":
+                break
+            rev.keyboard.press("Shift+ArrowRight")
+        panel = discussion(rev)
+        expect(panel.locator("blockquote")).to_have_text("Water")
+        panel.get_by_label("Start a thread").fill("Check this description.")
+        discussion_action(rev, panel, "Send comment")
+        expect(panel.locator("article")).to_contain_text("Check this description.")
+        shot(rev, "03a-comment")
+        panel.get_by_text("Close", exact=True).click()
+        owner.locator(rich + " > p").filter(has_text="Water flows").click()
+        panel = discussion(owner)
+        expect(panel.locator("blockquote").first).to_have_text("Water flows through the narrow channel into the river.")
+        card = panel.locator("article").filter(has_text="Check this description.")
+        card.locator("summary").click()
+        expect(card.locator("blockquote")).to_have_text("Water")
+        card.get_by_label("Reply", exact=True).fill("Checked.")
+        discussion_action(owner, panel, "Reply")
+        expect(card).to_contain_text("Checked.")
+        shot(owner, "03b-reply")
+        card.locator("summary").click()
+        discussion_action(owner, panel, "Resolve")
+        expect(card).to_contain_text("Resolved")
+        shot(owner, "04-thread")
+        panel.get_by_text("Close", exact=True).click()
     rev.click("#cp-send")
     rev.fill("#fr-summary", "Clarify order")
     rev.check("#fr-wording")
-    rev.click("#fr-send")
-    with rev.context.expect_page() as popup:
-        rev.click(".proposal-link")
-    status = popup.value
-    expect(status.locator(".proposal-diff ins").first).to_contain_text("Firstly")
-    owner.reload()
-    owner.click("#btn-changes")
-    expect(owner.locator(".chpara .ad").first).to_contain_text("Firstly")
-    shot(owner, "05-review")
-    with owner.expect_response("**/api/changedecide"):
-        form = owner.locator(".chpara form.decision").first
-        form.locator("select").select_option(label="Accept")
-        form.locator("textarea").fill("The evidence supports this edit.")
-        form.locator("button").click()
-    if not owner.is_visible("#changes-box"):
+    if f.live:
+        rev.fill("#fr-title", "Clarify the order of observations")
+    rev.locator("#toast.show").wait_for(state="hidden")
+    shot(rev, "04a-send")
+    if f.live:
+        send = rev.locator("#fr-send")
+        expect(send).to_have_text("Check before sending")
+        send.click()
+        expect(rev.locator("form:has(#fr-send) [role=status] li")).to_have_count(7)
+        send.scroll_into_view_if_needed()
+        shot(rev, "04b-checks")
+        send.click()
+        url = origin + "/edit/en/papers/river-study/changes/1/"
+        expect(rev).to_have_url(url)
+        status = rev
+        expect(status.locator(".timeline")).to_contain_text("Check this description.")
+        expect(status.locator(".timeline")).to_contain_text("Checked.")
+        expect(status.locator(".timeline article").filter(has_text="Check this description.")).to_contain_text("Ari Writer")
+        expect(status.locator(".timeline article").filter(has_text="Checked.")).to_contain_text("Ola Owner")
+        shot(status, "04c-proposal")
+        owner.reload()
         owner.click("#btn-changes")
-    form = owner.locator(".chpara form.decision").first
-    form.locator("select").select_option(label="Decline")
-    form.locator("textarea").fill(WHY)
-    with owner.expect_response("**/api/changedecide"):
-        form.locator("button").click()
-    status.reload()
-    expect(status.locator("section[data-state=accepted]")).to_contain_text("Firstly")
-    expect(status.locator("section[data-state=declined]")).to_contain_text(WHY)
+        expect(owner.locator('.chcard a[href$="/changes/1/"]')).to_be_visible()
+        shot(owner, "04d-open-proposal")
+        with owner.context.expect_page() as popup:
+            owner.locator('.chcard a[href$="/changes/1/"]').click()
+        review = popup.value
+        expect(review).to_have_url(url)
+        expect(review.locator(".timeline")).to_contain_text("Check this description.")
+        shot(review, "05-review")
+        for step, choice, why in [("a", "Accept", "The evidence supports this edit."), ("b", "Decline", WHY)]:
+            review.locator('a[href="?tab=changes"]').first.click()
+            form = review.locator('form:has(select[name=action])').first
+            form.locator("select").select_option(label=choice)
+            form.locator("textarea").fill(why)
+            shot(review, "05" + step + "-" + choice.lower())
+            with review.expect_response(lambda r: r.request.method == "POST") as decision:
+                form.locator("button").click()
+            assert decision.value.status == 303, decision.value.status
+            expect(review.locator(".timeline")).to_contain_text(why)
+        status.reload()
+        expect(status.locator(".timeline")).to_contain_text(WHY)
+        expect(status.locator(".timeline")).to_contain_text("Check this description.")
+    else:
+        rev.click("#fr-send")
+        expect(rev.locator(".proposal-link")).to_be_visible()
+        shot(rev, "04b-sent")
+        with rev.context.expect_page() as popup:
+            rev.click(".proposal-link")
+        status = popup.value
+        expect(status.locator(".proposal-diff ins").first).to_contain_text("Firstly")
+        shot(status, "04c-proposal")
+        owner.reload()
+        owner.click("#btn-changes")
+        expect(owner.locator(".chpara .ad").first).to_contain_text("Firstly")
+        shot(owner, "05-review")
+        with owner.expect_response("**/api/changedecide"):
+            form = owner.locator(".chpara form.decision").first
+            form.locator("select").select_option(label="Accept")
+            form.locator("textarea").fill("The evidence supports this edit.")
+            shot(owner, "05a-accept")
+            form.locator("button").click()
+        if not owner.is_visible("#changes-box"):
+            owner.click("#btn-changes")
+        form = owner.locator(".chpara form.decision").first
+        form.locator("select").select_option(label="Decline")
+        form.locator("textarea").fill(WHY)
+        shot(owner, "05b-decline")
+        with owner.expect_response("**/api/changedecide"):
+            form.locator("button").click()
+        status.reload()
+        expect(status.locator("section[data-state=accepted]")).to_contain_text("Firstly")
+        expect(status.locator("section[data-state=declined]")).to_contain_text(WHY)
     shot(status, "06-outcome")
     f.check_credit()
     rev.goto(reading)
@@ -376,27 +484,52 @@ def drive(pw, f, origin):
     shot(rev, "07-render")
     owner.reload()
     expect(owner.locator("#rich .ProseMirror")).to_contain_text("Firstly")   # History does nothing until a file is open
-    owner.click("#btn-history")
+    if width == 390:
+        owner.click("#btn-more")
+        owner.locator(".more-row").filter(has_text="Earlier versions").click()
+    else:
+        owner.click("#btn-history")
+    expect(owner.locator(".hdetail h3")).to_be_visible()
+    shot(owner, "07a-history")
     owner.click("#btn-who")
     expect(owner.locator(".whodoc")).to_contain_text("Dana Reviewer")
+    shared = owner.locator(".whodoc .wp").filter(has_text="field team")
+    for writer in ("Ari Writer", "Ola Owner"):
+        expect(shared.locator(".wname")).to_contain_text(writer)
+    shared.scroll_into_view_if_needed()
     shot(owner, "08-blame")
+    owner.click("#btn-who")
     owner.locator(".hrow").last.click()
-    owner.get_by_text("Restore this version", exact=True).click()
+    expect(owner.locator(".hdetail h3")).to_contain_text("Fixture paper")
+    restore = owner.get_by_text("Restore this version", exact=True)
+    restore.scroll_into_view_if_needed()
+    shot(owner, "08a-old-version")
+    restore.click()
     owner.keyboard.press("Control+s")
-    for _ in range(100):
-        if f.path.read_text() == TEXT:
-            break
-        time.sleep(.1)
+    # Keep Playwright pumping intercepted requests during the async restore.
+    expect(owner.locator("#toast")).to_have_text("Version restored and saved.")
     assert f.path.read_text() == TEXT, "Restore did not persist"
+    assert f.git("show", "HEAD:site/projects/river-study/river.md") == TEXT
+    owner.reload()
+    expect(owner.locator("#live-ind")).to_have_text("Live")
+    expect(owner.locator(rich)).to_contain_text("Water flows")
+    expect(owner.locator(rich)).not_to_contain_text("Firstly")
+    shot(owner, "08b-restored")
     rev.goto(reading)
     owner.locator(rich + " > p").first.click()
     owner.keyboard.press("Home")
     owner.keyboard.press("Control+Shift+ArrowRight")
-    panel = discussion(owner, shortcut=True)
-    expect(panel.locator("blockquote").first).to_have_text("Water")
-    panel.get_by_label("Start a thread").fill("Check the term.")
-    discussion_action(owner, panel, "Send comment")
-    expect(panel.locator("article").filter(has_text="Check the term.")).to_be_visible()
+    if f.live:
+        owner.keyboard.press("Control+Alt+m")
+        owner.fill(".draft-in", "Check the term.")
+        owner.keyboard.press("Enter")
+        expect(owner.locator(".card.type-comment:not(.draft)").filter(has_text="Check the term.")).to_be_visible()
+    else:
+        panel = discussion(owner, shortcut=True)
+        expect(panel.locator("blockquote").first).to_have_text("Water")
+        panel.get_by_label("Start a thread").fill("Check the term.")
+        discussion_action(owner, panel, "Send comment")
+        expect(panel.locator("article").filter(has_text="Check the term.")).to_be_visible()
     shot(owner, "09-selection")
     rev.locator("#p-abstract-1 .pb-report").click()
     rev.fill(".draft-in", "Check the width against the source.")
@@ -408,6 +541,25 @@ def drive(pw, f, origin):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--offline", action="store_true")
+    parser.add_argument("--width", type=int, choices=(390, 1440))
+    parser.add_argument("--live-switches", action="store_true", help="Use only the feature map from config.json")
+    parser.add_argument("--shots", type=Path)
     args = parser.parse_args()
-    with tempfile.TemporaryDirectory(prefix="collab-fixture-") as directory:
-        (offline if args.offline else browser)(Fixture(Path(directory)))
+    if args.offline and args.live_switches:
+        parser.error("--offline runs the classic Store fixture")
+    if not args.offline and not args.width:
+        shots = args.shots or Path(tempfile.mkdtemp(prefix="collab-shots-"))
+        # Authentication and privacy modules cache fixture paths on import.
+        for mode in (("live",) if args.live_switches else ("classic", "live")):
+            for width in ("1440", "390"):
+                subprocess.run([sys.executable, "-B", __file__, "--width", width,
+                                "--shots", str(shots / (mode + "-" + width)),
+                                *(["--live-switches"] if mode == "live" else [])], check=True)
+    else:
+        with tempfile.TemporaryDirectory(prefix="collab-fixture-") as directory:
+            fixture = Fixture(Path(directory), live=args.live_switches)
+            if args.offline:
+                offline(fixture)
+            else:
+                browser(fixture, lambda *a: drive(*a, width=args.width, shots=args.shots))
+                print("PASS", "live switches" if args.live_switches else "classic", args.width)

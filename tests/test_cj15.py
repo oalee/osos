@@ -50,7 +50,8 @@ class Meter(unittest.TestCase):
         with self.assertRaises(ValueError):
             meter.numbers(dict(counts, done=PRIVATE))
 
-    def test_static_and_enhanced_door(self):
+    @patch.object(guide.door, "error_pilot", return_value=False)
+    def test_static_and_enhanced_door(self, pilot):
         cfg = guide.read("contribute.yml")
         counts = meter.measure([], [answer(11, state="not-published", code="names-a-person")], DAY)
         for key in (None, "bring", "fix"):

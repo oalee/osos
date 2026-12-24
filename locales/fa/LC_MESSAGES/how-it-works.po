@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-24 12:59+0000\n"
+"POT-Creation-Date: 2026-12-24 22:00+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -891,6 +891,11 @@ msgstr ""
 #, no-wrap
 msgid "Where to read it"
 msgstr "کجا می‌شود آن را خواند"
+
+#. type: Plain text
+#: how-it-works.md
+msgid "Platform status: What works today, what we’re testing and how to help"
+msgstr ""
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-17

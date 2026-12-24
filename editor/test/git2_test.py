@@ -149,7 +149,21 @@ check("G9 the project page line carries counts only", line.startswith('<p class=
 import privacy_scan
 check("G9 the private-comment scan reads YAML threads too", sum(1 for _ in privacy_scan.comment_texts(str(rev))) >= 4)
 # ---- hardening: a reviewer cannot remove or change a mark that someone else made (REVIEW-2026-12-16-REVIEWER-JOURNEY)
-p0 = top / "paper" / "chap.md"; ver = lambda: __import__("hashlib").sha1(p0.read_bytes()).hexdigest()
+# WLF saves are refused even for the author. Exercise mark ownership on
+# an independent editable document so a blanket refusal cannot pass H1.
+try:
+    st.save(FID, P1, None, None, AU)
+except server.Api as exc:
+    check("H1 refuses WLF before saving", exc.code == 403)
+else:
+    check("H1 refuses WLF before saving", False)
+editable = W / "sample"
+editable.mkdir()
+st = server.Store(dict(roots=[dict(label="Sample", path=str(editable))], review_dir=str(W / "sample-review")))
+FID = "Sample/chap.md"
+RV = dict(RV, roots=["Sample"], guest=False)
+p0 = editable / "chap.md"
+ver = lambda: __import__("hashlib").sha1(p0.read_bytes()).hexdigest()
 M = "\nOwn {==mine==}{>>cr01rv<<} and {==theirs==}{>>ca01au<<} and {~~aa~>bb~~}{>>sa01au<<} and {~~cc~>dd~~}{>>sr01rv<<} end.\n"
 p0.write_text(P1 + M)
 def mk(th): th.update({"ca01au": {"id": "ca01au", "kind": "comment", "status": "open", "uid": "u1", "messages": []}, "sa01au": {"id": "sa01au", "kind": "suggestion", "status": "open", "uid": "u1", "messages": []},

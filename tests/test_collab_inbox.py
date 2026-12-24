@@ -94,7 +94,10 @@ class Inbox(unittest.TestCase):
     def test_switches(self):
         cfg = json.loads((ROOT / "editor/config.json").read_text())
         self.assertEqual(set(cfg["features"]), set(features.NAMES))
-        self.assertTrue(all(v is False for k, v in cfg["features"].items() if k not in {"open_copies", "proposal_pages", "proposal_rounds"}))
+        self.assertTrue(cfg["features"]["inbox"] and cfg["features"]["inbox_invited"])
+        self.assertFalse(cfg["features"]["inbox_decisions"])
+        # Exercise the closed rollout explicitly, independent of the live pilot.
+        cfg["features"].update(inbox=False, inbox_invited=False)
         self.assertFalse(cfg["proposals"]["wlf_text"])
         self.assertFalse(json.loads((ROOT / "say/join.json").read_text())["enabled"])
         chip = yaml.safe_load((ROOT / "site/chipin.yml").read_text())

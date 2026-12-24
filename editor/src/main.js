@@ -9,6 +9,7 @@ import { matchParagraph } from './anchor.mjs';
 import { updateNotice, updateDialog } from './copy-update.mjs';
 import { gitPanel } from './git-sync.mjs';
 import './style.css';
+import { latexPaper } from './latex.js';
 import { writingPage } from './writing.js';
 import './inbox.css';
 import { sentenceReview, sentenceResults } from './sentence-review.mjs';
@@ -246,11 +247,17 @@ async function autosave(opts = {}) {
 /** Stops every pending or retrying save of the open document (used when its unsaved words are given up on purpose). */
 function cancelSaves() { clearTimeout(saveTimer); clearTimeout(S.retryT); S.again = false; S.dirty = false; }
 /** Resolves to true only when nothing of this document is left unsaved. */
-async function flushSave() {
-  if (S.live) return await liveFlush();   // a session that is offline or silent has not saved anything
-  clearTimeout(saveTimer); if (S.saving) await S.saving;
-  const ok = await autosave(); if (S.saving) await S.saving;
-  return ok !== false && !S.dirty;
+async function flushSave(commit = false) {
+  const id = S.id;
+  if (S.live) {
+    if (!await liveFlush()) return false;
+  } else {
+    clearTimeout(saveTimer); if (S.saving) await S.saving;
+    const ok = await autosave(); if (S.saving) await S.saving;
+    if (ok === false || S.dirty) return false;
+  }
+  // Manual saves and restores must be in History before reporting success.
+  return !commit || !id || (id === S.id && !!await act({ action: 'flush' }));
 }
 
 /** Show text that came from the server (others' changes, or a merge) without losing the reader's place. */
@@ -1501,6 +1508,10 @@ async function openSendForm() {
       }
       const r = await api('api/copy', { ...payload, action: 'send' });
       closeModal();
+      if (r.number && r.slug && !r.held && id === S.id && !S.dirty && !S.saving && !hasDraft()) {
+        location.assign(statusUrl(r));
+        return;
+      }
       toast((isPlain() ? ui(decision.status.open) : r.held ? (lang === 'fa' ? 'در صندوق خصوصی نویسنده است.' : ui(decision.status.held)) : isPaper() ? ui('Proposal sent. Everyone invited to this paper can see it. The author decides what to accept.') : ui('Sent. Other guests can now read it and decide.')) + (r.both_wordings ? ui` ${r.both_wordings} paragraph${r.both_wordings > 1 ? 's were' : ' was'} also changed in the original. Reviewers see both wordings.` : '') + (r.unmapped ? ui` ${r.unmapped} claim link${r.unmapped > 1 ? 's point' : ' points'} to a paragraph that needs no decision.` : '') + (r.unplaced ? ui` ${r.unplaced} could not be placed in the text and is listed on its own.` : ''), 'ok', { label: isPaper() ? words.status : ui('Try reviewing your change'), fn: isPaper() ? () => window.open(statusUrl(r), '_blank', 'noopener') : tryReviewing });
       refreshCopyState();
     } catch (e2) {
@@ -2052,6 +2063,10 @@ async function openFile(id, opts = {}) {
   }
   try {
     const file = S.files.find(item => item.id === id);
+    if (file?.latex) {
+      S.id = null;
+      return await latexPaper(file, { api, el });
+    }
     if (file?.copy_space && file.copy_space !== S.me.proposals?.slug) S.me = await loadIdentity(file.copy_space);
     const f = await api('api/file?id=' + encodeURIComponent(id));
     if (f.me_role) S.me.role = f.me_role;
@@ -2129,7 +2144,7 @@ function leave() {
 }
 window.addEventListener('pagehide', leave);
 window.addEventListener('beforeunload', (e) => { if ((S.live ? S.live.pending : S.dirty || S.saving) || hasDraft()) { e.preventDefault(); e.returnValue = ''; } });
-document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); flushSave(); } });
+document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); flushSave(true); } });
 // ---- diff rendering ---------------------------------------------------------------------------------------
 function pairLines(dels, adds) {
   const out = [];
@@ -2258,7 +2273,7 @@ async function openHistory() {
           el('div', { class: 'dhead' }, named ? el('div', { class: 'kind' }, ui('Version')) : null, el('h3', {}, saveWord(h.commits.find(x => x.hash === c.hash) || c)), el('div', { class: 'meta' }, `${penName(d.author)}${d.role === 'author' ? ui(' (author)') : ''}  ·  ${fmtDate(d.date)}` + (d.suggested_by && !c.proposer ? ui('  ·  suggested by ') + d.suggested_by : ''))),
           plainChanges(d),
           workSlug() && !isCopy() && S.me.features?.paragraph_restore
-            ? tasks.restore(S.id, c.hash, plainChanges, () => S.dirty || S.saving || S.live && S.live.ytext.toString() !== S.saved) : null,
+            ? tasks.restore(S.id, c.hash, plainChanges, () => S.dirty || S.saving || S.live && S.live.ytext.toString() !== S.saved) : '',
           el('div', { class: 'row' }, ...(d.threads || []).map((x) => el('button', { class: 'btn open-thread', onclick: () => { closeHistory(); setTimeout(() => focusThread(x.id), 150); } }, ui`Open the thread (${(TYPES[x.type] || TYPES.comment).word.toLowerCase()}, ${(STATE_LABEL[x.state] || x.state).toLowerCase()})`)),
             S.reviewer ? null : el('button', { class: 'btn', title: ui('Put this older version back as the current text. It becomes a new version; nothing is lost.'), onclick: e => restore(c, e.currentTarget, () => currentSelection(current)) }, ui('Restore this version'))),
           el('details', { class: 'gitfold' }, el('summary', {}, ui('Details for Git users')), el('div', { class: 'meta' }, ui('Saved change ') + (d.hash || c.hash)), d.patch ? renderPatch(d.patch) : el('div', { class: 'dnone' }, ui('No text changes in this save.'))));
@@ -2358,7 +2373,7 @@ async function restore(c, button, current) {
     S.pending = f.text;
     closeHistory();
     if (S.live) liveSetText(f.text);
-    if (await flushSave() && S.id === id) toast(ui('Version restored and saved.'), 'ok');
+    if (await flushSave(true) && S.id === id) toast(ui('Version restored and saved.'), 'ok');
     else if (S.id === id) toast(ui('Restore not confirmed. Keep this tab open.'), 'warn');
   } catch {
     if (current()) toast(ui('This version could not load. Try again.'), 'err');
@@ -3043,7 +3058,8 @@ async function start() {
   const h = decodeURIComponent(location.hash.slice(1).split('&')[0]);   // the file id; &p= and &q= follow it
   const paper = isPaper() && S.me.proposals.of + '/' + S.me.proposals.doc;
   const target = S.files.some((f) => f.id === h) ? h : (S.me.start && S.files.some((f) => f.id === S.me.start) ? S.me.start : null);
-  if (target) openFile(target);
+  if (h === 'files') document.body.classList.remove('nofiles');
+  else if (target) openFile(target);
   else if (paper && S.files.some((f) => f.id === paper)) openFile(paper);
   else if (S.reviewer && S.files.length === 1) openFile(S.files[0].id);
   else document.body.classList.remove('nofiles');   // no file to open: on a phone show the list instead of an empty page

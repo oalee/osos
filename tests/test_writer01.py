@@ -43,13 +43,13 @@ async function link(slug, grant, guide) {
   const bar = node();
   bar.querySelector = s => guide && s === '.rp-contribute' ? {getAttribute:()=>guide} : null;
   const document = {getElementById:()=>bar, documentElement:{lang:'en'}, createElement:node,
-    createTextNode:x=>x, querySelectorAll:()=>[p]};
+    createTextNode:x=>x, querySelectorAll:s=>s.startsWith('#reading p[') ? [p] : []};
   const me = {role:'reviewer', roots:['*'], proposals:grant};
   const fetch = async path => ({ok:true, json:async()=>path.includes('activity') ?
     {propose_url:'/edit/#Paper&go=propose'} : me});
   vm.runInNewContext(source, {document, window:{}, fetch, URLSearchParams});
   await new Promise(resolve=>setImmediate(resolve));
-  return p.children[0]?.children[1].href;
+  return p.children[0]?.children[1]?.href;
 }
 const grant = {kind:'paper', slug:'study'};
 const href = await link('study', grant);
@@ -58,7 +58,8 @@ assert.equal(new URLSearchParams(href.split('#')[1]).get('quote'), 'The first & 
 assert.equal(await link('other', grant), '/en/contribute/?do=wording&on=%2Fen%2Fpapers%2Fother%2F%23p-method-1');
 assert.equal(await link('study', null), '/en/contribute/?do=wording&on=%2Fen%2Fpapers%2Fstudy%2F%23p-method-1');
 const civic = '/en/contribute/?paper=open-science-civic-tech#paper';
-assert.equal(await link('open-science-civic-tech', null, civic), '/en/contribute/?do=wording&on=%2Fen%2Fpapers%2Fopen-science-civic-tech%2F%23p-method-1');
+// The civic reader already has native paragraph actions. Never duplicate them.
+assert.equal(await link('open-science-civic-tech', null, civic), undefined);
 assert.equal(await link('wlf-propaganda', {...grant, slug:'wlf-propaganda'}, civic), undefined);
 """)
 

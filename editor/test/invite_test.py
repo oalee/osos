@@ -11,6 +11,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import accounts, auth, server
+from editor_brand import brand
 
 
 class Invitations(unittest.TestCase):
@@ -97,7 +98,7 @@ class Invitations(unittest.TestCase):
         status, _, page = self.get("/")
         self.assertEqual(status, 200)
         bar = page.split('<div class="bar">')[1].split("</div>")[0]
-        self.assertEqual(re.sub("<[^>]+>", "", bar), "OSOS&rsaquo;Writing space")
+        self.assertEqual(re.sub("<[^>]+>", "", bar), brand.EN + "&rsaquo;Writing space")
         self.assertEqual(self.get("/api/me?i=" + self.link)[0], 401)
 
 

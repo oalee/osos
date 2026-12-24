@@ -198,6 +198,7 @@ if [ -n "$HOOK_FAILS" ]; then
 fi
 python3 -B "$ROOT/tests/test_public_words.py" "$DIST"
 python3 -B "$ROOT/tests/test_navigation.py" "$DIST"
+"$ROOT/tests/run_collab_walk.sh"
 date -u +%Y-%m-%dT%H:%M:%SZ > "$STAGE/.build-ok"   # tools/promote_staging.sh refuses a staging without this marker
 # the run this build belongs to (set by publish.sh): promote refuses a staging that another run built (BUGHUNT-01 item 5)
 if [ -n "$OSOS_RUN_ID" ]; then printf '%s\n' "$OSOS_RUN_ID" > "$STAGE/.build-run"; else rm -f "$STAGE/.build-run"; fi

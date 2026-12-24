@@ -68,7 +68,7 @@ for pat in "@gmail" ; do
   [ "$GG_N" -eq 0 ] || echo "PRIVACY HIT: '$pat' in:" $GG_OUT
 done
 for pat in "Username:" "password[[:space:]]*[:=][[:space:]]*[\"'][^\"'[:space:]]{8,}[\"']"; do
-  gg git grep --cached -I -i -l -E -- "$pat" -- . "${EX[@]}" ':!provenance'; hits=$((hits+GG_N))
+  gg git grep --cached -I -i -l -E -- "$pat" -- . "${EX[@]}" ':!provenance' ':!editor/static/pdfjs'; hits=$((hits+GG_N))
   [ "$GG_N" -eq 0 ] || echo "PRIVACY HIT: '$pat' in:" $GG_OUT
 done
 # Review marks written by the online editor (comments and suggestions carry a thread id, e.g. {>>c7k2m<<}) stay private (A-017):

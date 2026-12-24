@@ -2472,6 +2472,21 @@
   - docs/design/fork-and-pr.md
   done-when: Compare changes before a separate proposal.
   type: feature
+- id: LATEX-WRITE
+  title: Write LaTeX papers together
+  goal: Edit a paper with co-authors and follow changes in a live PDF.
+  why: Researchers need their source files, conversations and versions in the same workspace.
+  owner: codex
+  area: contribute
+  kind: build
+  milestone: Step 6
+  status: in-review
+  links:
+  - I-069
+  - docs/design/opening-plan.md
+  done-when: Two invited authors can edit source files, preview a sandboxed PDF, jump both ways, comment and compare
+    saves on desktop and phone. Writing starts off.
+  type: feature
 - id: LATEX-IMPORT
   title: Private LaTeX imports
   goal: Import a private LaTeX manuscript.
@@ -5250,3 +5265,19 @@
   priority: p1
   done-when: Check filtered logs and seven-day retention. Test daily counts, bot and probe exclusions, privacy and
     both finance pages.
+- id: COLLAB-FIX
+  title: Connect shared writing and proposal review
+  goal: Credit every writer and show the conversation beside the proposed wording.
+  why: Researchers need to see who changed a paragraph and why a reviewer accepted it.
+  owner: codex
+  area: contribute
+  kind: build
+  milestone: Researcher pull requests
+  status: in-review
+  links:
+  - I-069
+  - docs/design/collab-latex.md
+  done-when: Verify shared credit, saved restores and numbered proposal decisions on phones and desktops.
+  type: task
+  iteration: 2026-W52
+  priority: p1
