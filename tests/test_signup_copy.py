@@ -28,8 +28,8 @@ class SignupCopy(unittest.TestCase):
     def test_how_matches_current_opening(self):
         config = json.loads((ROOT / 'editor/config.json').read_text())
         self.assertEqual(config['signup'], 'open')
-        self.assertEqual({k for k, on in config['features'].items() if on},
-                         {'open_copies', 'proposal_pages', 'proposal_rounds'})
+        for key in ('open_copies', 'proposal_pages', 'proposal_rounds', 'error_pilot', 'following'):
+            self.assertIs(config['features'][key], True)
         self.assertEqual(list(config['proposals']['papers']), ['Open science paper'])
         self.assertFalse(config['proposals']['wlf_text'])
         settings = yaml.safe_load((ROOT / 'site/chipin.yml').read_text())
@@ -40,8 +40,8 @@ class SignupCopy(unittest.TestCase):
             for phrase in ('one private copy of the released Open science paper',
                            'first look at every proposal', 'same proposal number',
                            'Accepting a change does not publish it', 'Public discussion is closed',
-                           'Private following is built but switched off',
-                           'Search public pages in English and Farsi'):
+                           'Private following lets you see updates', 'Report an error beside a paragraph',
+                           'Search public pages, including lessons, questions and papers'):
                 self.assertIn(phrase, text)
             self.assertNotRegex(text, r'/(?:home|tmp|Users|var|srv)/|file://|\b(?!GPT-6\b)[A-Z]+-\d+\b')
 

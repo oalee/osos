@@ -1,4 +1,5 @@
 """Private account notifications projected from current, authorized records."""
+from editor_brand import brand
 from collections import Counter
 from datetime import datetime, timezone
 from email.message import EmailMessage
@@ -341,7 +342,7 @@ def deliver(store, uid, now, mailer):
     msg = EmailMessage()
     msg["From"] = os.environ["OSOS_SMTP_FROM"]
     msg["To"] = address
-    msg["Subject"] = f"Open Science · {cadence} digest"
+    msg["Subject"] = f"{brand.EN} · {cadence} digest"
     msg["List-Unsubscribe"] = f"<{stop}>"
     msg["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click"
     lines = [f"{KINDS[kind]} · {n}" for kind, n in Counter(pending.values()).items()]

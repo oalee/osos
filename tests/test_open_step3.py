@@ -129,6 +129,22 @@ class Step3(unittest.TestCase):
         self.enterContext(patch.object(reader_reports, "closing", nullcontext))
         self.store.reports = queue
 
+    def test_project_issues_are_private_and_recheck_grants(self):
+        path = "/api/paper-work?issues=1&paper=first"
+        self.enable("issue_lists")
+        self.thread(self.first)
+        self.api(self.guest, path, code=401)
+        self.api(self.writer, path, code=404)
+        self.api(self.second, path, code=404)
+        self.assertEqual(self.api(self.first, path), {"issues": [{"kind": "error", "text": ISSUE}]})
+        self.thread(self.owner, "resolve")
+        self.assertEqual(self.api(self.first, path), {"issues": []})
+        self.thread(self.owner, "reopen")
+        self.revoke(self.ash)
+        self.api(self.first, path, code=404)
+        self.store.projects["First"] = "wlf-propaganda"
+        self.api(self.owner, path, code=404)
+
     def test_lists_and_public_errors(self):
         # Live since 2026-12-22 (docs/design/opening-plan.md Step 3): all but paragraph comments, which wait for a named moderator.
         flags = json.loads((ROOT / "editor/config.json").read_text())["features"]

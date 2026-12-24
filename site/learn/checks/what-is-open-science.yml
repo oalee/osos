@@ -2,7 +2,7 @@
 page: what-is-open-science
 questions:
   - anchor: the-short-answer
-    q: {en: "Which of these is NOT one of the four parts of the definition this site uses?", fa: "کدام یک از این‌ها یکی از چهار بخش تعریفی که علم باز به کار می‌برد نیست؟"}
+    q: {en: "Which of these is NOT one of the four parts of the definition this site uses?", fa: "کدام یک از این‌ها یکی از چهار بخش تعریفی که BrandNameFa به کار می‌برد نیست؟"}
     options:
       - {en: "Transparent", fa: "شفاف"}
       - {en: "Collaborative", fa: "مشارکتی"}

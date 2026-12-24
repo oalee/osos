@@ -14,6 +14,7 @@ Run `reset` once a day (deploy/osos-sandbox-reset.timer, for the author to insta
 happens whenever a new guest is made. The cap on live guests and the per-minute limit on new guests are kept in memory;
 no address is stored or logged. Changing config: {"sandbox": {"root": "Sandbox", "max_guests": 50, "hours": 24, "per_minute": 6}}.
 """
+from editor_brand import brand
 import json, os, shutil, subprocess, sys, time
 from pathlib import Path
 
@@ -22,7 +23,7 @@ import auth, pseudonym  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 START = "try-me.md"
-SEED = """# Try the Open Science editor
+SEED = f"""# Try the {brand.EN} editor
 
 This is a practice document. Everything you write here is deleted within a day and is never published. Other visitors may be typing in it too. The editor opens in Rich text view; click "Source" at the top to see the Markdown.
 

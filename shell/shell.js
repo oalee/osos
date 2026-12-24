@@ -1,4 +1,4 @@
-/* The Open Science site shell (was variant A): read on the left, more opens beside it. Plain JS, no dependencies.
+/* The site shell (was variant A): read on the left, more opens beside it. Plain JS, no dependencies.
    State is the trail of columns, kept in the address: #/osos/propaganda/propaganda~map */
 (function () {
   'use strict';
@@ -242,7 +242,7 @@
   }
 
   var HOME_LINKS = [['Explore the map', '/explore/'], ['History of ideas', '/en/history/'], ['Finances', '/en/finances/'], ['Decisions', '/en/decisions/'],
-    ['Questions', '/en/questions/'], ['All projects', '/en/projects/'], ['How it works', '/en/how-it-works/'], ['About Open Science', '/en/about/']];
+    ['Questions', '/en/questions/'], ['All projects', '/en/projects/'], ['How it works', '/en/how-it-works/'], ['About BrandNameEn', '/en/about/']];
 
 
   /* ---------- the one message box (shell/say.js): posts to /say, no e-mail program, no account ---------- */
@@ -606,7 +606,7 @@
         if (rt.top < 70 || rt.top > innerHeight - 120) last.scrollIntoView({ block: 'start' });
       }
     }
-    document.title = (trail.length > 1 ? title(trail[trail.length - 1]) + ' · Open Science' : 'Open Science');
+    document.title = (trail.length > 1 ? title(trail[trail.length - 1]) + ' · BrandNameEn' : 'BrandNameEn');
   }
   window.addEventListener('resize', (function (t) { return function () { clearTimeout(t); t = setTimeout(render, 150); }; })());
 

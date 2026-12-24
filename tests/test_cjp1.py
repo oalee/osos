@@ -19,7 +19,7 @@ import journey_account
 import stewards
 from say import evidence, journeys, notes, receipts, status_page
 from say_fixture import request
-from tools import journey_drafts as drafts, privacy_scan
+from tools import brand, journey_drafts as drafts, privacy_scan
 
 AUTHOR = dict(id="author", account="elm", name="Elm", role="author", roots=["*"], roles={"*":"author"})
 MAINT = dict(id="keeper", account="oak", name="Oak", role="reader", roots=[], roles={})
@@ -268,7 +268,7 @@ class Inbox(unittest.TestCase):
         self.assertIn("[@source",changes["text.md"])
 
     def test_questions(self):
-        self.assertIn("علم باز چیست",evidence.matches())
+        self.assertIn(f"{brand.FA} چیست",evidence.matches())
         self.assertIn("Check one claim",evidence.choices())
         with self.assertRaises(notes.Private):
             notes.submit("/fixture/pending","fa","question","/fa/questions/",notes.validate(dict(text="پرسش @someone")))

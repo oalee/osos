@@ -1,9 +1,13 @@
 """Static bilingual vocabulary for contributors familiar with Git."""
+if __package__:
+    from . import brand
+else:
+    import brand
 from html import escape
 
 TITLE = {'en': 'For people who know Git', 'fa': 'برای کسانی که گیت را می‌شناسند'}
 TERMS = (
-    ('Sign up', 'Join Open Science', 'پیوستن به علم باز'),
+    ('Sign up', f'Join {brand.EN}', f'پیوستن به {brand.FA}'),
     ('Fork', 'Make your copy', 'نسخهٔ خودتان را بسازید'),
     ('Fork into a new repository', 'Start your own paper from this', 'مقالهٔ خودتان را از این آغاز کنید'),
     ('Commit', 'Saved', 'ذخیره شد'),
@@ -50,6 +54,6 @@ def page(lang):
 <main class="contribute"><a href="/{lang}/contribute/">{'مشارکت' if fa else 'Take part'}</a>
 <h1>{title}</h1><p>{intro}</p><p>{note}</p>
 <table class="git-guide"><thead><tr><th scope="col" lang="en">Git</th>
-<th scope="col">{'در علم باز' if fa else 'On this site'}</th></tr></thead><tbody>{rows}</tbody></table>
+<th scope="col">{f'در {brand.FA}' if fa else 'On this site'}</th></tr></thead><tbody>{rows}</tbody></table>
 <small data-ai-draft>{'پیش‌نویس هوش مصنوعی، بازبینی انسانی نشده' if fa else 'AI draft, not reviewed by a person.'}</small>
 </main></body></html>"""

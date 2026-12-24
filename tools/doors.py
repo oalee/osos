@@ -21,6 +21,10 @@ except ImportError:
     from tools import credit_labels
 import datetime, glob, json, os, re, subprocess, sys
 import yaml
+if __package__:
+    from . import brand
+else:
+    import brand
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUTSIDE = "/home/al/claude/osos-projects"
@@ -32,7 +36,7 @@ EDITOR_PROJECTS = set()   # No public project opens the collaborative editor.
 
 def load(p):
     with open(p, encoding="utf-8") as f:
-        return yaml.safe_load(f) or {}
+        return brand.expand(yaml.safe_load(f)) or {}
 
 
 def jload(p, default=None):

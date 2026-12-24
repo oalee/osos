@@ -1,4 +1,5 @@
 """Local GET-only runner. Build a fresh snapshot first. No service is installed."""
+import brand
 import argparse
 from functools import lru_cache
 from html import escape as esc
@@ -306,6 +307,8 @@ class Reader:
             asset = ASSETS[path]
             mime = 'text/css' if asset.endswith('.css') else 'text/javascript'
             text = (items.ROOT/'shell'/asset).read_text()
+            if asset == 'topbar.js':
+                text = brand.script(text)
             if asset=='topbar.css':
                 text += (items.ROOT/'shell/look.css').read_text()
             return 200,mime,text

@@ -25,6 +25,10 @@ author spent in the repository, not hours the author worked. Repos: this reposit
 """
 import csv, datetime, glob, json, os, subprocess, sys
 import yaml
+if __package__:
+    from . import brand
+else:
+    import brand
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIR = os.path.join(ROOT, "site", "finances")
@@ -39,7 +43,7 @@ METHOD = ("Commits less than 2 hours apart form one session. A session counts th
 
 def load(path):
     with open(path, encoding="utf-8") as f:
-        return yaml.safe_load(f) or {}
+        return brand.expand(yaml.safe_load(f)) or {}
 
 
 def slugs():

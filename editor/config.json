@@ -45,6 +45,7 @@
     "rich_carets": false,
     "sentence_review": false,
     "review_session": true,
+    "paper_release": false,
     "release_status": false,
     "follow_inbox": false,
     "following": true,

@@ -6,6 +6,10 @@
 
 Pages are built by tools/people_pages.py.
 """
+if __package__:
+    from . import brand
+else:
+    import brand
 import os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -16,7 +20,7 @@ HIST = os.path.join(ROOT, "site", "learn", "history-of-science.yml")
 def load():
     import yaml
     with open(DATA, encoding="utf-8") as f:
-        return yaml.safe_load(f) or {}
+        return brand.expand(yaml.safe_load(f)) or {}
 
 
 def ids():

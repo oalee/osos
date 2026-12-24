@@ -1,4 +1,5 @@
 """Public item projection. Run after the graph, problems and papers hooks."""
+import brand
 from collections import Counter, defaultdict
 from datetime import date, timedelta
 from functools import lru_cache
@@ -29,7 +30,7 @@ READER_QUESTIONS = ROOT/'site/reader-questions.yml'
 
 
 def read(path):
-    return yaml.safe_load((ROOT / path).read_text())
+    return brand.expand(yaml.safe_load((ROOT / path).read_text()))
 
 
 def persian(value):
@@ -48,9 +49,16 @@ def catalog(name):
     path = PO / (name + '.po')
     if not path.exists():
         return {}
-    return {b['msgid'].strip().strip('*'): persian(b['msgstr'].strip().strip('*'))
-            for b in translate.parse_blocks(path.read_text())
-            if b['msgid'] and b['msgstr'] and not b['obsolete'] and 'fuzzy' not in b['flags']}
+    out = {b['msgid'].strip().strip('*'): persian(b['msgstr'].strip().strip('*'))
+           for b in translate.parse_blocks(path.read_text())
+           if b['msgid'] and b['msgstr'] and not b['obsolete'] and 'fuzzy' not in b['flags']}
+    # Titles follow site/brand.yml; keep their translations when the public name changes.
+    names = [('OSOS', 'اوسوس'), (brand.PREVIOUS['en'], brand.PREVIOUS['fa'])]
+    for msgid, msgstr in list(out.items()):
+        for old_en, old_fa in names:
+            if old_en in msgid:
+                out.setdefault(msgid.replace(old_en, brand.EN), msgstr.replace(old_fa, brand.FA))
+    return out
 
 
 def git(*args):
@@ -575,7 +583,7 @@ def document(lang, title, body, mirror=None):
     alternate = f'<link rel="alternate" hreflang="{mirror[1:3]}" href="{esc(mirror)}">' if mirror else ''
     return f'''<!doctype html><html lang="{lang}" dir="{direction}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-{alternate}<title>{esc(title)} · {'علم باز' if lang == 'fa' else 'Open Science'}</title>{THEME}{SHELL}{BAR}{ASSETS}</head><body>
+{alternate}<title>{esc(title)} · {esc(brand.name(lang))}</title>{THEME}{SHELL}{BAR}{ASSETS}</head><body>
 <main id="main" class="items">{body}</main></body></html>'''
 
 

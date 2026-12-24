@@ -3,6 +3,7 @@
 Call sync with an approved release directory and an injected Forgejo Contents
 API transport. See docs/system/forge-bridge.md for the repository boundary.
 """
+import brand
 import base64
 from datetime import datetime
 import hashlib
@@ -22,7 +23,7 @@ ATOM = "{" + feeds.ATOM + "}"
 REPOSITORY = "/api/v1/repos/osos/paper-activity/contents/"
 WORDS = {
     "heading": {"en": "Paper activity"},
-    "notice": {"en": "Read-only copy from Open Science."},
+    "notice": {"en": f"Read-only copy from {brand.EN}."},
     "change": {"en": "Change accepted"},
     "error": {"en": "Error report made public"},
 }

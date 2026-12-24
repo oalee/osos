@@ -1,4 +1,8 @@
 """Static task handoff. AI draft, not reviewed by a person."""
+if __package__:
+    from . import brand
+else:
+    import brand
 from html import escape
 
 EXAMPLE = """def alert(backup_present):
@@ -49,12 +53,12 @@ def guide(lang, intake):
         before_setup, route = route, ''
         setup_url = '/en/contribute/code/'
     if intake:
-        send = tr('Upload a patch with your Open Science account', 'بارگذاری فایل پچ با حساب علم باز')
+        send = tr(f'Upload a patch with your {brand.EN} account', f'بارگذاری فایل پچ با حساب {brand.FA}')
         route = f'''<p>{tr("Or send the commits on your branch from the terminal. Run it again on the same branch for another round.",
                              "یا تغییرهای شاخه را از خط فرمان بفرستید. برای دور بعد همین فرمان را در همان شاخه اجرا کنید.")}</p>
 <pre dir="ltr" lang="en">python3 tools/propose.py --title "Alert when a backup is missing"</pre>
 <p><a href="/account/?lang={lang}">{tr("Get a one-time code valid for ten minutes", "دریافت کد یک‌بارمصرف با اعتبار ده دقیقه")}</a></p>
-<p><a href="/account/propose/?lang={lang}">{send}</a></p>
+<p><a href="/account/propose/?lang={lang}">{escape(send)}</a></p>
 <p><a href="/{lang}/contribute/status/">{tr("Check a receipt", "پیگیری با رسید")}</a></p>
 <p>{tr("Review your pen name and changes before sending. Keep your receipt. If changes are requested, send a revised patch with the same task title.",
        "پیش از فرستادن، نام قلمی و تغییرها را بررسی کنید. رسید را نگه دارید. اگر اصلاحی خواستند، پچ تازه را با همان عنوان کار بفرستید.")}</p>'''

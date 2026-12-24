@@ -6,7 +6,7 @@ function el(tag, attrs, ...items) {
     focus() { globalThis.document.activeElement = this; }, tag, ...attrs, items, append(...kids) { this.items.push(...kids); },
     replaceChildren(...kids) { this.items = kids; } };
 }
-const ui = (text, ...vals) => typeof text === 'string' ? text : String.raw(text, ...vals);
+const ui = (text, ...vals) => typeof text === 'string' ? text.replace('{brand}', 'Example Press') : String.raw(text, ...vals);
 const calls = [];
 const panel = gitPanel(el, ui, { url: 'https://git.example.test/sky/river.git', author: 'Sky', external: true },
   async (...args) => {
@@ -15,7 +15,7 @@ const panel = gitPanel(el, ui, { url: 'https://git.example.test/sky/river.git', 
       both: [{ n: 2, mine: '<new>', paper: 'Old' }], preview: 'preview' };
   });
 const [summary, steps, check, external, output] = panel.items;
-assert.equal(summary.items[0], 'Work on this outside Open Science');
+assert.equal(summary.items[0], 'Work on this outside Example Press');
 assert.equal(steps.items.length, 3);
 assert.match(JSON.stringify(steps), /git clone https:\/\/git.example.test\/sky\/river.git/);
 const click = button => button.onclick({ currentTarget: button });

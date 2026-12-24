@@ -423,6 +423,11 @@ export function forYou({ api, el, wordParts, navigate, name, fa, count, review }
     }
     body.replaceChildren(...data.errors.map(k => failed(k, () => load(true))));
     if (page === 'waiting') {
+      for (const slug of data.edition_papers || []) {
+        const path = '/edit/en/papers/' + slug + '/release/';
+        body.append(el('p', {lang:'en', dir:'ltr'}, el('a', {href:path},
+          'Review the next edition · ' + slug.replaceAll('-', ' '))));
+      }
       for (const item of data.first_looks || []) {
         const path = '/edit/' + (fa ? 'fa' : 'en') + '/papers/' + item.slug + '/copies/look/';
         body.append(el('p', {}, el('a', {href:path}, w('copyLooks') + ' (' + item.count + ')')));

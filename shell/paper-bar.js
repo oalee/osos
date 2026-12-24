@@ -137,6 +137,43 @@
     });
   }
   const copy = /*WRITER_WORDS*/null;
+  // Promote the existing links, keeping both sign-in destinations and the
+  // private copy's fragment intact. No script or feed is needed to use More.
+  const civic = !fa && slug === 'open-science-civic-tech';
+  const feedback = civic ? document.querySelectorAll('#reading .rp-note[data-feedback]') : [];
+  for (const note of feedback) {
+    const report = note.querySelector('a[href^="/account/errors/?paragraph="]');
+    const suggest = note.querySelector('a[data-copy]');
+    if (!report) continue;
+    const group = document.createElement('div');
+    group.className = 'ds rp-feedback';
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', 'Paragraph ' + note.dataset.feedback);
+    report.textContent = W.report;
+    group.append(report);
+    if (suggest) {
+      suggest.textContent = 'Suggest wording';
+      group.append(suggest);
+      // The separate short note form can be closed while copies are open.
+      note.querySelector('a[href^="/en/contribute/?do=wording"]')?.remove();
+    }
+    const options = note.querySelector('.rp-options');
+    const more = options.querySelector('summary');
+    more.textContent = '⋯';
+    more.setAttribute('aria-label', 'More options for paragraph ' + note.dataset.feedback);
+    note.insertBefore(group, options);
+  }
+  function signInHint() {
+    for (const note of feedback) {
+      const group = note.querySelector('.rp-feedback');
+      if (!group) continue;
+      const hint = document.createElement('span');
+      hint.textContent = 'Sign in first';
+      hint.id = 'signin-' + note.dataset.feedback;
+      group.append(hint);
+      for (const link of group.querySelectorAll('a')) link.setAttribute('aria-describedby', hint.id);
+    }
+  }
   // The English reader has a native disclosure and public routes already.
   // Leave older manuscripts and their editor integration alone.
   function choices(p) {
@@ -198,6 +235,7 @@
     if (fa || (feed && !invited) || (work?.mode === 'copy' && bar.querySelector('[data-copy]'))) return;
     for (const p of document.querySelectorAll('#reading p[id^="p-"]')) {
       const menu = choices(p);
+      if (civic && !menu) continue;
       if (menu && !invited) continue;
       if (menu) granted(menu);
       const action = link(menu || p, !invited ? w.takePart : work.mode === 'shared' ? w.editHere : w.proposeHere,
@@ -211,6 +249,7 @@
     const lang = fa ? 'fa' : 'en', words = copy[lang];
     document.querySelectorAll('#reading p[id^="p-"]').forEach(p => {
       const menu = choices(p);
+      if (civic && (!menu || p.nextElementSibling.querySelector('.rp-feedback [data-copy]'))) return;
       if (menu && !allowed) return;
       const quote = p.textContent.trim();
       const action = document.createElement('a');
@@ -243,7 +282,7 @@
     });
   }
   get('/api/papers/' + encodeURIComponent(slug) + '/activity.json').then(function (a) {
-    const pilot = !fa && slug === 'open-science-civic-tech' && document.querySelector('.rp-note[data-fix]');
+    const pilot = civic && document.querySelector('.rp-note[data-fix]');
     if (pilot) {
       get('/edit/api/error-fixes').then(({version, fixes}) => {
         if (version !== a?.version?.number) return;
@@ -273,6 +312,7 @@
     return Promise.all([get('/edit/api/me' + query, true).catch(() => null), reports]).then(async function ([me, feed]) {
       const account = !me ? await get('/api/me' + query, true).catch(() => null) : null;
       const switches = me?.features || account?.features;
+      if (!me && account?.signed_in === false) signInHint();
       if (!fa && (switches?.proposal_pages || (!me && (account?.may_copy || switches?.public_copies)))) {
         // Keep the editor list separate from the paper's static Changes history.
         const proposals = '/edit/en/papers/' + encodeURIComponent(slug) + '/changes/';

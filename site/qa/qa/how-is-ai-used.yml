@@ -5,7 +5,7 @@ kind: question
 type: explanation
 status: drafted
 audience: general
-title: "How does Open Science use AI?"
+title: "How does BrandNameEn use AI?"
 asked: 2026-12-10
 asked_by: "seed question for the OSOS FAQ (no reader asked it yet)"
 asks_about: [osos, osos/Q-011]
@@ -16,13 +16,13 @@ answers:
     prompt: "provenance/prompts/49-q-a-and-faq-first-slice.md"
     checked_by: null
     checked_on: null
-    short: "AI models plan and build Open Science. Each AI-made item names the model and links the exact instructions it was given. AI drafts are unreliable, so nothing counts as reviewed until a person has reviewed it."
+    short: "AI models plan and build BrandNameEn. Each AI-made item names the model and links the exact instructions it was given. AI drafts are unreliable, so nothing counts as reviewed until a person has reviewed it."
     full: |
       An AI planner designs and reviews, and AI workers build [C1].
 
       Every AI-made item names the model and links the exact instructions it was given [C2]. The AI provenance page lists every instruction given to an AI worker [C3].
 
-      AI drafts are useful but unreliable, so a verification process must exist before Open Science is used for real [C4]. In moderation, AI assists and people decide [C5].
+      AI drafts are useful but unreliable, so a verification process must exist before BrandNameEn is used for real [C4]. In moderation, AI assists and people decide [C5].
     claims:
       - id: C1
         statement: "An AI planner (claude-opus-5-5) designs and reviews; AI workers (claude-sonnet-5-5) build."
@@ -35,12 +35,12 @@ answers:
         source_title: "OSOS design document, section 2, principle 2 (public Git record)"
         quote: "Every AI-made item names the model and links the verbatim prompt."
       - id: C3
-        statement: "The AI provenance page lists every instruction given to an AI worker while building Open Science, verbatim except for redactions."
+        statement: "The AI provenance page lists every instruction given to an AI worker while building BrandNameEn, verbatim except for redactions."
         source_url: "https://ososcience.duckdns.org/en/provenance/"
         source_title: "AI provenance, OSOS page"
         quote: "Every instruction given to an AI worker while building OSOS, verbatim except for redactions"
       - id: C4
-        statement: "AI drafts are useful but unreliable, so a verification process must exist before Open Science is used for real."
+        statement: "AI drafts are useful but unreliable, so a verification process must exist before BrandNameEn is used for real."
         source_url: "https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md"
         source_title: "OSOS design document, section 2, principle 7 (public Git record)"
         quote: "AI drafts are useful but unreliable."
@@ -58,17 +58,17 @@ fa:
   made_by: 'AI: claude-sonnet-5-5'
   note: Farsi draft of the answer, translated from the English text in this file; no native speaker has checked it. Quotes of sources stay in their original language.
   date: '2026-12-10'
-  title: علم باز چگونه از هوش مصنوعی استفاده می‌کند؟
-  short: مدل‌های هوش مصنوعی علم باز را برنامه‌ریزی و می‌سازند. هر مورد ساخته‌شده با هوش مصنوعی نام مدل را می‌گوید و به دستور‌های دقیقی که به آن داده شده پیوند می‌دهد. پیش‌نویس‌های هوش مصنوعی قابل‌اتکا نیستند، پس تا وقتی انسانی بازبینی نکرده هیچ چیز بازبینی‌شده به حساب نمی‌آید.
+  title: BrandNameFa چگونه از هوش مصنوعی استفاده می‌کند؟
+  short: مدل‌های هوش مصنوعی BrandNameFa را برنامه‌ریزی و می‌سازند. هر مورد ساخته‌شده با هوش مصنوعی نام مدل را می‌گوید و به دستور‌های دقیقی که به آن داده شده پیوند می‌دهد. پیش‌نویس‌های هوش مصنوعی قابل‌اتکا نیستند، پس تا وقتی انسانی بازبینی نکرده هیچ چیز بازبینی‌شده به حساب نمی‌آید.
   full: |
     یک برنامه‌ریز هوش مصنوعی طراحی و بازبینی می‌کند و کارگر‌های هوش مصنوعی می‌سازند [C1].
 
     هر مورد ساخته‌شده با هوش مصنوعی نام مدل را می‌گوید و به دستور‌های دقیقی که به آن داده شده پیوند می‌دهد [C2]. صفحه‌ی منشأ هوش مصنوعی هر دستوری را که به یک کارگر هوش مصنوعی داده شده فهرست می‌کند [C3].
 
-    پیش‌نویس‌های هوش مصنوعی مفیدند اما قابل‌اتکا نیستند، پس پیش از آنکه علم باز برای کار واقعی به‌کار رود باید فرایند راستی‌آزمایی وجود داشته باشد [C4]. در نظارت، هوش مصنوعی کمک می‌کند و انسان‌ها تصمیم می‌گیرند [C5].
+    پیش‌نویس‌های هوش مصنوعی مفیدند اما قابل‌اتکا نیستند، پس پیش از آنکه BrandNameFa برای کار واقعی به‌کار رود باید فرایند راستی‌آزمایی وجود داشته باشد [C4]. در نظارت، هوش مصنوعی کمک می‌کند و انسان‌ها تصمیم می‌گیرند [C5].
   claims:
     C1: یک برنامه‌ریز هوش مصنوعی (claude-opus-5-5) طراحی و بازبینی می‌کند؛ کارگر‌های هوش مصنوعی (claude-sonnet-5-5) می‌سازند.
     C2: هر مورد ساخته‌شده با هوش مصنوعی نام مدل را می‌گوید و به دستور کلمه‌به‌کلمه پیوند می‌دهد.
-    C3: صفحه‌ی منشأ هوش مصنوعی هر دستوری را که هنگام ساخت علم باز به یک کارگر هوش مصنوعی داده شده، کلمه‌به‌کلمه به‌جز حذف‌های لازم، فهرست می‌کند.
-    C4: پیش‌نویس‌های هوش مصنوعی مفیدند اما قابل‌اتکا نیستند، پس پیش از آنکه علم باز برای کار واقعی به‌کار رود باید فرایند راستی‌آزمایی وجود داشته باشد.
+    C3: صفحه‌ی منشأ هوش مصنوعی هر دستوری را که هنگام ساخت BrandNameFa به یک کارگر هوش مصنوعی داده شده، کلمه‌به‌کلمه به‌جز حذف‌های لازم، فهرست می‌کند.
+    C4: پیش‌نویس‌های هوش مصنوعی مفیدند اما قابل‌اتکا نیستند، پس پیش از آنکه BrandNameFa برای کار واقعی به‌کار رود باید فرایند راستی‌آزمایی وجود داشته باشد.
     C5: در نظارت، هوش مصنوعی کمک می‌کند و انسان‌ها تصمیم می‌گیرند؛ هر حذف یا مجازاتی به یک انسان نیاز دارد.

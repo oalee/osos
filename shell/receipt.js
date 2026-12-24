@@ -1,6 +1,6 @@
 // All lookups are ordinary POSTs. Saving a receipt is optional.
 (() => {
-  const brand = document.documentElement.lang === 'fa' ? 'علم باز' : 'Open Science';
+  const brand = document.documentElement.lang === 'fa' ? 'BrandNameFa' : 'BrandNameEn';
   document.title = document.title.replace(/ · OSOS$/, ' · ' + brand);
   const key = 'osos.receipt';
   const code = document.querySelector('#code');

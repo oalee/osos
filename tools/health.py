@@ -1,5 +1,10 @@
 """One read-only OSOS probe. See docs/system/05-safe-copy.md. AI draft."""
+if __package__:
+    from . import brand
+else:
+    import brand
 import argparse
+from html import escape
 from datetime import datetime, timezone
 from http.client import HTTPSConnection, HTTPException
 import json
@@ -22,7 +27,7 @@ MARKERS = {
     f"/en/papers/{SLUG}/": (f'data-paper="{SLUG}"'.encode(), b'id="reading"'),
     PDF: (b"%PDF-",),
     ACTIVITY: (),
-    "/edit/": (b"The Open Science writing space (invite only)",),
+    "/edit/": (f"The {escape(brand.EN)} writing space (invite only)".encode(),),
     "/git/": (b'class="osos-back"', b"/git/assets/"),
 }
 

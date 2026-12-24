@@ -1,0 +1,28 @@
+- id: TEXTS
+  title: Match corrected texts with sound examples
+  goal: Pair earlier papers with public corrections and comparable sound texts.
+  why: The proposed test needs a way to count false alarms.
+  owner: unassigned
+  area: organize
+  kind: rehearse
+  milestone: Study materials
+  status: ready
+  links:
+  - project
+  done-when: Each pair includes a documented inference and the reason it was corrected.
+  type: task
+  ai_draft: true
+- id: RUBRIC
+  title: Draft a scoring guide for two readers
+  goal: Describe how to recognise an unsupported inference.
+  why: The two readers need the same rule before scoring starts.
+  owner: unassigned
+  area: organize
+  kind: rehearse
+  milestone: Scoring guide
+  status: ready
+  links:
+  - project
+  done-when: The guide records what counts as a matching reason.
+  type: task
+  ai_draft: true

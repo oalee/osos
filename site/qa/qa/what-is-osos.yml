@@ -5,7 +5,7 @@ kind: question
 type: explanation
 status: drafted
 audience: general
-title: "What is Open Science?"
+title: "What is BrandNameEn?"
 asked: 2026-12-10
 asked_by: "seed question for the OSOS FAQ (no reader asked it yet)"
 asks_about: [osos]
@@ -22,15 +22,15 @@ answers:
 
       The goal behind it is accessible knowledge: knowledge that anyone can reach, understand, check and improve [C2].
 
-      Open Science is still being tested. Its pages are written with AI and are not reviewed by a person unless a page says so (see the question about review).
+      BrandNameEn is still being tested. Its pages are written with AI and are not reviewed by a person unless a page says so (see the question about review).
     claims:
       - id: C1
-        statement: "Open Science describes itself as open science put into practice, open itself: every page, paper, decision and line of code has a public history, and corrections are recorded for everyone to see."
+        statement: "BrandNameEn describes itself as open science put into practice, open itself: every page, paper, decision and line of code has a public history, and corrections are recorded for everyone to see."
         source_url: "https://ososcience.duckdns.org/git/osos/osos/src/branch/main/site/index.md"
         source_title: "OSOS front page text (site/index.md, in the public Git record)"
         quote: "OSOS is open science, put into practice. It is open itself: every page, paper, decision and line of code has a public history."
       - id: C2
-        statement: "Everything in Open Science serves one goal: knowledge that anyone can reach, understand, check and improve."
+        statement: "Everything in BrandNameEn serves one goal: knowledge that anyone can reach, understand, check and improve."
         source_url: "https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md"
         source_title: "OSOS design document, section 0 (public Git record)"
         quote: "Everything in OSOS serves one goal: knowledge that anyone can reach, understand, check and improve."
@@ -43,14 +43,14 @@ fa:
   made_by: 'AI: claude-sonnet-5-5'
   note: Farsi draft of the answer, translated from the English text in this file; no native speaker has checked it. Quotes of sources stay in their original language.
   date: '2026-12-10'
-  title: علم باز چیست؟
+  title: BrandNameFa چیست؟
   short: 'اینجا می‌توانید ببینید پژوهش چگونه شکل می‌گیرد. هر صفحه، مقاله، تصمیم و خط کد سابقه‌ی عمومی دارد. اگر خطایی پیدا کنید، می‌شود آن را اصلاح کرد و اصلاحش هم برای همه ثبت می‌شود.'
   full: |
     اینجا می‌توانید ببینید پژوهش چگونه شکل می‌گیرد. هر صفحه، مقاله، تصمیم و خط کد سابقه‌ی عمومی دارد. اگر خطایی پیدا کنید، می‌شود آن را اصلاح کرد و اصلاحش هم برای همه ثبت می‌شود [C1].
 
     هدف پشت آن دانشِ در دسترس است: دانشی که هر کس بتواند به آن برسد، بفهمدش، بررسی‌اش کند و بهترش کند [C2].
 
-    علم باز هنوز در مرحله‌ی آزمایش است. صفحه‌هایش با هوش مصنوعی نوشته شده‌اند و تا وقتی صفحه‌ای نگوید، هیچ انسانی بازبینی‌شان نکرده است (پرسش درباره‌ی بازبینی را ببینید).
+    BrandNameFa هنوز در مرحله‌ی آزمایش است. صفحه‌هایش با هوش مصنوعی نوشته شده‌اند و تا وقتی صفحه‌ای نگوید، هیچ انسانی بازبینی‌شان نکرده است (پرسش درباره‌ی بازبینی را ببینید).
   claims:
-    C1: 'علم باز خودش را علم باز در عمل توصیف می‌کند، که خودش هم باز است: هر صفحه، مقاله، تصمیم و خط کد سابقه‌ی عمومی دارد و اصلاح‌ها برای همه ثبت می‌شوند.'
-    C2: 'هر چیز در علم باز در خدمت یک هدف است: دانشی که هر کس بتواند به آن برسد، بفهمدش، بررسی‌اش کند و بهترش کند.'
+    C1: 'BrandNameFa خودش را علم باز در عمل توصیف می‌کند، که خودش هم باز است: هر صفحه، مقاله، تصمیم و خط کد سابقه‌ی عمومی دارد و اصلاح‌ها برای همه ثبت می‌شوند.'
+    C2: 'هر چیز در BrandNameFa در خدمت یک هدف است: دانشی که هر کس بتواند به آن برسد، بفهمدش، بررسی‌اش کند و بهترش کند.'

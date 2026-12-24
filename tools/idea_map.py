@@ -41,6 +41,10 @@ Audience is three-way: general (ideas, questions, principles), feature (somethin
 technical (how it is built). Records whose status in decisions.md starts with "retired" or "superseded" are history:
 they stay in decisions.md and Git, and are left out of graph.yml and the current graph (past versions: api.py).
 """
+if __package__:
+    from . import brand
+else:
+    import brand
 import glob, json, os, re, sys
 from collections import defaultdict, deque
 from pathlib import Path
@@ -159,7 +163,7 @@ def load_graph(text=None):
         text = open(GRAPH, encoding="utf-8").read()
     try:
         import yaml
-        return yaml.safe_load(text) or {}
+        return brand.expand(yaml.safe_load(text)) or {}
     except ImportError:
         return tiny_yaml(text)
 
@@ -234,7 +238,7 @@ def load_qa():
     for kind, store in (("qa", qs), ("faq", faqs)):
         for f in sorted(glob.glob(os.path.join(QA_DIR, kind, "*.yml"))):
             key = os.path.basename(f)[:-4]
-            d = yaml.safe_load(open(f, encoding="utf-8").read()) or {}
+            d = brand.expand(yaml.safe_load(open(f, encoding="utf-8").read())) or {}
             d["_file"] = os.path.relpath(f, ROOT)
             d["_key"] = key
             d["_text"] = open(f, encoding="utf-8").read()
@@ -1328,7 +1332,7 @@ def page_md(nodes, links):
     keep = [k for k, n in nodes.items() if n["audience"] != "technical" and n["kind"] != "issue"]
     o = ["---\ntitle: \"Idea map\"\noptions:\n  provenance:\n    made_by: \"AI: claude-sonnet-5-5, coordinated by claude-opus-5-5\"\n"
          "    prompt: " + PROMPT + "\n    human_reviewed: false\n---\n\n# Idea map\n\n",
-         "**The idea map is interactive now. [Open it in Open Science Explorer](%s#/map): drag, zoom, search, and click any question, problem, idea, decision, proposal, project, topic or cited work.**\n\n" % EXPLORE,
+         f"**The idea map is interactive now. [Open it in {brand.EN} Explorer](%s#/map): drag, zoom, search, and click any question, problem, idea, decision, proposal, project, topic or cited work.**\n\n" % EXPLORE,
          "This page is the plain list of the same items and links. It works without scripts. The static pictures were retired because they were only a screenshot ([osos/P-007](decisions.md#p-007), [osos/D-023](decisions.md#d-023)).\n\n",
          "Anyone can [sign up](/account/signup/) for free with a pen name and no email. The author still [records new ideas with credit](decisions.md#q-013).\n\n",
          "## The items as text\n\n"]
@@ -1382,7 +1386,7 @@ def page_md(nodes, links):
                                               n["status"] if n["type"] != "exploration" else "exploration", extra,
                                               (" Links: " + rels + ".") if rels else " No links yet."))
         o.append("\n")
-    o.append("Next: open [Open Science Explorer](%s#/map), or read the full entries on [Ideas & decisions](decisions.md).\n" % EXPLORE)
+    o.append(f"Next: open [{brand.EN} Explorer](%s#/map), or read the full entries on [Ideas & decisions](decisions.md).\n" % EXPLORE)
     o.append(FOOT % "idea-map")
     return "".join(o).replace("(  (", "(").replace("  (", " (")
 

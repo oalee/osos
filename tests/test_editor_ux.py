@@ -54,12 +54,13 @@ new Function("require", result.outputFiles[0].text)(require);
 """], cwd=ROOT, env=dict(os.environ, NODE_PATH=modules), check=True, timeout=20)
 
     def test_shell(self):
-        shell = (ROOT / "editor/static/index.html").read_text()
+        from editor_brand import brand, shell as brand_shell
+        shell = brand_shell((ROOT / "editor/static/index.html").read_text())
         self.assertIn('id="status-text" role="status"', shell)
         self.assertIn('<button id="people" aria-haspopup="dialog"', shell)
         self.assertIn('aria-pressed="true" data-view="rich"', shell)
-        self.assertIn('<title>Open Science Writing</title>', shell)
-        self.assertIn('title="Open Science home">Open Science</a>', shell)
+        self.assertIn(f'<title>{brand.EN} Writing</title>', shell)
+        self.assertIn(f'title="{brand.EN} home">{brand.EN}</a>', shell)
         # Compare with the 22 December release, including the signed-in pilots.
         features = json.loads((ROOT / "editor/config.json").read_text())["features"]
         self.assertEqual({key for key, enabled in features.items() if enabled}, {

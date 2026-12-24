@@ -26,11 +26,11 @@ Open to take part: It is collaborative, and the work is done in the open.
 
 Open all the way through: Everything is transparent: the history, the changes, the arguments.
 
-We combine the methods of open science with those of open-source software. That means open access to papers, open data and methods, open review, and explanations everyone can understand.
+Open Source Science combines the methods of open science and open-source software. That means open access to papers, open data and methods, open review, and explanations everyone can understand.
 
-The technical name for this approach is Open Source Open Science (OSOS). We keep each paper in Git, like source code. Git records every version, what changed and why. Anyone can propose a change. The author reviews it and, if they accept it, releases a new version.
+The technical name for this approach is Open Source Open Science (OSOS). We keep each paper in Git, like source code. Git records every version, what changed and why. Anyone with an account can propose a change to the Open science paper. The author decides what to accept and when to release a new version.
 
-In practice Open Science can do only some of this today. The rest is the vision we work towards together.
+In practice Open Source Science can do only some of this today. The rest is the vision we work towards together.
 
 The definition is the author's (17 December 2026, put into plain English).
 
@@ -42,17 +42,17 @@ One difference in names: the author calls “everyone can understand it” the d
 
 People turn questions into papers anyone can check. AI can draft. Only people decide.
 
-Anyone can join for free. Co-writing a paper is by invitation for now.
+Anyone can join for free. Review in the shared editor is by invitation.
 
 Open questions. Search ideas and problems by topic.
 
 People. Anyone can sign up for a free account and profile with a pen name. No email needed.
 
-Projects and papers. Each project keeps its files and history in a Git repository. Invited authors co-write papers live in the online editor with comments and suggestions.
+Projects and papers. Each project keeps its files and history in a Git repository. Authors can co-write papers live in the online editor. Invited reviewers can add comments and suggestions.
 
 Proposals. On an open paper, sign in and edit a private copy. Send a proposal to ask the author to use your changes.
 
-Checks. A moderator screens proposals before the author reads them. Source checks and reviews of error reports and reproduction reports are planned.
+Checks. A moderator screens proposals. Authors review error reports. Separate source checks and reproduction reports are planned.
 
 Decisions. The author can accept all or part of a proposal or ask for changes. You get credit for the words they accept.
 
@@ -62,11 +62,11 @@ Results raise new questions.
 
 ### What works, and what does not yet
 
-Works today, for everyone: Read without an account. Search public pages, including lessons, questions and papers. Follow a study from its question to its data. Anyone can sign up for a free account with a pen name. No email is needed. In your first week, you can send up to 5 proposals in 24 hours. After that, the limit is 50. Public discussion is closed. Comments and replies are planned. Make one private copy of the released Open science paper. Edit it and send a proposal. A moderator takes a first look at every proposal before the author reviews the wording. If the author asks for changes, revise the same copy and send another round under the same proposal number. Return to your saved copy from your account and check which changes the author accepted or declined. On the science timeline, Tree opens first and shows how ideas connect. Story guides you through selected moments. Follow a link to its source or read about the people involved. Choose a starter task that points to a specific passage or source. When reading a paper, jump between sections, check a reference or take a closer look at a figure. See what changed, who did the work, what it cost and who decided. Look for the label on AI drafts that nobody has reviewed yet. Most text has this label.
+Works today, for everyone: Read without an account. Search public pages, including lessons, questions and papers. Follow a study from its question to its data. Anyone can sign up for a free account with a pen name. No email is needed. In your first week, you can send up to 5 proposals in 24 hours. After that, the limit is 50. Error reports count towards that same limit. Public discussion is closed. Make one private copy of the released Open science paper. Edit it and send a proposal. A moderator takes a first look at every proposal before the author reviews the wording. If the author asks for changes, revise the same copy and send another round under the same proposal number. Return to your saved copy from your account and check which changes the author accepted or declined. To report an error, sign in and choose Report an error beside a paragraph of the English Open science paper. Check the receipt in your account. Follow papers, projects, people, ideas and problems privately. Open Following in your account for updates. On the science timeline, Tree opens first and shows how ideas connect. Story guides you through selected moments. Follow a link to its source or read about the people involved. Choose a starter task that points to a specific passage or source. When reading a paper, jump between sections, check a reference or take a closer look at a figure. See what changed, who did the work, what it cost and who decided. Look for the label on AI drafts that nobody has reviewed yet. Most text has this label.
 
-By invitation today: Co-writing and reviewing a paper in the shared editor. Join a private discussion with the author and other invited reviewers.
+By invitation today: Review admitted proposals and see requests for your advice in your inbox. The author decides. Discuss issues privately on the paper, mention a colleague in a reply or volunteer for a task. The author can assign tasks and link proposals to issues.
 
-Built but switched off: Personal follows, notifications, project creation and public sharing of private copies. Forms for reporting errors or design problems, proposing data corrections, offering time or resources, or sharing someone else’s idea with their permission. The paper logic map, AI review, LaTeX import and export, connecting your own AI agent, Git sync and applications to become a reviewer. Code submissions through the site or the Git host. You can prepare a patch on your own computer.
+Built but switched off: Automatic notifications, project creation and public sharing of private copies. Forms for reporting design problems, proposing data corrections, offering time or resources, or sharing someone else’s idea with their permission. The paper logic map, AI review, LaTeX import and export, connecting your own AI agent, Git sync and applications to become a reviewer. Code submissions through the site or the Git host. You can prepare a patch on your own computer.
 
 ## The system, part by part
 
@@ -82,7 +82,7 @@ Software (Works today). The open-source way of working, applied to science. Read
 
 Educational (Works today). Understand a topic from where you are, in your language, and see what is still open. What works now: The first courses, wiki pages, pages on people of science and the first videos, in English and Farsi. All are AI drafts. Still missing: No teacher has read a lesson. No native speaker has checked the Farsi. Nobody has checked that anyone learned.
 
-Forum (In part). Ask, doubt or report an error at the exact place it concerns, and get an answer. What works now: Invited reviewers can discuss a paper privately. Public comments and replies are closed. Still missing: The reader report form is switched off. Each discussion needs someone responsible for answering it.
+Forum (In part). Ask, doubt or report an error at the exact place it concerns, and get an answer. What works now: Members can report a paragraph error privately. Invited reviewers can discuss a paper in the editor. Still missing: Public comments and replies are closed. Each discussion needs someone responsible for answering it.
 
 Collaborative problem-solving (In part). Describe a problem, propose a solution and test it. A person checks the result. For a paper, say which claims your proposal makes. What works now: Anyone with an account can propose a correction to the Open science paper. The author can accept or decline individual paragraphs. Still missing: The form for starting a project is built and switched off.
 
@@ -90,23 +90,23 @@ Democratic (In part). Decisions are made in the open, with reasons, and you can 
 
 AI (Works today). AI drafts, translates and narrates. Each text says which model made it and whether a person has checked it. What works now: We label AI drafts, keep the instructions and show what AI costs. AI assistants can read the record but cannot change it. Still missing: A way for a person to mark a page as checked, with a name and a date. An AI never decides.
 
-Social: people and following (In part). A name or a pen name beside what a person brought, doubted and carried on. Follow a person, a paper or a problem. What works now: Public profiles, pen names and a directory of people. Still missing: Private following is built but switched off. You cannot get account notifications about changes yet.
+Social: people and following (In part). A name or a pen name beside what a person brought, doubted and carried on. Follow a person, a paper or a problem. What works now: Public profiles and pen names. Private following lets you see updates in your account. Still missing: Automatic alerts and email updates are off.
 
 ### The technical layer
 
 These tools support the seven parts of the plan. Some tools have been tested with sample accounts and are still switched off.
 
-Getting access and signing in (In part). Read without signing in. Use the same account on the site and in the editor. What works now: Anyone can sign up for a free account with a pen name. No email is needed. If you start from the paper, setup takes you back to your copy after you save your recovery codes. Co-writing requires a project invitation. Still missing: A rented server of its own. A separate preview site with test accounts.
+Getting access and signing in (In part). Read without signing in. Use the same account on the site and in the editor. What works now: Anyone can sign up for a free account with a pen name. No email is needed. If you start from the paper, setup takes you back to your copy after you save your recovery codes. A reviewer invitation gives access to the named paper. Still missing: A rented server of its own. A separate preview site with test accounts.
 
 Files and their history (Works today). Read the history of published work. What works now: A public Git host, with registration closed. Private drafts are kept apart from it. Still missing: Git sync for private copies is off. It lets you check edits from Git before sending an ordinary proposal. Mirroring activity and receiving code patches are also off.
 
-Writing and discussion (In part). Try a correction without changing the paper everyone reads. What works now: Your copy starts from a published version. Only you can edit it. Invited collaborators can write together and review the shared text. Still missing: Public sharing, live co-writing in your copy and LaTeX import and export are off.
+Writing and discussion (In part). Try a correction without changing the paper everyone reads. What works now: Your copy starts from a published version. Only you can edit it. Invited reviewers see the submitted changes after screening. Later edits stay in your copy until you send them. Still missing: Public sharing, live co-writing in your copy and LaTeX import and export are off.
 
-How decisions work (By invitation). When a person accepts or declines a change, the decision is about exactly the text they saw. What works now: Passing the first check opens a private proposal page. The author can ask for another round or decide paragraph by paragraph. Accepting a change does not publish it. Still missing: Reviewer applications, private practice reviews and the separate review inbox are off.
+How decisions work (By invitation). When a person accepts or declines a change, the decision is about exactly the text they saw. What works now: After screening, you can open your private proposal page from your account. Check your submission for warnings about sources or versions. The author can review one proposal at a time, ask for another round or decide paragraph by paragraph. Accepting a change does not publish it. Still missing: Reviewer applications, practice reviews and scheduled group decisions are off.
 
 Records for people and programs (Works today). Ideas, problems, questions and decisions as small linked files. Programs can read them too. What works now: Files in Git, checked by one set of rules, and read-only data files for programs. Still missing: The logic map linking passages to evidence and open questions is off. We also need a way to check facts from private comments before publishing them.
 
-Reports and notifications (In part). Report an error or abuse, and hear what became of it. What works now: Authors can screen incoming proposals. The forms for reporting errors and safety concerns are separate. Still missing: Error reports, safety review, appeals and automatic notifications are off. Check your account for proposal decisions.
+Reports and notifications (In part). Report an error or abuse, and hear what became of it. What works now: You and the people responsible for deciding on paper corrections can read a pending error report. You can withdraw it before a decision. Still missing: Safety review, appeals and automatic notifications are off. Check For you in your account for proposal decisions.
 
 AI and people (In part). Look for the AI draft label. Only a person can approve a change. What works now: The label “AI draft, not reviewed by a person”. The system prevents AI from approving changes. Still missing: Assistant drafts, AI review and connecting your own AI agent to a private paper through the Model Context Protocol (MCP) are off. A person would check each suggestion.
 
@@ -118,9 +118,9 @@ Backup and recovery (In part). Recover work after a disk fails and preserve the 
 
 ### What the design puts first
 
-A backup off the machine, and one tested restore. Until then “an idea outlives its bringer” is not a promise Open Science can keep.
+A backup off the machine, and one tested restore. Until then “an idea outlives its bringer” is not a promise Open Source Science can keep.
 
-Review a proposal with a contributor. Try an error report with sample accounts before opening the form.
+Review a proposal with a contributor. Check that a reader gets an answer to a reported error.
 
 “Checked by a person”, done once: one page read by the author and marked as checked.
 
@@ -136,11 +136,11 @@ The technical layer: Infrastructure for shared work: today, the target, the gaps
 
 The seven kinds: The infrastructure by kind, and where the designer pushes back
 
-The four design documents are AI drafts, in English. Neither the author nor anyone else has approved them yet. They are written for the people who build Open Science, so they are less plain than this page.
+The four design documents are AI drafts, in English. Neither the author nor anyone else has approved them yet. They are written for the people who build Open Source Science, so they are less plain than this page.
 
 ## The design is open too
 
-Open Science is one of its own projects. What it asks of a paper, it asks of itself: its design, its code and its decisions are kept in the same record, and they are open to the same doubt and the same changes. A better design should be able to replace this one, with the reason on record.
+Open Source Science is one of its own projects. What it asks of a paper, it asks of itself: its design, its code and its decisions are kept in the same record, and they are open to the same doubt and the same changes. A better design should be able to replace this one, with the reason on record.
 
 ### Where to read it
 
@@ -156,7 +156,7 @@ The design documents are AI drafts. Neither the author nor anyone else has appro
 
 ### How to raise an issue or propose a change today
 
-Anyone: You can read all of it and check it against what the site does. Sign up for free to propose a change to the Open science paper. There is no general issue form, and registration on the separate Git host is closed.
+Anyone: You can read all of it and check it against what the site does. Sign up for free to propose a change or report an error on the Open science paper. There is no general issue form, and registration on the separate Git host is closed.
 
 With an invitation: You can report an error or a question in the shared editor, and propose a change to a text. A person decides, with a reason, and both are kept.
 

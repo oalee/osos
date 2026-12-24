@@ -97,7 +97,7 @@ def configuration(step, work):
     papers = {LABEL: dict(slug=SLUG, doc=DOC, released_version=2)}
     if step == "fp14":
         # A new member can already update their own copy under open_copies.
-        enabled.update(("inbox", "proposal_inbox"))
+        enabled.update(("inbox", "proposal_inbox", "paper_release"))
     if step == "step2":
         import e2e_step2 as queue
         rehearsal = plan.split("### Step 2 rehearsal", 1)[1].split("## Editor inventory", 1)[0]
@@ -107,12 +107,12 @@ def configuration(step, work):
         papers[queue.LABEL] = dict(slug=queue.SLUG, doc=DOC, released_version=2)
     if step == "step4":
         pilot = plan.split("## Step 4 rehearsal", 1)[1].split("\n## ", 1)[0]
-        if "`features.error_pilot`" not in pilot or "only switch needed" not in pilot:
+        if "`error_pilot`" not in pilot or "| `error_pilot` | on |" not in plan:
             raise ValueError("Review the opening plan before running step4")
         enabled.add("error_pilot")
     extra = {}
     if step == "step5":
-        if "Try private follows" not in order or "| `following` | off | FOLLOW-01" not in plan:
+        if "follow released work privately" not in order or "| `following` | on |" not in plan:
             raise ValueError("Review the opening plan before running step5")
         enabled.add("following")
         extra["follow_release_api"] = str(work / "public/api")
@@ -230,6 +230,13 @@ def prepare(step, theme):
         document = Path(root["path"]) / DOC
         document.parent.mkdir(parents=True)
         document.write_text(text)
+    if step == "fp14":
+        (path.parent / "paper.yml").write_text(json.dumps(dict(source=DOC, title="River observations")))
+        profile = WORK / "repo/data/profile.yml"
+        profile.parent.mkdir()
+        profile.write_text("pseudonym: Willow\n")
+        (path.parent / "checks.yml").write_text(json.dumps(dict(checks=[
+            dict(kind="proof-needed", state="open", text="Check the depth.", settle="Read the gauge.")])))
     for args in [("init", "-q", "-b", "main"), ("add", "."),
                  ("commit", "-qm", "Fixture paper. AI draft, not reviewed by a person."),
                  *(("tag", f"paper/{p['slug']}/v2") for p in cfg["proposals"]["papers"].values())]:
@@ -289,7 +296,7 @@ def signup(page, name, capture=None, controls=None):
     question = form.locator("label:has([name=answer]) bdi").inner_text()
     a, b = map(int, question.split("+"))
     controls.write(form.locator('[name=answer]'), str(a + b))
-    controls.activate(form.get_by_role("button", name="Join Open Science", exact=True))
+    controls.activate(form.get_by_role("button", name="Join Open Source Science", exact=True))
     controls.check(page.locator("[name=saved]"))
     if capture:
         capture(page, "recovery-confirmation")
@@ -303,6 +310,7 @@ def edit(page, before, after, controls=None):
 REASONS = {
     "Clarify the observations": "I named the day and observers so readers can place the report.",
     "Specify the time": "I added noon so readers know when we measured.",
+    "Count the observers": "The notebook lists three observers.",
     "Name the field team": "I named the river team to distinguish it from the survey team.",
 }
 
@@ -537,20 +545,52 @@ def error_journey(participant, capture, stage):
     capture(reader, "accepted-receipt")
 
 
-def update_after_decision(writer, manuscript, stage, capture):
-    """FP-14. The author independently revised the paragraph they declined."""
+def update_after_decision(writer, manuscript, stage, capture, participant, owner, controls):
+    """FP-14. Two proposers, one human release, then a conflicting copy update."""
     from playwright.sync_api import expect
 
-    text = manuscript.read_text().replace("Several observers", "Three observers")
-    assert PAPER_OBSERVERS in text and COPY_OBSERVERS not in text
-    # Only the disposable container repository is tagged. The copy updater
-    # reads the pinned manuscript from Git, independently of the public HTML.
-    assert manuscript.resolve() == WORK / "repo/site/projects" / SLUG / DOC
-    manuscript.write_text(text)
-    for args in (["commit", "-qm", "Fixture observation count. AI draft, not reviewed by a person.", "--", DOC],
-                 ["tag", f"paper/{SLUG}/v3"]):
-        subprocess.run(["git", *args], cwd=manuscript.parent, check=True)
+    other = participant()
+    other.goto(ORIGIN + READ)
+    other.get_by_role("link", name="Make your copy", exact=True).click()
+    signup(other, "Cedar")
+    expect(other.locator("#rich .ProseMirror")).to_contain_text("Several observers")
+    edit(other, "Several observers", "Three observers", controls)
+    title = "Count the observers"
+    assert propose(controls, other, title, capture)["held"]
+    second = first_look(controls, owner, title, 2, capture)
+    second.locator('button[value="accept-all"]').click()
+    second.get_by_role("link", name="Review the next edition").click()
+    expect(second.locator("h1")).to_have_text("Ready for a new edition")
+    for item in ("Brook", "Cedar", "Check the depth.", "Read the gauge.", "Three observers", "At noon"):
+        expect(second.locator("main")).to_contain_text(item)
+    expect(second.locator("main")).not_to_contain_text("Local observers")
+    expect(second.locator("ol li")).to_have_count(2)
+    capture(second, "author-preview")
+    second.get_by_role("checkbox").check()
+    fields = second.locator("form").evaluate("form => Object.fromEntries(new FormData(form))")
+    second.get_by_role("button", name="Release version 3").click(timeout=75000)
+    expect(second.locator("h1")).to_have_text("Released version 3", timeout=75000)
+    capture(second, "confirmed-edition")
+    headers = {"Origin": ORIGIN}
+    again = second.request.post(second.url, form=fields, headers=headers)
+    assert again.ok and "Released version 3" in again.text()
+    stale = second.request.post(second.url, form=dict(fields, operation="b"*48), headers=headers)
+    assert stale.status == 409
+    pdf = second.request.get(second.url + "v3.pdf")
+    assert pdf.ok and pdf.body().startswith(b"%PDF-")
+    second.get_by_role("link", name="Versions", exact=True).click()
+    expect(second.locator("#v3")).to_contain_text("Version 3 (latest)")
+    text = manuscript.read_text()
+    assert PAPER_OBSERVERS in text and COPY_OBSERVERS not in text and "At noon" in text
+    assert subprocess.check_output(["git", "show", f"paper/{SLUG}/v3:./{DOC}"],
+                                   cwd=manuscript.parent).decode() == text
     stage(text, 3)
+    for page, url in ((writer, FIRST), (other, SECOND)):
+        page.goto(ORIGIN + url)
+        expect(page.locator("main")).to_contain_text("in the paper since version 3")
+        page.goto(ORIGIN + "/account/")
+        expect(page.locator("#credits")).to_contain_text("in the paper since version 3")
+    capture(writer, "edition-credit")
 
     writer.get_by_role("link", name="For you", exact=True).click()
     expect(writer).to_have_url(re.compile(r"/account/for-you/"))
@@ -822,7 +862,7 @@ def journey(browser, width, theme, manuscript, *, step2_store=None, step4_releas
     expect(writer.locator("#submissions")).to_contain_text(credit)
     capture(writer, "account-credit")
     if fp14_release:
-        return update_after_decision(writer, manuscript, fp14_release, capture)
+        return update_after_decision(writer, manuscript, fp14_release, capture, participant, review, controls)
     controls.activate(writer.locator(f'#submissions a[href="{FIRST}"]'))
     for evidence in ("Accepted in part", DECLINE, credit):
         expect(writer.locator("main")).to_contain_text(evidence)
@@ -861,6 +901,8 @@ def run(step, width, theme, mode=""):
         browser = pw.chromium.launch()
         try:
             def stage(text, version):
+                if step == "fp14":
+                    assert store.proposals["spaces"][LABEL]["released_version"] == version
                 release(store, theme, text, version)
             journey(browser, width, theme, manuscript, keys=mode == "keys",
                     fp14_release=stage if step == "fp14" else None,

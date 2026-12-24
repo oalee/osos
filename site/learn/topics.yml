@@ -28,9 +28,9 @@ words:
       nav: Browse Learn
       wiki: Wiki
       people: People of science
-      search_site: Search all of Open Science
+      search_site: Search all of BrandNameEn
       clear: Clear
-      empty: No match in Learn. Try a shorter name or search all of Open Science.
+      empty: No match in Learn. Try a shorter name or search all of BrandNameEn.
       matches: "{n} matches in Learn"
       single: "1 match in Learn"
       matches_wiki: "{n} wiki topics"
@@ -41,7 +41,7 @@ words:
       join: "Join at lesson {n} of {total} · {course}"
       all_results: "Show all {n} matches"
       find_wiki: Find a wiki topic
-      wiki_empty: No match in the wiki. Try another word or search all of Open Science.
+      wiki_empty: No match in the wiki. Try another word or search all of BrandNameEn.
       lesson: "Lesson {n} of {total} · {course}"
       start: "Start lesson 1"
       resume: "Continue with lesson {n}"

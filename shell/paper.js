@@ -75,6 +75,10 @@
     pop = el('div', { 'class': 'citepop', role: 'note', tabindex: '-1' }, [p, el('div', { 'class': 'cp-act' }, [
       el('a', { 'class': 'cp-go', href: '#' + id, 'data-local': '1', text: words.jump || 'Show in context' }),
       (function () { var b = el('button', { type: 'button', text: 'Close' }); b.onclick = returnToText; return b; })()])]);
+    if (a.closest('.rp-evidence')) {
+      var source = li.querySelector('a[href^="https://"]');
+      if (source) pop.lastChild.prepend(el('a', { 'class': 'cp-go', href: source.href, text: 'Open source' }));
+    }
     document.body.appendChild(pop);
     popFor = a; a.setAttribute('aria-expanded', 'true');
     var r = a.getBoundingClientRect(), vw = document.documentElement.clientWidth, w = pop.offsetWidth;
@@ -322,7 +326,7 @@
         Array.prototype.forEach.call(navigation.querySelectorAll('details a[href^="#"]'), function (link) {
           var title = link.textContent.trim(), href = link.getAttribute('href');
           var label = /^Lay summary$/i.test(title) ? 'In short' : /^(?:\d+\.\s*)?Limits\b/i.test(title) ? 'Limits' : '';
-          if (label && reading.contains(document.getElementById(href.slice(1)))) {
+          if (label && !summary.querySelector('a[href="' + href + '"]') && reading.contains(document.getElementById(href.slice(1)))) {
             summary.appendChild(el('a', {href:href, text:label, 'class':'rp-shortcut'}));
           }
         });

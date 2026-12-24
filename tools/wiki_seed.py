@@ -12,6 +12,7 @@ The plain-language drafts are in data/wiki/plain.json (AI drafts, human_reviewed
 API etiquette (https://www.mediawiki.org/wiki/API:Etiquette and the Wikimedia User-Agent policy): one request at a time,
 a delay between requests, a descriptive User-Agent with a project URL as contact, and no personal data.
 """
+import brand
 import json
 import os
 import re
@@ -225,8 +226,8 @@ def connections(slug, nodes, links, pages):
                 parts.append("[%s](%s%s)" % (label, EXPLORE, nid))
         out.append("- **%s:** %s" % (grp, " · ".join(parts)))
     if not out:
-        out.append("- Nothing in Open Science links to this topic yet.")
-    out.append("- [Show this topic and its neighbours in Open Science Explorer](%s%s)" % (EXPLORE, me))
+        out.append(f"- Nothing in {brand.EN} links to this topic yet.")
+    out.append(f"- [Show this topic and its neighbours in {brand.EN} Explorer](%s%s)" % (EXPLORE, me))
     return out
 
 
@@ -245,13 +246,13 @@ def deeper(slug, topic, summary, g, rec=None):
         out.append("- [%s on Wikipedia](%s): the full article, its sources and its talk page" % (t2.replace("_", " "), wikipedia_url(t2)))
     u = topic.get("url")
     if u and "wikipedia.org" not in u:
-        out.append("- [Source for the Open Science definition](%s)" % u)
+        out.append(f"- [Source for the {brand.EN} definition](%s)" % u)
     n = 0
     for w in g.get("works") or []:
         if slug in (w.get("about") or []) and n < 2:
             link = "https://doi.org/" + w["doi"] if w.get("doi") else w.get("url")
             if link == u:
-                out = [x for x in out if not x.startswith("- [Source for the Open Science definition]")]
+                out = [x for x in out if not x.startswith(f"- [Source for the {brand.EN} definition]")]
             out.append("- %s (%s): [%s](%s)" % (w["authors"], w["year"], w["title"], link))
             n += 1
     return out
@@ -308,7 +309,7 @@ def write_page(slug, topic, rec, plain, nodes, links, pages, g):
          "",
          "# %s" % title,
          "",
-         "**%s** This page quotes Wikipedia's summary, gives a plain version and shows where the topic connects to Open Science." %
+         f"**%s** This page quotes Wikipedia's summary, gives a plain version and shows where the topic connects to {brand.EN}." %
          topic["definition"],
          "",
          "## From Wikipedia",
@@ -316,8 +317,8 @@ def write_page(slug, topic, rec, plain, nodes, links, pages, g):
          "> " + md_escape(extract + (" " + rec["extra_quote"] if rec.get("extra_quote") else "")),
          "",
          "*Source:* \"%s\", Wikipedia, [revision %s](%s) (%s) by [Wikipedia contributors](%s). "
-         "Text from Wikipedia, not written by Open Science; quoted unchanged from Wikipedia's page %s. "
-         "Licence: [CC BY-SA 4.0](%s). This page is therefore CC BY-SA 4.0 too, not CC-BY like the rest of Open Science." %
+         f"Text from Wikipedia, not written by {brand.EN}; quoted unchanged from Wikipedia's page %s. "
+         f"Licence: [CC BY-SA 4.0](%s). This page is therefore CC BY-SA 4.0 too, not CC-BY like the rest of {brand.EN}." %
          (canon.replace("_", " "), rev, rev_url, when, hist_url,
           "summary and further sentences from the opening of the article" if rec.get("extra_quote") else "summary", LICENCE_URL),
          "",
@@ -328,12 +329,12 @@ def write_page(slug, topic, rec, plain, nodes, links, pages, g):
          "",
          plain,
          "",
-         "## Connections in Open Science",
+         f"## Connections in {brand.EN}",
          ""]
     L += connections(slug, nodes, links, pages)
     L += ["", "## Go deeper", ""]
     L += deeper(slug, topic, s, g, rec)
-    L += ["", "Next: [all wiki topics](../wiki.md) · [how Open Science imports from Wikipedia](../proposals/wiki-import/wiki-import.md)", ""]
+    L += ["", f"Next: [all wiki topics](../wiki.md) · [how {brand.EN} imports from Wikipedia](../proposals/wiki-import/wiki-import.md)", ""]
     with open(os.path.join(WIKI_DIR, "wiki-%s.md" % slug), "w", encoding="utf-8") as f:
         f.write("\n".join(L))
 
@@ -370,12 +371,12 @@ def write_index(pages, topics):
          "# Wiki",
          "",
          "**Read about the main scientific topics: each page quotes Wikipedia's summary, adds a plain version and shows "
-         "how the topic connects to Open Science projects, ideas, claims and proposals.**",
+         f"how the topic connects to {brand.EN} projects, ideas, claims and proposals.**",
          "",
          "This is a first seed of %d topics (scope A of the [Wikipedia import proposal](proposals/wiki-import/wiki-import.md)). "
          "The quoted summaries are from Wikipedia under [CC BY-SA 4.0](%s); every page links the exact revision. "
          "The plain versions are AI drafts that no person has checked yet. The same topics are on the "
-         "[map in Open Science Explorer](https://ososcience.duckdns.org/explore/#/map)." % (len(pages), LICENCE_URL),
+         f"[map in {brand.EN} Explorer](https://ososcience.duckdns.org/explore/#/map)." % (len(pages), LICENCE_URL),
          "",
          "## By discipline",
          ""]

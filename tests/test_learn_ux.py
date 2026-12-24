@@ -227,7 +227,8 @@ class Learn(unittest.TestCase):
             self.skipTest('Set NODE to run the offline browser handlers')
         data = {slug:payload(self.site.page(slug)) for slug in
                 ('learn', 'wiki', 'video/wlf-propaganda', 'what-is-science', 'case/wlf-propaganda')}
-        subprocess.run([node, 'tests/learn_ux.cjs'], cwd=ROOT, input=json.dumps(data), text=True, check=True)
+        subprocess.run([node, 'tests/learn_ux.cjs'], cwd=ROOT, input=json.dumps(data), text=True, check=True,
+                       env=dict(os.environ, TEST_BRAND=learn.brand.EN))
 
 
 if __name__ == '__main__':

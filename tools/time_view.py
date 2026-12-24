@@ -18,9 +18,9 @@ shell/timeview.js the same moments are drawn left to right on a time axis (also 
 import html, json, os, re, shutil, sys
 import yaml
 if __package__:
-    from . import time_story
+    from . import brand, time_story
 else:
-    import time_story
+    import brand, time_story
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "site", "map", "history.yml")
@@ -434,7 +434,7 @@ def document(lang, W, body, design, suffix, data=None):
         encoded = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
         payload = f'<script type="application/json" id="tv-data">{encoded}</script>'
     alternates = (lang,) if design in ("story", "evidence") else LANGS
-    return PAGE % dict(lang=lang, brand="علم باز" if rtl else "Open Science", dir="rtl" if rtl else "ltr", title=E(W["title"]), desc=E(W["lead"]), body=body,
+    return PAGE % dict(lang=lang, brand=E(brand.name(lang)), dir="rtl" if rtl else "ltr", title=E(W["title"]), desc=E(W["lead"]), body=body,
                        font='<link rel="stylesheet" href="/assets/vazirmatn.css">\n' if rtl else "",
                        routes='<script src="/en/_app/time-explorer.js" defer></script>' if data else "",
                        extra_css=f'<link rel="stylesheet" href="/en/_app/{extra}.css">' if extra else "",

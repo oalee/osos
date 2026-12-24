@@ -9,6 +9,7 @@ from bs4 import BeautifulSoup
 import yaml
 
 from build_hooks import browse_previews
+import brand
 import idea_map
 import items_index
 import problems
@@ -22,7 +23,7 @@ DOI = "https://doi.org/10.7554/eLife.83889"
 
 
 def copy():
-    return yaml.safe_load((ROOT / "site/landing-next.yml").read_text())
+    return brand.expand(yaml.safe_load((ROOT / "site/landing-next.yml").read_text()))
 
 
 def sources(reader, lesson, t):

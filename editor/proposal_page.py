@@ -1,4 +1,5 @@
 """Numbered, server-rendered paper proposals. AI draft, not reviewed by a person."""
+from editor_brand import brand
 import difflib
 import hmac
 from html import escape
@@ -507,7 +508,7 @@ def heading(lang, slug, change, state, accepted, count, tabs, tab, *, code=False
     back_link = ('<a href="/edit/?lang=fa&amp;paper=farsi-texts">متن‌های سادهٔ فارسی</a>'
                  if slug == plain_texts.SLUG else f'<a href="{back}">{kind}</a>')
     page = f"""<!doctype html><html lang="{lang}" dir="{direction}"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>{label} · {t("Open Science", "علم باز")}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>{label} · {escape(t(brand.EN, brand.FA))}</title>
 <style>{STYLE}{OVERVIEW_STYLE if "overview" in tabs else ""}</style><main>{back_link}
 """
     if state == "withdrawn":
@@ -763,7 +764,16 @@ def render(store, user, lang, slug, fid, threads, change, role, tab, *, linked=N
         events.extend(discussion_events(change, rows, words, lang == "en", private=private))
     if state in ("declined", "accepted", "partial"):
         step(max(r["closed"] for r in rows), status)
-    if not public and (sp := release_status.paper(store, fid)):
+    edition = None
+    if lang == "en" and features.enabled(store.cfg, "paper_release") and accepted:
+        import paper_release
+        paper = store.review_papers[fid.partition("/")[0]]
+        edition = paper_release.since(paper_release.credit_map(store, paper), change, rows)
+        if edition:
+            page += f'<p><bdi>{escape(change["author"])}</bdi> · in the paper since version {edition}</p>'
+        if role == "author" and paper_release.eligible(store, paper):
+            page += f'<a href="/edit/en/papers/{slug}/release/">Review the next edition</a>'
+    if not edition and not public and (sp := release_status.paper(store, fid)):
         for item in release_status.listing(sp, threads):
             if item["number"] != change["number"]:
                 continue

@@ -13,11 +13,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 sys.path.insert(0, str(ROOT))
 from say import notes, status_page
-from tools import contribution_door as door, git_guide, paper_workspace
+from tools import brand, contribution_door as door, git_guide, paper_workspace
 
 
 def read(name):
-    return yaml.safe_load((ROOT / 'site' / name).read_text())
+    return brand.expand(yaml.safe_load((ROOT / 'site' / name).read_text()))
 
 
 def paper_cards(entries, t, fmt):

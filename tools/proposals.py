@@ -13,6 +13,10 @@ No record, person or address is named in this code.
 """
 import glob, os, re, sys
 import yaml
+if __package__:
+    from . import brand
+else:
+    import brand
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIR = os.path.join(ROOT, "site", "proposals")
@@ -24,7 +28,7 @@ SYM = {"EUR": "€", "USD": "$"}
 def load_all():
     out = {}
     for f in sorted(glob.glob(os.path.join(DIR, "*.yml"))):
-        out[os.path.basename(f)[:-4]] = yaml.safe_load(open(f, encoding="utf-8")) or {}
+        out[os.path.basename(f)[:-4]] = brand.expand(yaml.safe_load(open(f, encoding="utf-8"))) or {}
     return out
 
 

@@ -217,7 +217,7 @@ def researcher(browser, base):
     visit(p, base, '/en/')
     see(p, 'body', 'Science that everyone can learn', 'AI')
     follow(p, base, '/en/about/', 'About')
-    see(p, 'body', 'Who runs Open Science', 'pen name', 'AI tools')
+    see(p, 'body', 'Who runs Open Source Science', 'pen name', 'AI tools')
     see(p, 'a[href="/git/osos"]', 'Code and history')
     follow(p, base, '/en/people/', 'Who is here')
     see(p, '.people-one', 'Jolly Ocelot')
@@ -236,7 +236,7 @@ def researcher(browser, base):
         press(p, '#research-questions summary', 'Research questions')
     see(p, '#research-questions a', 'What is open science')
     press(p, '.rp-follow summary', 'Follow')
-    see(p, '.rp-follow a[href$="/site.atom"]', 'All Open Science news')
+    see(p, '.rp-follow a[href$="/site.atom"]', 'All Open Source Science news')
     more = see(p, '.rp-more summary', 'More ways')
     if not p.locator('.rp-more[open]').count():
         more.click()

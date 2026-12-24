@@ -1,4 +1,5 @@
 """Add public explanations after the reader and paper pages exist."""
+import brand
 from html import escape
 import json
 from pathlib import Path
@@ -45,7 +46,7 @@ def build(dist):
     for lang, other in [('en', 'fa'), ('fa', 'en')]:
         fa = lang == 'fa'
         faq = f'/{lang}/faq/'
-        faq_label = 'پرسش‌های رایج دربارهٔ علم باز' if fa else 'Common questions about Open Science'
+        faq_label = f'پرسش‌های رایج دربارهٔ {brand.FA}' if fa else f'Common questions about {brand.EN}'
         extra = []
         for entry in data['faq']:
             question, text, label = entry[lang]

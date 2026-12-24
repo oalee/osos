@@ -78,7 +78,7 @@ projects:
     family: research
     question: {en: "What did the 2023 project explore about digital participation in Iran?"}
   landing-page:
-    question: {en: "What does a first-time visitor need to understand about Open Science?"}
+    question: {en: "What does a first-time visitor need to understand about BrandNameEn?"}
   taiwan-vtaiwan:
     question: {en: "How did vTaiwan take a policy question from a proposal to a decision?"}
   taiwan-polis:
@@ -114,7 +114,7 @@ words:
   parts: {en: "Parts of this project", fa: "بخش‌های این پروژه"}
 groups:
   - id: osos
-    title: {en: "The Open Science platform", fa: "پلتفرم علم باز"}
+    title: {en: "The BrandNameEn platform", fa: "پلتفرم BrandNameFa"}
     line: {en: "The open platform itself: where research is written, reviewed and explained, and the tools it is built from.", fa: "خود پلتفرم باز: جایی که پژوهش نوشته، بررسی و توضیح داده می‌شود، و ابزار‌هایی که از آن ساخته شده است."}
     main: osos
     parts: [osos-ideas, collaborative-editor, dev-dashboard, qa, levels-of-depth, landing-page]

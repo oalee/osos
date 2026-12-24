@@ -10,6 +10,7 @@ The labels become buttons in shell/learn.js (H4); without JavaScript they are pl
 import html, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import brand
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "site", "learn", "history-of-science.yml")
@@ -168,7 +169,7 @@ def wiki_title(dist, lg, w):
         if os.path.exists(f):
             m = re.search(r"<title>(.*?)</title>", open(f, encoding="utf-8", errors="replace").read(), re.S)
             if m:
-                return g, html.unescape(re.sub(r"\s*·\s*(?:Open Science|علم باز|OSOS)\s*$", "", m.group(1))).strip()
+                return g, brand.title(m.group(1))
     return "en", w.replace("-", " ").capitalize()
 
 

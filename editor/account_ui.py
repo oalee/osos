@@ -1,4 +1,5 @@
 """Small server-rendered account pages. No third-party assets, storage or scripts."""
+from editor_brand import brand
 import mcp_agent
 import hmac
 import proposal_page
@@ -115,7 +116,7 @@ def me(request, store):
         flags["record_adopt"] = True
     if features.enabled(store.cfg, "project_join"):
         flags["project_join"] = True
-    if features.enabled(store.cfg, "profile_credits"):
+    if features.credits(store.cfg):
         flags["profile_credits"] = True
     if discuss.enabled(store) and store.cfg.get("follow_release_api"):
         flags["discuss"] = [f'/en/papers/{sp["slug"]}/' for _, sp in contributions.spaces(store)]
@@ -179,7 +180,7 @@ def invitation_info(setup, t):
     roles = {"author": t("Owner", "مسئول متن"), "maintainer": t("Maintainer", "نگه‌دارنده"),
              "co_writer": t("Co-writer", "هم‌نویس"), "reviewer": t("Reviewer", "بازبین"), "reader": t("Reader", "خواننده")}
     titles = {"open-science-civic-tech": t("Open science and civic technology", "علم باز و فناوری مدنی"),
-              "osos": t("Open Science", "علم باز")}
+              "osos": t(brand.EN, brand.FA)}
     lines = [roles[role] + " · " + titles.get(ids.PUBLIC_PROJECTS.get(label), titles["osos"]) for label, role in rows]
     detail = ""
     if invitation:
@@ -810,7 +811,7 @@ def page(request, route, store, api_error):
                 f'{content}<button type="submit">{button}</button>{extra}</form>')
 
     login = t("Sign in", "ورود")
-    signup = t("Join Open Science", "پیوستن به علم باز")
+    signup = t(f"Join {esc(brand.EN)}", f"پیوستن به {esc(brand.FA)}")
     recover = t("Forgot password?", "رمز را فراموش کرده‌اید؟")
     logout = t("Sign out", "خروج")
     everywhere = t("Sign out everywhere", "خروج از همهٔ دستگاه‌ها")
@@ -965,7 +966,7 @@ def page(request, route, store, api_error):
         body += link("", settings)
     elif action == "reviewers":
         request.member_budget(action, user)
-        title = t("Review for Open Science", "بازبینی برای علم باز")
+        title = t(f"Review for {esc(brand.EN)}", f"بازبینی برای {esc(brand.FA)}")
         target = ""
         try:
             with accounts.connect() as db:
@@ -1009,7 +1010,7 @@ def page(request, route, store, api_error):
         body += '<p>' + t("Otherwise, sign-in lasts until you close the browser or seven days, whichever comes first.") + '</p>'
         body += link("recover", recover) + " · " + link("signup", signup)
         if not fa and features.enabled(store.cfg, "reviewers"):
-            body += " · " + link("reviewers", t("Review for Open Science", "بازبینی برای علم باز"))
+            body += " · " + link("reviewers", t(f"Review for {esc(brand.EN)}", f"بازبینی برای {esc(brand.FA)}"))
     elif action == "signup":
         # A preview is a separate POST. Never put a password or invitation in it.
         preview = mode == "open" and request.command == "GET"
@@ -1183,7 +1184,7 @@ def page(request, route, store, api_error):
                 status = ' · Accepted · ' + esc(statuses[key]) if statuses.get(key) else ''
                 body += f'<p><a href="{patches.url(lang, number)}">' + t("Code proposal", "پیشنهاد کد") + f' {number}</a>{status}</p>'
         if not fa and features.enabled(store.cfg, "reviewers") and contributions.member(user):
-            body += link("reviewers", t("Review for Open Science", "بازبینی برای علم باز")) + " · "
+            body += link("reviewers", t(f"Review for {esc(brand.EN)}", f"بازبینی برای {esc(brand.FA)}")) + " · "
         if any(owner_invites.papers(store, user)):
             body += link("invitations", t("Paper invitations", "دعوت به همکاری در مقاله")) + " · "
         if for_you.enabled(store, user):
@@ -1263,7 +1264,7 @@ def page(request, route, store, api_error):
         else:
             visibility = '<p>' + t("Anyone can read the published version of these fields.") + '</p>'
             body += f'<a href="/{lang}/people/{user["account"]}/">' + t("Public profile", "نمایهٔ عمومی") + '</a>'
-        if lang == "en" and not held_profile and features.enabled(store.cfg, "profile_credits"):
+        if lang == "en" and not held_profile and features.credits(store.cfg):
             import profile_credits
             rows = profile_credits.load(store, user, user["account"], t, api_error)
             body += '<section id="credits"><h2>' + t("Your credit") + '</h2>'
@@ -1385,8 +1386,8 @@ def page(request, route, store, api_error):
             back = f'<a class="entry-back" href="{esc(target)}">{caption}</a>'
     markup = f"""<!doctype html><html lang="{lang}" dir="{t('ltr','rtl')}"{theme}><head>
 <meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="referrer" content="same-origin"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} · {t("Open Science", "علم باز")}</title><link rel="stylesheet" href="/account/style.css"></head>
-<body><header><a href="/{lang}/">{t("Open Science", "علم باز")}</a>{navigation}{language_link}</header>
+<title>{title} · {esc(brand.name(lang))}</title><link rel="stylesheet" href="/account/style.css"></head>
+<body><header><a href="/{lang}/">{esc(brand.name(lang))}</a>{navigation}{language_link}</header>
 <main{main_attrs}>{back}<h1>{title}</h1>{message}{body}</main></body></html>"""
     request.send(400 if error else 200, markup.encode(), "text/html; charset=utf-8", headers)
 

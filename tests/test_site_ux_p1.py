@@ -34,8 +34,8 @@ class Directory(unittest.TestCase):
         (root / "en/about-osos/index.html").write_text(
             '<main><h1>About OSOS</h1>Open science tour</main>')
         results = list(site_search.records(root, "en"))
-        self.assertEqual([(r["url"], r["title"]) for r in results], [(menu[0], "About Open Science")])
-        self.assertIn("open science", results[0]["text"].lower())
+        self.assertEqual([(r["url"], r["title"]) for r in results], [(menu[0], f"About {about_page.brand.EN}")])
+        self.assertIn(about_page.brand.EN.lower(), results[0]["text"].lower())
         directory = parse(source)
         self.assertEqual(len(directory.select('main a[href="/en/how-it-works/#method"]')), 1)
         for route in ("vision", "governance"):
@@ -124,8 +124,8 @@ class Access(members.SignupFixture):
             rules = page.find(id="participation")
             self.assertIn("free", rules.text)
             self.assertNotIn("you can comment", page.text.lower())
-            self.assertIn("Public comments", page.select_one("#growth").text)
-            self.assertIn("planned", page.select_one("#growth").text)
+            self.assertIn("More ways to contribute", page.select_one("#growth").text)
+            self.assertIn("whether it is open", page.select_one("#growth").text)
             self.assertTrue(page.select_one("#paper #participation"))
             login = parse(self.b.send("/account/login/?next=" + PAPER)[2])
             signup = login.select_one('a[href^="/account/signup/"]')["href"]

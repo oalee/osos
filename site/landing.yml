@@ -15,7 +15,7 @@ video:
   fa:   # AI translation, not checked by a native speaker
     stems: [osos-pilot-layman-fa]
     label: "ببینید · {length} · صدای ماشینی؛ هنوز کسی آن را بازبینی نکرده است"
-    aria: "ویدیوی پیش‌نویس: علم باز چیست، {length}، با زیرنویس"
+    aria: "ویدیوی پیش‌نویس: BrandNameFa چیست، {length}، با زیرنویس"
     play: "پخش ویدیو، {length}، با زیرنویس"
     captions: فارسی
     coming: "ویدیوی فارسی هنوز آماده نیست. به‌زودی همین‌جا می‌آید."
@@ -73,9 +73,9 @@ schools:
 home:
   en:
     dir: ltr
-    title: 'Open Science'
+    title: 'BrandNameEn'
     description: 'With open science, everyone can see how researchers got their results. Here you can check their work and build on it.'
-    kicker: Open Science · papers anyone can check and correct
+    kicker: BrandNameEn · BrandDescriptorEn
     h1: Science that everyone can learn, check and carry further
     lead: "Here you can learn how science works, check a claim against its evidence and suggest a correction. You can try this on our first open paper. More problems and papers will open as people join."
     # lead until 2026-12-22: "On OSOS, researchers share their work as they go, like people who write open-source software. Anyone can check the work, spot a mistake and propose a fix." Replaced after the classroom-and-lab review (osos-coordination/analysis/classroom-lab-*.md): it spoke only to researchers.
@@ -96,7 +96,7 @@ home:
             explaining what they think is true and why.
         - h: Let’s build it together
           text: >-
-            We’re trying this with Open Science itself. Review the ideas behind the platform, its design or its code.
+            We’re trying this with BrandNameEn itself. Review the ideas behind the platform, its design or its code.
             Spot a problem? Raise an issue and suggest a fix. Or pick a problem we share and work on it
             with others in the open.
       links:
@@ -159,11 +159,11 @@ home:
     foot_note: AI draft, not reviewed by a person.
   fa:
     dir: rtl
-    title: 'علم باز'
+    title: 'BrandNameFa'
     description: 'علم باز یعنی خودِ کار هم باز باشد، نه فقط نتیجه: هر کسی بتواند آن را ببیند، بسنجد و چیزی به آن اضافه کند.'
-    kicker: علم باز · مقاله‌هایی که همه می‌توانند بررسی و اصلاح کنند
+    kicker: BrandNameFa · BrandDescriptorFa
     h1: علمی که هر کسی بتواند یاد بگیرد، بسنجد و ادامه بدهد
-    lead: 'علم باز جایی است برای علم‌ورزی به همان شیوه‌ای که نرم‌افزار متن‌باز ساخته می‌شود: جلوی چشم همه، طوری که
+    lead: 'BrandNameFa جایی است برای علم‌ورزی به همان شیوه‌ای که نرم‌افزار متن‌باز ساخته می‌شود: جلوی چشم همه، طوری که
       هر کسی بتواند کار را ببیند، اشتباهی پیدا کند و اصلاحی پیشنهاد بدهد.'
     # LANDING-VISION-01, 2026-12-17. Codex AI draft translation, not checked by a native speaker.
     vision_story:
@@ -180,7 +180,7 @@ home:
             بفهمد ایده از کجا آمده، شواهد را بسنجد و تغییری پیشنهاد کند و بگوید چه چیزی را درست می‌داند و چرا.
         - h: بیایید با هم بسازیم
           text: >-
-            داریم همین روش را روی خودِ علم باز امتحان می‌کنیم. ایده‌های پشت این سامانه، طراحی یا کد آن را بررسی کنید.
+            داریم همین روش را روی خودِ BrandNameFa امتحان می‌کنیم. ایده‌های پشت این سامانه، طراحی یا کد آن را بررسی کنید.
             ایرادی دیدید؟ آن را گزارش کنید و راه‌حلی پیشنهاد بدهید. یا یکی از مشکلات مشترکمان را انتخاب کنید
             و در برابر چشم همه با دیگران برای حلش کار کنید.
       links:
@@ -202,7 +202,7 @@ home:
         link: {text: یک پژوهشِ واقعی را دنبال کنید, href: /fa/case/wlf-propaganda/}
     idea:
       h: یک ایده این‌جا چطور زندگی می‌کند
-      text: 'هر ایده و هر مسئله در علم باز همین چهار گام را نشان می‌دهد، تا ایده بیشتر از کسی که آن را آورده عمر کند. این‌جا همین گام‌ها روی
+      text: 'هر ایده و هر مسئله در BrandNameFa همین چهار گام را نشان می‌دهد، تا ایده بیشتر از کسی که آن را آورده عمر کند. این‌جا همین گام‌ها روی
         یک ایدهٔ واقعی از تاریخ: این‌که قاره‌ها حرکت می‌کنند.'
       steps:
       - when: '۱۹۱۲'
@@ -218,9 +218,9 @@ home:
       source: {text: "منبع‌ها (به انگلیسی): رصدخانهٔ زمینِ ناسا، آلفرد وگنر (۲۰۰۱)؛ ویکی‌پدیا، آلفرد وگنر (خوانده‌شده در ۲۰۲۶-۱۲-۱۸)", href: "https://science.nasa.gov/earth/earth-observatory/alfred-wegener"}
     # The example and its links come from design.cycle in site/how-it-works.yml.
     system:
-      h: علم باز چگونه کار می‌کند
+      h: BrandNameFa چگونه کار می‌کند
       links:
-      - {text: علم باز چگونه کار می‌کند, href: /fa/how-it-works/}
+      - {text: BrandNameFa چگونه کار می‌کند, href: /fa/how-it-works/}
       - {text: طراحیِ سامانه, href: '/fa/how-it-works/#parts'}
     close:
       h: امروز کجا هستیم
@@ -233,7 +233,7 @@ home:
       - {text: هزینه‌ها تا امروز, href: /fa/finances/}
       - {text: 'چه کسی چه چیزی را ساخته، آدم‌ها و هوش مصنوعی', href: /fa/provenance/}
       - {text: همهٔ تصمیم‌ها, href: /fa/decisions/}
-      - {text: "مشارکت: بپرسید، ساده توضیح بدهید یا خودِ علم باز را بهتر کنید", href: /fa/contribute/}
+      - {text: "مشارکت: بپرسید، ساده توضیح بدهید یا خودِ BrandNameFa را بهتر کنید", href: /fa/contribute/}
       - {text: طراحی (به انگلیسی), href: /git/osos/osos/src/branch/main/docs/system/00-overview.md}
       - {text: کد و همهٔ تغییرها (به انگلیسی), href: /git/osos/osos}
     vision_label: 'چشم‌انداز:'

@@ -73,7 +73,8 @@ class Entry(unittest.TestCase):
         passage = '<p id="p-test-1">Passage</p>'
         self.assertEqual(papers.paragraph_actions(passage, "/en/wlf-paper/"), passage)
         for enabled in (set(), {"source"}, {"wording", "error", "source"}):
-            with patch.object(papers, "live_kinds", return_value=enabled):
+            with (patch.object(papers, "live_kinds", return_value=enabled),
+                  patch.object(papers, "error_pilot", return_value=False)):
                 group = doc(papers.paragraph_actions(passage, door.notes.PAPER)).select_one(".rp-note")
             self.assertEqual(len(group.select("a")), 5)
             for a in group.select("a"):

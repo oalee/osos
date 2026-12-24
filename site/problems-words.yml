@@ -3,7 +3,7 @@
 # The design is docs/DESIGN-2026-12-16-PROBLEMS.md. The `fa:` block at the end is an AI draft translation (P8), to be read by a Farsi reader
 # before it is relied on; a Farsi key that is missing shows the English.
 en:
-  site: Open Science
+  site: BrandNameEn
   ai_note: "AI draft ({who}), not reviewed by a person."
   crumb_problems: Problems
   not_translated: "(not translated yet)"
@@ -24,7 +24,7 @@ en:
     raised_note: "Someone has checked and approved these reports. Each needs a person to take responsibility before work can begin."
     simulated: simulated
     others: Other problems
-    platform_h: "Problems with Open Science"
+    platform_h: "Problems with BrandNameEn"
     platform_note: "See what needs fixing and which questions are still open in the platform project."
     platform_go: "Open them in the platform project"
     platform_url: "/explore/#/osos/open-problems"
@@ -156,7 +156,7 @@ en:
     projects: Projects
     problems: Problems
     costs: Costs
-    about: About Open Science
+    about: About BrandNameEn
     code: Code
     note: AI draft, not reviewed by a person.
     noscript: "Reading works without JavaScript. Sending a message needs it."
@@ -199,7 +199,7 @@ en:
 
 fa:
   # AI draft translation, not reviewed by a Farsi reader. Names of works and of projects stay in English.
-  site: علم باز
+  site: BrandNameFa
   ai_note: "پیش‌نویس هوش مصنوعی ({who})؛ هنوز کسی آن را بررسی نکرده است."
   crumb_problems: مسئله‌ها
   not_translated: "(هنوز ترجمه نشده)"
@@ -219,8 +219,8 @@ fa:
     raised_by_readers: "مطرح‌شده توسط خوانندگان، هنوز بدون مسئول"
     raised_note: "این‌ها خوانده و تأیید شده‌اند. فقط وقتی مسئله می‌شوند که یک مسئول آن را بپذیرد."
     platform_h: "مسئله‌ها و پرسش‌های خودِ پلتفرم"
-    platform_note: "آنچه دربارهٔ خودِ علم باز اشتباه یا تصمیم‌نگرفته است. آن‌ها در پروژهٔ علم باز هستند، نه اینجا."
-    platform_go: "بازکردن آن‌ها در پروژهٔ علم باز"
+    platform_note: "آنچه دربارهٔ خودِ BrandNameFa اشتباه یا تصمیم‌نگرفته است. آن‌ها در پروژهٔ BrandNameFa هستند، نه اینجا."
+    platform_go: "بازکردن آن‌ها در پروژهٔ BrandNameFa"
     simulated: شبیه‌سازی‌شده
   stations:
     problem: {name: مسئله, short: مسئله, id: problem}
@@ -328,7 +328,7 @@ fa:
     answer_none: "هنوز داده نشده. مسئول با یکی از چهار کلمه و با دلیل پاسخ می‌دهد: {words}."
     or: یا
     owner: مسئول
-    owner_role: "نگهدارندهٔ علم باز"
+    owner_role: "نگهدارندهٔ BrandNameFa"
     owner_none: "هنوز نام‌برده نشده"
     date: "تاریخ پاسخ"
     not_set: "هنوز تعیین نشده"
@@ -339,7 +339,7 @@ fa:
     projects: پروژه‌ها
     problems: مسئله‌ها
     costs: هزینه‌ها
-    about: "دربارهٔ علم باز"
+    about: "دربارهٔ BrandNameFa"
     code: کد
     note: "پیش‌نویس هوش مصنوعی؛ هنوز کسی آن را بررسی نکرده است."
     noscript: "خواندن بدون جاوااسکریپت کار می‌کند. فرستادن پیام به آن نیاز دارد."

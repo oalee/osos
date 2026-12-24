@@ -17,18 +17,21 @@ from tools import board_sync as board
 
 
 class ForgeFixture:
-    def __init__(self):
+    def __init__(self, slug="osos"):
+        self.slug = slug
+        self.repo = "/osos/" + slug
+        self.projects = self.repo + "/projects"
         self.labels, self.milestones, self.issues = [], [], []
         self.columns, self.cards, self.writes = {}, {}, []
-        self.board = "/osos/osos/projects/7"
+        self.board = self.projects + "/7"
 
     def login(self):
         pass
 
     def page(self, url):
         path = urlsplit(url).path
-        if path == board.PROJECTS:
-            html = f'<a href="/git{self.board}">Building OSOS</a>' if self.columns else ""
+        if path == self.projects:
+            html = f'<a href="/git{self.board}">{board.board_title(self.slug)}</a>' if self.columns else ""
         elif path == self.board:
             html = ""
             for cid, title in self.columns.items():
@@ -44,12 +47,12 @@ class ForgeFixture:
 
     def post(self, url, **fields):
         self.writes.append(url)
-        if url == board.PROJECTS + "/new":
-            assert not self.columns and fields["title"] == "Building OSOS"
+        if url == self.projects + "/new":
+            assert not self.columns and fields["title"] == board.board_title(self.slug)
             self.columns[31] = "Uncategorized"
         elif url == self.board + "/columns/new":
             self.columns[len(self.columns) + 31] = fields["title"]
-        elif url.startswith("/osos/osos/issues/projects?issue_ids="):
+        elif url.startswith(self.repo + "/issues/projects?issue_ids="):
             iid = int(url.split("=")[1])
             assert fields["id"] == 7 and iid not in self.cards
             self.cards[iid] = 31
@@ -59,6 +62,8 @@ class ForgeFixture:
     def request(self, method, url, data=None, *, web=False):
         path = urlsplit(url).path
         if method == "GET":
+            if path == "":
+                return dict(full_name=self.repo[1:], private=False, archived=False)
             args = parse_qs(urlsplit(url).query)
             if path != "/labels":
                 assert args["state"] == ["all"]
@@ -114,6 +119,42 @@ class BoardTest(unittest.TestCase):
 
     def setUp(self):
         self.api = ForgeFixture()
+
+    def test_apply_project_isolated_board_and_snapshot(self):
+        slug = "taiwan-digital-democracy"
+        api = ForgeFixture(slug)
+        rows = board.inventory(slug)
+        with patch.object(board, "Forge", return_value=api) as make, \
+                patch.object(sys, "argv", ["board_sync.py", "apply", "--project", slug]):
+            board.main()
+            make.assert_called_once_with(slug)
+            self.assertEqual(len(api.cards), len(rows))
+            self.assertEqual(list(api.columns.values()), list(board.COLUMNS.values()))
+            self.assertEqual({m["title"] for m in api.milestones}, set(board.calendar(rows, slug)))
+            self.assertNotIn("Step 1", {m["title"] for m in api.milestones})
+            self.assertTrue(all("/en/projects/" + slug + "/" in i["body"] and "AI draft" in i["body"]
+                                for i in api.issues))
+            api.writes.clear()
+            board.main()
+            self.assertFalse(api.writes)
+            self.assertEqual(board.snapshot(api), sorted(
+                [dict(r, number=i, state="open") for i, r in enumerate(rows, 1)], key=lambda r: r["id"]))
+            for meta in [dict(private=True), dict(archived=True, private=False),
+                         dict(full_name="osos/osos", private=False)]:
+                with patch.object(api, "request", return_value=dict({"full_name": "osos/" + slug}, **meta)), \
+                        self.assertRaises(board.BoardError):
+                    board.main()
+                self.assertFalse(api.writes)
+
+    def test_transport_uses_project_and_no_parent(self):
+        with patch.object(board.mirror, "admin_secret", return_value="fixture"), \
+                patch.object(board.http.client, "HTTPConnection") as make:
+            api = board.Forge("taiwan-polis")
+            conn = make.return_value
+            conn.getresponse.return_value.status = 200
+            conn.getresponse.return_value.read.return_value = b"[]"
+            api.request("GET", "/issues")
+            self.assertEqual(conn.request.call_args.args[1], "/api/v1/repos/osos/taiwan-polis/issues")
 
     def test_inventory_and_plan_without_login(self):
         with patch.object(board.mirror, "admin_secret", side_effect=AssertionError), \
@@ -277,6 +318,7 @@ class BoardTest(unittest.TestCase):
         r = self.rows[0]
         board.apply(self.api, [r])
         target = MagicMock()
+        target.with_suffix.return_value.is_symlink.return_value = False
         board.export(self.api, target)
         saved = target.with_suffix.return_value.write_text.call_args.args[0]
         self.assertNotIn("fixture-only", saved)

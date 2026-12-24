@@ -21,7 +21,11 @@ and the public log does not hold them, the trail gets one step `source: private-
 Words reach such a step only through the author's approval of one excerpt (plan, section 4); this tool cannot fill it.
 No record, person or address is named in this code.
 """
-import difflib, glob, json, os, re, subprocess, sys
+if __package__:
+    from . import brand
+else:
+    import brand
+import difflib, glob, html, json, os, re, subprocess, sys
 import yaml
 from study_words import OLD_LABEL, public_subject
 
@@ -117,7 +121,6 @@ def public_trail(data):
 
 def log_page():
     """the public log as one readable page, retaining anchors for omitted messages"""
-    import html
     rows = []
     seen = {}
     for m in re.finditer(r"^\*\*(%s)\*\*\n\n((?:>.*\n?)+)" % TS, public_log(), re.M):
@@ -132,7 +135,7 @@ def log_page():
 
 
 LOG_PAGE = """<!doctype html>
-<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The author's instructions, word for word · Open Science</title>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The author's instructions, word for word · """ + html.escape(brand.EN) + """</title>
 <style>
 :root{color-scheme:light dark;--bg:#fafafb;--s:#fff;--t:#1c2230;--m:#596273;--b:#e1e4ea;--a:#0b6e6e;--as:#e3f3f2}
 [data-theme=dark]{--bg:#0f1218;--s:#171b23;--t:#e6e8ec;--m:#9aa3b2;--b:#272d38;--a:#5cc8c8;--as:#14302f}

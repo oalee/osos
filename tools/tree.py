@@ -13,6 +13,10 @@ The format is the "model" section of tree.yml; "how_a_project_adds_a_topic" ther
 While tree.yml says live: false, tools/promote_staging.sh keeps /en/tree/ and api/tree.json out of a release.
 Stdlib + PyYAML. The pages reuse the shell (head, top bar, reading script, footer) of a built wiki page.
 """
+if __package__:
+    from . import brand
+else:
+    import brand
 import glob, html, json, os, re, sys
 import yaml
 
@@ -239,7 +243,7 @@ def tree_json(topics, errors, tree, refs):
             hist.append(dict({k: l.get(k) for k in ("relation", "from_idea", "to_idea", "status", "proposed_by", "source", "reason",
                                                     "decided_by", "decided_reason")}, topic=t["id"]))
     planned = [b for b in tree.get("branch") or [] if b["id"] not in topics]
-    return {"about": "The Open Science knowledge tree: research topics contributed by projects (site/projects/*/research/*.yml). AI drafts unless a topic says reviewed_by_person.",
+    return {"about": f"The {brand.EN} knowledge tree: research topics contributed by projects (site/projects/*/research/*.yml). AI drafts unless a topic says reviewed_by_person.",
             "live": bool(tree.get("live")), "model": {k: v for k, v in (tree.get("model") or {}).items()}, "warnings": [{"file": f, "warning": m} for f, m in tree.get("_warnings") or []], "topics": out_topics,
             "links": {"prerequisite": pre, "historical": hist}, "planned": planned,
             "skipped": [{"file": f, "error": m} for f, m in errors]}
@@ -383,7 +387,7 @@ class Shell:
         self.head = re.sub(r'(<nav[^>]*id="sitenav"[^>]*>.*?)<a ([^>]*) aria-current="true">', r"\1<a \2>", self.head, flags=re.S)
 
     def page(self, path, title, desc, main):
-        h = re.sub(r"<title>.*?</title>", lambda m: "<title>%s · Open Science</title>" % E(title), self.head, count=1, flags=re.S)
+        h = re.sub(r"<title>.*?</title>", lambda m: f"<title>{E(title)} · {E(brand.EN)}</title>", self.head, count=1, flags=re.S)
         h = re.sub(r'<meta name="description" content="[^"]*">', lambda m: '<meta name="description" content="%s">' % E(desc[:160]), h, count=1)
         h = re.sub(r'<link rel="canonical" href="[^"]*">', lambda m: '<link rel="canonical" href="https://ososcience.duckdns.org%s">' % path, h, count=1)
         return h + main + self.tail
@@ -434,7 +438,7 @@ def index_main(topics, errors, tree, refs):
     h = ['<main id="main">', STYLE, '<p class="kind">Knowledge tree · preview</p>' if not tree.get("live") else '<p class="kind">Knowledge tree</p>',
          '<nav class="crumbs" aria-label="Path"><a href="/en/">Home</a> › <a href="/en/projects/%s/">Knowledge tree: education science and open science</a> › <span aria-current="page">Topics and data model</span></nav>' % HOME,
          "<h1>Knowledge tree: topics and data model</h1>",
-         '<article id="reading" data-have="" data-hasshort="0"><p><strong>The research that Open Science decisions rest on, one topic at a time: each topic has a plain and an expert version, '
+         f'<article id="reading" data-have="" data-hasshort="0"><p><strong>The research that {E(brand.EN)} decisions rest on, one topic at a time: each topic has a plain and an expert version, '
          'and every claim names a source that was opened and checked.</strong> Any project can add a topic.</p>'
          '<p class="testnote">AI draft (claude-fable-5-2), not yet reviewed by a person. The data is in Git: <code>site/projects/*/research/*.yml</code>, collected into <a href="/api/tree.json">api/tree.json</a>.</p>']
     by_proj = {}
@@ -456,7 +460,7 @@ def index_main(topics, errors, tree, refs):
                      % (E(t["id"]), E(t["title"]), E(t["summary"]), ver, n, E(vs), E(br), E(gr)))
         h.append("</ul>")
     planned = [b for b in tree.get("branch") or [] if b["id"] not in topics]
-    h.append('<h2>Planned in this branch, not written (%d)</h2><p>The short list of what the Open Science videos and the platform rest on. Nothing more is written before two real readers have read the samples.</p><ul class="tree-list">' % len(planned))
+    h.append(f'<h2>Planned in this branch, not written ({len(planned)})</h2><p>The short list of what the {E(brand.EN)} videos and the platform rest on. Nothing more is written before two real readers have read the samples.</p><ul class="tree-list">')
     for b in planned:
         name = '<a href="/en/%s/">%s</a>' % (E(b["page"]), E(b["title"])) if b.get("page") else E(b["title"])
         src = "; ".join(cite(refs[k]) for k in b.get("sources_in_hand") or [] if k in refs)
@@ -540,7 +544,7 @@ def build(dist):
     json.dump(tree_json(topics, errors, tree, refs), open(os.path.join(dist, "api", "tree.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     shell = Shell(dist)
     _BUTTON[0] = shell.button
-    put(dist, "/en/tree/", shell.page("/en/tree/", "Knowledge tree: topics and data model", "Research topics behind Open Science decisions, each in a plain and an expert version with checked sources.", index_main(topics, errors, tree, refs)))
+    put(dist, "/en/tree/", shell.page("/en/tree/", "Knowledge tree: topics and data model", f"Research topics behind {brand.EN} decisions, each in a plain and an expert version with checked sources.", index_main(topics, errors, tree, refs)))
     for t in topics.values():
         put(dist, "/en/tree/%s/" % t["id"], shell.page("/en/tree/%s/" % t["id"], t["title"], t["summary"], topic_main(t, topics, tree, refs, dist)))
     n = 0

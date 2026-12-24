@@ -10,6 +10,7 @@ and YAML files named in ITEMS.
   tools/variant_data.py --check [OUT]    build, then fail if any field of any item is empty
   tools/variant_data.py --check-only F   check an existing file F
 """
+import brand
 import argparse, collections, datetime, glob, html, json, os, re, subprocess, sys
 import yaml
 from study_words import public_subject
@@ -89,11 +90,13 @@ def read_md(rel):
     m = re.match(r"---\n(.*?)\n---\n", raw, re.S)
     if m:
         front = yaml.safe_load(m.group(1)) or {}
+        if "title" in front:
+            front["title"] = brand.reader_text(front["title"])
         raw = raw[m.end():]
     raw = raw.split("<!-- provenance-footer -->")[0]
     lines = [l for l in raw.split("\n") if not re.match(r"^:::", l.strip()) and not l.startswith("**Next:**")
              and not l.startswith("Next:")]
-    return front, "\n".join(lines)
+    return front, brand.reader_text("\n".join(lines))
 
 
 def split_sections(body):
@@ -157,7 +160,7 @@ def load_qa():
     out = []
     for f in sorted(os.listdir(d)):
         if f.endswith(".yml"):
-            y = yaml.safe_load(open(os.path.join(d, f), encoding="utf-8"))
+            y = brand.expand(yaml.safe_load(open(os.path.join(d, f), encoding="utf-8")))
             y["_file"] = "site/qa/qa/" + f
             out.append(y)
     return out
@@ -471,7 +474,7 @@ def commits_of(file, repo=None, repo_path=None, forge=None):
 def project_title(pid):
     """The one name of a project: its title in site/map/graph.yml (never a typed copy)."""
     try:
-        for x in yaml.safe_load(open(os.path.join(ROOT, "site/map/graph.yml"), encoding="utf-8")).get("projects", []):
+        for x in brand.expand(yaml.safe_load(open(os.path.join(ROOT, "site/map/graph.yml"), encoding="utf-8"))).get("projects", []):
             if x.get("slug") == pid: return x.get("title") or pid
     except OSError: pass
     return pid
@@ -618,7 +621,7 @@ def build():
                 seen_docs.add(d); it = case_doc_item(d)
                 if it: case_docs.append(it)
     return dict(extras=[fin] + docs, thread=THREAD, case=cases[0], cases=cases, cases_fa=cases_fa, case_docs=case_docs, generated_at=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                note="Text copied from existing Open Science pages; AI drafts, not reviewed by a person. Built by tools/variant_data.py.",
+                note=f"Text copied from existing {brand.EN} pages; AI drafts, not reviewed by a person. Built by tools/variant_data.py.",
                 items=items)
 
 
@@ -706,7 +709,7 @@ FA_CHROME = [
     ('<a href="/en/projects/">Projects</a>', '<a href="/en/projects/">پروژه‌ها</a>'),
     ('<a href="/en/problems/">Problems</a>', '<a href="/en/problems/">مسئله‌ها</a>'),
     ('<a href="/en/finances/">Costs</a>', '<a href="/en/finances/">هزینه‌ها</a>'),
-    ('<a href="/en/about/">About Open Science</a>', '<a href="/en/about/">دربارهٔ علم باز</a>'),
+    ('<a href="/en/about/">About BrandNameEn</a>', '<a href="/en/about/">دربارهٔ BrandNameFa</a>'),
     ('<a href="/git/osos/osos">Code</a>', '<a href="/git/osos/osos">کد</a>'),
     ('AI drafts, not reviewed by a person', 'پیش‌نویس‌های هوش مصنوعی؛ هیچ انسانی بررسی‌شان نکرده است'),
     ('This page needs JavaScript. The same study is on the <a href="/en/wlf-overview/">project page</a>.', 'این صفحه به جاوااسکریپت نیاز دارد. همین پژوهش در <a href="/en/wlf-overview/">صفحهٔ پروژه</a> هم هست.'),
@@ -763,12 +766,12 @@ def write_case_pages(dist):
             t = t.replace(tag, "<%s>%s</%s>" % (kind, body, kind), 1)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         open(path, "w", encoding="utf-8").write(t)
-    page(os.path.join(dist, "en/case/index.html"), "Cases · Open Science", "Real studies published here, each from the problem to what was found, how we know, what comes next and what it cost.",
+    page(os.path.join(dist, "en/case/index.html"), f"Cases · {brand.EN}", "Real studies published here, each from the problem to what was found, how we know, what comes next and what it cost.",
          obj={"list": [{"project": c["project"], "question": c["question"], "n": len(c["parts"])} for c in data["cases"]]})
     for no, c in enumerate(data["cases"]):
-        page(os.path.join(dist, "en/case", c["project"], "index.html"), c["question"] + " · Open Science", c.get("description") or "One real study, from the problem to what was found, how we know, what comes next and what it cost, in %s short parts." % {3: "three", 4: "four", 5: "five", 6: "six", 7: "seven"}.get(len(c["parts"]), str(len(c["parts"]))), obj=meta(c, no, "en"))
+        page(os.path.join(dist, "en/case", c["project"], "index.html"), c["question"] + f" · {brand.EN}", c.get("description") or "One real study, from the problem to what was found, how we know, what comes next and what it cost, in %s short parts." % {3: "three", 4: "four", 5: "five", 6: "six", 7: "seven"}.get(len(c["parts"]), str(len(c["parts"]))), obj=meta(c, no, "en"))
     for slug, c in data.get("cases_fa", {}).items():
-        page(os.path.join(dist, "fa/case", slug, "index.html"), c["question"] + " · علم باز", c.get("description") or c["question"], "fa", obj=meta(c, [x["project"] for x in data["cases"]].index(slug) if slug in [x["project"] for x in data["cases"]] else 0, "fa"))
+        page(os.path.join(dist, "fa/case", slug, "index.html"), c["question"] + f" · {brand.FA}", c.get("description") or c["question"], "fa", obj=meta(c, [x["project"] for x in data["cases"]].index(slug) if slug in [x["project"] for x in data["cases"]] else 0, "fa"))
     fp = os.path.join(dist, "fa/index.html")      # the Farsi home links its own Farsi case, not the English variant page
     if os.path.exists(fp) and "wlf-propaganda" in data.get("cases_fa", {}):
         h = open(fp, encoding="utf-8").read()

@@ -38,7 +38,8 @@ class EditorLanguage(unittest.TestCase):
         labels = Labels()
         labels.feed((EDITOR / "static/index.html").read_text())
         fa = json.loads((EDITOR / "src/fa.json").read_text())
-        self.assertFalse(labels.labels - fa.keys())
+        keys = {s.replace("BrandNameEn", "{brand}") for s in labels.labels}
+        self.assertFalse(keys - fa.keys() - {"{brand}"})
         for s in [*fa.values(), *words["fa"].values()]:
             self.assertRegex(s, "[آ-ی]")
         self.assertIn('lang="en" dir="ltr" id="rich"', (EDITOR / "static/index.html").read_text())
@@ -50,9 +51,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const code = fs.readFileSync('src/i18n.js', 'utf8').replace("import fa from './fa.json';",
   () => 'const fa = ' + fs.readFileSync('src/fa.json', 'utf8') + ';');
+globalThis.document = {documentElement: {dataset: {brandEn: 'Example', brandFa: 'نمونه'}}};
 globalThis.location = {hash:'#suggest=river&lang=fa'};
 const {ui, lang, language, errorText} = await import('data:text/javascript,' + encodeURIComponent(code));
 assert.equal(lang, 'fa');
+assert.equal(ui('{brand} Writing'), 'نگارش در نمونه');
+assert.equal(ui('{brand} home'), 'صفحهٔ اصلی نمونه');
 assert.equal(language({hash:'#paper=study&lang=en'}, 'fa-IR'), 'en');
 assert.equal(language({search:'?proposal=one&lang=fa'}, 'en'), 'fa');
 assert.equal(language({}, 'fa-IR'), 'fa');

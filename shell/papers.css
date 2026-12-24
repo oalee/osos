@@ -156,3 +156,47 @@
 }
 .rp-paper #reading>.rp-preface{font:1rem/1.6 system-ui,sans-serif}
 .rp-paper #reading>#s-abstract{margin-block-start:.3rem;padding-block-start:.6rem}
+
+/* The guide is separate from the quoted manuscript and its change history. */
+.rp .rp-evidence {
+  margin-block:var(--ds-space-2);
+  padding:var(--ds-space-2);
+  border-radius:var(--ds-radius-sheet);
+}
+.rp-evidence ol {list-style:none;padding:0;margin:var(--ds-space-1) 0}
+.rp-evidence li {padding-top:var(--ds-space-1);border-block-start:1px solid var(--ds-tint)}
+.rp-evidence li a {display:inline-block;line-height:44px;font-size:var(--ds-note)}
+.rp-evidence li div>a {margin-inline-end:var(--ds-space-2)}
+.rp-evidence bdi {white-space:nowrap}
+.rp-evidence p {color:var(--ds-muted)}
+.rp-evidence p a {font-weight:700}
+.rp-evidence:lang(fa) {line-height:1.9}
+
+/* A single pair of direct actions, with secondary tools under More. */
+.rp-paper #reading .rp-feedback {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  background:transparent;
+  font-size:var(--ds-note);
+  gap:0 var(--ds-space-1);
+}
+.rp-feedback a {color:var(--ds-muted);margin:0;font:inherit;min-height:44px}
+.rp-feedback a:hover,.rp-feedback a:focus-visible {color:var(--ds-accent)}
+.rp-feedback a+a::before {content:"/";margin-inline-end:var(--ds-space-1)}
+.rp-feedback span {color:var(--ds-muted)}
+.rp-paper #reading .rp-note[data-feedback] {column-gap:0}
+.rp-paper #reading .rp-feedback + details summary {
+  min-width:44px;text-align:center;list-style:none;font-size:1.1rem;padding:0;line-height:44px
+}
+.rp-feedback + details summary::-webkit-details-marker {display:none}
+.rp-paper #reading .rp-feedback + details[open] summary {width:44px}
+@media (hover:hover) and (pointer:fine) {
+  #reading .rp-feedback,#reading .rp-feedback + :where(details:not([open])) {opacity:0}
+  #reading p:is(:hover,:focus-within,:target) + .rp-note > *,
+  #reading .rp-note:is(:hover,:focus-within) > *,
+  #reading .rp-note:has(details[open]) > * {opacity:1}
+}
+@media (any-pointer:coarse) {
+  #reading .rp-feedback,#reading .rp-feedback + details:not([open]) {opacity:1}
+}

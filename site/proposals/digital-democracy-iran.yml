@@ -27,7 +27,7 @@ method:
   plain: "We would start safely, with a literature review and a threat model, and run a small pilot with the Iranian diaspora only if the safety case holds."
   expert: "See the method options below: a literature review, a threat model and safety case, a diaspora deliberation pilot and, if the review finds suitable cases, a comparative case study."
 why:
-  - {title: "The author's case.", text: "The OSOS project on [propaganda around Woman Life Freedom](../projects/wlf-propaganda/wlf-overview.md) already studies Iranian online discourse, so the project has language skills, context and data on propaganda in this setting."}
+  - {title: "The author's case.", text: "The BrandNameEn project on [propaganda around Woman Life Freedom](../projects/wlf-propaganda/wlf-overview.md) already studies Iranian online discourse, so the project has language skills, context and data on propaganda in this setting."}
   - {title: "A contested online space.", text: "Research describes Iranian Twitter activism as taking place \"in times of computational propaganda\" [@kermani2023mahsaamini], and the WLF study found coordinated ideological groups using the same movement hashtags for opposite aims ([Chapter 7](../projects/wlf-propaganda/wlf-paper-7-discussion.md)). Any deliberation tool here must expect manipulation."}
   - {title: "A large diaspora", text: "that discusses Iran's future in public, often under pseudonyms. Its size and composition are not estimated here."}
 questions:
@@ -36,7 +36,7 @@ questions:
   - {id: RQ3, name: Feasibility, text: "In a pilot with diaspora participants, do people take part, does the opinion map show groups and statements that bridge them, and does manipulation appear?"}
   - {id: RQ4, name: Comparison, text: "What carries over from deliberation in democracies (for example vTaiwan) to authoritarian settings, and what does not? Cases are chosen in the literature review."}
 methods:
-  - {title: "Literature review", answers: "RQ1, RQ4", text: "A structured review of research on digital repression, online deliberation and participation in authoritarian contexts, starting from the cited works. Output: a report and an annotated bibliography in the OSOS citation tree."}
+  - {title: "Literature review", answers: "RQ1, RQ4", text: "A structured review of research on digital repression, online deliberation and participation in authoritarian contexts, starting from the cited works. Output: a report and an annotated bibliography in the BrandNameEn citation tree."}
   - {title: "Threat model and safety case", answers: "RQ2", text: "Written with security practitioners and people from the diaspora; published."}
   - {title: "Diaspora deliberation pilot", answers: "RQ3", text: "One Pol.is-style conversation on a question chosen with diaspora groups (for example, which principles should guide a future constitution, linking to [osos/I-008](../decisions.md#i-008)), in Persian and English, with 100 to 300 participants, moderated by Persian speakers."}
   - {title: "Comparative case study", answers: "RQ4", text: "if the review finds suitable cases."}

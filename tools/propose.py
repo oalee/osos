@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """Send branch commits for private OSOS review. No push, local state or configuration changes."""
+if __package__:
+    from . import brand
+else:
+    import brand
 import argparse
 import getpass
 import hashlib
@@ -60,7 +64,7 @@ def main():
         payload = collect(args.title, args.why)
         for initial, zone in re.findall(r'^From: (.).*\nDate: .*([+-]\d{4})$', payload['patch'], re.M):
             print('Found in your patch', initial if initial.isalpha() else '•', '••• <•••@•••>', zone)
-        print('Open Science replaces commit identities with the pen name and no-reply address shown on your account, at 00:00 UTC.')
+        print(f'{brand.EN} replaces commit identities with the pen name and no-reply address shown on your account, at 00:00 UTC.')
         print('Remove private details from the diff. Entering a code sends this branch and agrees to pen-name credit.')
         print(f'Get a one-time code at https://{HOST}/account/')
         with warnings.catch_warnings():

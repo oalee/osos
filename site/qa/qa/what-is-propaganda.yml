@@ -24,7 +24,7 @@ answers:
 
       The word has not always sounded bad. Long ago it was a neutral word for any material that promotes certain opinions. Since the twentieth century it has usually meant manipulation [C3].
 
-      Open Science gives a one-sentence definition on its topic page: deliberate, systematic attempts to shape what people perceive and think, to serve the propagandist's aims [C4].
+      BrandNameEn gives a one-sentence definition on its topic page: deliberate, systematic attempts to shape what people perceive and think, to serve the propagandist's aims [C4].
     claims:
       - id: C1
         statement: "Propaganda is a form of mass communication that is primarily used to influence an audience and persuade them to further an agenda."
@@ -51,7 +51,7 @@ answers:
             status: addressed
             reply: "The short answer says what propaganda does and does not call it bad; the full answer notes that the word has not always sounded negative."
       - id: C4
-        statement: "Open Science defines propaganda as deliberate, systematic attempts to shape what people perceive and think in order to serve the propagandist's aims."
+        statement: "BrandNameEn defines propaganda as deliberate, systematic attempts to shape what people perceive and think in order to serve the propagandist's aims."
         source_url: "https://ososcience.duckdns.org/en/wiki-propaganda/"
         source_title: "Propaganda, OSOS topic page"
         quote: "Deliberate, systematic attempts to shape what people perceive and think in order to serve the propagandist's aims."
@@ -73,12 +73,12 @@ fa:
 
     این واژه همیشه بد به گوش نمی‌آمد. در گذشته واژه‌ای خنثی برای هر مطلبی بود که عقیده‌های معینی را ترویج می‌کرد. از قرن بیستم به بعد معمولاً به معنای دست‌کاری به‌کار می‌رود [C3].
 
-    علم باز در صفحه‌ی موضوع خود تعریفی یک‌جمله‌ای می‌دهد: تلاش‌های عمدی و منظم برای شکل‌دادن به آنچه مردم درک می‌کنند و می‌اندیشند، در خدمت اهداف تبلیغ‌گر [C4].
+    BrandNameFa در صفحه‌ی موضوع خود تعریفی یک‌جمله‌ای می‌دهد: تلاش‌های عمدی و منظم برای شکل‌دادن به آنچه مردم درک می‌کنند و می‌اندیشند، در خدمت اهداف تبلیغ‌گر [C4].
   claims:
     C1: پروپاگاندا نوعی ارتباط جمعی است که عمدتاً برای تأثیرگذاری بر مخاطب و متقاعد کردنش به پیشبرد یک برنامه‌ی مشخص به‌کار می‌رود.
     C2: 'پروپاگاندا ممکن است عینی نباشد: اغلب واقعیت‌ها را گزینشی نشان می‌دهد، یا از زبان بارمعنایی برای برانگیختن پاسخ عاطفی به‌جای پاسخ عقلانی استفاده می‌کند.'
     C3: از قرن بیستم، واژه‌ی انگلیسی به دست‌کاری گره خورده است، هرچند در گذشته اصطلاحی خنثی برای هر مطلبی بود که عقیده‌ها یا ایدئولوژی‌های معینی را ترویج می‌کند.
-    C4: علم باز پروپاگاندا را تلاش‌های عمدی و منظم برای شکل‌دادن به آنچه مردم درک می‌کنند و می‌اندیشند، در خدمت اهداف تبلیغ‌گر، تعریف می‌کند.
+    C4: BrandNameFa پروپاگاندا را تلاش‌های عمدی و منظم برای شکل‌دادن به آنچه مردم درک می‌کنند و می‌اندیشند، در خدمت اهداف تبلیغ‌گر، تعریف می‌کند.
   counter_claims:
     X1:
       statement: همه‌ی زبان‌ها یا فرهنگ‌ها این واژه را منفی نمی‌دانند؛ برای نمونه واژه‌ی چینی شوان‌چوان در گفتمان رسمی حزب واژه‌ای خنثی‌تر یا مثبت تلقی می‌شود.

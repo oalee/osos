@@ -74,7 +74,8 @@
     button.setAttribute('aria-label', label)
     button.setAttribute('aria-haspopup', 'dialog')
     const tools = paragraph.nextElementSibling
-    if (tools?.matches('.rp-note')) tools.prepend(button)
+    if (tools?.matches('.rp-note[data-feedback]')) tools.querySelector('.rp-choices').prepend(button)
+    else if (tools?.matches('.rp-note')) tools.prepend(button)
     else paragraph.after(button)
     button.onclick = async () => {
       title.textContent = label

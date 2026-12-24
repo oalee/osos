@@ -1,5 +1,9 @@
 """Shared reading of the versions data (docs/DESIGN-2026-12-12-VERSIONS.md): pages, entries, words, the store, the Git links.
 Used by tools/page_versions.py, tools/versions_page.py and tools/dashboard_export.py. Python standard library and PyYAML only."""
+if __package__:
+    from . import brand
+else:
+    import brand
 import hashlib, json, os, re, subprocess
 import yaml
 
@@ -36,7 +40,7 @@ def entries():
 
 
 def words():
-    return load("site/versions-words.yml")
+    return brand.expand(load("site/versions-words.yml"))
 
 
 def tr(node, lang, **fill):

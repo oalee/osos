@@ -1,0 +1,68 @@
+- id: COMPARE
+  title: Finish the editor comparison
+  goal: List what worked in each of the four editors.
+  why: The first comparison left some tests unfinished.
+  owner: unassigned
+  area: organize
+  kind: rehearse
+  milestone: Editor comparison
+  status: in-progress
+  links:
+  - project
+  done-when: Every missing test has a reason and each result has a screenshot.
+  iteration: 2026-W53
+  start: 2026-12-28
+  due: 2027-01-03
+  type: task
+  ai_draft: true
+- id: REHEARSE
+  title: Try a review in two languages
+  goal: Test typing together, suggestions, comments and restoring a version.
+  why: A review should work with Farsi paragraphs too.
+  owner: unassigned
+  area: organize
+  kind: rehearse
+  milestone: Editor comparison
+  status: ready
+  links:
+  - project
+  done-when: The comparison records each step on the remaining editors.
+  iteration: 2026-W53
+  start: 2026-12-28
+  due: 2027-01-03
+  type: task
+  ai_draft: true
+- id: READERS
+  title: Watch three people try a review
+  goal: Ask people without a technical background to review a paragraph.
+  why: Timing and mistakes can show where people get stuck.
+  owner: unassigned
+  area: organize
+  kind: rehearse
+  milestone: Reader test
+  status: waiting-author
+  links:
+  - project
+  done-when: The record lists the time and problems for three reviews.
+  iteration: 2027-W01
+  start: 2027-01-04
+  due: 2027-01-10
+  type: task
+  ai_draft: true
+- id: CHOICE
+  title: Which editor fits the review process?
+  goal: Compare the options against the review tests.
+  why: The project needs a reason for its choice.
+  owner: unassigned
+  area: organize
+  kind: rehearse
+  milestone: Decision
+  status: waiting-author
+  links:
+  - project
+  done-when: The decision names the options, evidence and objections.
+  iteration: 2027-W02
+  start: 2027-01-11
+  due: 2027-01-17
+  type: question
+  ai_draft: true

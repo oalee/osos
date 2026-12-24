@@ -2,6 +2,7 @@
 """The About hub, /en/about/ and /fa/about/ (docs/SYSTEM-REDESIGN-2026-12-17.md slice 2). Words: site/about.yml; styles: shell/vision.css
 (its .vz-doors cards) plus shell/about.css. Usage: about_page.py DIST  (build hook tools/build_hooks/about-page.sh).
 The old governance text now lives at /en/governance/ (site/governance.md). AI draft, not reviewed by a person."""
+import brand
 import html, os, re, shutil, sys
 from pathlib import Path
 import yaml
@@ -60,6 +61,7 @@ def historical_intro(source, words, enabled):
 
 
 def page(t, lang):
+    t = brand.expand(t)
     fa = lang == "fa"
     return PAGE % dict(lang=lang, dir="rtl" if fa else "ltr", olang="en" if fa else "fa", title=E(t["title"]), desc=E(t["lead"]), kicker=E(t["kicker"]), h1=E(t["h1"]),
                        runs=E(t["runs"]), rules=f'<a href="/fa/governance/">{E(t["rules"])}</a>' if fa else "",
@@ -69,7 +71,7 @@ def page(t, lang):
 
 
 def build(dist):
-    cfg = yaml.safe_load((Path(ROOT) / "site/about.yml").read_text(encoding="utf-8"))
+    cfg = brand.expand(yaml.safe_load((Path(ROOT) / "site/about.yml").read_text(encoding="utf-8")))
     old = Path(dist) / "en/about-osos/index.html"
     if old.is_file():
         source = old.read_text(encoding="utf-8")

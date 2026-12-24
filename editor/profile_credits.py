@@ -10,6 +10,7 @@ import contributions
 import error_pilot
 import features
 import identity
+import paper_release
 import proposal_page
 import proposals
 import report_panel
@@ -39,6 +40,7 @@ def decisions(store, uid, name, papers, own, public, t):
         # Do not observe a decision between the thread write and rollback.
         with store.lock:
             threads = store.threads.load(label + "/" + sp["doc"])
+            editions = paper_release.credit_map(store, sp)
         for change in threads.values():
             if (change.get("kind") != "change" or change.get("uid") != uid
                     or change.get("status") not in ("open", "decided")):
@@ -48,6 +50,11 @@ def decisions(store, uid, name, papers, own, public, t):
                         and part.get("change") == change["id"] and part.get("kind") == "suggestion"
                         and part["status"] in ("accepted", "partial")]
             if not accepted:
+                continue
+            version = paper_release.since(editions, change, accepted)
+            if version:
+                accepted = [p for p in accepted if (uid, change["id"], p["id"]) in editions]
+            elif not features.enabled(store.cfg, "profile_credits"):
                 continue
             number = change.get("number")
             visible = (can_publish and change.get("author") == name and type(number) is int and 0 < number < 10**10
@@ -61,6 +68,8 @@ def decisions(store, uid, name, papers, own, public, t):
                           t("Accepted passage · 1 word") if count else t("Accepted change"))
             if any(part.get("ai") for part in accepted):
                 label_text += " · " + t("AI-assisted")
+            if version:
+                label_text += f" · in the paper since version {version}"
             if visible:
                 url = f"/edit/en/papers/{slug}/changes/{number}/"
             else:
@@ -91,7 +100,7 @@ def review_receipts(store, user, t):
 
 
 def current(store, user, handle, t, error):
-    if not features.enabled(store.cfg, "profile_credits") or not identity.valid_handle(handle):
+    if not features.credits(store.cfg) or not identity.valid_handle(handle):
         return []
     own = (isinstance(user, auth.PersonSession) and contributions.member(user)
            and user.get("account") == handle)
@@ -113,7 +122,8 @@ def current(store, user, handle, t, error):
         return []
     papers = list(contributions.papers(store, user) if own else contributions.spaces(store))
     rows = list(decisions(store, uid, name, papers, own, public, t))
-    if (features.enabled(store.cfg, "error_pilot") and not test
+    general = features.enabled(store.cfg, "profile_credits")
+    if (general and features.enabled(store.cfg, "error_pilot") and not test
             and any(sp["slug"] == error_pilot.SLUG for _, sp in papers)):
         for fix in error_pilot.public(store, error, contributor=(uid, name))["fixes"]:
             label = t("Reported an error · fixed in version {n}").format(n=fix["version"])
@@ -122,12 +132,12 @@ def current(store, user, handle, t, error):
             if not public:
                 label += " · " + t("Only you can see this credit here")
             rows.append(dict(text=label, url=notes.PAPER + "#" + fix["anchor"], private=not public))
-    if features.enabled(store.cfg, "moderation") and public:
+    if general and features.enabled(store.cfg, "moderation") and public:
         with accounts.connect() as db:
             if db.execute("""SELECT 1 FROM safety_history WHERE actor=?
                     AND action IN ('hide','keep','restore','refer','publish','return','decline')""", (uid,)).fetchone():
                 rows.append(dict(text=t("Moderation"), url="/account/moderation/", private=False))
-    if own:
+    if general and own:
         rows.extend(review_receipts(store, user, t))
     if test:
         for row in rows:

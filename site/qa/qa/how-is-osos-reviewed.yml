@@ -16,7 +16,7 @@ answers:
     prompt: "provenance/prompts/49-q-a-and-faq-first-slice.md"
     checked_by: null
     checked_on: null
-    short: "Usually not yet. While Open Science is being tested, nothing counts as reviewed unless a person has reviewed it and the page says so. How checking will work is still an open question."
+    short: "Usually not yet. While BrandNameEn is being tested, nothing counts as reviewed unless a person has reviewed it and the page says so. How checking will work is still an open question."
     full: |
       The design rule is that nothing is called reviewed until a person has reviewed it [C1].
 
@@ -25,12 +25,12 @@ answers:
       That is why this answer is itself labelled as an AI draft.
     claims:
       - id: C1
-        statement: "Open Science's principle of honest status: unfinished, untested and unverified things say so, and nothing is reviewed until a person has reviewed it."
+        statement: "BrandNameEn's principle of honest status: unfinished, untested and unverified things say so, and nothing is reviewed until a person has reviewed it."
         source_url: "https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md"
         source_title: "OSOS design document, section 2, principle 4 (public Git record)"
         quote: "Nothing is \"reviewed\" until a person has reviewed it."
       - id: C2
-        statement: "The Open Science record osos/Q-011 says there is no verification process yet, and that until one exists every AI-made page says that no person has reviewed it."
+        statement: "The BrandNameEn record osos/Q-011 says there is no verification process yet, and that until one exists every AI-made page says that no person has reviewed it."
         source_url: "https://ososcience.duckdns.org/en/decisions/#q-011"
         source_title: "OSOS records page, question osos/Q-011"
         quote: "Open. Until a process exists, every AI-made page says that no person has reviewed it."
@@ -44,7 +44,7 @@ fa:
   note: Farsi draft of the answer, translated from the English text in this file; no native speaker has checked it. Quotes of sources stay in their original language.
   date: '2026-12-10'
   title: آیا انسانی آنچه را اینجا می‌خوانم بررسی کرده است؟
-  short: معمولاً هنوز نه. تا وقتی علم باز در آزمایش است، هیچ چیز بازبینی‌شده به حساب نمی‌آید مگر اینکه انسانی بازبینی‌اش کرده باشد و صفحه چنین بگوید. اینکه بررسی چگونه کار خواهد کرد هنوز پرسشی باز است.
+  short: معمولاً هنوز نه. تا وقتی BrandNameFa در آزمایش است، هیچ چیز بازبینی‌شده به حساب نمی‌آید مگر اینکه انسانی بازبینی‌اش کرده باشد و صفحه چنین بگوید. اینکه بررسی چگونه کار خواهد کرد هنوز پرسشی باز است.
   full: |
     قاعده‌ی طراحی این است که هیچ چیز بازبینی‌شده خوانده نمی‌شود تا انسانی بازبینی‌اش کند [C1].
 
@@ -52,5 +52,5 @@ fa:
 
     به همین دلیل این پاسخ هم پیش‌نویس هوش مصنوعی برچسب خورده است.
   claims:
-    C1: 'اصل وضعیت صادقانه‌ی علم باز: چیز‌های ناتمام، ناآزموده و راستی‌آزمایی‌نشده این را می‌گویند، و هیچ چیز بازبینی‌شده نیست تا انسانی بازبینی‌اش کند.'
+    C1: 'اصل وضعیت صادقانه‌ی BrandNameFa: چیز‌های ناتمام، ناآزموده و راستی‌آزمایی‌نشده این را می‌گویند، و هیچ چیز بازبینی‌شده نیست تا انسانی بازبینی‌اش کند.'
     C2: سابقه‌ی osos/Q-011 می‌گوید هنوز فرایند راستی‌آزمایی وجود ندارد، و تا وقتی باشد هر صفحه‌ی ساخته‌شده با هوش مصنوعی می‌گوید هیچ انسانی بازبینی‌اش نکرده است.

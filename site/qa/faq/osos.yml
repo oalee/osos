@@ -3,7 +3,7 @@
 # To approve an entry the author checks the answer (answer status checked, checked_by, checked_on) and sets picked_by,
 # approved_by and approved_on here; the check rejects an approval over an unchecked answer.
 scope: osos
-title: "Common questions about Open Science"
+title: "Common questions about BrandNameEn"
 entries:
   - question: what-is-osos
     order: 1
@@ -12,7 +12,7 @@ entries:
     approved_by: null
     approved_on: null
     source_pages:
-      - {title: "Open Science front page text (site/index.md)", url: "https://ososcience.duckdns.org/git/osos/osos/src/branch/main/site/index.md"}
+      - {title: "BrandNameEn front page text (site/index.md)", url: "https://ososcience.duckdns.org/git/osos/osos/src/branch/main/site/index.md"}
       - {title: "Design document, sections 0 and 1", url: "https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md"}
   - question: how-is-osos-reviewed
     order: 2

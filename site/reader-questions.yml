@@ -23,7 +23,7 @@ papers:
     civic-technology:
       paragraph: p-summary-1
       en: ["How would I see what went into a study?", "The design calls for writing and reviewing research in public so readers can follow the work."]
-      fa: [از کجا بفهمم یک پژوهش چطور انجام شده است؟, "در طرح علم باز، مراحل نوشتن و بازبینی پژوهش در دسترس عموم است تا خوانندگان بتوانند روند کار را دنبال کنند."]
+      fa: [از کجا بفهمم یک پژوهش چطور انجام شده است؟, "در طرح BrandNameFa، مراحل نوشتن و بازبینی پژوهش در دسترس عموم است تا خوانندگان بتوانند روند کار را دنبال کنند."]
   wlf-propaganda:
     propaganda-and-conversation:
       paragraph: p-summary-1
@@ -33,10 +33,10 @@ papers:
 faq:
   - source: how-it-works
     en: ["What does open science mean here?", "You can follow how an idea changes, see who questioned it and read the reasons for decisions. The aim is for everyone to understand the work and help improve it.", How it works]
-    fa: [علم باز در اینجا یعنی چه؟, "می‌توانید مسیر تغییر یک ایده را دنبال کنید، ببینید چه کسی درباره‌اش تردید داشته و دلیل تصمیم‌ها را بخوانید. هدف این است که همه بتوانند کار را بفهمند و به بهتر شدن آن کمک کنند.", علم باز چگونه کار می‌کند؟]
+    fa: [علم باز در اینجا یعنی چه؟, "می‌توانید مسیر تغییر یک ایده را دنبال کنید، ببینید چه کسی درباره‌اش تردید داشته و دلیل تصمیم‌ها را بخوانید. هدف این است که همه بتوانند کار را بفهمند و به بهتر شدن آن کمک کنند.", BrandNameFa چگونه کار می‌کند؟]
   - source: decisions
     en: ["Why are the papers in English?", "We write and check the English text first because translations can quickly fall behind as the text changes. Academic papers are written in English only. You can read the questions and answers in Farsi and follow each link to the relevant English passage.", Language decisions]
-    fa: [چرا مقاله‌ها به انگلیسی نوشته می‌شوند؟, "وقتی متن مدام تغییر می‌کند، ترجمه خیلی زود از آن عقب می‌ماند. برای همین در علم باز اول متن انگلیسی را می‌نویسند و بررسی می‌کنند. مقاله‌های علمی فقط به انگلیسی نوشته می‌شوند. می‌توانید پرسش‌ها و پاسخ‌ها را به فارسی بخوانید و از پیوند زیر هر پاسخ به بند مربوط در متن انگلیسی برسید.", تصمیم‌های علم باز]
+    fa: [چرا مقاله‌ها به انگلیسی نوشته می‌شوند؟, "وقتی متن مدام تغییر می‌کند، ترجمه خیلی زود از آن عقب می‌ماند. برای همین در BrandNameFa اول متن انگلیسی را می‌نویسند و بررسی می‌کنند. مقاله‌های علمی فقط به انگلیسی نوشته می‌شوند. می‌توانید پرسش‌ها و پاسخ‌ها را به فارسی بخوانید و از پیوند زیر هر پاسخ به بند مربوط در متن انگلیسی برسید.", تصمیم‌های BrandNameFa]
   - source: contribute
     en: ["Do I have to give my real name?", "No. You can read without an account and use a pen name when you take part.", Participation and privacy]
     fa: [آیا باید نام واقعی‌ام را بگویم؟, "نه. برای خواندن مطالب به حساب کاربری نیاز ندارید و برای مشارکت هم می‌توانید از نام مستعار استفاده کنید.", مشارکت و حریم خصوصی]

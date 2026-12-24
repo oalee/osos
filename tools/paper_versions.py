@@ -8,6 +8,10 @@ A version is a Git tag paper/<slug>/v<N> on the commit that holds the manuscript
                                             python3 tools/paper_versions.py build <DIST>
 The academic text and the PDF are English only. The version list and citation controls are bilingual.
 """
+if __package__:
+    from . import brand
+else:
+    import brand
 from html import escape as esc, unescape
 from pathlib import Path
 import shlex
@@ -121,11 +125,16 @@ def published_words(text):
 
 def print_html(slug, ref):
     text = manuscript_at(slug, ref)
-    meta, _ = split_front(text)
     rec = record(slug)
     number = ref.rsplit('/v', 1)[1]
     commit = git('rev-parse', ref + '^{commit}').strip()
     day = git('log', '-1', '--format=%as', commit).strip()
+    return edition_html(text, rec, number, day)
+
+
+def edition_html(text, rec, number, day):
+    """The same print input before and after the author creates the tag."""
+    meta, _ = split_front(text)
     title = meta.get('title') or rec['title']
     article = papers.manuscript(text)
     label = rec.get('draft', '')
@@ -136,7 +145,7 @@ def print_html(slug, ref):
     badge = f'<p class="pv-label">{esc(label)}</p>' if show_label else ''
     return f'''<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><title>{esc(title)}</title>
 <style>{css}</style></head><body class="rp-page pv-print"><main class="rp"><header class="pv-head">
-<p class="pv-venue">Open Science · version {esc(number)} · {esc(day)}</p><h1>{esc(title)}</h1>{sub}{badge}</header>
+<p class="pv-venue">{esc(brand.EN)} · version {esc(number)} · {esc(day)}</p><h1>{esc(title)}</h1>{sub}{badge}</header>
 <article>{article}</article></main></body></html>''', label
 
 
@@ -275,7 +284,7 @@ def version_url(slug, v):
 
 def cite_line(slug, v):
     url = version_url(slug, v)
-    return f'{v["author"]}. {v["title"]}. Open Science, version {v["number"]}, {v["day"]}. {url}'
+    return f'{v["author"]}. {v["title"]}. {brand.EN}, version {v["number"]}, {v["day"]}. {url}'
 
 
 def citation(slug, v, fa=False, *, working=False):
@@ -293,7 +302,7 @@ def citation(slug, v, fa=False, *, working=False):
   year = {{{day[:4]}}},
   date = {{{day}}},
   version = {{{n}}},
-  note = {{Open Science, version {n}, {day}}},
+  note = {{{brand.EN}, version {n}, {day}}},
   url = {{{url}}}{how}
 }}"""
     heading = 'ارجاع به این نسخه' if fa else 'Cite this version'

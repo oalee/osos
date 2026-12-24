@@ -13,6 +13,10 @@ The privacy check of publish.sh (same patterns, from the same private word list)
 refuses that project. The admin credential is read from the same file publish.sh uses and handed to Git only through
 the environment (credential helper); it is never printed, logged or written. Exit code 0 unless a project failed.
 """
+if __package__:
+    from . import brand
+else:
+    import brand
 import fnmatch, json, os, re, shutil, subprocess, sys, time, base64, urllib.request, urllib.error
 import yaml
 
@@ -156,7 +160,7 @@ def load_yaml(rel):
     if not os.path.exists(p):
         return {}
     with open(p, encoding="utf-8") as source:
-        return yaml.safe_load(source) or {}
+        return brand.expand(yaml.safe_load(source)) or {}
 
 
 def connections(slug, graph, repos):
@@ -214,14 +218,14 @@ def readme(slug, i, sha, subject, parent=None, have=(), parts=(), connected=""):
     kind = "proposal" if i["kind"] == "proposal" else "project"
     d = readme_data(slug)
     fork = ("- **Fork of:** [osos/%s](%s/git/osos/%s)\n" % (parent, PUBLIC, parent)) if parent else ""
-    out = f"""# Open Science · {i['title']}
+    out = f"""# {brand.EN} · {i['title']}
 
 {doors_line(slug)}
 
 {i['summary']}
 
 - **Status:** {i['status']} ({kind})
-{fork}- [Read on Open Science]({live_url(slug, i)}) · [Ways to contribute]({PUBLIC}/en/contribute/)
+{fork}- [Read on {brand.EN}]({live_url(slug, i)}) · [Ways to contribute]({PUBLIC}/en/contribute/)
 
 ## Propose a code change
 
@@ -323,7 +327,7 @@ def topics_of(slug):
 
 def metadata(slug, i, parent=None):
     """Use the same project names and destinations in search and on the mirror."""
-    name = "Open Science" if slug == "osos" else "Open Science · " + i["title"]
+    name = brand.EN if slug == "osos" else f"{brand.EN} · " + i["title"]
     role = "Main repository" if slug == "osos" else "Read-only mirror"
     if parent:
         role += " (fork of osos/" + parent + ")"
@@ -456,7 +460,7 @@ def main():
     with open(os.path.join(ROOT, "projects/repos.yml"), encoding="utf-8") as source:
         repos = yaml.safe_load(source)
     with open(os.path.join(ROOT, "site/map/graph.yml"), encoding="utf-8") as source:
-        graph = yaml.safe_load(source)
+        graph = brand.expand(yaml.safe_load(source))
     head = (sh("git", "rev-parse", "--short", "HEAD").strip(), sh("git", "log", "-1", "--format=%s").strip())
     pw = None if dry else admin_secret()
     if not dry and not pw:

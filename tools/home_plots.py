@@ -5,6 +5,10 @@ Usage: home_plots.py <built en/index.html> <api/finances.json>
   OSOS          : money spent per project = tasks.projects[].total_eur_excl_server in finances.json (author's active time + subscription fee
                   + AI billed per token; AI covered by the fee is NOT added; Git-history hours are activity, never money)
 Only rows 3 (Infrastructure) and 5 (Measurement) of the five schools get a plot; the decisions log by kind was dropped (those entries were written by the author and AI, not by the public). A missing source leaves its plot out."""
+if __package__:
+    from . import brand
+else:
+    import brand
 import html, json, re, subprocess, sys, collections, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 page, fin = sys.argv[1:3]
@@ -51,12 +55,12 @@ def hbars(rows, unit_label, none_label):
 def commits():
     r = subprocess.run(["git", "-C", ROOT, "log", "--format=%ad", "--date=short"], capture_output=True, text=True)
     c = collections.Counter(r.stdout.split())
-    return days_bars(c, "saved changes", "saved changes", "Saved changes per day to Open Science itself, each one kept with who made it and why", "Saved changes per day")
+    return days_bars(c, "saved changes", "saved changes", f"Saved changes per day to {brand.EN} itself, each one kept with who made it and why", "Saved changes per day")
 
 def costs():
     try: d = json.load(open(fin, encoding="utf-8"))
     except Exception: return ""
-    names = {"osos": "Open Science platform", "wlf-propaganda": "Propaganda study", "video-explanations": "Videos", "collaborative-editor": "Editor", "dev-dashboard": "AI workbench"}
+    names = {"osos": f"{brand.EN} platform", "wlf-propaganda": "Propaganda study", "video-explanations": "Videos", "collaborative-editor": "Editor", "dev-dashboard": "AI workbench"}
     cur = d.get("settings", {}).get("currency", "EUR")
     rows = [(names.get(p["project"], p["title"]), p["total_eur_excl_server"]) for p in (d.get("tasks") or {}).get("projects", []) if p.get("total_eur_excl_server") is not None]
     if not rows: return ""

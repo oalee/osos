@@ -3,21 +3,21 @@
 # part moves (slices 5 to 7) change the address here. The Farsi words are an AI draft, not checked by a native speaker.
 # AI draft (claude-sonnet-5-5, 2026-12-17), not reviewed by a person.
 en:
-  runs: Who runs Open Science
-  maintainer: The founder ({name}) runs Open Science under a pen name. AI tools drafted most of the text and help with translation and code. The founder makes decisions and records the reasons publicly.
+  runs: Who runs BrandNameEn
+  maintainer: The founder ({name}) runs BrandNameEn under a pen name. AI tools drafted most of the text and help with translation and code. The founder makes decisions and records the reasons publicly.
   history:
-    title: Earlier Open Science introduction
-    note: This tour describes an earlier version of Open Science. Access and reuse rules may have changed.
-    current: About Open Science today
+    title: Earlier BrandNameEn introduction
+    note: This tour describes an earlier version of BrandNameEn. Access and reuse rules may have changed.
+    current: About BrandNameEn today
     case: Read the first case study
     path: Follow the democracy example
-  title: "About Open Science"
+  title: "About BrandNameEn"
   kicker: "About"
-  h1: "Why Open Science exists and who runs it"
+  h1: "Why BrandNameEn exists and who runs it"
   lead: "You can learn about a topic, check the evidence behind a claim and see how a research project changes over time. This directory links to the people, costs and decisions behind the work."
   more_note: "AI draft (claude-sonnet-5-5), not reviewed by a person. Each page says so."
   groups:
-    - h: "What Open Science aims to do"
+    - h: "What BrandNameEn aims to do"
       items:
         - {text: "The vision", sub: "Read our goals in a minute", href: "/en/vision/"}
         - {text: "How it works", sub: "How corrections work and what our technical name means", href: "/en/how-it-works/#method"}
@@ -39,19 +39,19 @@ en:
         - {text: "Code and history", sub: "Every file and every change, in Git", href: "/git/osos"}
         - {text: "For programs", sub: "Text index and MCP for AI tools", href: "/llms.txt"}
 fa:
-  runs: چه کسی علم باز را اداره می‌کند؟
+  runs: چه کسی BrandNameFa را اداره می‌کند؟
   maintainer: یک پژوهشگر این سایت را بنیان گذاشته و با نام مستعار {name} آن را اداره می‌کند. ابزارهای هوش مصنوعی پیش‌نویس بیشتر متن‌ها را نوشته‌اند و در ترجمه و برنامه‌نویسی کمک می‌کنند. بنیان‌گذار تصمیم می‌گیرد و دلیل تصمیم‌ها را علنی ثبت می‌کند.
   rules: شیوهٔ تصمیم‌گیری
-  title: "دربارهٔ علم باز"
+  title: "دربارهٔ BrandNameFa"
   kicker: "درباره"
-  h1: "چرا علم باز هست، چه کسی آن را اداره می‌کند و چگونه ساخته شده"
-  lead: "علم باز جایی باز است که هر کس می‌تواند علم بیاموزد، کار پشت یک ادعا را بررسی کند، ایده‌ای بیاورد، در آن شک کند یا آن را ادامه دهد، و با دیگران روی مسئله‌ها کار کند. همه‌چیز اینجا آشکار نگه داشته می‌شود، از جمله اینکه چه کسی چه ساخته، چه هزینه‌ای داشته و هر تصمیم، تا خودتان داوری کنید."
+  h1: "چرا BrandNameFa هست، چه کسی آن را اداره می‌کند و چگونه ساخته شده"
+  lead: "BrandNameFa جایی باز است که هر کس می‌تواند علم بیاموزد، کار پشت یک ادعا را بررسی کند، ایده‌ای بیاورد، در آن شک کند یا آن را ادامه دهد، و با دیگران روی مسئله‌ها کار کند. همه‌چیز اینجا آشکار نگه داشته می‌شود، از جمله اینکه چه کسی چه ساخته، چه هزینه‌ای داشته و هر تصمیم، تا خودتان داوری کنید."
   more_note: "پیش‌نویس هوش مصنوعی (claude-sonnet-5-5)؛ هنوز کسی آن را بررسی نکرده است. هر صفحه این را می‌گوید."
   groups:
     - h: "چرا و چه"
       items:
-        - {text: "چشم‌انداز", sub: "جهانی که علم باز می‌خواهد، در یک دقیقه", href: "/fa/vision/"}
-        - {text: "علم باز چگونه کار می‌کند", sub: "شیوهٔ اصلاح مقاله‌ها و معنای نام فنی ما", href: "/fa/how-it-works/#method"}
+        - {text: "چشم‌انداز", sub: "جهانی که BrandNameFa می‌خواهد، در یک دقیقه", href: "/fa/vision/"}
+        - {text: "BrandNameFa چگونه کار می‌کند", sub: "شیوهٔ اصلاح مقاله‌ها و معنای نام فنی ما", href: "/fa/how-it-works/#method"}
         - {text: "چه کسی تصمیم می‌گیرد و قاعده‌ها", sub: "حاکمیت، مدیریت گفتگو، آیین‌نامه رفتار", href: "/fa/governance/"}
     - h: "چه در جریان است"
       items:

@@ -1,4 +1,5 @@
 """English index of numbered paper proposals. AI draft, not reviewed by a person."""
+from editor_brand import brand
 from collections import Counter
 from datetime import date
 from html import escape
@@ -188,7 +189,7 @@ def render(slug, rows, copy, query):
     else:
         body = '<ol>' + "".join(r["html"] for r in selected) + '</ol>'
     return f"""<!doctype html><html lang="en"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>Proposals · Open Science</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Proposals · {escape(brand.EN)}</title>
 <style>{page.STYLE}{STYLE}</style><main><a href="/en/papers/{slug}/">Paper</a>
 <header><h1>Proposals</h1>{copy}</header>{controls}{body}</main></html>"""
 

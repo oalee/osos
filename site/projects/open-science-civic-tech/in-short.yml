@@ -1,0 +1,27 @@
+# Reading guide outside the manuscript. Match both the passage and its cited work.
+# AI draft, not reviewed by a person.
+claims:
+  - en: eLife announced it would publish every paper sent for review with its reviews, without an accept or reject decision.
+    fa: ای‌لایف اعلام کرد مقاله‌هایی را که برای داوری می‌فرستد، همراه با داوری‌ها و بدون رأی پذیرش یا رد منتشر می‌کند.
+    passage: eliminating accept/reject decisions after peer review
+    source: Peer review without gatekeeping
+    label: eLife · 2022
+  - en: In one Taiwanese public forum, officials had seven days to answer comments.
+    fa: در یک فرایند مشورت عمومی در تایوان، مسئولان هفت روز برای پاسخ به نظرها فرصت داشتند.
+    passage: reply to stakeholders' comments within seven days
+    source: An Empirical Study of Open Consultation Process in Taiwan
+    label: vTaiwan · 2018
+  - en: Some papers go unnoticed for years before others pick them up. This paper draws on the study’s abstract and short summary.
+    fa: بعضی مقاله‌ها سال‌ها از نظر دور می‌مانند. از این پژوهش فقط چکیده و توضیح اهمیت آن خوانده شده است.
+    passage: Ke and colleagues analysed 22 million papers
+    source: Defining and identifying Sleeping Beauties in science
+    label: Ke et al. · 2015
+  - en: Years after Wegener died, new measurements convinced most scientists that continents move.
+    fa: سال‌ها پس از مرگ وگنر، اندازه‌گیری‌های تازه بیشتر دانشمندان را قانع کرد که قاره‌ها حرکت می‌کنند.
+    passage: Wegener died in Greenland
+    source: Alfred Wegener
+    label: NASA · 2001
+limits:
+  passage: Its only design case is eight days old, has one user
+  en: Would this approach help readers? We don’t know yet. This unreviewed paper describes just one eight-day-old project with one user.
+  fa: این نمونه‌ها تجربه‌های دیگران را نشان می‌دهند. مقاله هنوز بازبینی نشده و فقط یک پروژهٔ هشت‌روزه با یک کاربر را بررسی می‌کند. هنوز نمی‌دانیم این روش به خوانندگان کمک می‌کند یا نه.

@@ -3,6 +3,7 @@ from contextlib import ExitStack
 from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
+from urllib.parse import parse_qs, urlsplit
 
 from bs4 import BeautifulSoup
 import walk
@@ -38,6 +39,7 @@ class Journeys(unittest.TestCase):
         self.configuration(f)
         self.assets(f, {walk.PAPER: f.article})
         html = BeautifulSoup(f.article, "html.parser")
+        self.assertEqual(html.select_one("#paper-summary .rp-shortcut")["href"], "#s-lay-summary")
         self.assertIn("Not checked by a person", html.select_one(".rp-review").text)
         self.assertIn("Nothing here has been tested", html.select_one("#p-lay-summary-1").text)
         self.assertIn("Peer review without gatekeeping", html.select_one("#ref-12").text)
@@ -50,6 +52,75 @@ class Journeys(unittest.TestCase):
             self.assertEqual(link["href"], "#" + anchor)
             self.assertTrue(html.find(id=anchor))
         self.assertTrue(html.select_one("details#research-questions li"))
+
+    def test_claims_and_their_sources_in_both_languages(self):
+        r = walk.reading
+        dist = r.build(changed=False)
+        english = dist.html(walk.PAPER)
+        for lang in ("en", "fa"):
+            page = dist.html(walk.PAPER.replace("/en/", f"/{lang}/"))
+            guide = page.select_one(".ds.rp-evidence")
+            base = "" if lang == "en" else walk.PAPER
+            if lang == "fa":
+                self.assertFalse(page.select("[data-feedback]"))
+                self.assertIn("چقدر مطمئنیم", guide.text)
+            else:
+                self.assertEqual(guide.find_previous_sibling()["id"], "s-lay-summary")
+                self.assertIn("one user", guide.text)
+            self.assertEqual(guide.p.a["href"], base + "#p-7-1")
+            self.assertEqual(len(guide.select("li")), 4)
+            for row, (paragraph, ref) in zip(guide.select("li"), [(12, 12), (27, 18), (19, 29), (22, 34)]):
+                claim, source = row.select("a")
+                self.assertEqual(claim["href"], base + f"#p-3-{paragraph}")
+                self.assertEqual(source["href"], base + f"#ref-{ref}")
+                self.assertTrue(english.select_one(f'#p-3-{paragraph} a[href="#ref-{ref}"]'))
+                self.assertTrue(english.select_one(f'#ref-{ref} a[href^="https://"]'))
+        guide = r.papers.read(walk.ROOT / "site/projects" / r.SLUG / "in-short.yml")
+        # A renumbered or removed citation must never silently point elsewhere.
+        with self.assertRaisesRegex(ValueError, "summary source"):
+            r.papers.evidence_guide(walk.paper().replace('href="#ref-12"', 'href="#ref-13"'), guide, "en")
+
+    def test_feedback_matches_the_release_and_survives_sign_in(self):
+        f = walk.paper_fixture(self.stack)
+        page = BeautifulSoup(f.article, "html.parser")
+        parts = walk.pilot.pilot.release(f.sp, ValueError).parts
+        rows = page.select("#reading .rp-note[data-feedback]")
+        self.assertEqual(len(rows), len(page.select('#reading p[id^="p-"]')))
+        for row in rows:
+            p = row.find_previous_sibling()
+            anchor = p["id"]
+            self.assertEqual(parts[anchor], p.text.strip())
+            self.assertEqual(row["id"], "report-" + anchor)
+            report = row.select_one('a[href^="/account/errors/"]')
+            self.assertEqual(report["href"], walk.pilot.URL + "?paragraph=" + anchor)
+            copy = row.select_one('a[data-copy]')
+            self.assertEqual(copy["data-copy"], anchor)
+            self.assertEqual(urlsplit(parse_qs(urlsplit(copy["href"]).query)["next"][0]).fragment, anchor)
+        self.assertFalse(page.select("#paper-summary [data-feedback], .rp-ref + .rp-note"))
+        row = page.select_one("#report-" + reader.ANCHOR)
+        form = row.select_one('a[href^="/account/errors/"]')["href"]
+        status, headers, _ = f.b.send(form)
+        self.assertEqual(status, 303)
+        login = urlsplit(headers["Location"])
+        self.assertEqual(login.path, "/account/login/")
+        self.assertEqual(parse_qs(login.query)["next"], [form])
+        self.assertEqual(f.visit(f.reader, form).blockquote.text, parts[reader.ANCHOR])
+        signup = BeautifulSoup(f.b.send(row.select_one('a[data-copy]')["href"])[2], "html.parser")
+        self.assertEqual(signup.select_one(".copy-context a")["href"], walk.PAPER + "#" + reader.ANCHOR)
+
+    def test_no_feedback_on_ineligible_text(self):
+        r = walk.reading
+        invalid = ('<p id="p-test-0">Zero</p><p id="p-test-1">One</p>' * 2 +
+                   '<p id="p-test-2"><em> </em></p><p id="p-test-3">' + 'a' * 12001 + '</p>')
+        bar = f'<div id="paper-bar" data-paper="{r.SLUG}"></div>'
+        page = r.paper_workspace.copy_links(bar + r.papers.paragraph_actions(invalid, walk.PAPER), r.SLUG, "en")
+        self.assertNotIn("rp-note", page)
+        self.assertNotIn('data-copy="p-', page)
+        sample = '<p id="p-test-1">Text</p>'
+        for url in ("/en/wlf-paper/", "/en/papers/other/", walk.PAPER.replace("/en/", "/fa/")):
+            self.assertEqual(r.papers.paragraph_actions(sample, url), sample)
+        with patch.object(r.papers.notes, "promise", return_value=0):
+            self.assertNotIn("data-feedback", r.papers.paragraph_actions(sample, walk.PAPER))
 
     def test_member_decision_and_receipt(self):
         f = walk.paper_fixture(self.stack)

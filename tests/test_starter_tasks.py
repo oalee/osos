@@ -107,7 +107,7 @@ class FirstTasks(unittest.TestCase):
             self.assertEqual(copy['href'], dist.html(tasks.notes.PAPER).select_one(
                 f'#reading [data-copy="{anchor}"]')['href'])
         guide = dist.html(first.GUIDE)
-        self.assertEqual(guide.select_one('#growth > summary').text, 'Not open yet')
+        self.assertEqual(guide.select_one('#growth > summary').text, 'More ways to contribute')
         self.assertFalse(guide.select('#growth[open], #growth .starters, #growth .paper-copy'))
         self.assertEqual(len(guide.select('#growth [data-tile]')), 6)
         self.assertEqual(guide.select_one('header .starters')['href'], '/en/contribute/tasks/')

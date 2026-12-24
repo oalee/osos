@@ -217,11 +217,11 @@ html:root{scroll-padding-block:var(--ob-top,56px) var(--ob-bottom,0px)}
   #osos-bar .ob-account .ob-btn,#osos-bar .ob-lang{padding-inline:6px}
 }
 /* Keep both account links and the language switch on the 375px row. */
-@media(max-width:439px){
-  html:lang(en) #osos-bar .ob-brand{font-size:17px;margin-inline-end:0}
+@media(max-width:599px){
+  html:lang(en) #osos-bar .ob-brand{font-size:15px;margin-inline-end:0}
   html:lang(en) #osos-bar .ob-account .ob-btn,html:lang(en) #osos-bar .ob-lang{
     font-size:14px;min-width:44px;justify-content:center;padding-inline:4px}
-  #osos-bar .ob-brand{line-height:1.15;max-width:4.7em}
+  #osos-bar .ob-brand{line-height:1.1;max-width:7em;letter-spacing:normal;white-space:normal;overflow-wrap:anywhere}
 }
 @media(max-width:1440px){
   #osos-bar .ob-join-full{display:none}

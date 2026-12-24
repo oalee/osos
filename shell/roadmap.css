@@ -238,3 +238,33 @@
  .rp-quarters p{min-height:96px}
  .rp-gate{min-height:132px}
 }
+
+/* The same project navigation on the reading page and all three work views. */
+.pw-tabs{display:-webkit-flex;display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:12px 0 24px}
+.pw-tabs>*{padding:10px 0;min-height:44px;font-size:16px;font-weight:600;line-height:24px;
+ margin-right:24px;text-decoration:none;color:var(--muted)}
+.pw-tabs a:hover{color:var(--accent);text-decoration:underline}
+.pw-tabs [aria-current]{color:var(--text);border-bottom:3px solid var(--accent)}
+.pw h1{font-size:32px;max-width:880px}
+.pw h2{margin-bottom:14px}
+.pw .rm-lane{border-top:4px solid var(--accent);padding:14px}
+.pw .rm-lane:first-child{border-top-color:var(--warn)}
+.pw .rm-lane:last-child{border-top-color:var(--muted)}
+.pw .rm-lane h3{display:-webkit-flex;display:flex;justify-content:space-between;-webkit-justify-content:space-between;font-size:16px}
+.pw .rm-lane h3 span{margin-left:4px}
+.pw .rm-lane .rm-empty{font-size:14px}
+.pw li details{border:0;margin:0}
+.pw li summary{padding-bottom:6px}
+.pw li p{color:var(--text);margin:0 0 8px}
+.pw li small{margin-bottom:10px}
+.pw>ul,.pw>details,.pw-private,.pw #pw-reports{max-width:760px;margin-bottom:20px}
+.pw-private button{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:10px 14px;min-height:44px}
+.pw-private button:hover{background:var(--accent-bg)}
+.pw-private div,.pw-private li,.pw #pw-reports li{padding-top:10px}
+.pw-stages{padding-left:22px}
+@media(max-width:500px){
+ .pw-tabs{-webkit-justify-content:space-between;justify-content:space-between}
+ .pw-tabs>*{font-size:14px;margin:0}
+ .pw h1{font-size:26px}
+ .pw .rm-axis span{font-size:12px;padding-left:3px}
+}

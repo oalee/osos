@@ -12,6 +12,10 @@ the proposals that address it. Approved reader messages live in site/messages/pr
 dashboard); me-too counts and approved views are read from there at build time. Readers raised by people
 (kind newproblem) are in site/messages/problems/_raised.yml.
 """
+if __package__:
+    from . import brand
+else:
+    import brand
 import html, json, os, re, shutil, sys
 from collections import defaultdict
 from pathlib import Path
@@ -456,7 +460,7 @@ def _merge(a, b):
 
 def words(lang="en"):
     if not _W:
-        raw = load(os.path.join(ROOT, "site/problems-words.yml"))
+        raw = brand.expand(load(os.path.join(ROOT, "site/problems-words.yml")))
         _W["en"] = raw["en"]
         _W["fa"] = _merge(raw["en"], raw.get("fa") or {})   # a Farsi key that is missing falls back to English
     return _W[lang]

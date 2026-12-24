@@ -2,7 +2,7 @@
 page: open-source-open-science
 questions:
   - anchor: the-idea-in-one-sentence
-    q: {en: "What does Open Science get from joining open science with open source?", fa: "علم باز از پیوند علم باز با متن‌باز چه می‌گیرد؟"}
+    q: {en: "What does BrandNameEn get from joining open science with open source?", fa: "BrandNameFa از پیوند علم باز با متن‌باز چه می‌گیرد؟"}
     options:
       - {en: "A paper can be treated like a living program: full history, every change visible, anyone can suggest a fix", fa: "با مقاله می‌توان مثل یک برنامهٔ زنده رفتار کرد: تاریخچهٔ کامل، هر تغییر دیدنی، و هر کس می‌تواند اصلاحی پیشنهاد کند"}
       - {en: "Papers that cannot be changed", fa: "مقاله‌هایی که تغییرناپذیرند"}
@@ -10,13 +10,13 @@ questions:
     answer: 0
     reason: {en: "Open science asks research to be visible, understandable and shared; open source gives the tools: public text, public history, open licences.", fa: "علم باز می‌خواهد پژوهش دیدنی، فهمیدنی و اشتراکی باشد؛ متن‌باز ابزارش را می‌دهد: متن عمومی، تاریخچهٔ عمومی و مجوز‌های باز."}
   - anchor: open-itself
-    q: {en: "How can you check a page of Open Science that was made with AI?", fa: "چطور می‌توانید صفحه‌ای از علم باز را که با هوش مصنوعی ساخته شده بررسی کنید؟"}
+    q: {en: "How can you check a page of BrandNameEn that was made with AI?", fa: "چطور می‌توانید صفحه‌ای از BrandNameFa را که با هوش مصنوعی ساخته شده بررسی کنید؟"}
     options:
       - {en: "You cannot, you must trust it", fa: "نمی‌توانید، باید اعتماد کنید"}
       - {en: "The page names the model and links the exact instructions; its history is public in Git", fa: "صفحه نام مدل را می‌گوید و دستور‌های دقیق را پیوند می‌دهد؛ تاریخچه‌اش در گیت عمومی است"}
       - {en: "Only the author can see how it was made", fa: "فقط نویسنده می‌بیند چگونه ساخته شده"}
     answer: 1
-    reason: {en: "Nobody has to trust Open Science blindly. An error is corrected in the open and the correction is recorded.", fa: "کسی لازم نیست کورکورانه به علم باز اعتماد کند. خطا آشکارا اصلاح می‌شود و اصلاح ثبت می‌شود."}
+    reason: {en: "Nobody has to trust BrandNameEn blindly. An error is corrected in the open and the correction is recorded.", fa: "کسی لازم نیست کورکورانه به BrandNameFa اعتماد کند. خطا آشکارا اصلاح می‌شود و اصلاح ثبت می‌شود."}
   - anchor: honest-about-what-exists
     q: {en: "Is everything the pages describe already built?", fa: "آیا هر چه صفحه‌ها توصیف می‌کنند ساخته شده است؟"}
     options:
@@ -24,4 +24,4 @@ questions:
       - {en: "No: some exists today, some is a direction, and each page says which", fa: "نه: بخشی امروز هست، بخشی یک جهت است و هر صفحه می‌گوید کدام"}
       - {en: "Nothing exists yet", fa: "هنوز هیچ چیز وجود ندارد"}
     answer: 1
-    reason: {en: "Open Science is an early draft. AI wrote much of the text, and a person has not checked it unless the page says so.", fa: "علم باز پیش‌نویسی اولیه است. هوش مصنوعی بخش زیادی از متن را نوشته و تا زمانی که صفحه نگفته باشد انسانی آن را بررسی نکرده است."}
+    reason: {en: "BrandNameEn is an early draft. AI wrote much of the text, and a person has not checked it unless the page says so.", fa: "BrandNameFa پیش‌نویسی اولیه است. هوش مصنوعی بخش زیادی از متن را نوشته و تا زمانی که صفحه نگفته باشد انسانی آن را بررسی نکرده است."}

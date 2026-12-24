@@ -64,7 +64,7 @@ class LandingNext(unittest.TestCase):
         self.assertEqual(files, {root / "en/landing-next/index.html": self.html,
                                  root / "en/_app/landing-next.css": self.css,
                                  root / "en/_app/landing-next.js": self.js})
-        self.assertEqual(self.words["brand"], "Open Source Science")
+        self.assertEqual(self.words["brand"], landing.brand.EN)
         self.assertIn(self.words["brand"], self.doc.title.text)
         self.assertEqual(self.doc.select_one(".hero .label").text, self.words["brand"])
         self.assertEqual(self.doc.h1.text, "Science you can check.")

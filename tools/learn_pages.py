@@ -12,6 +12,7 @@ import html, json, math, os, re, shutil, sys
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import brand
 import history_timeline
 import people_of_science
 
@@ -26,7 +27,7 @@ SLUG = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 
 def load(p):
     with open(p, encoding="utf-8") as f:
-        return yaml.safe_load(f) or {}
+        return brand.expand(yaml.safe_load(f)) or {}
 
 
 def data():
@@ -248,7 +249,7 @@ def page_title(dist, lang, url_path):
     if not os.path.exists(f):
         return None
     m = re.search(r"<title>(.*?)</title>", open(f, encoding="utf-8").read(), re.S)
-    return html.unescape(re.sub(r"\s*·\s*(?:Open Science|علم باز|OSOS)\s*$", "", m.group(1))).strip() if m else None
+    return brand.reader_text(brand.title(m.group(1))) if m else None
 
 
 def resolve(d, checks, dist):
@@ -317,7 +318,7 @@ def shell(lg, title, desc, tail, body, mode, data_json, words):
 </main>
 <script>window.OSOS_LEARN=%s</script><script src="/assets/osos-learn.js"></script>
 </body></html>
-""" % (lg, "rtl" if rtl else "ltr", e(title), "علم باز" if lg == "fa" else "Open Science", e(desc), SITE_URL, lg, tail, alt(lg, tail), mode, body, data_json)
+""" % (lg, "rtl" if rtl else "ltr", e(title), e(brand.name(lg)), e(desc), SITE_URL, lg, tail, alt(lg, tail), mode, body, data_json)
 
 
 def fmt(s, **k):

@@ -163,7 +163,7 @@ class Reader(unittest.TestCase):
             for n in (1, 2):
                 row = page.select_one(f'#v{n}')
                 text = row.select_one('p[lang=en][dir=ltr]').text
-                self.assertIn(f'Pen {n}. Paper & title {n}. Open Science, version {n}, 2026-01-0{n}', text)
+                self.assertIn(f'Pen {n}. Paper & title {n}. {versions.brand.EN}, version {n}, 2026-01-0{n}', text)
                 self.assertTrue(text.endswith(f'/versions/#v{n}'))
                 self.assertIn(text, row.pre.text)
                 self.assertNotIn('latest.pdf', str(row))

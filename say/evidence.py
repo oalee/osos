@@ -34,8 +34,9 @@ def doi_title(doi):
 
 
 def catalog():
+    from tools import brand
     for path in sorted((notes.ROOT / "site/qa/qa").glob("*.yml")):
-        data = yaml.safe_load(path.read_text())
+        data = brand.expand(yaml.safe_load(path.read_text()))
         yield path.stem, data
 
 

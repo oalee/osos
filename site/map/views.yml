@@ -43,7 +43,7 @@ own_host: "https://ososcience.duckdns.org"      # a topic `page:` written as a f
 lenses:
   - id: knowledge
     kinds: [topic, research]
-    subject: world           # KI2: only what is true if Open Science did not exist; design research (subject: platform) is listed in the platform project
+    subject: world           # KI2: only what is true if BrandNameEn did not exist; design research (subject: platform) is listed in the platform project
     written_when: {kind: research, field: content, also: [url]}      # a topic is written when it has a research note (with sources) or a page of ours (to read)
     words: {also_under: "Also under", from_project: "From project", proposal: "Proposed by an AI, not yet confirmed by a person", unwritten: "Not written yet", expert: "The expert version, with every source and what was checked", plain: "In plain words", up: "Knowledge"}
     # Words of the Knowledge screen and of the outline (KI3). Farsi is an AI draft, not checked by a native speaker.
@@ -55,7 +55,7 @@ lenses:
       - {id: subjects-inside, title: "Subjects inside it", at: below, links: [{type: branch, out: false}], written: false}
       - {id: learn-first, title: "Learn first", at: below, links: [{type: prerequisite, out: true}], proposals: true}
       - {id: ready-for, title: "You are ready for", at: below, links: [{type: prerequisite, out: false}], proposals: true}
-      - {id: used-by, title: "Used by", at: below, links: [{type: about, out: false}], note: "Open Science decided or built this because of it."}
+      - {id: used-by, title: "Used by", at: below, links: [{type: about, out: false}], note: "BrandNameEn decided or built this because of it."}
 
 # Links, in the order a trail reads them. `out` is said from the record that carries the link, `in` from the other end.
 # `same` lists other words for the same link in the sources (`reversed`: words that mean the link the other way round). `tone` is one of five line colours: why, needs, related, tried, made.
@@ -117,7 +117,7 @@ views:
   - {id: projects, title: "Proposals and projects", sentence: "What someone offered to do, and what is being done.", kinds: [proposal, project], group_by: stage, visual: track}
   - {id: features, title: Features, sentence: "What the platform does, and what is built so far.", kinds: [feature], group_by: stage, visual: track}
   - {id: stories, title: "User stories and flows", sentence: "What each kind of user wants to do, step by step.", kinds: [story, flow], group_by: persona, visual: ring}
-  - {id: infrastructures, title: Infrastructures, sentence: "The kinds of infrastructure Open Science brings together.", kinds: [infrastructure], group_by: none, visual: ring}
+  - {id: infrastructures, title: Infrastructures, sentence: "The kinds of infrastructure BrandNameEn brings together.", kinds: [infrastructure], group_by: none, visual: ring}
   - {id: knowledge, title: "Knowledge", sentence: "What is known, from the trunk to the newest branch, with sources.", kinds: [research, topic], visual: tree, root: science}
 home: people            # the view the Ideas tab opens
 
@@ -190,9 +190,9 @@ threads:
 # proposal, feature. A record's Why row holds its links to a record of lower rank, What came of it the links to higher rank. `kinds`: the records of the rung; `group_by`: the tiles of the rung (area, theme, kind, stage, year, or a kind of record the
 # records are linked to); no group_by means the rung is one group; `only`: keep records linked to a record of that kind; `other`: the word for records that fit no group;
 # `bare`: a record of this rung with no link to a record of that kind shows the text on its card.
-ladder_page: {title: Platform, sentence: "Open Science itself, from the reason it exists down to what someone offers to build. Tap a rung."}
+ladder_page: {title: Platform, sentence: "BrandNameEn itself, from the reason it exists down to what someone offers to build. Tap a rung."}
 ladder:
-  - {id: vision, rank: 0, title: Vision, question: "Why does Open Science exist?", kinds: [goal, way, requirement], group_by: topic, other: "The objective and the ways to get there"}
+  - {id: vision, rank: 0, title: Vision, question: "Why does BrandNameEn exist?", kinds: [goal, way, requirement], group_by: topic, other: "The objective and the ways to get there"}
   - {id: principles, rank: 1, title: Principles, question: "What rules does it keep?", kinds: [principle], bare: {kind: decision, text: "No decision rests on this yet"}}
   - {id: decisions, rank: 2, title: "Design decisions", question: "What was decided, and why?", kinds: [decision], group_by: principle}
   - {id: features, rank: 5, title: Features, question: "What does it do today?", kinds: [feature], group_by: infrastructure}
@@ -243,7 +243,7 @@ add_choices:
   items:
     - {id: idea, label: "An idea", hint: "One sentence, in the area it belongs to.", to: /add/idea}
     - {id: problem, label: "A problem", hint: "What does not work, or is not known.", to: /add/problem}
-    - {id: feature, label: "A feature for Open Science", hint: "As a kind of user, I want something, so that.", to: /add/feature}
+    - {id: feature, label: "A feature for BrandNameEn", hint: "As a kind of user, I want something, so that.", to: /add/feature}
     - {id: comment, label: "A comment on something", hint: "Then search for the record.", to: /add/comment}
 
 # What waits for its keeper (docs/DESIGN-2026-12-12-CONTRIBUTE.md 5.2): the word is on the element, the dashed line is the second signal. After `overdue_days` the steward may answer.
@@ -321,7 +321,7 @@ path:
     asked: "Asked"
     funded: "Funded"
     fund_row: "Fund this: not open yet"
-    fund_why: "Open Science cannot take money until it has a fiscal host and a fair method for pay."
+    fund_why: "BrandNameEn cannot take money until it has a fiscal host and a fair method for pay."
     fund_links: [osos/I-011, osos/I-032, osos/I-045, osos/Q-021]
     part_do: "I can do part of this"
     safety_missing: "Safety case: not written"
@@ -348,7 +348,7 @@ propose_form:
     - {field: connects, label: "How does it connect to other ideas or projects? (optional)", example: "Example: it would help the Woman Life Freedom propaganda project explain its results."}
   deliverables: {label: "What will be delivered", what: "What", check: "How will we know it is done", due: "By when", add: "Add a deliverable", remove: "Remove", hint: "Each deliverable needs a way to check it."}
   at_risk: "Could this put anyone at risk (for example people who live under a regime)?"
-  fund: "No amount, no pledge: Open Science cannot take money yet."
+  fund: "No amount, no pledge: BrandNameEn cannot take money yet."
   licence: "Published under CC-BY 4.0. By sending this you agree that it can be published with credit to your pen name."
   save: "Keep this page open while you write."
   step: "Question {n} of {total}"

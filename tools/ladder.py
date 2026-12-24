@@ -9,12 +9,16 @@ A level's videos: `videos: [stem, ...]` in the front matter of its file. A video
 file exists; its length is read from the file. A rung that is a placeholder or missing is omitted; "Go deeper" points to the next one
 that exists. The landing's school series comes from scripts with `series: <name>` in their front matter (rank, school, headline).
 Stdlib + PyYAML; ffprobe for lengths."""
+if __package__:
+    from . import brand
+else:
+    import brand
 import html, json, math, os, re, subprocess, sys
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = html.escape
-CFG = yaml.safe_load(open(os.path.join(ROOT, "site/ladder.yml"), encoding="utf-8"))
+CFG = brand.expand(yaml.safe_load(open(os.path.join(ROOT, "site/ladder.yml"), encoding="utf-8")))
 SCRIPTS = os.path.join(ROOT, CFG["scripts_dir"])   # where the video scripts live: data, not code
 VOUT = os.path.join(ROOT, "video/out")
 

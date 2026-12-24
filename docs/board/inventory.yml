@@ -541,11 +541,12 @@
   area: learn
   kind: build
   milestone: Step 6
-  status: ready
+  status: in-review
   links:
   - I-068
   - docs/design/journeys-report.md
-  done-when: A new reader finds the explanation, source and uncertainty within thirty seconds without a hint.
+  done-when: Each plain claim links to its passage and cited source. A new reader finds the evidence and limits
+    within thirty seconds without a hint.
   type: feature
   iteration: 2026-W52
   priority: p2
@@ -567,17 +568,18 @@
   priority: p2
 - id: JOURNEYS-REPORT
   title: Make paragraph reporting easier to find
-  goal: Give readers a direct route from the sentence to its private error form.
+  goal: Let a reader report an error or suggest wording directly from an eligible paragraph.
   why: The paragraph menu hides the available action among closed options.
   owner: codex
   area: contribute
   kind: build
   milestone: Step 4
-  status: ready
+  status: in-review
   links:
   - I-071
   - docs/design/journeys-report.md
-  done-when: One activation opens the eligible paragraph form and a returning member finds the private reason.
+  done-when: One activation opens the report or private copy at the passage. Sign-in keeps it. Touch and keyboard
+    work, and members can find the decision.
   type: feature
   iteration: 2026-W52
   priority: p2
@@ -589,11 +591,12 @@
   area: release
   kind: build
   milestone: Step 6
-  status: ready
+  status: in-review
   links:
   - I-069
-  - docs/design/journeys-report.md
-  done-when: Preview the next version with only eligible credits and require separate human approval to release.
+  - docs/design/opening-plan.md
+  done-when: A human paper author confirms the reviewed revision. Two accepted proposals reach version 3 with credit,
+    a PDF and version history. Retries reuse the receipt and stale confirmations conflict.
   type: feature
   iteration: 2026-W52
   priority: p2
@@ -5037,6 +5040,20 @@
   - docs/design/how-system.md
   done-when: The landing explains the name. About links to the correction process and its technical name. Existing
     addresses and historical records stay intact.
+- id: BRAND-NAME-SETTING
+  title: Use one setting for the English and Farsi site names
+  goal: Display Open Source Science and its Farsi name consistently across the site and editor.
+  why: Readers can tell the platform apart from the wider open science movement.
+  owner: codex
+  area: learn
+  kind: build
+  milestone: Step 6
+  status: in-review
+  links:
+  - I-071
+  - docs/design/how-system.md
+  done-when: The site build and editor load the same bilingual names. The landing shows the short description and
+    How it works explains the technical name. Tests catch hard-coded labels and check a rename.
 - id: LANDING-NEXT
   title: Check a claim on the landing preview
   goal: Show how a reader can compare a claim with its source and propose a correction.
@@ -5078,6 +5095,39 @@
   - I-072
   - docs/design/experience.md
   done-when: Check the timeline, table, board, shared views and item details offline. Keep progress under Work.
+  type: feature
+  iteration: 2026-W52
+  priority: p2
+- id: ACCESS-AUDIT
+  title: Check who can read private paper work
+  goal: Match the public guidance and each enabled switch to observed access.
+  why: Readers need to know who sees a draft, an error report or a request for advice.
+  owner: codex
+  area: infra
+  kind: rehearse
+  milestone: Step 6
+  status: in-review
+  links:
+  - I-071
+  - docs/design/access-audit.md
+  type: task
+  priority: p1
+  done-when: Compare five reader roles in offline HTTP and browser checks. Verify that other members and former
+    reviewers cannot read private work.
+- id: PROJECT-WORK
+  title: Give every public project a board, a plan and an issue list
+  goal: Show milestones, weekly work and open questions beside each project.
+  why: Readers need to find the next step and check reported errors.
+  owner: codex
+  area: organize
+  kind: build
+  milestone: Organize at scale
+  status: in-review
+  links:
+  - I-072
+  - docs/design/open-board.md
+  done-when: Test public tabs, private exclusions, paper reports and repeatable project board sync. Check links
+    and both themes on phones and desktops.
   type: feature
   iteration: 2026-W52
   priority: p2

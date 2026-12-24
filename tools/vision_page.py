@@ -18,6 +18,10 @@ All words come from site/vision.yml, including the vision sentence (the objectiv
 the author's to change; see docs/VISION-REEVALUATION-2026-12-17.md). The five schools are read from site/landing.yml.
 The wording before 2026-12-17 is history in site/vision-2026-12-16.yml (not rendered).
 AI draft, the wording direction approved by the author, the exact text not reviewed by a person."""
+if __package__:
+    from . import brand
+else:
+    import brand
 import html, json, os, re, shutil, sys
 import yaml
 
@@ -140,7 +144,7 @@ PAGE = """<!DOCTYPE html>
 
 
 def config():
-    cfg = load("site/vision.yml")
+    cfg = brand.expand(load("site/vision.yml"))
     cfg["_langs"] = [k for k, v in cfg.items() if isinstance(v, dict) and v.get("dir")]
     return cfg
 

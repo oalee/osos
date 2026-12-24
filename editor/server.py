@@ -14,6 +14,7 @@ PRIVACY (A-017, default private): comment threads live in review_dir (outside ev
 "private_roots" are committed to a private shadow repository in review_dir, not to the project's own repository, because
 their files carry unaccepted suggestions. See docs/COLLAB-UX.md section 5 and editor/README notes in this file's config.
 """
+from editor_brand import shell as brand_shell
 import argparse, difflib, datetime, hashlib, json, os, re, secrets, signal, subprocess, sys, tempfile, threading, time, mimetypes, collections
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -43,6 +44,7 @@ import for_you
 import git_sync
 import notify
 import marks, inbox, decisions, proposal_page, proposal_list, release_status, review_session, following, sentence_review
+import paper_release
 import decision as decisions_ui
 import stewards
 import writing
@@ -156,8 +158,8 @@ def invite_error(reason):
             '<a href="/fa/contribute/">چگونه مشارکت کنیم</a></p>')
 
 
-REFUSED = r"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>The Open Science writing space (invite only)</title>
+REFUSED = brand_shell(r"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>The BrandNameEn writing space (invite only)</title>
 <style>
 :root{color-scheme:light dark;--bg:#fbfaf7;--fg:#1f2328;--mu:#5b6470;--ln:#d9d6cf;--ac:#2f5d8a;--pn:#fff}
 @media (prefers-color-scheme:dark){:root{--bg:#16181b;--fg:#e8e6e1;--mu:#a2a8b0;--ln:#34383d;--ac:#8fb7e0;--pn:#1d2024}}
@@ -175,7 +177,7 @@ p{margin:.7em 0}.mu{color:var(--mu)}
 .links a:hover,.links a:focus-visible{border-color:var(--ac)}
 a{color:var(--ac)}.note{border-left:3px solid var(--ln);padding-left:1em;margin-top:1.6em}
 </style></head><body>
-<div class="bar"><a href="/">Open Science</a><span aria-hidden="true">&rsaquo;</span><span>Writing space</span></div>
+<div class="bar"><a href="/">BrandNameEn</a><span aria-hidden="true">&rsaquo;</span><span>Writing space</span></div>
 <main>
 <h1>This is the writing space for invited reviewers</h1>
 <p>The editor is where people write, comment and suggest changes together, and see each other type. Every change is kept in the history.</p>
@@ -197,7 +199,7 @@ var pn=(j[m[1].split("/").pop()]||{})[m[2]];if(!pn)return;
 var b=document.getElementById("back"),a=document.createElement("a");a.href="/en/case/wlf-propaganda/#"+pn;a.textContent="\u2039 Back to paragraph "+pn;
 b.appendChild(a);b.appendChild(document.createTextNode(" \u00b7 read it on the site."));b.style.display="block";}).catch(function(){});
 }catch(e){}})();
-</script></body></html>"""
+</script></body></html>""")
 TRY_FORM = ("<form class=\"note\" method=\"post\" action=\"%s/try\"><p><b>Just want to try it?</b> Try the editor in a practice document; what you write is "
             "deleted within a day and never published.</p><p><button type=\"submit\" style=\"font:inherit;font-weight:650;padding:.6em 1.1em;border-radius:999px;"
             "border:1px solid var(--ac);background:var(--ac);color:var(--bg);cursor:pointer\">Try it as a guest</button></p></form>")
@@ -299,6 +301,7 @@ class Store:
         for l in (self.proposals or {}).get("denied", []):
             sys.stderr.write(f"proposals: {l!r} is not allowed (private, blind, WLF, or not set up) and is left out\n")
         self.review_papers = marks.papers(cfg, self.review_dir)
+        paper_release.restore(self)
         self.paper_labels = {label for label, sp in (self.proposals or {}).get("spaces", {}).items()
                              if sp["kind"] in ("paper", "plain")}
         self.roots.pop(fa_room.LABEL, None)
@@ -447,10 +450,10 @@ class Store:
         body = ("#!/bin/sh\n# written by the OSOS editor: review marks (comments, suggestions) must not enter this public repository\n"
                 "# set OSOS_ALLOW_MARKS=1 to override on purpose\n[ -n \"$OSOS_ALLOW_MARKS\" ] && exit 0\n%s\n")
         pre_commit = ("if git diff --cached -U0 --diff-filter=AM -- '*.md' | grep -E '^\\+.*(" + HOOK_RE + ")' >/dev/null; then\n"
-                      "  echo 'Refused: review marks of the Open Science editor are in the staged text (private by default). Accept or reject them first.' >&2; exit 1; fi")
+                      "  echo 'Refused: review marks of the editor are in the staged text (private by default). Accept or reject them first.' >&2; exit 1; fi")
         pre_push = ("while read lref lsha rref rsha; do [ \"$lsha\" = 0000000000000000000000000000000000000000 ] && continue\n"
                     "  if git grep -E '" + HOOK_RE + "' \"$lsha\" -- '*.md' >/dev/null 2>&1; then\n"
-                    "    echo 'Refused: review marks of the Open Science editor are in the text being pushed (private by default).' >&2; exit 1; fi; done")
+                    "    echo 'Refused: review marks of the editor are in the text being pushed (private by default).' >&2; exit 1; fi; done")
         for name, b in (("pre-commit", pre_commit), ("pre-push", pre_push)):
             f = hooks / name
             if f.exists() and "written by the OSOS editor" not in f.read_text(errors="replace"):
@@ -2785,7 +2788,8 @@ class Store:
 
             decided = []
             snapshot = {}
-            if accepting and release_status.paper(self, fid):
+            if accepting and (release_status.paper(self, fid) or
+                              paper_release.eligible(self, self.review_papers.get(label))):
                 snapshot = release_status.snapshot(cur, new)
 
             def fn(th2):
@@ -2867,6 +2871,10 @@ class Store:
             if hashlib.sha1(cur.encode()).hexdigest() != u["version"]:
                 raise Api(409, "The text changed after that decision, so it can no longer be undone here.", stale=True)
             th = self.threads.load(fid)
+            if paper_release.eligible(self, self.review_papers.get(label)):
+                credits = paper_release.credit_map(self, self.review_papers[label])
+                if any(part in u["snap"] for _, _, part in credits):
+                    raise Api(409, "This edit has been released. Propose a correction instead.")
             if any(th.get(t, {}).get("status") != u["status"] for t in u["snap"]):
                 raise Api(409, "This was changed since. Reload to see the latest.", stale=True)
 
@@ -3042,7 +3050,7 @@ def make_handler(store, port, public_host):
             if not isinstance(body, bytes):
                 path = urlparse(self.path).path
                 if code >= 400 and (path in ("/account/inbox/", "/account/errors/", "/account/projects/", "/account/records/", "/account/project-join/", "/account/record-merge/") or proposal_page.ROUTE.fullmatch(path)
-                                    or proposal_list.ROUTE.fullmatch(path) or public_copies.ROUTE.fullmatch(path)):
+                                    or proposal_list.ROUTE.fullmatch(path) or paper_release.ROUTE.fullmatch(path) or public_copies.ROUTE.fullmatch(path)):
                     retry = None
                     if path == "/account/project-join/":
                         retry = "/en/projects/"
@@ -3056,6 +3064,7 @@ def make_handler(store, port, public_host):
             self.send_header("X-Robots-Tag", "noindex, nofollow")
             # no-referrer would also suppress the Origin of a form POST.
             form = (self.path.startswith("/account/") or proposal_page.ROUTE.fullmatch(urlparse(self.path).path)
+                    or paper_release.ROUTE.fullmatch(urlparse(self.path).path)
                     or public_copies.ROUTE.fullmatch(urlparse(self.path).path))
             page = urlparse(self.path)
             shell = page.path in ("/", "/index.html") and "i" not in parse_qs(page.query)
@@ -3359,12 +3368,14 @@ def make_handler(store, port, public_host):
                     raise Api(429, "Slow down")
                 if match := public_copies.ROUTE.fullmatch(u.path):
                     return self.paper_request("copies", public_copies, match)
+                if match := paper_release.ROUTE.fullmatch(u.path):
+                    return self.paper_request("edition", paper_release, match)
                 if match := proposal_page.ROUTE.fullmatch(u.path):
                     return self.paper_request("proposal", proposal_page, match)
                 if match := proposal_list.ROUTE.fullmatch(u.path):
                     return self.paper_request("proposal", proposal_list, match)
                 if u.path == "/api/profile-credits":
-                    if (not features.enabled(store.cfg, "profile_credits") or not accounts.enabled()
+                    if (not features.credits(store.cfg) or not accounts.enabled()
                             or not re.fullmatch(r"handle=[a-z][a-z0-9-]{2,31}", u.query)):
                         raise Api(404, "Not found")
                     if not limits.ok(("profile", self.client()), 30) or not limits.ok(("profiles",), 240):
@@ -3611,6 +3622,8 @@ def make_handler(store, port, public_host):
                 if ctype.startswith("text/") or ctype.endswith("javascript"):
                     ctype += "; charset=utf-8"
                 content = f.read_bytes()
+                if f == STATIC / "index.html":
+                    content = brand_shell(content.decode("utf-8")).encode("utf-8")
                 if copy_landing:
                     info = store.copy_info(usr, q.get("paper", ""))
                     if not info or not info["copy"]:
@@ -3667,6 +3680,8 @@ def make_handler(store, port, public_host):
                         raise Api(429, "Slow down")
                     import platform_proposals
                     return platform_proposals.page(self, urlparse(self.path), store.cfg)
+                if match := paper_release.ROUTE.fullmatch(path):
+                    return self.paper_request("edition", paper_release, match)
                 if match := proposal_page.ROUTE.fullmatch(path):
                     return self.paper_request("proposal", proposal_page, match)
                 if path.startswith("/account/"):

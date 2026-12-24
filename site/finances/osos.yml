@@ -2,7 +2,7 @@
 # One line per cost per month. amount: null means "not given yet" (never guess). kind: subscription | server | hours | other.
 # Hours are NOT written here: tools/finances.py estimates them from Git history into osos.hours.yml.
 project: osos
-title: Open Science platform
+title: BrandNameEn platform
 page: osos-overview
 entries:
   - {date: "2026-12-01", kind: subscription, item: "Claude subscription, Max plan (shared by all projects; counted once here)", amount: 140, currency: EUR, period: month, source: "Stated by the author, 2026-12-10: about 140 EUR per month, paid by the author", estimate: false, paid_by: [{payer: "the author", share: 1}]}

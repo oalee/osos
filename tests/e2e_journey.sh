@@ -21,7 +21,7 @@ if [[ $1 == step2 ]]; then scratch=/home/al/claude/osos-scratch-e2estep2; fi
 if [[ $1 == step4 ]]; then scratch=/home/al/claude/osos-scratch-e2estep4; fi
 if [[ $1 == step1 ]]; then scratch=/home/al/claude/osos-scratch-e2ekeys; fi
 if [[ $1 == step5 ]]; then scratch=/home/al/claude/osos-scratch-e2estep5; fi
-if [[ $1 == fp14 ]]; then scratch=/home/al/claude/osos-scratch-standin; fi
+if [[ $1 == fp14 ]]; then scratch=/home/al/claude/osos-scratch-journeys-release; fi
 shots=$2
 [[ $shots == /* ]] || shots=$scratch/$shots
 shots=$(realpath -m -- "$shots")
@@ -45,7 +45,7 @@ trap 'rm -rf -- "$work"' EXIT
 mkdir "$work/src"
 # Never mount a checkout, .git, editor user files or any service directories.
 git archive "$revision" editor tools say site/people site/{people-of-science,code-guide}.yml \
-    site/{contribute,chipin}.yml shell/topbar.js shell/{topbar,look,papers,paper-bar,paper-versions}.css shell/{paper-bar,papers}.js \
+    site/{contribute,chipin}.yml shell/topbar.js shell/{topbar,look,papers,paper-print,paper-bar,paper-versions}.css shell/{paper-bar,papers}.js \
     docs/design/opening-plan.md tests/{pw_collab_journey,e2e_journey,e2e_step2,e2e_step5,journey_input}.py |
     tar -xf - -C "$work/src"
 mkdir -p "$work/src/editor/node_modules" "$shots"

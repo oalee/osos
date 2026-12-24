@@ -1,4 +1,5 @@
 """Private, read-only intake from operator-bound bare paper mirrors."""
+from editor_brand import brand
 from pathlib import Path
 import re
 import subprocess
@@ -118,7 +119,7 @@ def sync(store, user, data, lock, error):
             if not texts:
                 return dict(count=0)
             if mine not in [base, *texts]:
-                raise error(409, "You also edited your Open Science copy. Save that exact wording as a Git commit before adding more edits.")
+                raise error(409, f"You also edited your {brand.EN} copy. Save that exact wording as a Git commit before adding more edits.")
             new = texts[-1]
             contributions.check_size(new)
             paper = proposals.released_text(space)

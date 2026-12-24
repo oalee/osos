@@ -13,6 +13,10 @@ source: the vision sentence (the objective record, the goal in api/graph-views.j
 site/how-it-works.yml), and the idea steps and system diagram (`design` in the same file).
 One column, one heading style, one accent colour, one link style: shell/landing-home.css.
 AI draft, not reviewed by a person."""
+if __package__:
+    from . import brand
+else:
+    import brand
 import html, os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import how_page
@@ -56,7 +60,7 @@ def system(S, how, lang, go):
 
 
 def page(cfg, lang, vid, stem, G):
-    t = cfg[lang]; fa = t["dir"] == "rtl"
+    t = brand.expand(cfg[lang]); fa = t["dir"] == "rtl"
     arrow = '<span aria-hidden="true">%s</span>' % ("&lsaquo;" if fa else "&rsaquo;")
     go = lambda l: '<p class="ld-go"><a href="%s">%s %s</a></p>' % (E(l["href"]), E(l["text"]), arrow)
     how = how_page.config()[lang]
@@ -160,7 +164,7 @@ def redirect(dist, lang):
     direction = "rtl" if lang == "fa" else "ltr"
     with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as page:
         page.write(
-            f'<!DOCTYPE html>\n<html lang="{lang}" dir="{direction}"><head><meta charset="utf-8"><title>{"علم باز" if lang == "fa" else "Open Science"}</title>'
+            f'<!DOCTYPE html>\n<html lang="{lang}" dir="{direction}"><head><meta charset="utf-8"><title>{E(brand.name(lang))}</title>'
             f'<meta name="robots" content="noindex"><link rel="canonical" href="/{lang}/">'
             f'<meta http-equiv="refresh" content="0; url=/{lang}/"></head>'
             f'<body><p><a href="/{lang}/">/{lang}/</a></p></body></html>\n')

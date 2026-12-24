@@ -92,6 +92,15 @@ def request(store, user, query, error):
         if query.get("paper") != slug:
             continue
         _, _, source = store.resolve(fid, scoped)
+        if query.get("issues") == "1":
+            # An opt-in private panel on the project page. Same grants and
+            # combined list as the editor, without IDs, identities or replies.
+            import paper_tasks
+            text = store.document(fid, source)
+            rows = inline(store, scoped, fid, text, comments.paragraphs(text))
+            items = paper_tasks.items_for(store, scoped, fid, rows, error)
+            return {"issues": [{"kind": t["kind"], "text": t["text"]} for t in items.values()
+                               if t["state"] == "open"]}
         if query.get("list") == "1":
             text = store.document(fid, source)
             rows = comments.paragraphs(text)

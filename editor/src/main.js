@@ -1122,7 +1122,7 @@ function renderRevbar() {
   if (!left.childNodes.length && !openSuggestions.length && (PHONE() || !(resolved.length || S.panel))) bar.className = '';   // nothing to show: the Resolved list is under More
   S.resolvedLabel = ui`Decided (${resolved.length})`;
   renderPanel();
-  document.title = (S.waiting || '') + (S.highlight.length || (sn && sn.ids && !S.sinceDismissed) ? `(${(sn && sn.ids ? sn.ids.length : 0)}) ` : '') + (S.titleBase || ui('Open Science Writing'));
+  document.title = (S.waiting || '') + (S.highlight.length || (sn && sn.ids && !S.sinceDismissed) ? `(${(sn && sn.ids ? sn.ids.length : 0)}) ` : '') + (S.titleBase || ui('{brand} Writing'));
 }
 function showSince() {
   const ids = [...new Set([...(S.since && S.since.mine_ids || []), ...((S.since && S.since.ids) || [])])];
@@ -1996,7 +1996,7 @@ function renderBar() {
   bd.hidden = !(SITE && p.slug); if (!bd.hidden) { bd.href = `${SITE}/en/projects/${p.slug}/#dataset`; bd.target = '_blank'; bd.rel = 'noopener'; bd.title = ui('Opens in a new tab'); }
   const pick = $('#root-pick'); pick.hidden = (S.roots || []).length < 2;
   if (!pick.hidden) pick.replaceChildren(...S.roots.map((r) => el('option', { value: r, selected: r === S.root }, projectOf(r).title)));
-  S.titleBase = p.title + ui(' · Open Science Writing');
+  S.titleBase = p.title + ui(' · {brand} Writing');
   document.title = (S.waiting || '') + S.titleBase;
 }
 function setRoot(root) { S.root = root; renderBar(); renderFiles(); }
@@ -3014,7 +3014,7 @@ async function start() {
       fa: lang === 'fa',
       count: n => {
         S.waiting = n ? '(' + n + ') ' : '';
-        document.title = S.waiting + (S.titleBase || ui('Open Science Writing'));
+        document.title = S.waiting + (S.titleBase || ui('{brand} Writing'));
       } });
     $('#btn-name').before(inbox.trigger);
     if (await inbox.load(params.has('inbox'), !location.hash && !selectedPaper)) {

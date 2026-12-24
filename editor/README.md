@@ -125,3 +125,32 @@ River fixture and its temporary editor and relay. No running editor is needed.
 - Keep `paragraph_comments` and `co_writers` at their current settings.
   Named co-writing rooms remain separate drafts. Their participants gain
   no access to the manuscript through the room.
+
+## Releasing a paper edition
+
+With `paper_release` enabled, a signed-in paper author can open **Review the
+next edition** from the editor inbox or an accepted proposal. Review the
+credited paragraphs, open evidence checks and full diff. Check the revision
+box and select **Release version N**. A changed review requires a fresh
+confirmation. Resubmitting the same form returns the saved receipt.
+
+The private review directory holds `editions.sqlite`. Back it up alongside
+the manuscript Git repository and review threads. Each record stores the
+decision, credit, pending event, PDF, versions page and receipt. Only the
+matching annotated tag activates it. On restart the editor recovers the
+edition pin from those tags. An interrupted preparation can be retried.
+A release never pushes or deploys the site. The normal public build reads
+the new tag. A contributor sees their own credit in their account. Public
+credit still requires a matching listed profile and a public proposal.
+
+Run `python3 -B tests/test_paper_release.py` for the offline fixture and
+`tests/e2e_journey.sh fp14 editions` for the isolated browser journey with
+the cached osos-pw image. The latter uses real Git and Chromium.
+
+### Decisions for the author
+
+Keep `paper_release` off until the author approves local tag creation and
+PDF rendering for eligible papers. The editor needs the proposal pages,
+a configured released version, a privacy list and an offline renderer.
+Use Playwright with Chromium or the cached osos-pw image. Review the
+staged PDF before the separate public build.

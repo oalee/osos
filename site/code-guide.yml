@@ -5,7 +5,7 @@ en:
   lead: Code submissions are not open yet, so these steps are for practice only.
   sections:
     - heading: Get the source
-      text: On Linux, use Git and Python 3.11 or newer with PyYAML. Add Beautiful Soup 4 for tests. Clone the main Open Science repository from the public Git host.
+      text: On Linux, use Git and Python 3.11 or newer with PyYAML. Add Beautiful Soup 4 for tests. Clone the main BrandNameEn repository from the public Git host.
       commands:
         - git clone --depth 1 https://ososcience.duckdns.org/git/osos/osos.git
     - heading: Work under a pen name

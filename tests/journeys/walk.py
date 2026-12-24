@@ -83,7 +83,7 @@ def public(f, pages, path, req):
             asset = ROOT / "site/problems" / ("preview" + Path(path).suffix)
             return 200, {"Content-Type": routes.TYPES[asset.suffix]}, asset.read_bytes()
         if path == "/en/_app/paper-reading.css":
-            css = "\n".join((ROOT / "shell" / name).read_text() for name in ("papers.css", "paper.css"))
+            css = "\n".join((ROOT / "shell" / name).read_text() for name in ("ds.css", "papers.css", "paper.css"))
             return 200, {"Content-Type": "text/css"}, css
         if path == "/bar.js":
             bar = (ROOT / "shell/paper-bar.js").read_text()

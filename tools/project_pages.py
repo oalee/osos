@@ -10,6 +10,10 @@
                                   (run after tools/doors.py; the hook tools/build_hooks/zz-doors.sh does both).
 The home is plain HTML (works without JavaScript): head, the seven doors, connected projects, more, the Say box.
 Stdlib + PyYAML."""
+if __package__:
+    from . import brand
+else:
+    import brand
 from pathlib import Path
 import html, json, os, re, shutil, sys, yaml
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -29,14 +33,14 @@ E = html.escape
 def redirect_page(lang, url, title):
     t = E(title)
     direction = "rtl" if lang == "fa" else "ltr"
-    return (f'<!doctype html><html lang="{lang}" dir="{direction}"><head><meta charset="utf-8"><title>{t} · {"علم باز" if lang == "fa" else "Open Science"}</title>'
+    return (f'<!doctype html><html lang="{lang}" dir="{direction}"><head><meta charset="utf-8"><title>{t} · {E(brand.name(lang))}</title>'
             f'<meta name="robots" content="noindex"><link rel="canonical" href="{url}">'
             f'<meta http-equiv="refresh" content="0; url={url}"></head>'
             f'<body><main><p>Going to <a href="{url}">{t}</a>.</p></main></body></html>')
 
 
 def redirects(dist):
-    g = yaml.safe_load(open(os.path.join(ROOT, "site/map/graph.yml")))
+    g = brand.expand(yaml.safe_load(open(os.path.join(ROOT, "site/map/graph.yml"))))
     made = []
     for p in g["projects"]:
         slug = p["slug"]
@@ -123,7 +127,7 @@ def project_join_link(slug, title):
     return ""
 
 
-def overview(row, e, ctx=None):
+def overview(row, e, ctx=None, nav=""):
     """The same public summary precedes every story, study or project package."""
     t = STR["en"]
     blind = e.get("blind")
@@ -174,7 +178,7 @@ def overview(row, e, ctx=None):
     b = [f'<p class="crumb">{anchor("/en/projects/", t["back"])}</p>',
          '<header class="project-summary">',
          f'<p class="project-type">{E(t[row["f"] or "kind_none"])} · {E(t["draft"])}</p>',
-         f'<h1>{E(e["title"])}</h1>', f'<p class="project-question">{E(row["q"] or t["no_question"])}</p>',
+         f'<h1>{E(e["title"])}</h1>' + nav, f'<p class="project-question">{E(row["q"] or t["no_question"])}</p>',
          '<p class="project-actions">' + " ".join(actions) + '</p>' if actions else "",
          '<dl>', field("status", E(status) + date),
          field("people", credits),
@@ -184,7 +188,7 @@ def overview(row, e, ctx=None):
     return "\n".join(b + ['</header>'])
 
 
-def home_body(slug, e, all_, dist=None, row=None):
+def home_body(slug, e, all_, dist=None, row=None, nav=""):
     if row is None:
         row = next(r for r in build_rows(dist, all_)[0] if r["k"] == "project" and r["s"] == slug)
     st = study.load(slug)
@@ -198,7 +202,7 @@ def home_body(slug, e, all_, dist=None, row=None):
             row = dict(row, q=parts["summary"], ask=parts["needs"])
             if st is not None:
                 panel += '<p dir="auto">' + E(parts["body"]) + '</p>'
-    b = [overview(row, e, ctx) + panel]
+    b = [overview(row, e, ctx, nav) + panel]
     if not e.get('blind'):
         from say import record_links
         b[0] += record_links.more(f"/en/projects/{slug}/", lambda word: E(STR["en"].get(word, word)))
@@ -259,12 +263,190 @@ def farsi_fallback(dist, slug, title):
         page.write_text(redirect_page("fa", f"/en/projects/{slug}/", title), encoding="utf-8")
 
 
+def tabs(slug, history, active=""):
+    base = f"/en/projects/{slug}/"
+    links = []
+    for key in ("", "work", "plan", "issues", "history"):
+        name = key.title() or "Overview"
+        href = history if key == "history" else base + (key + "/" if key else "")
+        current = ' aria-current="page"' if key == active else ""
+        links.append(f'<a href="{E(href)}"{current}>{name}</a>' if href else
+                     '<span title="No public history yet">History</span>')
+    return '<nav class="pw-tabs" aria-label="Project">' + "".join(links) + "</nav>"
+
+
+def paper_issues(slug, paper):
+    """Only public questions go into the build. Reports and personal lists are live."""
+    if not paper:
+        return ""
+    record = Path(ROOT) / "site/projects" / slug / "paper.yml"
+    meta = yaml.safe_load(record.read_text()) if record.is_file() else {}
+    from tools import board_sync
+    if not board_sync.visible(meta):
+        return ""
+    questions = [q for q in meta.get("questions", []) if q.get("open") and board_sync.visible(q)]
+    parts = []
+    if questions:
+        parts.append('<h2>Open questions</h2><ul>' + "".join(
+            '<li>' + anchor(paper["url"] + "#research-questions", q["title"]) + '</li>'
+            for q in questions) + '</ul>')
+    # The unscoped reader-reports endpoint serves exactly one paper.
+    from say.reader_reports import PAPER
+    from paper_workspace import allowed_papers
+    if slug == PAPER:
+        parts.append(f'<h2>Errors</h2><div id="pw-reports" data-paper="{E(paper["url"])}" aria-live="polite"></div><p>' +
+                     anchor(paper["url"] + "#paper-errors", "View reports on the paper") + '</p>')
+    if slug in allowed_papers():
+        parts.append('<section class="pw-private"><h2>Editor issues</h2>'
+                     '<p>Only invited collaborators can see this list.</p>'
+                     f'<button type="button" hidden data-paper-issues="{E(slug)}" aria-controls="pw-personal">Show my private list</button>'
+                     '<div id="pw-personal" aria-live="polite"></div></section>')
+    return "".join(parts)
+
+
+def study_stages(slug):
+    path = Path(ROOT) / "site/projects" / slug / "study/journey.yml"
+    if not path.is_file():
+        return ""
+    from tools import board_sync
+    journey = yaml.safe_load(path.read_text())
+    if not board_sync.visible(journey):
+        return ""
+    stages = [step for step in journey["steps"] if board_sync.visible(step)]
+    states = {"done": "Done", "now": "Now", "next": "Next"}
+    items = []
+    for stage in stages:
+        label = states[stage["state"]]
+        if stage.get("date"):
+            label += " · " + str(stage["date"])
+        items.append(f'<li><small>{E(label)}</small><strong>{E(stage["title"])}</strong></li>')
+    return '<h2>Study stages</h2><ol class="pw-stages">' + "".join(items) + '</ol>'
+
+
+def work_views(slug, row, catalog):
+    """Build the same board, milestone axis and open lists for all public projects."""
+    from build_hooks import roadmap
+    board = roadmap.board
+    rows = board.inventory(slug, catalog=catalog)
+    export = board.export_path(slug)
+    numbers = roadmap.issue_numbers(yaml.safe_load(export.read_text())) if export.exists() else {}
+    dates = board.calendar(rows, slug)
+    milestones = list(dict.fromkeys(r["milestone"] for r in rows))
+    platform = slug == "osos"
+
+    def card(r, numbers, group):
+        kind = r.get("type", "task")
+        if not platform and kind == "bug":
+            kind = "error"
+        meta = [r["milestone"], kind.title(), r["owner"].title()]
+        if group != "status":
+            meta.append(board.COLUMNS[r["status"]])
+        if r.get("iteration"):
+            meta.append(r["iteration"])
+        if r.get("ai_draft"):
+            meta.append("AI draft")
+        link = ""
+        if number := numbers.get(r["id"]):
+            link = anchor(f'/git/osos/{slug}/issues/{number}', "Open in Forgejo")
+        return (f'<li><details><summary>{E(r["title"])}</summary>'
+                f'<p>{E(r["goal"])}</p><p>{E(r["why"])}</p>'
+                f'<p><b>Done when</b> {E(r["done-when"])}</p>{link}</details>'
+                f'<small>{E(" · ".join(meta))}</small></li>')
+
+    def listing(items):
+        return roadmap.listing(items, numbers, "issues", card)
+
+    active = [r for r in rows if r["status"] != "done"]
+    work = ['<h2>Work board</h2>']
+    plan = [study_stages(slug), '<h2>Milestones</h2>']
+    issues = ['<h2>Open issues</h2>']
+    if rows:
+        work.append(f'<p>{len(active)} open · {len(rows)-len(active)} done · '
+                    '<a href="#iterations">Iterations</a></p>')
+        work.append(roadmap.columns(rows, "status", board.COLUMNS, numbers, card))
+        if any(dates[name] for name in milestones):
+            plan.append('<p>Dates are estimates. Solid fill shows completed work.</p>')
+        plan.append(roadmap.timeline(rows, dates, None if platform else milestones))
+        for name in milestones:
+            tasks = [r for r in rows if r["milestone"] == name]
+            plan.append(f'<details><summary>{E(name)} · {len(tasks)}</summary>{listing(tasks)}</details>')
+    else:
+        work.append('<p>No work has been listed yet.</p>')
+        plan.append('<p>No milestones have been scheduled yet.</p>')
+    work.append('<h2 id="iterations">Iterations</h2>')
+    weeks = sorted({r["iteration"] for r in rows if r.get("iteration")})
+    for week in weeks:
+        tasks = [r for r in rows if r.get("iteration") == week]
+        start, end = [roadmap.short(dates[week][key]) for key in ("start", "due")]
+        work.append(f'<details><summary>{week} · {start} – {end} · {len(tasks)}</summary>'
+                    f'{listing(tasks)}</details>')
+    if not weeks:
+        work.append('<p>No weeks have been assigned yet.</p>')
+    if not active:
+        issues.append('<p>No open tasks on the board.</p>')
+    errors = [r for r in active if r.get("type") in ("error", "bug")]
+    other = [r for r in active if r.get("type") not in ("error", "bug")]
+    if other:
+        issues.append(listing(other))
+    if errors:
+        issues.append('<h3>Errors</h3>' + listing(errors))
+    issues.append(paper_issues(slug, row.get("paper")))
+    if platform:
+        plan.append(anchor(roadmap.PLAN, "Explore the platform roadmap"))
+        work.append(anchor(roadmap.BASE, "Filter all platform work"))
+    if catalog[slug]["repo"] == "osos/" + slug:
+        work.append(f'<p>{anchor("/git/osos/" + slug + "/projects", "Boards on Forgejo")}</p>')
+        issues.append(f'<p>{anchor("/git/osos/" + slug + "/issues", "All issues on Forgejo")}</p>')
+    return {"work": "".join(work), "plan": "".join(plan), "issues": "".join(issues)}
+
+
+def project_work(dist, tpl, slug, entry, row, catalog):
+    from tools import board_sync
+    if slug not in catalog or not board_sync.visible(entry):
+        return ""
+    history = next((d["url"] for d in entry["doors"] if d["id"] == "history" and d["state"] == "ok"), None)
+    if history:
+        history = row.get("history") or history
+    title = E(entry["title"])
+    for key, content in work_views(slug, row, catalog).items():
+        body = (f'<p>{anchor("/en/projects/", "Projects")}</p><h1>{title}</h1>'
+                + tabs(slug, history, key) + content)
+        scripts = '<script src="/en/_app/project-issues.js"></script>' if key == "issues" and row.get("paper") else ""
+        page = (tpl.replace('class="ph"', 'class="rm pw"')
+                .replace('/projects/{{SLUG}}/', '/projects/{{SLUG}}/' + key + '/')
+                .replace(' data-osos-home="{{SLUG}}"', '')
+                .replace('<script src="/en/_app/say.js"></script>', scripts)
+                .replace('<script src="/en/_app/project.js"></script>', '')
+                .replace("{{TITLE}}", f"{key.title()} · {title}").replace("{{SLUG}}", slug)
+                .replace("{{DESC}}", f"{key.title()} · {title}").replace("{{BODY}}", body))
+        folder = dist / "en/projects" / slug / key
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "index.html").write_text(page, encoding="utf-8")
+    return tabs(slug, history)
+
+
 def homes(dist):
+    from tools import board_sync
+    catalog = board_sync.public_projects()
+    assets = Path(dist) / "en/_app"
+    assets.mkdir(parents=True, exist_ok=True)
+    (assets / "project-issues.js").write_text((Path(ROOT) / "shell/project-issues.js").read_text())
     doors = json.load(open(os.path.join(dist, "api/doors.json"), encoding="utf-8"))
     tpl = open(os.path.join(ROOT, "shell/project.html"), encoding="utf-8").read()
     rows = {r["s"]: r for r in build_rows(dist, doors["projects"])[0] if r["k"] == "project"}
     from say import record_pages, record_structure
     moved = record_structure.redirects("project")
+    # A shell-only rebuild can reuse a previous staging tree. Drop obsolete
+    # generated work pages if a project has moved or lost public access.
+    for key in ("work", "plan", "issues"):
+        for old in (Path(dist) / "en/projects").glob(f"*/{key}/index.html"):
+            slug = old.parent.parent.name
+            entry = doors["projects"].get(slug)
+            if (slug in catalog and entry and board_sync.visible(entry)
+                    and f"/en/projects/{slug}/" not in moved):
+                continue
+            if 'class="rm pw"' in old.read_text(encoding="utf-8"):
+                old.unlink()
     n = 0
     for slug, e in doors["projects"].items():
         d = os.path.join(dist, "en/projects", slug)
@@ -277,9 +459,15 @@ def homes(dist):
                 raise ValueError("Unavailable project.")
             (Path(d) / "index.html").write_text(redirect_page("en", moved[url], e["title"]))
             continue
-        page = (tpl.replace("{{TITLE}}", E(e["title"])).replace("{{SLUG}}", E(slug))
-                .replace("{{DESC}}", E((e.get("goal") or "")[:200])).replace("{{BODY}}", re.sub(r"(<p class=\"crumb\">.*?</p>)", lambda m: m.group(1) + part_of_html(slug, doors["projects"]),
-                                                                                       home_body(slug, e, doors["projects"], dist, rows[slug]), count=1, flags=re.S)))
+        template = tpl
+        if slug in catalog and board_sync.visible(e):
+            template = tpl.replace("</head>", '<link rel="stylesheet" href="/en/_app/roadmap.css"></head>')
+        nav = project_work(Path(dist), template, slug, e, rows[slug], catalog)
+        body = home_body(slug, e, doors["projects"], dist, rows[slug], nav)
+        body = re.sub(r'<p class="crumb">.*?</p>', lambda m: m[0] + part_of_html(slug, doors["projects"]),
+                      body, count=1, flags=re.S)
+        page = (template.replace("{{TITLE}}", E(e["title"])).replace("{{SLUG}}", E(slug))
+                .replace("{{DESC}}", E((e.get("goal") or "")[:200])).replace("{{BODY}}", body))
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page)
         n += 1
     for key, entry in record_pages.catalogue().items():
@@ -375,7 +563,7 @@ def view_fields():
 
 def view_file():
     try:
-        return yaml.safe_load(open(os.path.join(ROOT, "site/map/projects-view.yml"), encoding="utf-8")) or {}
+        return brand.expand(yaml.safe_load(open(os.path.join(ROOT, "site/map/projects-view.yml"), encoding="utf-8"))) or {}
     except OSError:
         return {}
 
@@ -399,7 +587,7 @@ def main_of(slug, groups=None, nested=None):
 
 def part_of_html(slug, projects, lang="en"):
     """'Part of <main>' line for the page of a part (the words are in projects-view.yml)"""
-    g = yaml.safe_load(open(os.path.join(ROOT, "site/map/graph.yml"), encoding="utf-8"))
+    g = brand.expand(yaml.safe_load(open(os.path.join(ROOT, "site/map/graph.yml"), encoding="utf-8")))
     nested = {p["slug"]: p.get("nested_in") for p in g["projects"]}
     gr = main_of(slug, None, nested)
     if not gr or gr["main"] not in projects:
@@ -481,7 +669,7 @@ def project_details(slug, view, problems, legacy, door, row):
 
 
 def build_rows(dist=None, doors=None):
-    g = yaml.safe_load(open(os.path.join(ROOT, "site/map/graph.yml"), encoding="utf-8"))
+    g = brand.expand(yaml.safe_load(open(os.path.join(ROOT, "site/map/graph.yml"), encoding="utf-8")))
     problems = {}
     for path in sorted((Path(ROOT) / "site/problems").glob("*.yml")):
         d = yaml.safe_load(path.read_text())
@@ -637,7 +825,7 @@ STR = {
         "n_funding": "Funding", "n_check": "Checking", "n_view": "Feedback",
         "examples": "Requests can cover hosting costs, checking a source or suggesting a clearer example.",
         "read_paper": "Read paper", "no_matches": "No project has this request. Choose All to clear the filter.",
-        "research": "Research", "platform": "Building Open Science", "noprob": "Problem not written yet", "kind_none": "Other",
+        "research": "Research", "platform": f"Building {brand.EN}", "noprob": "Problem not written yet", "kind_none": "Other",
         "answers": "Answers:", "spent": "Spent", "asked": "Asked", "funded": "Funded", "none": "none", "notwritten": "not written",
         "notmeasured": "not measured yet", "committed": "committed", "estimate": "estimate", "parts1": "1 part", "parts": "{n} parts",
         "allparts": "All parts on the project’s page ›", "open": "Open the project ›", "source": "Source", "norepo": "No repository yet",
@@ -652,7 +840,7 @@ STR = {
         "case": "مطالعهٔ موردی", "bykind": "بر اساس نوع", "byproblem": "بر اساس مسئله",
         "needs": "نیاز دارد:", "all": "همه",
         "n_funding": "بودجه", "n_check": "یک نفر برای بررسی", "n_view": "نظر شما",
-        "research": "پژوهش", "platform": "ساختن علم باز", "noprob": "مسئله هنوز نوشته نشده", "kind_none": "دیگر",
+        "research": "پژوهش", "platform": f"ساختن {brand.FA}", "noprob": "مسئله هنوز نوشته نشده", "kind_none": "دیگر",
         "answers": "پاسخ به:", "spent": "هزینه‌شده", "asked": "خواسته‌شده", "funded": "تأمین‌شده", "none": "هیچ", "notwritten": "نوشته نشده",
         "notmeasured": "هنوز اندازه‌گیری نشده", "committed": "تعهدشده", "estimate": "برآورد", "parts1": "۱ بخش", "parts": "{n} بخش",
         "allparts": "همهٔ بخش‌ها در صفحهٔ پروژه ›", "open": "باز کردن پروژه ›", "source": "منبع", "norepo": "هنوز مخزنی نیست",
@@ -946,7 +1134,7 @@ def index_page(rows, lead=None, group="kind", needs="", lang="en", ptitle=None):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{E(t["title"])} · {'علم باز' if lang == 'fa' else 'Open Science'}</title>
+<title>{E(t["title"])} · {E(brand.name(lang))}</title>
 <meta name="description" content="{E(t["tag"])}">
 <link rel="alternate" hreflang="{alt}" href="/{alt}/projects/">
 <link rel="stylesheet" href="/en/_app/shell.css">

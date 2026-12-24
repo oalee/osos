@@ -422,7 +422,7 @@ class Journey(unittest.TestCase):
     def test_fp14_member_for_you_and_conflicting_update(self):
         f, _, _, submitted, accepted = self.review_through_partial_acceptance("fp14")
         self.assertEqual({k for k, v in f.f.flags.items() if v},
-                         {*test_open_step1.FLAGS, "inbox", "proposal_inbox"})
+                         {*test_open_step1.FLAGS, "inbox", "proposal_inbox", "paper_release"})
         self.assertFalse(f.store.can_open(f.user, "First"))
         member = soup(f.writer.send("/account/")[2])
         queue = member.find("a", string="For you")["href"]

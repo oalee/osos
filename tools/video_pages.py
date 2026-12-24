@@ -10,6 +10,10 @@ Everything shown comes from data: site/projects/<project>/videos.yml (videos, ve
 script files (scripts_dir of site/ladder.yml), video/out/<stem>.check.json, video/fa-voice.yml, video/publish.txt, the captions,
 the Git log of the script and DIST/api/graph-views.json. A video whose data cannot be read is left out and named; the build goes on.
 """
+if __package__:
+    from . import brand
+else:
+    import brand
 import glob, html, json, os, re, subprocess, sys
 import yaml
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -58,6 +62,9 @@ def read_script(path):
     zw = (lambda x: x.replace("_", "\u200c")) if lang == "fa" else (lambda x: x)   # Farsi scripts write the zero-width non-joiner as "_"
     body = t[m.end():] if m else t
     title = re.search(r"^# (.+)$", body, re.M)
+    heading = zw(title.group(1)) if title else ""
+    if os.path.basename(path).startswith("osos-pilot-layman-"):
+        heading = heading.replace(brand.PREVIOUS[lang], brand.name(lang))
     parts = re.split(r"^## Scene ", body, flags=re.M)
     head = re.sub(r"^# .+$", "", parts[0], count=1, flags=re.M)
     paras = [p.strip().replace("\n", " ") for p in re.split(r"\n\s*\n", head) if p.strip()]
@@ -68,7 +75,7 @@ def read_script(path):
         f = lambda key: (re.search(r"^- \*\*%s:\*\*\s*(.+)$" % key, rest, re.M) or [None, ""])[1].strip()
         scenes.append({"n": int(n), "name": name.strip(), "narration": zw(f("Narration")), "onscreen": zw(f("On-screen")),
                        "visual": f("Visual idea"), "source": f("Source")})
-    return {"fm": fm, "lang": lang, "title": zw(title.group(1)) if title else "", "paras": paras, "scenes": scenes}
+    return {"fm": fm, "lang": lang, "title": heading, "paras": paras, "scenes": scenes}
 
 
 def vtt_cues(path):
@@ -109,7 +116,7 @@ class Site:
         ladder = yaml.safe_load(open(os.path.join(ROOT, "site/ladder.yml"), encoding="utf-8"))
         self.scripts_dir = ladder["scripts_dir"]
         self.data_path = os.path.join(os.path.dirname(self.scripts_dir), "videos.yml")
-        self.d = yaml.safe_load(open(os.path.join(ROOT, self.data_path), encoding="utf-8"))
+        self.d = brand.expand(yaml.safe_load(open(os.path.join(ROOT, self.data_path), encoding="utf-8")))
         self.forge = self.d["forge"].rstrip("/")
         gy = yaml.safe_load(open(os.path.join(ROOT, "site/map/graph.yml"), encoding="utf-8")) or {}
         self.graph_projects = [x for x in (gy.get("projects") or []) if isinstance(x, dict)]
@@ -507,7 +514,7 @@ class Site:
                 '%s<link rel="stylesheet" href="/en/_app/video.css">\n%s\n'
                 "<script>(function(){try{var v=localStorage.getItem('osos.theme');if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v);}catch(e){}})();</script>\n"
                 '</head>\n<body class="vp">\n'
-                % (lang, "rtl" if lang == "fa" else "ltr", E(title), "علم باز" if lang == "fa" else "Open Science", E(desc[:160]), self.site_url, path, self.data_path,
+                % (lang, "rtl" if lang == "fa" else "ltr", E(title), E(brand.name(lang)), E(desc[:160]), self.site_url, path, self.data_path,
                    '<link rel="stylesheet" href="/assets/vazirmatn.css">\n' if lang == "fa" else "", alt))
 
     def translation_note(self, lang, sc, path):

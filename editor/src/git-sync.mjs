@@ -38,7 +38,7 @@ export function gitPanel(el, ui, link, request) {
   };
   const remote = el('input', { type: 'url', dir: 'ltr', autocomplete: 'off', placeholder: 'https://…' });
   return el('details', { class: 'git-sync', lang: 'en', dir: 'ltr' },
-    el('summary', {}, ui('Work on this outside Open Science')),
+    el('summary', {}, ui('Work on this outside {brand}')),
     el('ol', {},
       el('li', {}, ui('Clone your private copy.'), el('code', {}, 'git clone ' + link.url)),
       el('li', {}, ui('Edit paper.md. Use this Git name and email for each change, then push to main.'), el('code', {}, link.author)),

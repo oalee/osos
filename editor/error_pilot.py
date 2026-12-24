@@ -250,7 +250,7 @@ def compose(user, anchor, quote, version, days, t, wrap, *, profiles=False):
                    t("If accepted, credit me publicly as") + name + '</label>')
     return (f'<p><a href="{notes.PAPER}#{anchor}">' + t("Back to the paragraph") + '</a> · ' +
             t("Version") + f' {version}</p><blockquote dir="auto">{escape(quote)}</blockquote><p>' +
-            t("Only you and the paper’s reviewers can read this report. Leave out personal details. "
+            t("Only you and the paper’s authors or maintainers can read a pending report. Leave out personal details. "
               "You can withdraw until a decision. We aim to reply within {days} days.").format(days=days) +
             '</p><p>' + t("If accepted, the author’s answer appears with the fix. Credit defaults to “a reader”.") +
             '</p>' + wrap("errors", fields, t("Send privately")))

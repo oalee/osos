@@ -10,12 +10,16 @@ export function language({ hash = '', search = '' } = {}, locale = '') {
 
 export const lang = language(globalThis.location, globalThis.navigator?.language);
 
+const names = globalThis.document?.documentElement?.dataset;
+const brand = lang === 'fa' ? names?.brandFa : names?.brandEn;
+
 export function ui(text, ...values) {
   // Tagged templates translate a whole sentence. Interpolate only after lookup,
   // so even user input that matches a label or contains "{0}" is left alone.
   const key = typeof text === 'string' ? text :
     text.map((part, i) => (i ? '{' + (i - 1) + '}' : '') + part).join('');
-  const phrase = lang === 'fa' && Object.hasOwn(fa, key) ? fa[key] : key;
+  const template = lang === 'fa' && Object.hasOwn(fa, key) ? fa[key] : key;
+  const phrase = template.replaceAll('{brand}', () => brand);
   return values.length ? phrase.replace(/\{(\d+)\}/g, (_, i) => values[i]) : phrase;
 }
 
@@ -24,13 +28,16 @@ export function localizeShell(doc) {
   doc.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
   if (lang !== 'fa') return;
   // Run once on static controls before any documents or user data are loaded.
-  doc.title = ui(doc.title);
+  // The initial HTML already contains the English name for no-script readers.
+  doc.title = ui('{brand} Writing');
   for (const element of doc.body.querySelectorAll('*:not(script)')) {
+    const label = element.id === 'bar-osos' || element.id === 'osos-bar'
+      ? text => ui(text.replaceAll(names.brandEn, '{brand}')) : ui;
     for (const attr of ['title', 'aria-label', 'placeholder']) {
-      if (element.hasAttribute(attr)) element.setAttribute(attr, ui(element.getAttribute(attr)));
+      if (element.hasAttribute(attr)) element.setAttribute(attr, label(element.getAttribute(attr)));
     }
     for (const child of element.childNodes) {
-      if (child.nodeType === 3 && child.data.trim()) child.data = ui(child.data);
+      if (child.nodeType === 3 && child.data.trim()) child.data = label(child.data);
     }
   }
 }

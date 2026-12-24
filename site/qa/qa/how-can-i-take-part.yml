@@ -25,7 +25,7 @@ answers:
       If you already know the author, share your idea directly and agree how to credit it [C3].
     claims:
       - id: C1
-        statement: "Reading Open Science needs no account."
+        statement: "Reading BrandNameEn needs no account."
         source_url: "https://ososcience.duckdns.org/en/contribute/rules/#accounts-and-privacy"
         source_title: "OSOS contribution rules, accounts and privacy"
         quote: "Reading needs no account."
@@ -54,10 +54,10 @@ fa:
   full: |
     خواندن به حساب کاربری نیاز ندارد [C1].
 
-    راه‌های کمکی که علم باز برنامه‌ریزی کرده عبارت‌اند از پرسیدن، علامت‌زدن خطا‌ها، نظردادن، پیشنهاد اصلاح، بازبینی و همنویسندگی. فعلاً نوشتن و گزارش خطا فقط با دعوت ممکن است [C2].
+    راه‌های کمکی که BrandNameFa برنامه‌ریزی کرده عبارت‌اند از پرسیدن، علامت‌زدن خطا‌ها، نظردادن، پیشنهاد اصلاح، بازبینی و همنویسندگی. فعلاً نوشتن و گزارش خطا فقط با دعوت ممکن است [C2].
 
     اگر نویسنده را می‌شناسید، می‌توانید ایده را مستقیم با او در میان بگذارید و دربارهٔ شیوهٔ ذکر نامتان توافق کنید [C3]. صفحه‌ی «پرسیدن هنوز باز نیست» توضیح می‌دهد پرسیدن چگونه کار خواهد کرد.
   claims:
-    C1: خواندن علم باز به حساب کاربری نیاز ندارد.
+    C1: خواندن BrandNameFa به حساب کاربری نیاز ندارد.
     C2: فعلاً نوشتن و گزارش خطا فقط با دعوت ممکن است.
     C3: ارسال اینترنتی طرح فعلاً بسته است. کسانی که نویسنده را می‌شناسند می‌توانند با او دربارهٔ شیوهٔ ذکر نامشان توافق کنند.

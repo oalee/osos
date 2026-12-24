@@ -19,6 +19,10 @@ The diagram is one ordered list shared with the landing. The connectors
 are drawn in shell/how-system.css. `gloss()` marks the first use of "open source" and "Git" for the
 shared glossary of the shell.
 AI draft (claude-fable-5-2, diagram by GPT-6), not reviewed by a person."""
+if __package__:
+    from . import brand
+else:
+    import brand
 import html, json, os, re, shutil, sys
 import yaml
 
@@ -28,7 +32,7 @@ E = lambda s: html.escape(str(s), quote=True)
 
 def config():
     with open(os.path.join(ROOT, "site", "how-it-works.yml"), encoding="utf-8") as source:
-        cfg = yaml.safe_load(source)
+        cfg = brand.expand(yaml.safe_load(source))
     cfg["_langs"] = [k for k, v in cfg.items() if isinstance(v, dict) and v.get("dir")]
     return cfg
 

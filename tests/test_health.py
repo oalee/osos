@@ -23,7 +23,7 @@ BODIES = {
     "/papers/open-science-civic-tech/latest.pdf": b"%PDF-1.6",
     "/api/papers/open-science-civic-tech/activity.json":
         b'{"schema_version":1,"slug":"open-science-civic-tech","counts":{"versions":{"total":3}}}',
-    "/edit/": b"<title>The Open Science writing space (invite only)</title>",
+    "/edit/": f"<title>The {health.escape(health.brand.EN)} writing space (invite only)</title>".encode(),
     "/git/": b'<link href="/git/assets/style.css"><nav class="osos-back">',
 }
 

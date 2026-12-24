@@ -1,4 +1,8 @@
 """Public developer tasks. AI draft, not reviewed by a person."""
+if __package__:
+    from . import brand
+else:
+    import brand
 from html import escape
 from pathlib import Path
 import re
@@ -142,7 +146,7 @@ def reservable(groups):
 
 
 def build(dist, root=ROOT, *, early=False):
-    guides = yaml.safe_load((ROOT / 'site/code-guide.yml').read_text())
+    guides = brand.expand(yaml.safe_load((ROOT / 'site/code-guide.yml').read_text()))
     for lang, words in guides.items():
         code_guide(dist, lang, words)
     settings = root / 'editor/config.json'
@@ -186,8 +190,8 @@ def render(dist, skill, groups, intake=False, guides=None, starters='', addresse
         handoff = 'ذخیرهٔ وصله روی رایانهٔ خودتان' if fa else 'Save a patch locally'
         if intake:
             handoff = 'فرستادن وصله برای بازبینی' if fa else 'Send a patch for review'
-            intro = ('برای فرستادن وصله حساب علم باز لازم است. اندازهٔ کار برای نخستین آزمون است.' if fa else
-                     'Send a private patch with your Open Science account. Sizes estimate the first check.')
+            intro = (f'برای فرستادن وصله حساب {brand.FA} لازم است. اندازهٔ کار برای نخستین آزمون است.' if fa else
+                     f'Send a private patch with your {brand.EN} account. Sizes estimate the first check.')
         start = '' if fa or skill else '<!--first-->' + starters + '<!--/first-->'
         body = [f'<nav class="hw-nav"><a href="/{lang}/contribute/">{back}</a></nav>'
                 f'<h1 class="ol-h1">{title}</h1>{start}']
@@ -195,7 +199,7 @@ def render(dist, skill, groups, intake=False, guides=None, starters='', addresse
             # The skill pages remain available as local exercises.
             write_page(dist, lang, skill, title, ''.join(body))
             continue
-        body.append(f'<p class="ol-lead">{intro}</p>'
+        body.append(f'<p class="ol-lead">{escape(intro)}</p>'
                     f'<p><a href="{guide}">{practice}</a> · <a href="{guide}#send">{handoff}</a></p>')
         if guides and lang in guides:
             body.append(f'<p><a href="/{lang}/contribute/code/">{escape(guides[lang]["link"])}</a></p>')
@@ -235,7 +239,7 @@ def write_page(dist, lang, skill, title, body, section='tasks'):
     out.mkdir(parents=True, exist_ok=True)
     (out / 'index.html').write_text(f"""<!doctype html>
 <html lang="{lang}" dir="{'rtl' if fa else 'ltr'}"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} · {'علم باز' if lang == 'fa' else 'Open Science'}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} · {escape(brand.name(lang))}</title>
 <link rel="stylesheet" href="/assets/vazirmatn.css">
 <link rel="stylesheet" href="/en/_app/shell.css">
 <link rel="stylesheet" href="/en/_app/how.css">

@@ -7,13 +7,14 @@ Usage: landing.py DIST
     build (variants/video/); when there is none, one 'not ready yet' line stands in its place (never an empty player);
   - copies the landing's styles to DIST/en/_app/.
 No text is typed here: labels come from site/landing.yml."""
+import brand
 import html, json, os, re, shutil, sys
 import yaml
 from perf_web import poster_url
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = sys.argv[1]
-CFG = yaml.safe_load(open(os.path.join(ROOT, "site/landing.yml"), encoding="utf-8"))
+CFG = brand.expand(yaml.safe_load(open(os.path.join(ROOT, "site/landing.yml"), encoding="utf-8")))
 VID = os.path.join(os.path.dirname(os.path.abspath(DIST)), "variants", "video")
 MARK = re.compile(r"<!-- landing-video (?P<l>[a-z]+) -->.*?<!-- /landing-video -->", re.S)
 FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")

@@ -5,9 +5,9 @@ A record here is a dict shaped like the schema; the links of a record are kept i
 Where a file does not say something the schema asks for (date, lang, provenance, title), the field is left out, never invented.
 """
 try:
-    import credit_labels
+    import brand, credit_labels
 except ImportError:
-    from tools import credit_labels
+    from tools import brand, credit_labels
 import datetime, functools, glob, os, re
 
 import yaml
@@ -136,6 +136,8 @@ class Loader:
               if v not in (None, [], {}) or (k == "facts" and v == [])}
         if ex:
             rec["extra"] = ex
+        # Resolve display copy while retaining source rows and line numbers for edits.
+        rec = brand.expand(rec)
         s.records[rid] = rec
         s.where[rid] = (file, line)
         s.raw[rid] = row

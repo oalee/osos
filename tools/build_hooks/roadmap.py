@@ -54,13 +54,13 @@ def card(row, numbers, group):
             f'<small>{escape(" · ".join(meta))}</small></li>')
 
 
-def listing(rows, numbers, group):
+def listing(rows, numbers, group, render=card):
     if not rows:
         return '<p class="rm-empty">No matching work.</p>'
-    return '<ul>' + ''.join(card(r, numbers, group) for r in rows) + '</ul>'
+    return '<ul>' + ''.join(render(r, numbers, group) for r in rows) + '</ul>'
 
 
-def columns(rows, group, names, numbers):
+def columns(rows, group, names, numbers, render=card):
     result = []
     for key, name in names.items():
         subset = [r for r in rows if r[group] == key]
@@ -72,13 +72,13 @@ def columns(rows, group, names, numbers):
         if len(active) > 5:
             label = "more open" if group == "owner" else "more"
             more = (f'<details><summary>{len(active)-5} {label}</summary>'
-                    f'{listing(active[5:], numbers, group)}</details>')
+                    f'{listing(active[5:], numbers, group, render)}</details>')
             active = active[:5]
         if done:
             more += (f'<details><summary>{len(done)} done</summary>'
-                     f'{listing(done, numbers, group)}</details>')
+                     f'{listing(done, numbers, group, render)}</details>')
         result.append(f'<div class="rm-lane"><h3>{escape(name)} <span>{len(subset)}</span></h3>'
-                      f'{listing(active, numbers, group) if active or not more else ""}{more}</div>')
+                      f'{listing(active, numbers, group, render) if active or not more else ""}{more}</div>')
     return '<div class="rm-lanes">' + ''.join(result) + '</div>'
 
 
@@ -86,9 +86,12 @@ def short(day):
     return day.strftime("%d %b").lstrip("0")
 
 
-def timeline(rows, dates):
+def timeline(rows, dates, milestones=None):
+    platform = milestones is None
+    if platform:
+        milestones = board.MILESTONES
     # Inclusive days, with the same scale even when filtering the rows.
-    points = [d for name in board.MILESTONES for d in dates[name].values()]
+    points = [d for name in milestones for d in dates[name].values()]
     result = []
     if points:
         first, last = min(points), max(points)
@@ -102,7 +105,7 @@ def timeline(rows, dates):
         result.append(f'<div class="rm-axis"><b>{first.year}'
                       f'{" – " + str(last.year) if last.year != first.year else ""}</b>'
                       f'<div>{labels}</div></div>')
-    for milestone in board.MILESTONES:
+    for milestone in milestones:
         subset = [r for r in rows if r["milestone"] == milestone]
         if not subset:
             continue
@@ -119,7 +122,7 @@ def timeline(rows, dates):
             bar = (f'<div class="rm-track" style="background-size:{100/count}% 100%" aria-hidden="true">'
                    f'<div style="margin-left:{offset:.4f}%;width:{width:.4f}%">'
                    f'<i style="width:{percent}%"></i></div></div>')
-        name = milestone + (" · " + STEPS[milestone] if milestone in STEPS else "")
+        name = milestone + (" · " + STEPS[milestone] if platform and milestone in STEPS else "")
         result.append(f'<div class="rm-milestone"><div><strong>{escape(name)}</strong>'
                       f'<small>{window}</small></div>{bar}'
                       f'<div class="rm-score"><strong>{percent}%</strong>'

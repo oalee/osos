@@ -49,9 +49,9 @@ provenance:
   fa: "AI draft translation (claude-fable-5-2, 2026-12-17), not checked by a native speaker"
 en:
   dir: ltr
-  title: "The vision of Open Science"
-  description: "The vision of Open Science: science that everyone can learn, check and carry further."
-  kicker: "The vision of Open Science"
+  title: "The vision of BrandNameEn"
+  description: "The vision of BrandNameEn: science that everyone can learn, check and carry further."
+  kicker: "The vision of BrandNameEn"
   h1: "Science that everyone can learn, check and carry further"
   lead: "An idea should outlive the person who brought it. We want one open place where every idea is kept with its evidence, its open questions and its history, so that anyone can learn it, check it and carry it further, and so that together we can work on the problems we share."
   jump_label: "The four parts of the vision"
@@ -132,7 +132,7 @@ en:
   schools:
     h: "Open science, in all five of its meanings"
     sub: "People mean five different things by open science. We want one place that provides all five."
-    link: {text: "See how Open Science does each one", href: "/en/#open-science"}
+    link: {text: "See how BrandNameEn does each one", href: "/en/#open-science"}
     source: "The five schools of thought of open science: Fecher and Friesike, 2014."
   part:
     h: "Take part"
@@ -146,14 +146,14 @@ en:
   more_links:
     h: "For those who want more"
     links:
-      - {text: "Open Science, from the reason it exists to what is built", href: "/explore/#/osos"}
+      - {text: "BrandNameEn, from the reason it exists to what is built", href: "/explore/#/osos"}
       - {text: "Every decision, in public", href: "/en/decisions/"}
   foot_note: "AI draft (claude-fable-5-2), not reviewed by a person. The author approved the wording direction on 2026-12-17; the exact text is not."
 fa:   # AI draft translation (claude-fable-5-2, 2026-12-17), not checked by a native speaker
   dir: rtl
-  title: "چشم‌اندازِ علم باز"
-  description: "چشم‌اندازِ علم باز: علمی که هر کسی بتواند یاد بگیرد، بسنجد و ادامه بدهد."
-  kicker: "چشم‌انداز علم باز"
+  title: "چشم‌اندازِ BrandNameFa"
+  description: "چشم‌اندازِ BrandNameFa: علمی که هر کسی بتواند یاد بگیرد، بسنجد و ادامه بدهد."
+  kicker: "چشم‌انداز BrandNameFa"
   h1: "علمی که هر کسی بتواند یاد بگیرد، بسنجد و ادامه بدهد"
   lead: "ایده باید بیشتر از کسی که آن را آورده عمر کند. ما یک جای باز می‌خواهیم که هر ایده در آن با شواهدش، پرسش‌های بازش و سرگذشتش نگه داشته شود، تا هر کسی بتواند آن را یاد بگیرد، بسنجد و ادامه بدهد، و تا با هم روی مشکل‌های مشترکمان کار کنیم."
   jump_label: "چهار بخشِ چشم‌انداز"
@@ -164,7 +164,7 @@ fa:   # AI draft translation (claude-fable-5-2, 2026-12-17), not checked by a na
   more: "چطور به آن می‌رسیم"
   was: "دنیای امروز:"
   how: "چطور به آن می‌رسیم:"
-  now: "امروز در علم باز:"
+  now: "امروز در BrandNameFa:"
   points:
     - key: learn
       short: "یاد گرفتن"
@@ -232,7 +232,7 @@ fa:   # AI draft translation (claude-fable-5-2, 2026-12-17), not checked by a na
   schools:
     h: "علم باز، با هر پنج معنایش"
     sub: "مردم از علم باز پنج چیز مختلف در نظر دارند. ما یک جا می‌خواهیم که هر پنج تا را فراهم کند."
-    link: {text: "ببینید علم باز هر کدام را چطور انجام می‌دهد", href: "/fa/#open-science"}
+    link: {text: "ببینید BrandNameFa هر کدام را چطور انجام می‌دهد", href: "/fa/#open-science"}
     source: "پنج مکتبِ فکریِ علم باز: فِچِر و فریزیکه، ۲۰۱۴."
   part:
     h: "شما هم شرکت کنید"
@@ -246,6 +246,6 @@ fa:   # AI draft translation (claude-fable-5-2, 2026-12-17), not checked by a na
   more_links:
     h: "برای کسانی که بیشتر می‌خواهند"
     links:
-      - {text: "علم باز، از دلیلِ وجودش تا آنچه ساخته شده (به انگلیسی)", href: "/explore/#/osos"}
+      - {text: "BrandNameFa، از دلیلِ وجودش تا آنچه ساخته شده (به انگلیسی)", href: "/explore/#/osos"}
       - {text: "همهٔ تصمیم‌ها، جلوی چشم همه", href: "/fa/decisions/"}
   foot_note: "پیش‌نویس هوش مصنوعی. نویسنده جهتِ کلیِ بیان را در ۱۷ دسامبر ۲۰۲۶ پذیرفته است؛ متنِ دقیق را هنوز هیچ‌کس بازبینی نکرده است"

@@ -180,14 +180,14 @@ en:
     h1: Improve “{paper}”
     lead: Read without an account.
     starters: Browse starter tasks
-    planned: Public comments, source checks, error reports and reproduction reports are planned. Some roles require an invitation.
-    later: Not open yet
+    planned: Choose an activity to see whether it is open and what you need.
+    later: More ways to contribute
     access:
       open: Sign up for a free account with a pen name.
       invite: You need an invitation to register a pen name and contribute where submissions are open.
       roles: Answering and co-writing need invitations.
       restricted: Private copies require a reviewer invitation.
-      copies: You can make one private copy per open paper. Edit your copy and send a proposal. A moderator takes a first look. The author decides which changes to accept.
+      copies: You can make one private copy per open paper. Edit your copy and send a proposal. A moderator takes a first look. After screening, check your proposal in your account. The author can ask for another round or accept individual edits.
       copy_link: Make your copy and propose a change
       copy_fix: Propose a correction in a private copy of the paper
       copy_review: Disagree with a claim? Propose new wording with evidence in a private copy of the paper
@@ -272,7 +272,7 @@ en:
           answer: Write an assigned answer
       bring:
         title: Bring a problem or an idea
-        example: For science, or for Open Science itself
+        example: For science, or for BrandNameEn itself
         step: an idea in one sentence · 2 minutes
         rows:
           problem: A problem
@@ -302,7 +302,7 @@ en:
         example: Resources, moderating, looking after a part
         step: an offer in one sentence · 2 minutes
         rows:
-          support: Support Open Science with time, skills or equipment
+          support: Support BrandNameEn with time, skills or equipment
           moderate: Help moderate
           maintain: Look after a part
           ai: Work with an AI assistant
@@ -314,7 +314,7 @@ en:
       intro: Only the author sees your proposal. A person reviews it. Acceptance records the credit you choose here. Nothing is published automatically.
       project: Which project is this for?
       civic: "Carrying ideas further: open science as civic technology"
-      platform: The Open Science website
+      platform: The BrandNameEn website
       claim: Which claim in the paper does this concern?
       source: Public source link (https)
       license: License and any limits on reuse
@@ -332,7 +332,7 @@ en:
       decline: Proposal declined
       question: The author has a question
     support:
-      title: Support Open Science
+      title: Support BrandNameEn
       rule: A gift buys no decision.
       privacy: Only the author sees your offer. Leave out passwords and other people’s details. Put your own contact details only in the optional contact box.
       receipt: Keep your receipt to check for a reply within {days} days or withdraw before a decision.
@@ -420,7 +420,7 @@ en:
         journey: [Test a journey in 15 minutes, "What stopped you? List the biggest obstacle first."]
         design: [Suggest a design change, "What went wrong? How would you change the page?"]
         page: Page
-        pick: Which page? Paste its English Open Science address without search terms.
+        pick: Which page? Paste its English BrandNameEn address without search terms.
         role: Your role in one line, without your name
         device: Device, such as a phone or laptop
         tried: What did you try to do?
@@ -434,10 +434,10 @@ en:
   safety: "Is this safe for me? If someone linking you to this text could put you or your family in danger, do not write here. We don’t ask who you are. Choose a pen name you use nowhere else. Your writing style, timing or details only you know could identify you. Your internet provider can see that you visited. Your browser may save the address in its history. Use a private window if needed. Published work stays in the public history forever, even if we remove it from this page."
   empty_tab: "none yet"
   entry: {label: "Contribute", paper_bar: "Improve this paper", system: "Improve the platform", landing: "Contribute: improve a paper or the platform"}
-  title: "Contribute to Open Science"
+  title: "Contribute to BrandNameEn"
   kicker: "Contribute"
   h1: "Help make a paper or the platform better"
-  lead: "Help improve a paper or Open Science itself. Both follow four steps. Stop at any time. You never need to give your real name."
+  lead: "Help improve a paper or BrandNameEn itself. Both follow four steps. Stop at any time. You never need to give your real name."
   plain_note: "Papers are written in English. Farsi speakers help in another way: with questions, answers and plain-language texts for the general public."
   plain_link: "مشارکت به فارسی"
   ai_note: "AI draft, not reviewed by a person."
@@ -462,7 +462,7 @@ en:
     member_status: Check a paper error report
     member_error:
       need: Sign in with your account.
-      after: Only you and the paper’s reviewers can read your report. Check your receipt or withdraw before a decision in your account. The author’s answer and your chosen credit appear with an accepted fix.
+      after: Only you and the paper’s authors or maintainers can read a pending report. Check your receipt or withdraw before a decision in your account. The author’s answer and your chosen credit appear with an accepted fix.
     open_now: "The author invites co-writers separately"
     propose: With a free account you can edit a private copy and send a proposal. You don’t need an invitation.
     start_copy: Open the paper and choose “Make your copy”
@@ -509,7 +509,7 @@ en:
     method: "Read the method"
   platform:
     h: "Improve the platform"
-    intro: "Open Science is one of its own projects. Its code, design and decisions are public, and a better design should be able to replace this one."
+    intro: "BrandNameEn is one of its own projects. Its code, design and decisions are public, and a better design should be able to replace this one."
     areas_h: "Where help is needed"
     areas:
       - {id: code, name: "Code", text: "Python and JavaScript, no framework to learn. Start from a task."}
@@ -519,7 +519,7 @@ en:
       - {id: a11y, name: "Accessibility", text: "Try a page with a keyboard or a screen reader and report what fails."}
     dev_h: "For developers"
     dev:
-      - {text: "Run Open Science on your computer", sub: "The README", href: readme}
+      - {text: "Run BrandNameEn on your computer", sub: "The README", href: readme}
       - {text: "Tasks to pick up", sub: "Small first tasks, with size and skills", href: tasks}
       - {text: "How to contribute code", sub: "Review, tests, credit and privacy (CONTRIBUTING)", href: contributing}
       - {text: "The system design", sub: "Each part, what it runs on, what is missing", href: design}
@@ -574,7 +574,7 @@ en:
     rules_link: "The credit and authorship rules in full"
     none: "Nobody but the founder has contributed yet. You would be the first."
   receipt:
-    h: "Sent. Only a person at Open Science can read it."
+    h: "Sent. Only a person at BrandNameEn can read it."
     code_l: "Your code"
     where: "Use this code only on the site that issued it. A preview code works only on that preview."
     regular: "Notes and requests"
@@ -778,7 +778,7 @@ fa:
           answer: پاسخ بنویسید
       bring:
         title: مسئله یا ایده‌ای دارم
-        example: برای علم یا برای خودِ علم باز
+        example: برای علم یا برای خودِ BrandNameFa
         step: ایده در یک جمله · ۲ دقیقه
         rows:
           problem: یک مسئله
@@ -850,21 +850,21 @@ fa:
       closed: فرستادن یادداشت فعلاً بسته است. متن را بخوانید و پیوند و جمله را نگه دارید.
   safety: "آیا این برای من امن است؟ کسی از شما نمی‌پرسد که هستید. نام مستعار نام شما را پنهان می‌کند، اما شیوهٔ نوشتن و زمان نوشتن شما را پنهان نمی‌کند، و از شرکت اینترنتی شما هم پنهان نمی‌کند که به این سایت سر زده‌اید. اگر پیوند خوردن این نوشته به شما می‌تواند خودتان یا خانواده‌تان را به خطر بیندازد، امروز آن را اینجا ننویسید. جزئیاتی ننویسید که فقط شما می‌دانید. آنچه منتشر شود برای همیشه در تاریخچهٔ عمومی می‌ماند، حتی اگر بعداً از صفحه برداشته شود. مرورگر شما ممکن است نشانی این صفحه را در تاریخچهٔ خودش نگه دارد؛ اگر لازم است، از پنجرهٔ خصوصی استفاده کنید. نام مستعاری انتخاب کنید که جای دیگری از آن استفاده نکرده‌اید."
   empty_tab: "هنوز موردی نیست"
-  entry: {label: "مشارکت", paper_bar: "دربارهٔ این مقاله بپرسید یا متن ساده‌اش را بهتر کنید", system: "علم باز را بهتر کنید", landing: "مشارکت: بپرسید، ساده توضیح بدهید یا خودِ علم باز را بهتر کنید"}
-  title: "مشارکت در علم باز"
+  entry: {label: "مشارکت", paper_bar: "دربارهٔ این مقاله بپرسید یا متن ساده‌اش را بهتر کنید", system: "BrandNameFa را بهتر کنید", landing: "مشارکت: بپرسید، ساده توضیح بدهید یا خودِ BrandNameFa را بهتر کنید"}
+  title: "مشارکت در BrandNameFa"
   kicker: "مشارکت"
-  h1: "کمک کنید علم برای همه فهمیدنی‌تر شود و خودِ علم باز بهتر"
-  lead: "اینجا دو چیز را می‌توانید بهتر کنید: پرسش‌ها، پاسخ‌ها و متن‌های ساده‌ای که برای همه نوشته می‌شوند، یا خودِ علم باز. هر دو چهار گام یکسان دارند. در هر گامی می‌توانید بایستید و هیچ‌وقت لازم نیست نام واقعی‌تان را بگویید."
+  h1: "کمک کنید علم برای همه فهمیدنی‌تر شود و خودِ BrandNameFa بهتر"
+  lead: "اینجا دو چیز را می‌توانید بهتر کنید: پرسش‌ها، پاسخ‌ها و متن‌های ساده‌ای که برای همه نوشته می‌شوند، یا خودِ BrandNameFa. هر دو چهار گام یکسان دارند. در هر گامی می‌توانید بایستید و هیچ‌وقت لازم نیست نام واقعی‌تان را بگویید."
   ai_note: "پیش‌نویس هوش مصنوعی؛ هنوز هیچ انسانی آن را بازبینی نکرده است."
   today:
     h: "امروز چه چیزی کار می‌کند"
     notes: "گزینه‌های بالا نشان می‌دهند امروز چه یادداشت‌های خصوصی می‌توانید بفرستید."
-    "off": "امروز می‌توانید همه‌چیز را بخوانید و درستی‌اش را بسنجید. فرستادن پیام از راه سایت فعلاً بسته است؛ برای همین کنار گام‌هایی که به آن نیاز دارند نوشته‌ایم «هنوز باز نیست» و فعلاً بنیان‌گذار خودش افراد را دعوت می‌کند. علم باز را یک نفر اداره می‌کند و تا امروز کس دیگری در آن مشارکت نکرده است."
+    "off": "امروز می‌توانید همه‌چیز را بخوانید و درستی‌اش را بسنجید. پس از ورود می‌توانید در صفحهٔ انگلیسی مقالهٔ علم باز تغییر پیشنهاد دهید یا خطای یک بند را گزارش کنید. درخواست عمومی همکاری فعلاً بسته است."
     "on": "امروز می‌توانید همه‌چیز را بخوانید و با فرم کوتاه پایین همین صفحه درخواست همکاری بدهید. هر درخواست را یک انسان تا {days} روز می‌خواند."
   tracks:
     h: "چه چیزی را می‌خواهید بهتر کنید؟"
     plain: {name: "پرسش، پاسخ و متن‌های ساده", text: "بپرسید، به زبان ساده پاسخ بدهید، متن‌های فارسی را روشن‌تر کنید.", go: "کار روی پرسش‌ها و متن‌های ساده"}
-    platform: {name: "خودِ علم باز", text: "کد، طراحی، متن فارسی، مستندات، دسترس‌پذیری.", go: "بهتر کردن علم باز"}
+    platform: {name: "خودِ BrandNameFa", text: "کد، طراحی، متن فارسی، مستندات، دسترس‌پذیری.", go: "بهتر کردن BrandNameFa"}
   state: {open: "باز", invite: "با دعوت", "off": "هنوز باز نیست", proposed: "پیشنهاد است؛ هنوز تصمیمی گرفته نشده"}
   steps_h: "چهار گام"
   after: "بعد چه می‌شود"
@@ -878,7 +878,7 @@ fa:
     where_h: "کجا را بخوانید"
     where:
       - {text: "پرسش‌ها و پاسخ‌ها", sub: "پرسش‌هایی که مردم می‌پرسند، با پاسخ کوتاه و منبع", href: questions}
-      - {text: "پرسش‌های رایج", sub: "پاسخ‌های کوتاه دربارهٔ علم باز", href: faq}
+      - {text: "پرسش‌های رایج", sub: "پاسخ‌های کوتاه دربارهٔ BrandNameFa", href: faq}
       - {text: "یادگیری", sub: "متن‌های ساده و درس‌ها", href: learn}
     steps:
       - name: "۱. بخوانید و بپرسید"
@@ -911,7 +911,7 @@ fa:
     none: "هنوز پرسشی ثبت نشده است. پرسش خود را برای بعد نگه دارید."
     safe: "دربارهٔ پژوهش‌هایی که به آدم‌های واقعی مربوط است، در پرسش و پاسخ از هیچ حساب، شناسه یا توییتی نام نبرید."
   platform:
-    h: "بهتر کردن علم باز"
+    h: "بهتر کردن BrandNameFa"
     intro: "خودِ این سایت هم یک پروژه است. کد، طراحی و تصمیم‌هایش عمومی است و اگر طرح بهتری پیدا شود، باید بتواند جای این یکی را بگیرد."
     areas_h: "کجا به کمک نیاز داریم"
     areas:
@@ -922,7 +922,7 @@ fa:
       - {id: a11y, name: "دسترس‌پذیری", text: "یک صفحه را فقط با صفحه‌کلید یا با صفحه‌خوان امتحان کنید و بگویید کجا کار نمی‌کند."}
     dev_h: "برای برنامه‌نویس‌ها"
     dev:
-      - {text: "علم باز را روی رایانهٔ خودتان اجرا کنید", sub: "راهنمای آغاز (README، به انگلیسی)", href: readme}
+      - {text: "BrandNameFa را روی رایانهٔ خودتان اجرا کنید", sub: "راهنمای آغاز (README، به انگلیسی)", href: readme}
       - {text: "کارهایی که می‌توانید بردارید", sub: "کارهای کوچک برای شروع، با اندازه و مهارت لازم", href: tasks}
       - {text: "راهنمای مشارکت در کد", sub: "بازبینی، آزمون، ثبت سهم و حریم خصوصی (CONTRIBUTING، به انگلیسی)", href: contributing}
       - {text: "طراحی سامانه", sub: "هر بخش چه می‌کند، روی چه اجرا می‌شود و چه کم دارد", href: design}
@@ -957,7 +957,7 @@ fa:
         time: "زمان مشخصی ندارد."
         proposed: "این گام فعلاً یک قاعدهٔ پیشنهادی است. بنیان‌گذار هنوز درباره‌اش تصمیم نگرفته است."
     decide:
-      h: "دربارهٔ تغییر در علم باز چطور تصمیم گرفته می‌شود"
+      h: "دربارهٔ تغییر در BrandNameFa چطور تصمیم گرفته می‌شود"
       proposed: "قاعدهٔ پیشنهادی؛ نویسنده هنوز درباره‌اش تصمیم نگرفته است."
       steps:
         - "پیشنهاد: بگویید مشکل چیست، چه کسانی با آن روبه‌رو می‌شوند و چه چیزی را تغییر می‌دهید. «هیچ کاری نکنیم» را هم در گزینه‌ها بیاورید."
@@ -977,7 +977,7 @@ fa:
     rules_link: "متن کامل قاعده‌های ثبت سهم و نویسندگی"
     none: "تا امروز جز بنیان‌گذار کسی مشارکت نکرده است. شما می‌توانید نخستین نفر باشید."
   receipt:
-    h: "فرستاده شد. فقط یک انسان در علم باز می‌تواند آن را بخواند."
+    h: "فرستاده شد. فقط یک انسان در BrandNameFa می‌تواند آن را بخواند."
     code_l: "کد شما"
     keep: "این کد تنها راه دیدن پاسخ است و ما نمی‌توانیم آن را بازیابی کنیم. آن را جایی یادداشت کنید."
     remember: "روی همین دستگاه نگه دار"
@@ -1041,12 +1041,12 @@ fa:
       - "یک محدودیت را هم باید روراست بگوییم: نسخه‌هایی که پیش‌تر منتشر شده‌اند و تاریخچهٔ گیت، نام مستعار را همان‌طور که نوشته شده نگه می‌دارند. برای همین است که نام مستعار می‌خواهیم، نه نام واقعی."
   form:
     h: "درخواست همکاری"
-    private: "این یادداشت خصوصی است. فقط کسی که علم باز را اداره می‌کند آن را می‌خواند. هیچ‌وقت منتشر نمی‌شود و در گیت هم ثبت نمی‌شود."
+    private: "این یادداشت خصوصی است. فقط کسی که BrandNameFa را اداره می‌کند آن را می‌خواند. هیچ‌وقت منتشر نمی‌شود و در گیت هم ثبت نمی‌شود."
     topic_l: "می‌خواهم"
     topics:
       - {id: plain, text: "روی پرسش‌ها و متن‌های ساده کار کنم"}
       - {id: question, text: "پرسشی بپرسم"}
-      - {id: platform, text: "روی خودِ علم باز کار کنم"}
+      - {id: platform, text: "روی خودِ BrandNameFa کار کنم"}
       - {id: fault, text: "بگویم چیزی در سایت درست کار نمی‌کند"}
       - {id: remove, text: "نامم برداشته شود"}
     area_l: "چه نوع کاری (هر چند تا که می‌خواهید)"
@@ -1059,14 +1059,14 @@ fa:
     send: "فرستادن خصوصی"
     privacy: "حساب کاربری و کوکی لازم نیست. کد رسیدتان را خصوصی نگه دارید."
     off_h: "درخواست همکاری هنوز ساخته نشده است"
-    "off": "همکاری قرار است این‌طور آغاز شود، اما فرمش هنوز ساخته نشده است. تا آن زمان، کسی که علم باز را اداره می‌کند خودش افراد را دعوت می‌کند. تاریخی هم وعده نمی‌دهیم."
+    "off": "همکاری قرار است این‌طور آغاز شود، اما فرمش هنوز ساخته نشده است. تا آن زمان، کسی که BrandNameFa را اداره می‌کند خودش افراد را دعوت می‌کند. تاریخی هم وعده نمی‌دهیم."
     guest: "یک حساب مهمان برای آزمایش وجود دارد. امکان ثبت‌نام نیست."
     off_today_h: "امروز چه کاری از شما برمی‌آید"
     off_today:
       - "پرسش‌ها و متن‌های ساده را بخوانید و ببینید کجا گنگ یا نادرست است."
       - "اگر چیزی به نظرتان نادرست آمد، نشانی صفحه و همان تکه از متن را نگه دارید."
       - "برنامه‌نویس‌ها: از کد رونوشت بگیرید، اجرایش کنید، یکی از کارها را بردارید و تغییرتان را روی رایانهٔ خودتان آماده کنید."
-      - "اگر کسی را که علم باز را اداره می‌کند می‌شناسید، مستقیم از خودش دعوت‌نامه بخواهید."
+      - "اگر کسی را که BrandNameFa را اداره می‌کند می‌شناسید، مستقیم از خودش دعوت‌نامه بخواهید."
     off_why: "چرا نوشتن هنوز باز نیست"
     checking: "در حال بررسی اینکه فرم باز است یا نه…"
     sent_h: "فرستاده شد. کد شما: {code}"

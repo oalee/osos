@@ -1,6 +1,6 @@
 // Exercise the shipped account control with a small, network-free DOM.
 const assert = require('node:assert/strict');
-const script = require('node:fs').readFileSync('shell/topbar.js', 'utf8');
+const script = require('node:fs').readFileSync('shell/topbar.js', 'utf8').replaceAll('BrandNameEn', 'Example Press');
 class Element {
   constructor(tag) { this.tag = tag; this.children = []; this.events = {}; }
   setAttribute(k,v) { this[k] = v; }
@@ -51,8 +51,8 @@ async function open(info) {
   const guest = await open({signed_in:false, signup:'open'});
   assert.equal(guest.children.length, 2);
   assert.match(guest.lastChild.href, /signup.*next=%2Fen%2Fpapers%2F/);
-  assert.equal(guest.lastChild['aria-label'], 'Join Open Science');
-  assert.equal(guest.lastChild.firstChild.textContent, 'Join Open Science');
+  assert.equal(guest.lastChild['aria-label'], 'Join Example Press');
+  assert.equal(guest.lastChild.firstChild.textContent, 'Join Example Press');
   assert.equal(guest.lastChild.lastChild.textContent, 'Join');
   const restricted = await open({signed_in:false, signup:'invite'});
   assert.equal(restricted.children.length, 1);

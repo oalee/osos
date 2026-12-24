@@ -1,0 +1,51 @@
+- id: JOIN
+  title: How often did petitions change policy?
+  goal: Check the original study of 262 Join petitions.
+  why: The case study could only check a summary.
+  owner: unassigned
+  area: organize
+  kind: rehearse
+  milestone: Source review
+  status: ready
+  links:
+  - project
+  done-when: A public source supports the figure or the question stays open.
+  iteration: 2026-W53
+  start: 2026-12-28
+  due: 2027-01-03
+  type: question
+  ai_draft: true
+- id: ASSEMBLY
+  title: Check the assembly attendance figures
+  goal: Compare the two counts on the assembly page.
+  why: The page gives both 447 and 436.
+  owner: unassigned
+  area: organize
+  kind: rehearse
+  milestone: Source review
+  status: ready
+  links:
+  - project
+  done-when: The case explains who each figure counts or marks the difference as unresolved.
+  iteration: 2026-W53
+  start: 2026-12-28
+  due: 2027-01-03
+  type: error
+  ai_draft: true
+- id: ACTION
+  title: Find an independent count of government action
+  goal: Look for a second source on vTaiwan outcomes.
+  why: The reported share comes from the project itself.
+  owner: unassigned
+  area: organize
+  kind: rehearse
+  milestone: Independent check
+  status: ready
+  links:
+  - project
+  done-when: Each outcome links to a decision or is marked unverified.
+  iteration: 2027-W01
+  start: 2027-01-04
+  due: 2027-01-10
+  type: task
+  ai_draft: true

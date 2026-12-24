@@ -15,6 +15,7 @@ from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import brand
 ROOT = os.path.dirname(HERE)
 import items_index as items
 import people_index
@@ -73,7 +74,7 @@ def page(lg, title, desc, tail, body, *, draft=False):
 %s
 </main>
 </body></html>
-""" % (lg, "rtl" if lg == "fa" else "ltr", e(title), "علم باز" if lg == "fa" else "Open Science", e(desc), SITE_URL, lg, tail,
+""" % (lg, "rtl" if lg == "fa" else "ltr", e(title), e(brand.name(lg)), e(desc), SITE_URL, lg, tail,
        '<meta name="robots" content="noindex">' if draft else alt(tail), body)
 
 
@@ -383,7 +384,7 @@ def projection(members, science, graph):
     """Project public credits before building either the static or the live browser."""
     nodes, topics, subjects, successors, works = pos.graph_index(graph)
     members = [p for p in members if public_member(p)]
-    founder = next((p["display_name"] for p in members if p["id"] == "maintainer"), "the Open Science founder")
+    founder = next((p["display_name"] for p in members if p["id"] == "maintainer"), f"the {brand.EN} founder")
 
     def year(fact):
         return ytxt("en", science["words"]["en"], fact["year"], fact.get("about"))

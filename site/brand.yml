@@ -1,0 +1,13 @@
+# Public display names. Keep slugs, Git paths and historical records stable.
+# Farsi translation by GPT-6, AI draft, not reviewed by a person.
+name:
+  en: Open Source Science
+  fa: علم متن‌باز
+descriptor:
+  en: Papers anyone can check and correct
+  fa: مقاله‌هایی که هر کسی می‌تواند بررسی و اصلاح کند
+technical: Open Source Open Science (OSOS)
+# Existing gettext keys in MyST pages and translated reader labels.
+previous:
+  en: Open Science
+  fa: علم باز

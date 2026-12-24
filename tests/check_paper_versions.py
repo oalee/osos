@@ -19,7 +19,7 @@ for v in versions:
     first = subprocess.run(['pdftotext', '-f', '1', '-l', '1', str(pdf), '-'], text=True, capture_output=True).stdout
     assert ' '.join(label.split()) in ' '.join(first.split()), 'label missing on page 1 of v%d' % v['number']
     body = re.sub(r'^.*page \d+ of \d+\s*$', '', text, flags=re.M)      # footer line of each page
-    body = re.sub(r'\bOpen Science · VERSION \d+ · \S+', '', body)
+    body = re.sub(re.escape(pv.brand.EN) + r' · VERSION \d+ · \S+', '', body)
     got = ''.join(body.replace('\u2010', '-').split())
     # every paragraph, heading, table, list of the published text appears in the PDF text, in order. Layout mode;
     # a list is checked by its first and last few characters, since the PDF adds the list markers.

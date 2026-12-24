@@ -76,7 +76,7 @@ function emptyButton(nav, tab, key, fa, invited) {
     ? ' مشارکت در نوشتن فعلاً با دعوت است. از کسی که مقاله را به شما معرفی کرده دعوت‌نامه بخواهید. '
     : ' Anyone can sign up for free. Sign in to make a private copy of an open paper and send a proposal. Co-writing requires an invitation. ')
   else access.append(fa
-    ? ' ویرایش گروهی این مقاله فعال نیست. برای مشارکت در دیگر کارهای علم باز دعوت‌نامه لازم است. '
+    ? ' ویرایش گروهی این مقاله فعال نیست. برای مشارکت در دیگر کارهای BrandNameFa دعوت‌نامه لازم است. '
     : ' This paper is open for reading only. Sign up for free to help with other projects here. ')
   panel.append(access, link)
   button.setAttribute('aria-controls', panel.id)
@@ -162,7 +162,8 @@ for (const [index, note] of document.querySelectorAll('#reading[data-link] .rp-n
   link.href = '#' + note.previousElementSibling.id
   link.textContent = words.link
   link.setAttribute('aria-label', words.label.replace('{n}', index + 1))
-  note.insertBefore(link, note.querySelector('.rp-options'))
+  if (note.matches('.rp-note[data-feedback]')) note.querySelector('.rp-choices').prepend(link)
+  else note.insertBefore(link, note.querySelector('.rp-options'))
 }
 for (const slot of document.querySelectorAll('li[data-pdf]')) {
   showVersions(slot.dataset.slug, slot)

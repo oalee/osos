@@ -4,6 +4,7 @@ The adapter owns a disposable bare repository with a pinned refs/heads/main
 and the incoming objects. Discard it on *both* outcomes. This is a virtual
 ref receiver, never a pre-receive hook that allows ordinary ref writes.
 """
+from editor_brand import brand
 import hashlib
 import os
 import re
@@ -121,16 +122,16 @@ def receive(cfg, repo, command, *, host, code, title, why, credit, lang='en'):
         if (not features.enabled(cfg, 'forge_push') or not isinstance(host, str)
                 or host != cfg.get('forge_host') or not HOST.fullmatch(host)
                 or not HOST.fullmatch(site) or host == site or not intake.enabled(cfg)):
-            return 1, 'Push proposals are closed. Use the Open Science account page.'
+            return 1, f'Push proposals are closed. Use the {brand.EN} account page.'
         user = intake.redeem(code)
         if not intake.eligible(user):
-            return 1, 'Sign in to Open Science and get a new one-time code.'
+            return 1, f'Sign in to {brand.EN} and get a new one-time code.'
         author = patch_mail.author(user)
         match = re.fullmatch(rf'(0{{40}}|0{{64}}) ({OID}) refs/for/{user["account"]}/'
                              r'([a-zA-Z0-9_-][a-zA-Z0-9_/-]{0,99})\n?', command)
         if (not match or len(match[1]) != len(match[2]) or match[1] == match[2]
                 or '//' in match[3] or match[3].endswith('/')):
-            return 1, 'Send one topic branch to refs/for/<your Open Science handle>/<topic>.'
+            return 1, f'Send one topic branch to refs/for/<your {brand.EN} handle>/<topic>.'
         intake.limit_submission(user)
         title, why = patch_mail.description(dict(title=title, why=why, credit=credit))
         series = changes(repo, match[2], author)
@@ -138,15 +139,15 @@ def receive(cfg, repo, command, *, host, code, title, why, credit, lang='en'):
         # Match tools/propose.py so either transport can send the next round.
         branch = hashlib.sha256(match[3].encode()).hexdigest()
         result = intake.submit(values, branch, 'fa' if lang == 'fa' else 'en')
-        return 0, f'Review on Open Science only. https://{site}{result["url"]}'
+        return 0, f'Review on {brand.EN} only. https://{site}{result["url"]}'
     except WrongIdentity:
         return 1, (f'Use {author} for both author and committer on every commit. '
                    'Set git config --local user.name and user.email to those values. '
-                   'Make fresh commits on a new branch from main and get a new Open Science code.')
+                   f'Make fresh commits on a new branch from main and get a new {brand.EN} code.')
     except OverflowError:
-        return 1, 'Check your open branch and round limit on Open Science or try again later.'
+        return 1, f'Check your open branch and round limit on {brand.EN} or try again later.'
     except (ValueError, KeyError, TypeError, AttributeError, PermissionError):
         return 1, ('Send up to 32 linear text commits from current main, at most 200 KB. '
                    'Remove private details, include a title and reason, and agree to pen-name credit.')
     except (OSError, RuntimeError, sqlite3.Error, subprocess.SubprocessError):
-        return 1, 'Checks unavailable. Check your Open Science account before trying again.'
+        return 1, f'Checks unavailable. Check your {brand.EN} account before trying again.'

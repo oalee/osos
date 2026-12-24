@@ -110,7 +110,7 @@ class Reviewers(unittest.TestCase):
 
     def test_public_and_form_guards(self):
         html = self.html("")
-        for text in ("Review for Open Science", "Conflicts of interest", "Code of conduct", "Credit", "minutes"):
+        for text in (f"Review for {account_ui.brand.EN}", "Conflicts of interest", "Code of conduct", "Credit", "minutes"):
             self.assertIn(text, html)
         for text in ("<form", str(ROOT), "WLF", self.ids["Sam"], PAPER):
             self.assertNotIn(text, html)

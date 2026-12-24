@@ -27,7 +27,7 @@ class Repositories(unittest.TestCase):
                     page = mirrors.readme(slug, info, "abcdef0", "Private /home/test P-123",
                                           spec.get("fork_of"), connected=connected)
                 self.check_routes(page, main + "/src/branch/main/CONTRIBUTING.md")
-                self.assertTrue(page.startswith("# OSOS · " + info["title"]))
+                self.assertTrue(page.startswith("# " + mirrors.brand.EN + " · " + info["title"]))
                 self.assertIn(f"/en/projects/{slug}/", page)
                 self.assertIn("/en/questions/" if slug == "qa" else f"/en/{slug}/", page)
                 self.assertIn("read-only mirror", page)

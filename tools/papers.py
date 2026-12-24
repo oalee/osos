@@ -1,6 +1,11 @@
 """Generate bilingual research views from project sources after the project and reader builds."""
+if __package__:
+    from . import brand
+else:
+    import brand
+from collections import Counter
 from datetime import date
-from html import escape as esc
+from html import escape as esc, unescape
 from pathlib import Path
 import json
 import os
@@ -82,7 +87,7 @@ def page(dist, url, title, contents):
     lang, direction = ('fa', 'rtl') if url.startswith('/fa/') else ('en', 'ltr')
     file.write_text(f'''<!doctype html><html lang="{lang}" dir="{direction}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)} · {'علم باز' if lang == 'fa' else 'Open Science'}</title>{stylesheet(contents)}
+<title>{esc(title)} · {esc(brand.name(lang))}</title>{stylesheet(contents)}
 <script>try{{if(localStorage.getItem('osos.theme')==='dark')document.documentElement.dataset.theme='dark'}}catch(e){{}}</script>
 </head><body class="rp-page"><main id="main" class="rp" data-pagefind-body>{contents}</main></body></html>''')
 
@@ -115,6 +120,40 @@ def inline(text):
     return re.sub('\x00(\\d+)\x00', lambda m: keep[int(m.group(1))], text)
 
 
+def evidence_guide(article, guide, lang):
+    """Resolve the guide against this edition, including the citation in each passage."""
+    fa = lang == 'fa'
+    base = notes.PAPER if fa else ''
+    paragraphs = re.findall(r'<p id="(p-[a-z0-9-]+)">(.*?)</p>', article, re.S)
+    refs = dict(re.findall(r'<p class="rp-ref" id="(ref-\d+)">(.*?)</p>', article, re.S))
+
+    def passage(row):
+        hits = [(key, body) for key, body in paragraphs if esc(row['passage'], quote=False) in body]
+        if len(hits) != 1 or article.count(f'id="{hits[0][0]}"') != 1:
+            raise ValueError(f'Check the plain summary passage for {row["passage"]}')
+        return hits[0]
+
+    rows = []
+    for row in guide['claims']:
+        key, body = passage(row)
+        cited = set(re.findall(r'href="#(ref-\d+)"', body))
+        matches = [ref for ref in cited if esc(row['source'], quote=False) in refs.get(ref, '')]
+        if len(matches) != 1 or article.count(f'id="{matches[0]}"') != 1:
+            raise ValueError(f'Check the plain summary source for {row["source"]}')
+        claim = esc(row[lang])
+        label = 'متن مقاله' if fa else 'Read passage'
+        target = f'<a href="{base}#{key}" aria-describedby="claim-{key}">{label}</a>'
+        source = link(base + '#' + matches[0], row['label'])
+        rows.append(f'<li><span id="claim-{key}">{claim}</span>'
+                    f'<div>{target} <bdi dir="ltr">{source}</bdi></div></li>')
+    limits = guide['limits']
+    key, _ = passage(limits)
+    sure = link(base + '#' + key, 'چقدر مطمئنیم؟' if fa else 'How sure?')
+    title = 'خلاصه و شواهد (پیوندها به انگلیسی)' if fa else 'What the evidence shows'
+    return (f'<aside class="ds rp-evidence" aria-label="{title}"><strong>{title}</strong>'
+            f'<ol>{"".join(rows)}</ol><p>{sure} {esc(limits[lang])}</p></aside>')
+
+
 def paragraph_actions(article, url):
     if url != notes.PAPER:
         return article
@@ -145,12 +184,22 @@ def paragraph_actions(article, url):
         state = READING['paused' if paused else 'member']
     hint = '' if public or pilot else f'<p>{esc(READING["guide"])}</p>'
     ordinal = 0
+    ids = Counter(re.findall(r'\bid="(p-[a-z0-9-]+)"', article))
 
     def actions(match):
         nonlocal ordinal
+        # Match the released paragraph rules in error_pilot.release. The server
+        # still verifies the version and exact passage when the report is sent.
+        quote = unescape(re.sub('<[^>]+>', '', match[2])).strip()
+        if (ids[match[1]] != 1 or not re.fullmatch(r'p-[a-z0-9-]{1,140}-[1-9][0-9]{0,5}', match[1])
+                or not 0 < len(quote) <= 12000):
+            # The later workspace hook only adds copy links to bare manuscript paragraphs.
+            return match[0].replace('<p id=', '<p class="rp-read-only" id=', 1)
         ordinal += 1
         place = url + '#' + match[1]
         marker = f'{attributes} id="report-{match[1]}"' if pilot else ''
+        if pilot and not paused:
+            marker += f' data-feedback="{ordinal}"'
         links = []
         for key in actions_here:
             label = words[key]
@@ -164,12 +213,13 @@ def paragraph_actions(article, url):
         for key, label in other.items():
             links.append(link(context('en', key, place, ()), label + ' · ' + closed))
         name = READING['paragraph'].format(n=ordinal)
+        cue = words['error'] if pilot and not paused else READING["contribute"]
         return (match[0] + f'<div class="rp-note" data-pagefind-ignore{marker}>'
-                f'<details class="rp-options"><summary><span aria-hidden="true">{esc(READING["contribute"])}</span>'
-                f'<span class="rp-sr">{esc(name)}</span> <small data-granted="{esc(READING["access_open"])}">{esc(state)}</small>'
+                f'<details class="rp-options"><summary><span>{esc(cue)}</span>'
+                f'<span class="rp-sr"> · {esc(name)}</span> <small data-granted="{esc(READING["access_open"])}">{esc(state)}</small>'
                 f'<small class="rp-copy-cue">{esc(READING["propose"])}</small></summary>'
                 f'<div class="rp-choices">{hint}{"".join(links)}</div></details></div>')
-    return re.sub(r'<p id="(p-[a-z0-9-]+)">.*?</p>', actions, article, flags=re.S)
+    return re.sub(r'<p id="(p-[a-z0-9-]+)">(.*?)</p>', actions, article, flags=re.S)
 
 
 def slug_anchor(title):
@@ -349,7 +399,7 @@ def hub(dist, slug, p, lang, videos, allowed, article="", changes=False, back=""
     follow = '' if not feed else f'''<details class="rp-follow"><summary>{tr('Follow','دنبال کردن')}</summary>
 <p>{tr('Add a feed link to your feed reader to get updates without an account or email.', 'پیوند خوراک را به خوراک‌خوان خود اضافه کنید تا بدون حساب کاربری یا ایمیل از تازه‌ها باخبر شوید.')}</p>
 <a type="application/atom+xml" href="/{lang}/feeds/{esc(slug)}.atom">{tr('This paper','این مقاله')} ({tr('Atom','اتم')})</a> ·
-<a type="application/atom+xml" href="/{lang}/feeds/site.atom">{tr('All Open Science news','اخبار علم باز')} ({tr('Atom','اتم')})</a></details>'''
+<a type="application/atom+xml" href="/{lang}/feeds/site.atom">{tr(f'All {esc(brand.EN)} news', f'اخبار {esc(brand.FA)}')} ({tr('Atom','اتم')})</a></details>'''
     add(text_url, text_label, 'expert')
     for artifact in p.get('artifacts', []):
         kind, key = artifact['kind'], artifact['id']
@@ -367,7 +417,7 @@ def hub(dist, slug, p, lang, videos, allowed, article="", changes=False, back=""
                     continue
                 title = record['title']
                 if fa and edition == 'fa':
-                    title = 'علم باز چیست و چرا؟' if key == 'osos-pilot-layman' else title
+                    title = f'{brand.FA} چیست و چرا؟' if key == 'osos-pilot-layman' else title
                 label += ' · ' + title
             levels = artifact['levels']
             if not levels or not set(levels) <= {'new', 'background', 'expert'}:
@@ -425,10 +475,11 @@ def hub(dist, slug, p, lang, videos, allowed, article="", changes=False, back=""
         headings = re.findall(r'<h2 id="(s-[a-z0-9-]+)">(.*?)</h2>', article)
         contents = ''.join(f'<li><a href="#{key}">{text}</a></li>' for key, text in headings)
         lay = link('#s-lay-summary', READING['lay_summary']) if 's-lay-summary' in dict(headings) else ''
+        short = '<a class="rp-shortcut" href="#s-lay-summary">In short</a>' if lay else ''
         target = '#s-abstract' if 'id="s-abstract"' in article else '#reading'
         return f'''<section class="rp-hub" lang="en" dir="ltr">
 <link rel="stylesheet" href="/en/_app/paper-versions.css">
-<div id="paper-summary"><p class="rp-abstract" id="p-summary-1"><strong>{esc(READING['claims'])}</strong> {esc(READING['claim'])}</p></div>
+<div id="paper-summary"><p class="rp-abstract" id="p-summary-1"><strong>{esc(READING['claims'])}</strong> {esc(READING['claim'])}</p>{short}</div>
 <div id="paper-bar" data-paper="{esc(slug)}"><a class="rp-contribute" href="{improve}">{esc(READING['access'])}</a></div>
 <details class="rp-about"><summary>{esc(READING['about'])}</summary>
 {back}
@@ -546,7 +597,7 @@ def build(dist):
     shutil.copyfile(ROOT/'shell/papers.css', dist/'en/_app/papers.css')
     # One stylesheet on the English reader. Keep chapter controls off the index.
     (dist/'en/_app/paper-reading.css').write_text('\n'.join(
-        (ROOT/'shell'/name).read_text() for name in ('papers.css', 'paper.css')))
+        (ROOT/'shell'/name).read_text() for name in ('ds.css', 'papers.css', 'paper.css')))
     for slug, paper in records.items():
         project = projects[slug]
         if slug == 'wlf-propaganda' and (
@@ -626,6 +677,12 @@ def build(dist):
                 history_assets = paper_history.build(ROOT, dist, source, p, url, paper_history.myst_snapshot)
         en_hub = hub(dist, slug, p, 'en', videos, allowed, article, bool(history_assets), back)
         fa_hub = hub(dist, slug, p, 'fa', videos, allowed, changes=bool(history_assets))
+        if url == notes.PAPER and 'id="s-lay-summary"' in article:
+            guide = read(directory / 'in-short.yml')
+            fa_hub += ('<link rel="stylesheet" href="/en/_app/ds.css">' +
+                       evidence_guide(article, guide, 'fa'))
+            heading = '<h2 id="s-lay-summary">Lay summary</h2>'
+            article = article.replace(heading, heading + evidence_guide(article, guide, 'en'), 1)
         cards.append(paper_card(slug, p, 'en', review=review))
         fa_cards.append(paper_card(slug, p, 'fa', summary_link))
         related_html = (f'<details class="rp-links" id="research-questions"><summary>Research questions</summary>'

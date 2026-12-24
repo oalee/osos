@@ -144,7 +144,7 @@ pipelines:
 # rejected, withdrawn, draft (a text with no render yet). `commit` is the Git commit of the text of that version; `render` says whether the picture file was kept.
 videos:
   - id: osos-pilot-layman
-    title: "What is Open Science and why?"
+    title: "What is BrandNameEn and why?"
     topic: what-is-osos
     level: layman
     pipeline: p4-osos
@@ -184,15 +184,15 @@ videos:
       - {text: "Fecher and Friesike (2014), Open Science: One Term, Five Schools of Thought", href: "https://doi.org/10.1007/978-3-319-00026-8_2", used: {en: "the five meanings of open science (scenes 3 to 8)", fa: "پنج معنای علم باز (صحنه‌های ۳ تا ۸)"}}
       - {text: "What is science?", href: /en/what-is-science/, used: {en: "a claim needs evidence; the basil example (scene 1)", fa: "هر ادعا شاهد می‌خواهد؛ مثال ریحان (صحنهٔ ۱)"}}
       - {text: "What is open science?", href: /en/what-is-open-science/, used: {en: "what is closed, the short answer, the cook and the recipe (scenes 2, 3, 4, 9)", fa: "چه چیزی بسته است، پاسخ کوتاه، آشپز و دستور پخت (صحنه‌های ۲، ۳، ۴، ۹)"}}
-      - {text: "Open source, open science", href: /en/open-source-open-science/, used: {en: "what Open Science is; everything has a public history in Git (scenes 10, 11)", fa: "علم باز چیست؛ هر چیز تاریخچهٔ عمومی در گیت دارد (صحنه‌های ۱۰ و ۱۱)"}}
+      - {text: "Open source, open science", href: /en/open-source-open-science/, used: {en: "what BrandNameEn is; everything has a public history in Git (scenes 10, 11)", fa: "BrandNameFa چیست؛ هر چیز تاریخچهٔ عمومی در گیت دارد (صحنه‌های ۱۰ و ۱۱)"}}
   - id: osos-0-idea
-    title: "What is Open Science?"
+    title: "What is BrandNameEn?"
     topic: the-idea
     level: layman
     pipeline: p1-slides
     scripts: {en: osos-0-idea-en}
     stems: {en: osos-0-idea-en}
-    explains: {en: "The idea behind Open Science in half a minute: you get the result but not the work behind it, and this site shows the work."}
+    explains: {en: "The idea behind BrandNameEn in half a minute: you get the result but not the work behind it, and this site shows the work."}
     versions:
       - n: 1
         state: replaced

@@ -20,9 +20,9 @@ Everything is read from files; no record, kind, view or person is named here:
 The file holds no e-mail, time of day or real name.
 """
 try:
-    import credit_labels
+    import brand, credit_labels
 except ImportError:
-    from tools import credit_labels
+    from tools import brand, credit_labels
 import datetime, glob, json, os, re, sys
 import yaml
 
@@ -45,7 +45,7 @@ CODE = re.compile(r"\b[A-Z]{1,2}-?\d{1,4}\b:?\s*")
 def load(p):
     try:
         with open(os.path.join(ROOT, p), encoding="utf-8") as f:
-            return yaml.safe_load(f) or {}
+            return brand.expand(yaml.safe_load(f)) or {}
     except OSError:
         return {}
 

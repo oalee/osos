@@ -5,7 +5,7 @@
 # tools/ideas.py fails on a place with no decides.rule. AI draft of the setup; the author has not confirmed D-040.
 places:
   - id: osos
-    title: "The Open Science platform"
+    title: "The BrandNameEn platform"
     decides:
       role: steward
       by: [maintainer]
