@@ -346,6 +346,12 @@ def handle(handler, store, match, user, error, require_decider):
         except ValueError:
             raise error(400, "Check the form.")
         data = {k: v[0] for k, v in fields.items()}
+    if lang == "en" and getattr(store, "latex", None):
+        import latex_propose
+        for label in store.latex:
+            if latex_propose.slug(store, label) == slug and latex_propose.available(store, label):
+                return latex_propose.handle(handler, store, label, int(number), user, data if post else None,
+                                            error, require_decider)
     with store.lock:
         fid, threads, change, role = access(store, user, slug, int(number), error)
         item = None
@@ -485,7 +491,7 @@ def kind_tag(kind):
             f'padding:.1em .6em">{escape(kind)}</small>') if kind else ""
 
 
-def heading(lang, slug, change, state, accepted, count, tabs, tab, *, code=False, results=None, paragraph_count=None, public=False):
+def heading(lang, slug, change, state, accepted, count, tabs, tab, *, code=False, results=None, paragraph_count=None, public=False, back_url=None):
     fa = lang == "fa"
     def t(en, persian=None):
         return persian if fa and persian else en
@@ -502,14 +508,19 @@ def heading(lang, slug, change, state, accepted, count, tabs, tab, *, code=False
     number = change["number"]
     label = t("Proposal ", "پیشنهاد ") + num(number)
     back = f"/{lang}/contribute/tasks/" if code else f"/{lang}/papers/{slug}/"
+    if back_url:
+        back = escape(back_url)
     kind = t("Platform", "سکو") if code else t("Paper", "مقاله")
     unit = t("Files", "پرونده‌ها") if code else t("Paragraphs", "بندها")
     direction = t("ltr", "rtl")
     back_link = ('<a href="/edit/?lang=fa&amp;paper=farsi-texts">متن‌های سادهٔ فارسی</a>'
                  if slug == plain_texts.SLUG else f'<a href="{back}">{kind}</a>')
+    extra_style = ("figure{margin:1em 0}figure a{display:block;cursor:zoom-in}figure img{display:block;width:100%;border:1px solid #cedad9}"
+                   ".diff{font:0.94rem/1.6 ui-monospace,monospace}del+ins{margin-left:.3em}.actions button{background:#175c60;color:white}"
+                   if back_url else "")
     page = f"""<!doctype html><html lang="{lang}" dir="{direction}"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{label} · {escape(t(brand.EN, brand.FA))}</title>
-<style>{STYLE}{OVERVIEW_STYLE if "overview" in tabs else ""}</style><main>{back_link}
+<style>{STYLE}{OVERVIEW_STYLE if "overview" in tabs else ""}{extra_style}</style><main>{back_link}
 """
     if state == "withdrawn":
         return page + f"<h1>{label} · {status}</h1></main></html>", tab, t, num, words
@@ -520,10 +531,6 @@ def heading(lang, slug, change, state, accepted, count, tabs, tab, *, code=False
     page += f"""<h1 dir="auto">{escape(change["title"])}</h1>{tag}
 <p>{t("Test account") + " · " if change.get("test_account") else ""}<bdi>{escape(change["author"])}</bdi> · {unit} {num(count if paragraph_count is None else paragraph_count)}
  · <time>{num(change['sent_at'][:10])}</time></p>"""
-    if lang == "en":
-        page += "<small>" + t("In software, this proposal is called pull request #%s.") % number + "</small>"
-    else:
-        page += f"""<small>{t("In software terms", "در زبان نرم‌افزار")} · <bdi dir="ltr">pull request #{number}</bdi></small>"""
     if change.get("ai"):
         page += "<p>" + t("An AI helped write this", "هوش مصنوعی در نوشتن این متن کمک کرد") + "</p>"
     if results:
@@ -628,7 +635,7 @@ def checks_summary(results):
     return f"{mark}Checks: {passed} of {len(results)}"
 
 
-def decision_box(rows, reviews, results, base, version, revision, scheduled):
+def decision_box(rows, reviews, results, base, version, revision, scheduled, *, latex=False):
     """Only the deciding author receives a form revision. Reviews are advisory."""
     box = '<div class="decision"><h2>Ready to decide?</h2>'
     if reviews is not None:
@@ -642,7 +649,7 @@ def decision_box(rows, reviews, results, base, version, revision, scheduled):
             box += f'<p>✓ Up to date with version {version}</p>'
         else:
             box += f'<p>The paper changed since version {base}. The proposer can update the copy.</p>'
-    else:
+    elif not latex:
         box += '<p>Version comparison unavailable</p>'
     if scheduled:
         return box + '<p>A decision is already scheduled.</p></div>'
@@ -651,7 +658,7 @@ def decision_box(rows, reviews, results, base, version, revision, scheduled):
 
     count = len(rows)
     remaining = sum(row["status"] == "open" for row in rows)
-    available = sum(straightforward(row) for row in rows)
+    available = remaining if latex else sum(straightforward(row) for row in rows)
     scope = f'{remaining} paragraph{"s" if remaining != 1 else ""}'
     whole = remaining == count
     bulk = available == count

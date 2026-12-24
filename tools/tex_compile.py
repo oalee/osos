@@ -189,3 +189,65 @@ def sync(cache, files, main, request):
             pass
         raise Unavailable("No matching location. Try a line of printed text.")
     return queued((folder, *args), run)
+
+
+# Batch all ranges for one immutable build in the same sandbox as SyncTeX.
+# Neither PDF nor SyncTeX data is parsed by a process on the host.
+_CROPS = r"""
+import base64, json, math, re, subprocess, sys
+pdf = "/build/paper.pdf"
+def read(*args):
+    return subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL).stdout
+
+def location(name, line):
+    raw = read("synctex", "view", "-i", f"{line}:0:{name}", "-o", pdf)
+    cols = {}
+    for key, value in re.findall(rb"^(Page|y|v|H):([^\n]+)", raw, re.M):
+        cols.setdefault(key, float(value))
+    return int(cols[b"Page"]), cols[b"y"]
+
+def crop(name, first, last):
+    page, top = location(name, first)
+    end, bottom = location(name, last)
+    if not 0 < page <= 100000 or not all(math.isfinite(x) and 0 <= x < 10000 for x in (top, bottom)):
+        return None
+    y = max(0, int(2 * top) - 48)
+    h = min(1600, max(110, int(2 * bottom) + 60 - y)) if page == end else 1600
+    data = read("pdftoppm", "-png", "-singlefile", "-f", str(page), "-r", "144",
+                "-x", "0", "-y", str(y), "-W", "1800", "-H", str(h), pdf)
+    if data.startswith(b"\x89PNG") and len(data) < 1000000:
+        return base64.b64encode(data).decode()
+
+for item in json.loads(sys.argv[1]):
+    try:
+        print(json.dumps(crop(*item)))
+    except (ValueError, KeyError, OverflowError):
+        print("null")
+"""
+
+
+def passages(cache, files, main, ranges):
+    """Save PNGs under private content keys. Page reads never start workers."""
+    import base64
+    folder = Path(cache) / digest(files, main)
+    def run():
+        with tempfile.TemporaryDirectory(dir=folder.parent) as tmp:
+            src = Path(tmp) / "src"
+            snapshot(src, files)
+            output = container(src, ["python3", "-I", "-c", _CROPS, json.dumps(ranges, ensure_ascii=False)], folder)
+        images = []
+        for line in output.splitlines():
+            encoded = json.loads(line)
+            if not encoded:
+                images.append(None)
+                continue
+            data = base64.b64decode(encoded, validate=True)
+            key = hashlib.sha256(data).hexdigest()
+            dest = folder.parent / (key + ".png")
+            if not dest.exists():
+                with tempfile.NamedTemporaryFile(dir=folder.parent, delete=False) as f:
+                    f.write(data)
+                os.replace(f.name, dest)
+            images.append(key)
+        return images
+    return queued((folder, "passages", tuple(ranges)), run) if ranges else []

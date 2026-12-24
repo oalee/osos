@@ -30,6 +30,7 @@ def fixture(work):
                       GIT_COMMITTER_NAME="Fixture", GIT_COMMITTER_EMAIL="fixture@example.invalid")
     import server
     server.auth.USERS = work / "users.json"
+    server.privacy_scan.LISTS = [words]  # module stays loaded across isolated fixtures
     repo = work / "paper"
     shutil.copytree(ROOT / "tests/latex_paper", repo)
     for args in (["init", "-qb", "main"], ["add", "."], ["commit", "-qm", "Start river study"]):

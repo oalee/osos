@@ -1,4 +1,4 @@
-"""Opt-in Git paper roots. Only invited authors can open the shared source tree."""
+"""Opt-in Git paper roots. Only authors can directly change the shared source tree."""
 import base64
 import datetime
 import hashlib
@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import time
 
+import auth
 import features
 import proposals
 import review
@@ -15,6 +16,8 @@ ROUTES = {"/api/latex", "/api/collab/auth", "/api/collab/load", "/api/collab/dis
           "/api/file", "/api/save", "/api/poll", "/api/thread", "/api/history", "/api/diff", "/api/blame"}
 SOURCE = (".tex", ".bib", ".sty", ".cls")
 IMAGES = {".png": b"\x89PNG\r\n\x1a\n", ".jpg": b"\xff\xd8\xff", ".jpeg": b"\xff\xd8\xff"}
+ART = {**IMAGES, ".pdf": b"%PDF-"}
+PROJECT_FILES = SOURCE + tuple(ART)
 MAX_FILES = 400
 MAX_PROJECT = 40_000_000
 
@@ -25,15 +28,35 @@ def valid(name, kinds=SOURCE):
             and re.fullmatch(r"[\w][\w. -]{0,99}(?:/[\w][\w. -]{0,99}){0,7}", name))
 
 
+def writer(store, label, user):
+    if label in store.tex_owners:
+        import contributions
+        return (features.enabled(store.cfg, "latex_import") and contributions.member(user)
+                and store.tex_owners[label]["uid"] == user["id"])
+    return features.identity(user).role(label) == "author"
+
+
+def invited(store, label, user):
+    import latex_propose
+    person = features.identity(user)
+    if (not person.id or person.ai or auth.expired(user)
+            or any(user.get(k) for k in ("revoked", "disabled", "guest", "sandbox"))):
+        return False
+    if writer(store, label, user):
+        return True
+    return (person.role(label) == "reviewer" and latex_propose.available(store, label)
+            and label not in (store.cfg.get("reviewer_files") or {})
+            and label not in (store.cfg.get("reviewer_hide") or {}))
+
+
 def enabled(store, label, user=None):
     main = store.latex.get(label)
     root = store.roots.get(label)
     return (features.enabled(store.cfg, "latex_write") and valid(main, (".tex",)) and "/" not in main
             and label not in store.copies and label not in store.review_papers
             and not proposals.forbidden(label, root, store.projects.get(label))
-            and (user is None or (features.identity(user).role(label) == "author"
-                 and not features.identity(user).ai
-                 and not any(user.get(k) for k in ("revoked", "disabled", "guest", "sandbox"))))
+            and (user is None or invited(store, label, user))
+            and (label not in store.tex_owners or features.enabled(store.cfg, "latex_import"))
             and store.top(label) is not None)
 
 
@@ -60,7 +83,7 @@ def paths(root, Api):
                     yield from walk(p, depth + 1)
                 continue
             name = p.relative_to(root).as_posix()
-            if valid(name, SOURCE + tuple(IMAGES)) and safe(root, name):
+            if valid(name, PROJECT_FILES) and safe(root, name):
                 yield name
     names, size = [], 0
     for name in walk(root, 0):
@@ -144,7 +167,10 @@ def change(store, label, user, d, names, Api):
     return {"name": name}
 
 
-def request(store, user, d, Api):
+def request(store, user, d, Api, *, refresh=None):
+    import latex_propose as proposals_ui
+    if d.get("action") == "propose":
+        return proposals_ui.propose(store, user, d, Api, refresh)
     with store.lock:
         label, root, _ = store.resolve(d.get("id"), user)
         if not enabled(store, label, user):
@@ -153,7 +179,13 @@ def request(store, user, d, Api):
         names = paths(root, Api)
         if main not in names:
             raise Api(404, "Main document missing.")
+        writable = writer(store, label, user)
+        reviewable = bool(proposals_ui.available(store, label))
+        if action == "proposals" and reviewable:
+            return dict(slug=proposals_ui.slug(store, label), items=proposals_ui.listing(store, label, user))
         if action in ("rename", "add", "upload"):
+            if not writable:
+                raise Api(403, "Only authors may change the file tree.")
             return change(store, label, user, d, names, Api)
         if action == "tree":
             # Other rooms poll this endpoint. Avoid rereading every figure
@@ -164,8 +196,18 @@ def request(store, user, d, Api):
             if last != stamp:
                 key = tex_compile.digest({n: (root / n).read_bytes() for n in names}, main)
                 store.tex_tree[label] = stamp, key
-            return dict(main=main, files=names, hash=key)
+            return dict(main=main, files=names, hash=key, writable=writable, reviewable=reviewable,
+                        hasCopy=reviewable and proposals_ui.draft_path(store, label, user).exists())
         files = {name: (root / name).read_bytes() for name in names}
+        if action in ("start", "draft") or d.get("draft") == "yes":
+            draft, files, base = proposals_ui.draft(store, user, label, files, d, Api)
+            if action in ("start", "draft"):
+                return dict(version=draft["version"], stale=draft["base"] != base)
+        if action == "source":
+            name = d.get("name")
+            if not valid(name) or name not in files:
+                raise Api(404, "Unknown source file")
+            return dict(text=files[name].decode())
     cache = store.review_dir.resolve() / "tex-cache"
     if action == "pdf":
         key = tex_compile.digest(files, main)

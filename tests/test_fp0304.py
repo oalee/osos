@@ -330,7 +330,8 @@ class Loop(unittest.TestCase):
         result = self.send()
         self.assertEqual(result["number"], 1)
         self.assertIn("<h1 dir=\"auto\">A blue bird.</h1>", self.call())
-        self.assertIn("pull request #1", self.call())
+        self.assertIn("Proposal 1", self.call())
+        self.assertNotIn("pull request", self.call())
         self.assertIn("درخواست تغییر", self.call(OWNER, PAGE.replace("/en/", "/fa/")))
         for language, direction in (("en", "ltr"), ("fa", "rtl")):
             html = self.call(OWNER, PAGE.replace("/en/", f"/{language}/"))

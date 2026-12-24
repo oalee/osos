@@ -1981,6 +1981,8 @@ $('#btn-name').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.k
 const rootOf = (id) => id.split('/')[0];
 /** The project of a root: its title and home from the site's api/doors.json, when the root is tied to one (config "projects"). */
 function projectOf(root) {
+  const tex = S.files?.find(f => f.root === root && f.paperTitle);
+  if (tex) return { title: tex.paperTitle };
   if (root === 'Farsi plain texts') return { title: ui(root) };
   if (isPaper() && root === S.me.proposals.copy) return { title: ui('Your copy') };
   const slug = (S.me.projects || {})[root], pr = slug && S.doors && S.doors.projects && S.doors.projects[slug];

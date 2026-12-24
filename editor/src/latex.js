@@ -8,10 +8,15 @@ const sourceFile = name => /\.(tex|bib|cls|sty)$/.test(name);
 const query = values => new URLSearchParams(values).toString();
 
 export async function latexPaper(file, { api, el }) {
-  const box = el('dialog', { id: 'tex', lang: 'en', dir: 'ltr', 'aria-label': file.root });
+  const box = el('dialog', { id: 'tex', lang: 'en', dir: 'ltr', 'aria-label': file.paperTitle || file.root });
   const $ = selector => box.querySelector(selector);
   const main = file.root + '/' + file.latex;
-  const post = (action, options) => api('api/latex', { id: main, action, ...options });
+  const project = await api('api/latex?' + query({ id: main, action: 'tree' }));
+  const copy = project.reviewable && new URLSearchParams(location.search).get('suggesting') === '1';
+  const shared = !copy && project.writable;
+  const overlay = copy ? { draft: 'yes' } : {};
+  const post = (action, options) => api('api/latex', { id: main, action, ...overlay, ...options });
+  let draft = copy && await post('start'), dirty = false, saving, saveTimer;
   const get = (path, values) => api('api/' + path + '?' + query(values));
   const tree = () => get('latex', { id: main, action: 'tree' });
   let id, live, source, files, timer, serial = 0, pdf, hash, page = 1, drawing = 0;
@@ -44,6 +49,17 @@ export async function latexPaper(file, { api, el }) {
     return d;
   }
   async function save() {
+    if (!shared) {
+      if (saving) await saving;
+      while (dirty) {
+        const text = source.get();
+        saving = post('draft', { version: draft.version, name: name(), text });
+        try { draft = await saving; } finally { saving = null; }
+        dirty = source.get() !== text;
+        if (!dirty) $('#tex-save').textContent = 'Saved in your copy';
+      }
+      return;
+    }
     const room = live;
     if (!room?.synced || !await room.flush() || live !== room || room.pending) {
       throw new Error('Save unconfirmed. Keep this tab open until you reconnect.');
@@ -69,10 +85,11 @@ export async function latexPaper(file, { api, el }) {
     if (source && name() === path) return target ? line(target) : tab('source');
     switching = true;
     try {
-      if (live?.pending || live?.synced) await save();
+      if (dirty || live?.pending || live?.synced) await save();
       const next = file.root + '/' + path;
-      const info = await get('collab/auth', { id: next });
-      if (live?.pending) await save();
+      const info = shared ? await get('collab/auth', { id: next })
+        : await get('latex', { id: main, action: 'source', name: path, ...overlay });
+      if (live?.pending || dirty) await save();
       source?.view.destroy();
       live?.destroy();
       source = null;
@@ -84,6 +101,22 @@ export async function latexPaper(file, { api, el }) {
       $('#tex-source').replaceChildren();
       tab('source');
       showTree();
+      if (!shared) {
+        const editable = copy && path.endsWith('.tex');
+        $('#tex-save').textContent = editable ? 'Saved in your copy' : 'Read only';
+        source = createSource($('#tex-source'), { tex: true, initial: info.text, readOnly: !editable, onChange: () => {
+          if (!synced || !editable) return;
+          dirty = true;
+          $('#tex-save').textContent = 'Saving…';
+          clearTimeout(saveTimer);
+          saveTimer = setTimeout(guard(save), 600);
+          schedule();
+        } });
+        synced = true;
+        if (target) line(target);
+        if (!pdf) schedule(0);
+        return;
+      }
       const room = createLive({ id, url: wsUrl(id, info.port), user: info,
         onState(state) {
           if (live !== room) return;
@@ -138,7 +171,7 @@ export async function latexPaper(file, { api, el }) {
       const text = sourceFile(path);
       node.append(el('div', { class: 'tex-file' + (name() === path ? ' selected' : '') },
         text ? button(leaf, () => open(path), { title: path }) : el('span', { title: path }, leaf),
-        path === file.latex ? null : button('✎', () => fileForm(path), { 'aria-label': 'Rename ' + path })));
+        !shared || path === file.latex ? null : button('✎', () => fileForm(path), { 'aria-label': 'Rename ' + path })));
     }
   }
   function fileForm(old, upload) {
@@ -200,7 +233,7 @@ export async function latexPaper(file, { api, el }) {
       }
       const pdfjs = await import(asset('pdf.min.mjs'));
       pdfjs.GlobalWorkerOptions.workerSrc = asset('pdf.worker.min.mjs');
-      const r = await fetch('api/latex?' + query({ id: main, action: 'pdf', hash: result.hash }));
+      const r = await fetch('api/latex?' + query({ id: main, action: 'pdf', hash: result.hash, ...overlay }));
       if (r.status === 409) { schedule(); return; }
       if (!r.ok) throw new Error('The PDF could not be opened.');
       const next = await pdfjs.getDocument({ data: await r.arrayBuffer(), isEvalSupported: false }).promise;
@@ -268,7 +301,9 @@ export async function latexPaper(file, { api, el }) {
     if (compose && [...quote].length > 600) throw new Error('Select up to 600 characters.');
     await save();
     const wrap = el('div', {});
-    const d = modal('Comments', wrap);
+    const d = modal('Comments', el('p', {}, copy && compose ?
+      'Send the selected words and your comment to the paper’s authors and reviewers now. The rest of your copy stays private.' :
+      'Shared with the paper’s authors and reviewers.'), wrap);
     async function send(data) {
       const result = await api('api/thread', { ...data, id: current });
       paint(result.threads);
@@ -276,10 +311,11 @@ export async function latexPaper(file, { api, el }) {
     function form(tid) {
       const input = el('textarea', { rows: 3, 'aria-label': tid ? 'Reply' : 'Comment', placeholder: tid ? 'Reply…' : 'Write a comment…' });
       const error = el('div', { role: 'alert' });
-      const submit = button(tid ? 'Reply' : 'Send comment', async () => {
+      const submit = button(tid ? 'Reply' : copy ? 'Share words and comment' : 'Send comment', async () => {
         submit.disabled = true;
         try {
-          await send({ text: input.value, ...(tid ? { action: 'reply', tid } : { action: 'new', tid: newId('c'), quote, startAt }) });
+          await send({ text: input.value, ...(tid ? { action: 'reply', tid } :
+            { action: 'new', tid: newId('c'), quote, startAt, draft_version: copy ? draft.version : undefined }) });
         } catch (e) { error.textContent = e.message; submit.disabled = false; }
       }, { class: 'btn primary' });
       return el('div', {}, input, error, submit);
@@ -294,10 +330,10 @@ export async function latexPaper(file, { api, el }) {
           d.close();
           go(index, index + t.quote.length);
         }, { class: 'tex-quote', disabled: !t.anchored });
-        wrap.append(el('article', {}, jump, t.anchored ? '' : 'On an earlier version',
+        wrap.append(el('article', {}, jump, t.anchored ? '' : t.shared_quote ? 'From a suggested change' : 'On an earlier version',
           ...t.messages.map(m => el('p', {}, el('b', {}, m.who), ' · ', m.text)),
           resolved ? 'Resolved' : form(t.id),
-          resolved ? null : button('Resolve', () => send({ action: 'resolve', tid: t.id }))));
+          resolved || !project.writable ? null : button('Resolve', () => send({ action: 'resolve', tid: t.id }))));
       }
       if (!wrap.childElementCount) wrap.textContent = 'Select source text and choose Comment to start a conversation.';
     }
@@ -330,6 +366,62 @@ export async function latexPaper(file, { api, el }) {
     await compare();
   }
 
+  function navigateCopy(enabled) {
+    const url = new URL(location.href);
+    if (enabled) url.searchParams.set('suggesting', '1');
+    else url.searchParams.delete('suggesting');
+    location.assign(url);
+  }
+  async function switchMode() {
+    await save();
+    navigateCopy(!copy);
+  }
+  function address(slug, number) {
+    return 'en/papers/' + slug + '/changes/' + number + '/';
+  }
+  async function proposals() {
+    await save();
+    const { slug, items } = await get('latex', { id: main, action: 'proposals' });
+    const list = el('div', {});
+    const statuses = { open: 'Waiting for review', returned: 'Changes requested', partial: 'Accepted in part',
+      accepted: 'Accepted', declined: 'Declined' };
+    let count = 0;
+    const more = button('Show more', paint);
+    function paint() {
+      for (const item of items.slice(count, count + 12)) {
+        list.append(el('article', {}, el('a', { href: address(slug, item.number) },
+          'Proposal ' + item.number + ' · ' + item.title),
+          el('div', {}, statuses[item.status] + (item.mine ? ' · Yours' : ''))));
+      }
+      count += 12;
+      more.hidden = count >= items.length;
+    }
+    paint();
+    modal('Proposals', items.length ? list : 'No proposals yet. Choose Suggesting to prepare a change.', more);
+  }
+  async function sendProposal() {
+    await save();
+    const title = el('input', { type: 'text', maxlength: 120, 'aria-label': 'Proposal title' });
+    const summary = el('textarea', { rows: 4, maxlength: 2000, 'aria-label': 'Why this change helps' });
+    const status = el('p', { role: 'status' });
+    const submit = button('Send proposal', async () => {
+      submit.disabled = true;
+      status.textContent = 'Checking privacy, citations and both PDFs…';
+      try {
+        await save();
+        const result = await post('propose', { version: draft.version, title: title.value, summary: summary.value });
+        location.assign(address(result.slug, result.number));
+      } finally { submit.disabled = false; status.textContent = ''; }
+    }, { class: 'btn primary' });
+    modal('Propose a change', el('p', {}, 'The author can accept each paragraph separately. Your copy stays private.'),
+      el('label', {}, 'Proposal title', title), el('label', {}, 'What changed and why does it help?', summary),
+      el('div', { role: 'alert' }), status, submit);
+    title.focus();
+  }
+  const modes = project.reviewable && el('div', { id: 'tex-modes' },
+    copy ? el('strong', {}, 'Suggesting') : button('Suggesting', switchMode),
+    copy ? button('Shared paper', switchMode) : button(project.hasCopy ? 'Your copy' : 'Make your copy', switchMode),
+    button('Proposals', proposals), copy ? button('Propose', sendProposal, { class: 'btn primary' }) : null);
   const upload = el('input', { type: 'file', hidden: true, accept: 'image/png,image/jpeg', onchange: guard(() => {
     const image = upload.files[0];
     upload.value = '';
@@ -338,14 +430,14 @@ export async function latexPaper(file, { api, el }) {
     fileForm(null, image);
   }) });
   box.append(
-    el('header', {}, button('‹ Papers', async () => { if (live?.pending) await save(); location.hash = 'files'; location.reload(); }),
-      el('strong', {}, file.root), el('div', { id: 'tex-people' }), el('span', { id: 'tex-save', role: 'status' }),
-      button('Comments', () => comments()), button('History', versions)),
+    el('header', {}, button('‹ Papers', async () => { if (dirty || live?.pending) await save(); history.replaceState(null, '', './#files'); location.reload(); }),
+      el('strong', {}, file.paperTitle || file.root), el('div', { id: 'tex-people' }), el('span', { id: 'tex-save', role: 'status' }),
+      button('Comments', () => comments()), button('History', versions), modes || null),
     el('div', { id: 'tex-notice', role: 'alert' }), el('div', { id: 'tex-error', role: 'alert' }),
     el('div', { id: 'tex-grid' },
       el('aside', { id: 'tex-files' }, el('div', { class: 'tex-row' }, el('strong', {}, 'Files'),
-        button('+ Add file', () => fileForm())), el('div', { id: 'tex-tree' }), upload,
-        button('Upload image', () => upload.click())),
+        shared ? button('+ Add file', () => fileForm()) : null), el('div', { id: 'tex-tree' }), upload,
+        shared ? button('Upload image', () => upload.click()) : null),
       el('section', { id: 'tex-code' },
         el('div', { class: 'tex-row' }, el('strong', {}, 'Source'), el('span', { id: 'tex-filename' }),
           button('Comment', () => comments(true)), button('Find in PDF', findPDF)),
@@ -370,8 +462,18 @@ export async function latexPaper(file, { api, el }) {
     }
   });
   box.oncancel = e => e.preventDefault();
-  window.addEventListener('beforeunload', e => { if (live?.pending) { e.preventDefault(); e.returnValue = ''; } });
-  files = (await tree()).files;
+  window.addEventListener('beforeunload', e => { if (dirty || live?.pending) { e.preventDefault(); e.returnValue = ''; } });
+  files = project.files;
+  if (draft.stale) {
+    box.querySelector('header').after(el('div', { class: 'tex-row' },
+      'The paper changed. Keep any wording you need before replacing your copy.',
+      button('Replace my copy', async () => {
+        if (!confirm('Replace your draft with the current paper?')) return;
+        await save();
+        await post('start', { version: draft.version, reset: true });
+        location.reload();
+      })));
+  }
   document.body.append(box);
   box.showModal();
   await guard(() => open(file.path))();

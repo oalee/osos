@@ -38,6 +38,7 @@ hits=0
 # publish.sh is excluded (it names generic patterns). provenance/ holds verbatim
 # prompts that legitimately mention the words "password"/"Username:" as rules, so the
 # two generic-word patterns skip it; identity patterns apply everywhere.
+# editor/static/pdfjs/ is the verified PDF.js release (its password form says "Username:"), skipped the same way.
 EX=(':!publish.sh')
 # Identity words are read from a private, git-ignored list so they are never published. The words themselves are never printed.
 # OSOS_PRIVACY_WORDS overrides the file (tests use an invented list).

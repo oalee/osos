@@ -49,14 +49,15 @@ const texStyle = HighlightStyle.define([
   { tag: [t.operator, t.bracket, t.propertyName], class: 'tk-code' },
 ]);
 
-export function createSource(parent, { onChange, onSelect, tex = false }) {
+export function createSource(parent, { onChange, onSelect, tex = false, readOnly = false, initial = '' }) {
   const mode = new Compartment();   // plain editing history, or the shared text of live typing
   const plain = [history(), keymap.of(historyKeymap)];
   const view = new EditorView({
     parent,
     state: EditorState.create({
-      doc: '',
+      doc: initial,
       extensions: [
+        EditorState.readOnly.of(readOnly),
         lineNumbers(), mode.of(plain), drawSelection(), highlightActiveLine(), bracketMatching(),
         keymap.of([...defaultKeymap, indentWithTab]),
         tex ? [latex, syntaxHighlighting(texStyle)] : [markdown(), syntaxHighlighting(hl), criticDecos],

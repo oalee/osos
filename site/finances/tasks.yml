@@ -22,25 +22,25 @@ total:
   subscription_eur: 140
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 1102.76
-  ai_covered_eur: 1015.9
+  ai_covered_usd: 1104.77
+  ai_covered_eur: 1017.75
   money_spent_eur_excl_server: 759.98
-  tokens: 2803743327
-  requests: 21191
+  tokens: 2810855795
+  requests: 21236
   server_eur: null
 reconciliation:
   ai_usage_yml:
-    requests: 21191
-    tokens: 2803743328
-    cost_usd: 1102.76
+    requests: 21236
+    tokens: 2810855796
+    cost_usd: 1104.77
     api_usd: 0
-    covered_usd: 1102.76
+    covered_usd: 1104.77
   tasks_yml:
-    requests: 21191
-    tokens: 2803743327
-    cost_usd: 1102.76
+    requests: 21236
+    tokens: 2810855795
+    cost_usd: 1104.77
     api_usd: 0.0
-    covered_usd: 1102.76
+    covered_usd: 1104.77
   match: true
   note: ai-usage.yml is written by `tokens`; a difference means the transcripts grew between the two runs. Run `tokens` then `tasks` together.
   author_minutes_total: 1151.3
@@ -348,13 +348,13 @@ projects:
 - tickets: 76
   author_minutes: 1074.2
   author_eur: 578.54
-  tokens_total: 2680353594
-  requests: 20430.0
+  tokens_total: 2687466062
+  requests: 20475.0
   subscription_eur: 140
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 1063.87
-  ai_covered_eur: 980.07
+  ai_covered_usd: 1065.88
+  ai_covered_eur: 981.93
   server_eur: null
   total_eur_excl_server: 718.54
   paid_by:
@@ -469,19 +469,19 @@ tasks:
   author_minutes: 711.6
   author_eur: 383.21
   tokens:
-    input: 7904
+    input: 7996
     cache_write_5m: 0
-    cache_write_1h: 5880347
-    cache_read: 583091619
-    output: 1753246
-  tokens_total: 590733116
-  requests: 3221.0
+    cache_write_1h: 5918862
+    cache_read: 590150904
+    output: 1767822
+  tokens_total: 597845584
+  requests: 3266.0
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 198.7576
-  ai_covered_eur: 183.1024
+  ai_covered_usd: 200.7695
+  ai_covered_eur: 184.9558
   list_usd_direct: 0.0
-  list_usd_coordinator_estimate: 198.7576
+  list_usd_coordinator_estimate: 200.7695
   server_eur: null
   agents: 0
   models:

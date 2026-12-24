@@ -32,7 +32,7 @@
 #tex-source { flex: 1; overflow: hidden; }
 #tex-source .cm-editor { height: 100%; }
 #tex-source .cm-scroller { font: 15px/1.65 ui-monospace, monospace; overflow: auto; }
-#tex-source .cm-content, #tex-source .cm-gutter { padding-block: 14px; }
+#tex-source .cm-content { padding-block: 14px; }
 #tex-source .cm-content { caret-color: var(--ink); }
 #tex-source .cm-gutters { background: var(--panel2); border-color: var(--line); color: var(--muted); }
 #tex-source .cm-line { padding-inline: 14px; }
@@ -84,4 +84,13 @@
   #tex-progress { font-size: 12px; }
   #tex .tex-row .btn { min-width: 0; }
   #tex-error:not(:empty) { gap: 5px; }
+}
+#tex-modes { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+#tex-modes strong { color: var(--accent); }
+.tex-dialog input[type=text] { padding: .5em; display: block; width: 100%; font: inherit; margin: 8px 0; }
+#tex header > strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+@media (max-width: 1130px) {
+  #tex header { flex-wrap: wrap; }
+  #tex-modes { flex: 1 1 100%; order: 4; }
+  #tex #tex-modes .btn { flex: 1; }
 }

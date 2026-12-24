@@ -261,6 +261,7 @@ class Store:
         self.latex = {r["label"]: r["latex_main"] for r in cfg["roots"] if "latex_main" in r}
         self.tex_writers = {}
         self.tex_tree = {}
+        self.tex_owners = {}
         self.extra_bib = {r["label"]: [Path(b) for b in r.get("bib", [])] for r in cfg["roots"]}
         self.private = set(cfg.get("private_roots", []))
         self.review_dir = Path(cfg.get("review_dir") or HERE.parent.parent / "osos-review")
@@ -327,6 +328,9 @@ class Store:
             for label, c in self.copies.items():
                 if Path(c["dir"]).is_dir():
                     self.roots[label] = Path(c["dir"]).resolve()
+        if self.proposals and features.enabled(cfg, "latex_write") and features.enabled(cfg, "latex_import"):
+            import latex_papers
+            latex_papers.restore(self)
         for label in self.private:
             if label in self.roots:
                 self.shadow(label)
@@ -664,6 +668,10 @@ class Store:
     def scoped_user(self, user, label):
         if not user.get("account"):
             return user
+        if label in self.latex and label in self.tex_owners and self.tex_owners[label]["uid"] == user["id"]:
+            user["role"] = "author"
+            user["roles"] = {**user["roles"], label: "author"}
+            return user
         copy = self.copies.get(label)
         if copy and copy["uid"] == user["id"] and copy.get("kind") == "paper":
             user["role"] = "reviewer"  # own copy only, never live author access
@@ -679,8 +687,11 @@ class Store:
         return label == fa_room.LABEL or self.copies.get(label, {}).get("root") == fa_room.LABEL
 
     def can_open(self, user, label):
-        if label in self.latex and not latex_write.enabled(self, label, user):
-            return False
+        if label in self.latex:
+            if not latex_write.enabled(self, label, user):
+                return False
+            if label in self.tex_owners:
+                return True
         copy = self.copies.get(label)
         if copy and (copy["uid"] != user.get("id") or copy.get("root") in user.get("blocked_papers", ())):
             return False
@@ -769,7 +780,7 @@ class Store:
 
     def list(self, user):
         out = []
-        for label, root in self.roots.items():
+        for label, root in list(self.roots.items()):
             if not root.is_dir() or not self.can_open(user, label):
                 continue
             if label in self.latex:
@@ -777,7 +788,8 @@ class Store:
                 if latex_write.safe(root, main):
                     for rel in latex_write.paths(root, Api):
                         if rel.endswith(latex_write.SOURCE):
-                            out.append(dict(id=label + "/" + rel, root=label, path=rel, title=rel, latex=main))
+                            out.append(dict(id=label + "/" + rel, root=label, path=rel, title=rel, latex=main,
+                                            paperTitle=self.tex_owners.get(label, {}).get("title", label)))
                 continue
             r = git(root, "ls-files", "-co", "--exclude-standard", "--", "*.md", check=False)
             if r.returncode == 0:
@@ -954,6 +966,8 @@ class Store:
         label, root, p = self.resolve(fid, user)
         if proposals.forbidden(label, root, p, self.projects.get(label)):
             raise Api(403, "Paper unavailable")
+        if label in self.latex and not latex_write.writer(self, label, user):
+            raise Api(403, "Use your copy to suggest a change.")
         if not isinstance(text, str) or base_text is not None and not isinstance(base_text, str):
             raise Api(400, "Invalid text")
         if features.identity(user).role(label) == "co_writer":
@@ -1717,7 +1731,11 @@ class Store:
                 raise Api(400, "Unknown source comment action")
             if act == "new":
                 self.flush(fid)
-                source_anchor = latex_write.anchor(self.document(fid, p), d, self.last_commit(label, p), Api)
+                if "draft_version" in d:
+                    import latex_propose
+                    source_anchor = latex_propose.shared_anchor(self, user, label, fid.partition("/")[2], d, Api)
+                else:
+                    source_anchor = latex_write.anchor(self.document(fid, p), d, self.last_commit(label, p), Api)
         tid = d.get("tid") or ""
         text = (d.get("text") or "").strip()
         if len(text) > 2000:
@@ -3669,14 +3687,15 @@ def make_handler(store, port, public_host):
                                                    role=room["role"], color=usr["color"], port=store.collab_port,
                                                    room=room["id"]))
                     label, root, p = store.resolve(q.get("id"), usr)
-                    if usr["role"] != "author" or label in store.copies or proposals.forbidden(label, root, p, store.projects.get(label)):
+                    if (usr["role"] != "author" or label in store.copies or proposals.forbidden(label, root, p, store.projects.get(label))
+                            or label in store.latex and not latex_write.writer(store, label, usr)):
                         raise Api(403, "Live typing is for authors")
                     if label in store.latex:
                         store.tex_writers.setdefault(q["id"], {})[usr["id"]] = time.monotonic()
                     return self.send(200, {"uid": usr["id"], "name": store.byline(usr, q.get("id")), "color": usr["color"], "role": usr["role"], "port": store.collab_port})
                 if u.path == "/api/latex":
                     self.member_budget("latex", usr)
-                    if q.get("action") not in ("tree", "pdf"):
+                    if q.get("action") not in ("tree", "pdf", "proposals", "source"):
                         raise Api(400, "Unknown request")
                     data = latex_write.request(store, usr, q, Api)
                     return self.send(200, data, "application/pdf") if isinstance(data, bytes) else self.send(200, data)
@@ -3893,9 +3912,9 @@ def make_handler(store, port, public_host):
                         else limits.ok(("w", usr["id"]), 60)):
                     raise Api(429, "Too many changes in a minute. Wait a few seconds.")
                 if path == "/api/latex":
-                    if d.get("action") not in ("compile", "sync", "rename", "add", "upload"):
+                    if d.get("action") not in ("compile", "sync", "rename", "add", "upload", "start", "draft", "propose"):
                         raise Api(400, "Unknown request")
-                    return self.send(200, latex_write.request(store, usr, d, Api))
+                    return self.send(200, latex_write.request(store, usr, d, Api, refresh=self.user))
                 if path in ("/api/follow", "/api/following"):
                     self.member_budget("following", usr)
                     if (origin != "https://" + self.headers.get("Host", "")

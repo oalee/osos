@@ -288,7 +288,8 @@ def privacy(files):
                 hits.append("word #%d in %s" % (n, rel))
         if MAIL_PAT in text:
             hits.append("the mail-domain pattern in %s" % rel)
-        if USER_PAT.lower() in low:
+        vendored = rel.startswith("editor/static/pdfjs/")   # verified PDF.js release; same exception as publish.sh
+        if USER_PAT.lower() in low and not vendored:
             hits.append("'%s' in %s" % (USER_PAT, rel))
         # Same rule as publish.sh: the secret word only with a quoted value of 8+ characters.
         if re.search(SECRET_WORD + r"""\s*[:=]\s*["'][^"'\s]{8,}["']""", text, re.I):

@@ -144,17 +144,22 @@ def drive():
             browser.close()
 
 
-def run():
+def run(*, scenario=None, width=None):
     from test_latex_write import ROOT, SCRATCH, fixture, author
     SCRATCH.mkdir(exist_ok=True)
     editor = ROOT / "editor"
     modules = Path(os.environ.get("NODE_PATH", editor / "node_modules")).resolve()
-    shots = ROOT / "dev/shots/2026-12-24/LATEX-WRITE"
+    shots = ROOT / "dev/shots/2026-12-24" / ("LATEX-PROPOSE" if scenario else "LATEX-WRITE")
+    shots = Path(os.environ.get("LATEX_SHOTS", shots))
     shots.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=SCRATCH) as scratch:
         work = Path(scratch)
         store = fixture(work)
         import server
+        if scenario:
+            sessions = scenario.prepare(store, width)
+        else:
+            sessions = [author(name)[1] for name in ("Mira Chen", "Alex Reed")]
         server.STATIC = work / "static"
         shutil.copytree(editor / "static", server.STATIC)
         args = shlex.split(json.loads((editor / "package.json").read_text())["scripts"]["build"])
@@ -169,21 +174,25 @@ def run():
         with ThreadingHTTPServer(("127.0.0.1", 0), None) as http:
             port = http.server_port
             origin = f"http://127.0.0.1:{port}"
-            http.RequestHandlerClass = server.make_handler(store, port, "fixture.invalid")
+            handler = server.make_handler(store, port, "fixture.invalid")
+            if scenario:
+                handler = scenario.proxy(handler, origin)
+            http.RequestHandlerClass = handler
             threading.Thread(target=http.serve_forever, daemon=True).start()
             env = dict(os.environ, PORT=str(store.collab_port), PY=origin, SECRET_FILE=str(store.secret_file))
-            sessions = [author(name)[1] for name in ("Mira Chen", "Alex Reed")]
             with subprocess.Popen([os.environ.get("NODE", "node"), "collab/server.mjs"], cwd=work, env=env) as relay:
                 try:
                     subprocess.run(["docker", "run", "--pull", "never", "--rm", "-i", "--network", "host",
                                     "--user", f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp",
-                                    "-v", f"{Path(__file__).resolve()}:/walk.py:ro", "-v", f"{shots}:/shots",
+                                    "-v", f"{Path(scenario.__file__ if scenario else __file__).resolve()}:/walk.py:ro", "-v", f"{shots}:/shots",
                                     "osos-pw", "python3", "-B", "/walk.py", "--drive"],
                                    input=json.dumps([origin, sessions]), text=True, check=True, timeout=160)
                 finally:
                     relay.terminate()
                     relay.wait(8)
                     http.shutdown()
+            if scenario:
+                scenario.verify(store)
 
 
 if __name__ == "__main__":
