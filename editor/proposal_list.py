@@ -145,7 +145,7 @@ def copy_link(store, user, reader):
         url = "/account/?" + urlencode(dict(lang="en", next=f"/edit/?do=copy&paper={slug}&lang=en"))
     else:
         return ""
-    return f'<a class="copy" href="{escape(url)}">Make your copy to propose</a>'
+    return f'<a class="copy" href="{escape(url)}">Suggest a change</a>'
 
 
 def select(name, values, current):
@@ -182,12 +182,17 @@ def render(slug, rows, copy, query):
                 and (not kind or r["kind"] == kind) and (not reviewer or reviewer in r["reviewers"])]
     selected.sort(key=lambda r: r["order"], reverse=sort != "oldest")
     if not rows:
-        body = "<p>No proposals yet. Make your copy, change what you think is wrong, and propose it.</p>"
+        body = "<p>No proposals yet.</p>"
     elif not selected:
         body = (f'<p>No matching proposals. <a href="?state={state}">Clear filters</a></p>'
                 if kind or reviewer else f'<p>No {state} proposals.</p>')
     else:
-        body = '<ol>' + "".join(r["html"] for r in selected) + '</ol>'
+        start = (int(query.get("page", 1)) - 1) * 10
+        body = '<ol>' + "".join(r["html"] for r in selected[start:start+10]) + '</ol>'
+        for offset, text in ((start-10, "Previous"), (start+10, "Next")):
+            if 0 <= offset < len(selected):
+                url = urlencode(dict(params, state=state, page=offset//10+1))
+                body += f' <a href="?{escape(url)}">{text}</a>'
     return f"""<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>Proposals · {escape(brand.EN)}</title>
 <style>{page.STYLE}{STYLE}</style><main><a href="/en/papers/{slug}/">Paper</a>
@@ -217,11 +222,12 @@ def listing(store, user, slug, count_only, error):
 def handle(handler, store, match, user, error, require_decider):
     slug = match[1]
     try:
-        fields = parse_qs(handler.path.partition("?")[2], max_num_fields=4, strict_parsing=True)
+        fields = parse_qs(handler.path.partition("?")[2], max_num_fields=5, strict_parsing=True)
     except ValueError:
         raise error(400, "Check the filters.")
     count_only = fields == {"count": ["1"]}
-    if not count_only and (fields.keys() - {"state", "kind", "reviewer", "sort"}
+    if not count_only and (fields.keys() - {"state", "kind", "reviewer", "sort", "page"}
+                           or not re.fullmatch(r"[1-9][0-9]{0,6}", fields.get("page", ["1"])[0])
                            or any(len(v) != 1 for v in fields.values())
                            or fields.get("state", ["open"])[0] not in ("open", "decided")
                            or fields.get("sort", ["newest"])[0] not in ("newest", "oldest")):

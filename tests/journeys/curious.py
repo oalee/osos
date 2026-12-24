@@ -29,7 +29,7 @@ def exercise(w):
     actions = page.locator("#report-p-3-12 .rp-feedback")
     expect(actions).to_contain_text("Sign in first")
     expect(actions).to_have_css("opacity", "1")
-    expect(actions.locator("a").first).to_have_attribute("href", "/account/errors/?paragraph=p-3-12")
+    expect(actions.get_by_role("link", name="Open an issue")).to_have_attribute("href", "/account/errors/?paragraph=p-3-12")
     signup = urlsplit(actions.locator("[data-copy]").get_attribute("href"))
     assert signup.path == "/account/" and parse_qs(signup.query)["next"][0].endswith("#p-3-12")
     w.click(guide.get_by_role("link", name="How sure?"), "Check the limits")

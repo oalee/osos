@@ -179,6 +179,15 @@ def release(store, theme, text, version):
     article.parent.mkdir(parents=True, exist_ok=True)
     pilot = store.cfg["features"]["error_pilot"]
     article.write_text(public_page(theme, text, pilot=pilot))
+    if pilot:
+        import paper_repo
+        nav = paper_repo.tabs(SLUG, dict(url=READ), 'en', 'issues', dict(issues=0, proposals=0, history=0))
+        nav = nav.replace(' aria-label=', f' data-feed="fixes" data-edition="{version}" data-issues="0" aria-label=')
+        issues = article.parent / "issues/index.html"
+        issues.parent.mkdir(exist_ok=True)
+        issues.write_text(f'<html lang="en"><meta charset="utf-8"><link rel="stylesheet" href="/papers.css">'
+                          f'<main class="rp">{nav}<section id="repo-issues"></section></main>'
+                          '<script src="/en/_app/paper-repo.js"></script></html>')
     feed = public / "api/papers" / SLUG / "activity.json"
     feed.parent.mkdir(parents=True, exist_ok=True)
     activity = dict(schema_version=1, slug=SLUG, version=dict(number=version),
@@ -253,7 +262,7 @@ def prepare(step, theme):
         shutil.copy(ROOT / "shell" / css, public)
     assets = public / "en/_app"
     assets.mkdir()
-    for asset in ("papers.js", "paper-versions.css"):
+    for asset in ("papers.js", "paper-repo.js", "paper-versions.css"):
         shutil.copy(ROOT / "shell" / asset, assets)
     (public / "bar.js").write_text(pw_collab_journey.build(SimpleNamespace(work=WORK)))
     return store, path
@@ -420,8 +429,7 @@ def error_journey(participant, capture, stage):
     def report(text):
         reader.goto(ORIGIN + READ + "#" + ANCHOR)
         actions = reader.locator("#report-" + ANCHOR)
-        actions.locator("summary").click()
-        link = actions.get_by_role("link", name=re.compile("Report an error"))
+        link = actions.get_by_role("link", name="Open an issue")
         expect(link).to_have_attribute("href", REPORT_FORM)
         capture(reader, "paragraph")
         link.click()
@@ -526,11 +534,9 @@ def error_journey(participant, capture, stage):
 
     public(3, [dict(anchor=ANCHOR, reported=2, version=3, answer=ANSWER, credit="Brook")])
     expect(visitor.locator("#" + ANCHOR)).to_have_text(CORRECTED)
-    visitor.locator(".rp-about > summary").click()  # Activity now sits inside the paper's About disclosure.
-    visitor.locator(".rp-activity summary").click()
-    visitor.locator('[data-tab="errors"]').click()
-    panel = visitor.locator("#paper-errors")
-    expect(panel.locator("p")).to_be_visible()
+    visitor.locator('[data-tab="issues"]').click()
+    panel = visitor.locator("#repo-issues .repo-entry")
+    expect(panel.locator("blockquote")).to_contain_text(CORRECTED)
     for text in (ANSWER, "Brook", "reported on version 2"):
         expect(panel).to_contain_text(text)
     expect(panel.locator("a")).to_have_attribute("href", READ + "#" + ANCHOR)
@@ -551,7 +557,7 @@ def update_after_decision(writer, manuscript, stage, capture, participant, owner
 
     other = participant()
     other.goto(ORIGIN + READ)
-    other.get_by_role("link", name="Make your copy", exact=True).click()
+    other.locator("#paper-bar").get_by_role("link", name="Suggest a change", exact=True).click()
     signup(other, "Cedar")
     expect(other.locator("#rich .ProseMirror")).to_contain_text("Several observers")
     edit(other, "Several observers", "Three observers", controls)
@@ -701,8 +707,7 @@ def journey(browser, width, theme, manuscript, *, step2_store=None, step4_releas
     expect(writer.locator(".rp-row h2")).to_have_text("River observations")
     capture(writer, "papers")
     controls.activate(writer.locator(".rp-row h2 a"))
-    expect(writer.locator("#paper-bar")).to_contain_text("edit a private copy")
-    link = writer.locator("#paper-bar").get_by_role("link", name="Make your copy", exact=True)
+    link = writer.locator("#paper-bar").get_by_role("link", name="Suggest a change", exact=True)
     expect(link).to_be_visible()
     assert not PRIVATE_DETAIL.search(writer.inner_text("body"))
     capture(writer, "signed-out-paper")

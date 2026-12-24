@@ -1007,7 +1007,8 @@ def page(request, route, store, api_error):
                          '<label><input type="checkbox" name="remember" value="yes">' +
                          t("Keep me signed in for 30 days. Leave unchecked on shared devices.",
                            "مرا وارد نگه دار. در دستگاه مشترک این گزینه را انتخاب نکنید.") + '</label>', login)
-        body += '<p>' + t("Otherwise, sign-in lasts until you close the browser or seven days, whichever comes first.") + '</p>'
+        body += '<p>' + t("Otherwise, sign-in lasts until you close the browser or seven days, whichever comes first.",
+                          "در غیر این صورت، با بستن مرورگر یا پس از هفت روز، هرکدام زودتر باشد، از حساب خارج می‌شوید.") + '</p>'
         body += link("recover", recover) + " · " + link("signup", signup)
         if not fa and features.enabled(store.cfg, "reviewers"):
             body += " · " + link("reviewers", t(f"Review for {esc(brand.EN)}", f"بازبینی برای {esc(brand.FA)}"))
@@ -1359,7 +1360,9 @@ def page(request, route, store, api_error):
     if target:
         switch += "&amp;" + urlencode({"next": target})
     navigation = "".join(f'<a href="/{lang}/{path}/">{label}</a>' for path, label in [
-        ("learn", t("Learn", "یادگیری")), ("papers", t("Papers", "مقاله‌ها")), ("people", t("People", "افراد"))])
+        ("learn", t("Learn", "یادگیری")), ("problems", t("Problems", "مسئله‌ها")),
+        ("projects", t("Research", "پژوهش")), ("people", t("People", "افراد")),
+        ("about", t("About", "درباره")), ("contribute", t("Contribute", "مشارکت"))])
     language_link = "" if safety_page or action in ("code-task", "links", "record-merge", "records", "project-join", "maintain", "errors", "projects", "latex", "reviewers", "notifications", "discuss") else f'<a href="{switch}">{t("فارسی","English")}</a>'
     main_attrs = ' class="feed-page"' if action in ("following", "for-you") else ""
     if action == "links":

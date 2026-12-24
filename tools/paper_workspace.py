@@ -117,12 +117,8 @@ def copy_links(html, slug, lang):
 
     def button(anchor=""):
         href = copy_url(slug, lang, anchor)
-        if anchor:
-            words = "این بند را در نسخهٔ خودتان تغییر دهید" if fa else "Change this paragraph in your copy"
-            style = "pb-jump"
-        else:
-            words = "نسخهٔ خودتان را بسازید" if fa else "Make your copy"
-            style = "pb-btn pb-propose"
+        words = "پیشنهاد تغییر" if fa else "Suggest a change"
+        style = "pb-jump" if anchor else "pb-btn pb-propose"
         return f'<a class="{style}" data-copy="{anchor}" href="{escape(href)}">{words}</a>'
 
     marker = f'<div id="paper-bar" data-paper="{slug}">'
@@ -130,10 +126,6 @@ def copy_links(html, slug, lang):
             or not re.fullmatch(r"[a-z0-9][a-z0-9-]*", slug)):
         return html
     html = html.replace(marker, marker + button() + " ", 1)
-
-    if not fa:
-        html = re.sub(r'(<nav class="read-strip"[^>]*>.*?</progress>)(</nav>)',
-                      lambda m: m[1] + button() + m[2], html, count=1, flags=re.S)
 
     def insert(match):
         prefix = match[1] + (match[3] or '') + (match[4] or '')
@@ -153,8 +145,9 @@ def inject(dist):
         t = f.read_text(encoding="utf-8", errors="replace")
         if 'id="paper-bar"' not in t or "paper-bar.js" in t:
             continue
-        if f.parent.name in copies:
-            t = copy_links(t, f.parent.name, f.relative_to(dist).parts[0])
+        paper = re.search(r'id="paper-bar" data-paper="([a-z0-9-]+)"', t)
+        if paper and paper[1] in copies:
+            t = copy_links(t, paper[1], f.relative_to(dist).parts[0])
         add = '<link rel="stylesheet" href="/en/_app/paper-bar.css"><script defer src="/en/_app/paper-bar.js"></script>'
         t = t.replace("</head>", add + "</head>", 1) if "</head>" in t else t + add
         f.write_text(t, encoding="utf-8"); n += 1
@@ -166,14 +159,18 @@ def main(dist):
     api = json.loads((dist / "api/papers.json").read_text())
     allow = allowed_papers()
     copies = allowed_papers(copies=True)
-    lists = json.loads((ROOT / "editor/config.json").read_text()).get("features", {}).get("issue_lists") is True
+    import paper_repo
+    flags = json.loads((ROOT / "editor/config.json").read_text()).get("features", {})
+    (dist / "en/_app/paper-repo.js").write_bytes((ROOT / "shell/paper-repo.js").read_bytes())
     for slug, rec in api["papers"].items():
         a = activity(slug, rec, dist, allow)
-        if slug in copies:
-            a.update(propose_url=EDIT + "#paper=" + slug, report_url=None)
-        if lists and slug in allow:
-            import paper_lists
-            paper_lists.build(ROOT, dist, slug, rec, a)
+        if not proposals.forbidden(slug):
+            if slug in allow:
+                a.update(propose_url=EDIT + "#paper=" + slug, report_url=None)
+            paper_repo.build(dist, slug, rec, a, copies=slug in copies,
+                             reports=slug in allow and flags.get("error_pilot") is True,
+                             summaries=slug in allow and flags.get("reader_reports") is True,
+                             reviews=slug in allow and flags.get("proposal_pages") is True)
         out = dist / "api/papers" / slug
         out.mkdir(parents=True, exist_ok=True)
         (out / "activity.json").write_text(json.dumps(a, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

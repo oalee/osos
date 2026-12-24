@@ -48,8 +48,8 @@ class Polish(unittest.TestCase):
                 '<nav class="read-strip"><progress></progress></nav>')
         output = paper_workspace.copy_links(html % SLUG, SLUG, "en")
         page = parse(output)
-        self.assertEqual(page.select_one(".read-strip a"), page.select_one("#paper-bar a"))
-        self.assertEqual(page.select_one(".read-strip a").text, "Make your copy")
+        self.assertIsNone(page.select_one(".read-strip a"))
+        self.assertEqual(page.select_one("#paper-bar a").text, "Suggest a change")
         self.assertEqual(paper_workspace.copy_links(output, SLUG, "en"), output)
         wlf = "wlf-propaganda"
         self.assertEqual(paper_workspace.copy_links(html % wlf, wlf, "en"), html % wlf)

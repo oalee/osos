@@ -35,7 +35,8 @@ class Index(unittest.TestCase):
 
     def test_empty_and_scope(self):
         body = self.index(SENDER)
-        self.assertIn("No proposals yet. Make your copy, change what you think is wrong, and propose it.", body.text)
+        self.assertIn("No proposals yet.", body.text)
+        self.assertEqual(body.select_one("a.copy").text, "Suggest a change")
         self.assertIn("#fork=sample", body.select_one("a.copy")["href"])
         self.assertIsNone(self.index().select_one("a.copy"))
         self.assertEqual(self.count(), {"open": 0})
@@ -55,6 +56,19 @@ class Index(unittest.TestCase):
         self.flags["proposal_pages"] = False
         for path in (LIST, LIST + "?count=1"):
             self.f.call(OWNER, path, code=404)
+
+    def test_paging_keeps_filters(self):
+        cid = self.f.send()["id"]
+        threads = self.store.threads.rows
+        for n in range(2, 14):
+            threads[str(n)] = dict(threads[cid], id=str(n), number=n)
+        first = self.index(kind="wording")
+        self.assertEqual(len(first.select("li")), 10)
+        self.assertIn("kind=wording", first.find("a", string="Next")["href"])
+        second = self.index(kind="wording", page=2)
+        self.assertEqual(len(second.select("li")), 3)
+        self.assertTrue(second.find("a", string="Previous"))
+        self.f.call(OWNER, LIST + "?page=0", code=400)
 
     def test_kinds_sort_filter_and_pending_advice(self):
         cid = self.f.send(title="Clarify <estimate>")["id"]

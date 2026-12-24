@@ -130,27 +130,18 @@ def journey(browser, height, theme, forced=False, width=683):
         visit(page, path, theme, forced)
     tab_to(page, '.rp-row h2 a')
     visit(page, PAPER, theme, forced)
+    for tab in ('read', 'issues', 'proposals', 'history', 'source', 'people'):
+        selector = f'.pw-tabs[data-repo] a[data-tab="{tab}"]'
+        tab_to(page, selector)
+        link = page.locator(selector)
+        assert link.evaluate('el => el.getBoundingClientRect().right <= innerWidth + 1')
+        if tab != 'read':
+            assert link.get_attribute('href') == PAPER + tab + '/'
     tab_to(page, '.rp-about > summary')
     page.keyboard.press('Enter')
-    tab_to(page, '.rp-activity > summary')
-    page.keyboard.press('Enter')
-    tab_to(page, '.rp-work button[data-tab="discussion"]')
-    for key in ('Enter', 'Space'):
-        page.keyboard.press(key)
-        page.wait_for_selector('#paper-discussion:focus')
-        visible(page)
-        page.locator('[data-tab="discussion"]').focus()
-        page.keyboard.press(key)
-        assert page.locator('#paper-discussion').is_hidden()
-    for tab in ('read', 'versions'):
-        link = page.locator(f'.rp-work a[data-tab="{tab}"]')
-        href = link.get_attribute('href')
-        assert href.startswith('#'), href
-        target = href[1:]
-        link.focus()
-        page.keyboard.press('Enter')
-        page.wait_for_selector('#' + target + ':focus')
-        visible(page)
+    tab_to(page, '.rp-about a[data-tab=questions]')
+    page.locator('.pw-tabs [data-tab=read]').press('Enter')
+    page.wait_for_selector('#s-abstract:target')
     if page.locator('#ob-more').is_visible():
         page.locator('#ob-more').press('Enter')
     page.locator('#ob-theme').press('Enter')

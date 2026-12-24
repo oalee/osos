@@ -36,7 +36,7 @@ en:
     intro: Read the linked paragraph first. Then open it in your private copy, make the edit and send your proposal to the author.
     empty: No starter edits are available right now.
     edits: Suggested edits
-    action: Make your copy and propose
+    action: Suggest a change
     developer: More ways to help with code
     times: [5 min, 30 min, Longer]
     skills: [Reading, Sources, Writing, Code]
@@ -69,7 +69,7 @@ en:
     title: Good first contributions
     guide_title: Try a small edit to the paper
     intro: Pick a paragraph in the paper. Read it first, then edit your private copy and send your proposal for review.
-    action: Make your copy and propose
+    action: Suggest a change
     notice: suggested by AI, not checked by a person
     kinds:
       clarity: Unclear sentence
@@ -187,8 +187,12 @@ en:
       invite: You need an invitation to register a pen name and contribute where submissions are open.
       roles: Answering and co-writing need invitations.
       restricted: Private copies require a reviewer invitation.
-      copies: You can make one private copy per open paper. Edit your copy and send a proposal. A moderator takes a first look. After screening, check your proposal in your account. The author can ask for another round or accept individual edits.
-      copy_link: Make your copy and propose a change
+      copies: |-
+        1. Find a paper.
+        2. Open an issue or suggest a change in your private copy.
+        3. A person reviews it.
+        4. You’re credited in the history when your change is published.
+      copy_link: Suggest a change
       copy_fix: Propose a correction in a private copy of the paper
       copy_review: Disagree with a claim? Propose new wording with evidence in a private copy of the paper
       copy_passage: Propose an edit to this paragraph in your private copy
@@ -465,7 +469,7 @@ en:
       after: Only you and the paper’s authors or maintainers can read a pending report. Check your receipt or withdraw before a decision in your account. The author’s answer and your chosen credit appear with an accepted fix.
     open_now: "The author invites co-writers separately"
     propose: With a free account you can edit a private copy and send a proposal. You don’t need an invitation.
-    start_copy: Open the paper and choose “Make your copy”
+    start_copy: Open the paper and choose “Suggest a change”
     read: "Read the paper"
     steps:
       - name: "1. Read and report an error"

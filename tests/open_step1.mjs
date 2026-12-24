@@ -35,7 +35,7 @@ for (const enabled of [true, false]) for (const built of [true, false]) {
   const links = bar.children.filter(x => x.tag === 'a');
   assert.equal(links.length, Number(enabled));
   if (enabled && !built) {
-    assert.equal(links[0].textContent, 'Make your copy');
+    assert.equal(links[0].textContent, 'Suggest a change');
     const target = new URL(links[0].href, 'https://test.invalid');
     assert.equal(target.pathname, '/account/');
     assert.equal(target.searchParams.get('next'), '/edit/?do=copy&paper=first&lang=en');

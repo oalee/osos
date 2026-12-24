@@ -82,7 +82,7 @@ def insert(file, contents):
     if 'class="project-summary"' in html:
         i = html.index('</header>', i) + len('</header>')
     # Keep the original reader title above the hub or question collections.
-    if file.parent.name == 'questions' or 'id="paper-bar"' in contents:
+    if file.parent.name == 'questions' or 'class="rp-hub"' in contents:
         end = html.find('</h1>', i)
         if end >= 0:
             i = end + len('</h1>')
@@ -365,7 +365,7 @@ def participation_note(url):
             f'{link("/en/contribute/#participation", READING["current"])}</p>')
 
 
-def hub(dist, slug, p, lang, videos, allowed, article="", changes=False, back=""):
+def hub(dist, slug, p, lang, videos, allowed, article="", back=""):
     fa = lang == 'fa'
 
     def tr(en, persian):
@@ -384,27 +384,14 @@ def hub(dist, slug, p, lang, videos, allowed, article="", changes=False, back=""
         rows.append((rank, f'<li data-levels="{esc(levels)}">{link(url, name)}</li>'))
 
     text_url = p['url']+'#reading' if fa else '#reading'
-    read_url = '#paper-summary' if fa and 'source' in p else '#reading'
-    read_label = tr('Read', 'خلاصهٔ فارسی' if 'source' in p else 'خواندن متن فارسی')
     text_label = tr('Academic text', 'متن مقاله (به انگلیسی)')
-    accepted = ''
-    if changes:
-        route = p['url'].replace('/en/', f'/{lang}/') + 'changes/'
-        accepted = ' · ' + link(route, tr('Accepted changes', 'تغییرهای پذیرفته‌شده'))
-    sections = [('errors', 'Errors', 'خطاها'), ('questions', 'Questions', 'پرسش‌ها'),
-                ('changes', 'Changes', 'تغییرها'), ('results', 'Results', 'نتیجه‌ها'),
-                ('discussion', 'Discussion', 'گفت‌وگو')]
-    entry = CONTRIBUTE[lang]
-    improve = '/fa/contribute/#plain' if fa else f'/en/contribute/?paper={esc(slug)}#paper'
-    report = esc(context('en', 'error', p['url'])) if slug == 'open-science-civic-tech' else improve
-    activity = ''.join(f'<a data-tab="results" href="/{lang}/papers/{esc(slug)}/results/">{tr(en, label)}</a>'
-                       if key == 'results' and slug != 'wlf-propaganda' else
-                       f'<a data-tab="{key}" href="/{lang}/papers/{esc(slug)}/{key}/">{tr(en, label)}</a>'
-                       if key == 'questions' else
-                       f'<a data-tab="{key}" href="{report if key == 'errors' else improve}">{tr(en, label)} <small>{esc(entry["empty_tab"])}</small></a>'
-                       if key in ('errors', 'changes') else
-                       f'<a data-tab="{key}" aria-disabled="true">{tr(en, label)}</a>'
-                       for key, en, label in sections)
+    from paper_repo import tabs
+    navigation = tabs(slug, p, lang, 'read', {})
+    bar = '' if slug == 'wlf-propaganda' else f'<div id="paper-bar" data-paper="{esc(slug)}"></div>'
+    related = (f'<a data-tab="questions" href="/{lang}/papers/{esc(slug)}/questions/">'
+               f'{tr("Questions and answers", "پرسش و پاسخ")}</a>')
+    if slug != 'wlf-propaganda':
+        related += ' · ' + link(f'/{lang}/papers/{slug}/results/', tr("Results", "نتیجه‌ها"))
     pdf = tr('PDF', 'پی‌دی‌اف (به انگلیسی)')
     feed = f'data-slug="{esc(slug)}"' if slug != 'wlf-propaganda' else ''
     follow = '' if not feed else f'''<details class="rp-follow"><summary>{tr('Follow','دنبال کردن')}</summary>
@@ -487,25 +474,20 @@ def hub(dist, slug, p, lang, videos, allowed, article="", changes=False, back=""
         contents = ''.join(f'<li><a href="#{key}">{text}</a></li>' for key, text in headings)
         lay = link('#s-lay-summary', READING['lay_summary']) if 's-lay-summary' in dict(headings) else ''
         short = '<a class="rp-shortcut" href="#s-lay-summary">In short</a>' if lay else ''
-        target = '#s-abstract' if 'id="s-abstract"' in article else '#reading'
-        return f'''<section class="rp-hub" lang="en" dir="ltr">
+        navigation = navigation.replace('#reading', '#s-abstract') if 'id="s-abstract"' in article else navigation
+        return f'''{navigation}<section class="rp-hub" lang="en" dir="ltr">
 <link rel="stylesheet" href="/en/_app/paper-versions.css">
 <div id="paper-summary"><p class="rp-abstract" id="p-summary-1"><strong>{esc(READING['claims'])}</strong> {esc(READING['claim'])}</p>{short}</div>
-<div id="paper-bar" data-paper="{esc(slug)}"><a class="rp-contribute" href="{improve}">{esc(READING['access'])}</a></div>
+{bar}
 <details class="rp-about"><summary>{esc(READING['about'])}</summary>
 {back}
-<nav class="rp-work" {feed} aria-label="Paper">
-<a data-tab="read" aria-current="page" href="{target}">{esc(READING['read'])}</a>
-{lay}
-<details class="rp-activity"><summary>{esc(READING['activity'])}</summary>
-<div>{activity}<a data-tab="versions" href="#paper-versions">{esc(READING['editions'])}</a></div></details>
-</nav>
+<div class="rp-explore">{lay}{related}</div>
 <div id="paper-versions"><span data-pdf="{pdf}">{esc(READING['untagged'])}</span></div>
 <p class="rp-editions">{esc(READING['citation_help'])}</p>
 <div class="rp-explore">
 <details class="rp-more"><summary>{esc(READING['formats'])}</summary>
 {chooser}</details>
-{follow}{twin_link}{accepted.removeprefix(' · ')}</div>
+{follow}{twin_link}</div>
 {participation_note(p['url'])}
 <p>{esc(p['summary'])}</p>
 <!--paper-context-->
@@ -515,21 +497,19 @@ def hub(dist, slug, p, lang, videos, allowed, article="", changes=False, back=""
 <details class="rp-contents"><summary>{esc(READING['contents'])}</summary><ol>{contents}</ol></details>
 <progress hidden max="100" aria-label="{esc(READING['progress'])}"></progress></nav>
 <script defer src="/en/_app/papers.js"></script>'''
-    return f'''<div id="paper-bar" data-paper="{esc(slug)}"><a class="rp-contribute" href="{improve}">{esc(entry['entry']['paper_bar'])}</a></div>
+    return f'''{navigation}{bar}
 <section class="rp-hub" lang="{lang}" dir="{tr('ltr','rtl')}">
 <link rel="stylesheet" href="/en/_app/paper-versions.css">
-<nav class="rp-work" {feed} aria-label="{tr('Paper','مقاله')}">
-<a data-tab="read" aria-current="page" href="{read_url}">{read_label}</a>
-{activity}
-<a data-tab="versions" href="#paper-versions">{tr('Versions','نسخه‌ها')}</a>
-</nav>
+<div id="paper-summary"><p class="rp-links" id="p-summary-1"><strong>{tr(READING['claims'],'خلاصه')}</strong><br>{esc(p[tr('summary','summary_fa')])}</p></div>
+{link(text_url, text_label)}{draft}
+<details class="rp-about"><summary>{tr('About this paper','دربارهٔ مقاله')}</summary>
+{related} · {twin_link}
 <div id="paper-versions">
 <span data-pdf="{pdf}">{pdf}{tr(': coming later','، در دست تهیه')}</span></div>
-{twin_link} · {link(text_url, text_label)}{accepted}{draft}
 <!-- citation -->
 {follow}
-<div id="paper-summary"><p class="rp-links" id="p-summary-1"><strong>{tr(READING['claims'],'خلاصه')}</strong><br>{esc(p[tr('summary','summary_fa')])}</p></div>
 {notice}
+</details>
 <details class="rp-more"><summary>{tr('More ways to explore this paper','راه‌های دیگر برای آشنایی با مقاله')}</summary>
 {chooser}
 <p class="rp-meta">{note}</p></details></section>{reader}
@@ -594,7 +574,9 @@ def reading_anchors(html):
 def build(dist):
     videos = {v['id']: v for v in read(ROOT/'site/projects/video-explanations/videos.yml')['videos']}
     allowed = set((ROOT/'video/publish.txt').read_text().splitlines())
-    shutil.copyfile(ROOT/'shell/papers.js', dist/'en/_app/papers.js')
+    # Keep one deferred reader script. Repository views load only the tab logic.
+    (dist/'en/_app/papers.js').write_bytes((ROOT/'shell/papers.js').read_bytes() + b'\n;\n'
+                                           + (ROOT/'shell/paper-repo.js').read_bytes())
     projects = {p['slug']: p for p in read(ROOT/'site/map/graph.yml')['projects']}
     records = {p.parent.name: read(p) for p in sorted((ROOT/'site/projects').glob('*/paper.yml'))}
     existing = read(ROOT/'site/map/papers.yml')
@@ -659,8 +641,8 @@ def build(dist):
         if p.get('history'):
             study.append(('History', p['history']))
         intro = nav(study, project, 'Study')
-        prefix = tabs(None)
-        fa_prefix = link('/fa/papers/', 'مقاله‌ها')
+        prefix = ''
+        fa_prefix = ''
         back = ''
         article = history_assets = fa_reading = review = ''
         if 'source' in p:
@@ -686,8 +668,8 @@ def build(dist):
             if source.is_file():
                 import paper_history
                 history_assets = paper_history.build(ROOT, dist, source, p, url, paper_history.myst_snapshot)
-        en_hub = hub(dist, slug, p, 'en', videos, allowed, article, bool(history_assets), back)
-        fa_hub = hub(dist, slug, p, 'fa', videos, allowed, changes=bool(history_assets))
+        en_hub = hub(dist, slug, p, 'en', videos, allowed, article, back)
+        fa_hub = hub(dist, slug, p, 'fa', videos, allowed)
         if url == notes.PAPER and 'id="s-lay-summary"' in article:
             guide = read(directory / 'in-short.yml')
             fa_hub += evidence_guide(article, guide, 'fa')
@@ -712,7 +694,7 @@ def build(dist):
             assets = (link(url+p['source'], 'Manuscript')+' · '+link(p['git'],'Source files')+
                       ' · '+link('#revisions','Revisions'))
             page(dist, url, title, prefix+history_assets+f'<article class="rp-paper">{info}<h1>{esc(title)}</h1>'+
-                 review+en_hub+f'<div id="reading" data-link="{esc(READING["link"])}" data-label="{esc(READING["permalink"])}">{article}</div>'+
+                 en_hub.replace('</nav>', '</nav>'+review, 1)+f'<div id="reading" data-link="{esc(READING["link"])}" data-label="{esc(READING["permalink"])}">{article}</div>'+
                  related_html+f'<p class="rp-actions">{assets}</p></article>'
                  f'<section id="revisions"><h2>Revision history</h2>{revision_list(source)}</section>')
             page(dist, fa_url, fa_title, fa_prefix+f'<h1>{esc(fa_title)}</h1>'+fa_hub+fa_related+history_assets+fa_reading)

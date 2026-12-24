@@ -50,7 +50,7 @@ for (const signed of [false, true]) {
   const links = ['', 'p-intro-1'].map(anchor => {
     const next = '/edit/?do=copy&paper=sample&lang=en' + (anchor ? '#' + anchor : '');
     return el('a', { dataset: { copy: anchor }, href: '/account/?' + new URLSearchParams({ next }),
-      textContent: anchor ? 'Change this paragraph in your copy' : 'Make your copy' });
+      textContent: anchor ? 'Change this paragraph in your copy' : 'Suggest a change' });
   });
   const original = links.map(link => link.href);
   bar.append(links[0]);
@@ -67,7 +67,7 @@ for (const signed of [false, true]) {
   };
   runInNewContext(reader, { document, fetch, window: {}, URLSearchParams });
   await tick();
-  assert.equal(links[0].textContent, signed ? 'Go to my copy' : 'Make your copy');
+  assert.equal(links[0].textContent, 'Suggest a change');
   assert.deepEqual(links.map(link => link.href), signed
     ? ['/edit/#fork=sample&lang=en&anchor=', '/edit/#fork=sample&lang=en&anchor=p-intro-1'] : original);
 }

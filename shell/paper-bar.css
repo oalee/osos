@@ -40,3 +40,6 @@ body:has(#paper-bar[data-member-access]) .rp-invitation{display:none}
 @media print{.pb-jump,.pb-resume{display:none}}
 .read-strip a.pb-propose{flex:none;padding:6px 10px;font-size:.875rem;background:var(--ol-accent);color:var(--ol-accent-ink)}
 .read-strip .pb-propose:focus-visible{outline-color:var(--ol-accent)}
+#paper-bar .pb-btn{display:inline-flex;align-items:center;justify-content:center;line-height:1.35}
+#paper-bar .pb-propose {color:var(--ol-accent-ink);background:var(--ol-accent)}
+#paper-bar .pb-actions:empty{display:none}

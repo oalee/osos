@@ -37,7 +37,7 @@ class Copies(SignupFixture):
         article = ('<div id="paper-bar" data-paper="second"></div><section id="reading">'
                    + content + '<div class="rp-note"><a href="/report/">Report</a></div></section>')
         page = paper_workspace.copy_links(article, "second", lang)
-        self.assertIn("Make your copy" if lang == "en" else "نسخهٔ خودتان را بسازید", page)
+        self.assertIn("Suggest a change" if lang == "en" else "پیشنهاد تغییر", page)
         self.assertIn('href="/report/"', page)
         self.assertNotIn("paper.md", page)
         self.assertNotIn("/fixtures", page)

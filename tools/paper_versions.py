@@ -456,7 +456,7 @@ def build(dist, scan=True):
             schema_version=1, slug=slug, language='en',
             latest=dict(number=latest['number'], day=latest['day'], tag=latest['tag'],
                         pdf_url=f'/papers/{slug}/latest.pdf'),
-            versions=[{k: v[k] for k in ('number', 'day', 'tag', 'commit', 'pdf_url', 'versions_url', 'compare_url')}
+            versions=[{k: v[k] for k in ('number', 'day', 'tag', 'commit', 'pdf_url', 'versions_url', 'compare_url', 'author')}
                       for v in versions]), indent=2))
         for lang in ('en', 'fa'):
             fa = lang == 'fa'
@@ -476,6 +476,9 @@ def build(dist, scan=True):
                               lambda _: reader_version(slug, latest, working), html, count=1, flags=re.S)
             else:
                 html = html.replace('<!-- citation -->', citation(slug, latest, fa))
+                pdf = papers.link(latest['pdf_url'], 'پی‌دی‌اف (به انگلیسی)' if fa else 'PDF')
+                html = re.sub(r'<div id="paper-versions">.*?</div>',
+                              lambda _: f'<div id="paper-versions">{pdf}</div>', html, count=1, flags=re.S)
             reader.write_text(html.replace('href="#paper-versions"', f'href="{url}"', 1))
         for old, new in zip(versions, versions[1:]):
             rows = compare(manuscript_at(slug, old['tag']), manuscript_at(slug, new['tag']))

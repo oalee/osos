@@ -118,7 +118,7 @@ class Reading(unittest.TestCase):
         for name in assets:
             if name == 'topbar.css':
                 blobs.append((ROOT/'shell/ds.css').read_bytes() + (ROOT/'shell/topbar.css').read_bytes())
-            elif name == 'paper-reading.css':
+            elif name in ('paper-reading.css', 'papers.js'):
                 blobs.append((dist/'en/_app'/name).read_text().encode())
             else:
                 blobs.append((ROOT/'shell'/name).read_bytes())

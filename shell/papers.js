@@ -1,6 +1,6 @@
 // Buttons already support Space. Give the same shortcut to in-page paper tabs.
 document.addEventListener('keydown', event => {
-  if (event.key === ' ' && event.target.matches('.rp-work a[href]') && event.target.hash) {
+  if (event.key === ' ' && event.target.matches('.pw-tabs[data-repo] a[href]') && event.target.hash) {
     event.preventDefault()
     if (!event.repeat) event.target.click()
   }

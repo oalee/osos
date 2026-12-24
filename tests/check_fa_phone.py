@@ -48,10 +48,14 @@ if len(sys.argv) > 1:
     doors = json.loads((dist / 'api/doors.json').read_text())['projects']
     for slug, paper in json.loads((dist / 'api/papers.json').read_text())['papers'].items():
         assert doors[slug]['title_fa'] == paper['title_fa']
-        hub = page('fa/' + paper['url'][4:]).split('class="rp-hub"', 1)[1].split('</section>', 1)[0]
-        tabs = hub.split('</nav>', 1)[0]
-        assert '(به انگلیسی)' not in tabs
-        assert ('href="#paper-summary"' if paper.get('source') else 'href="#reading"') in tabs
+        reader = page('fa/' + paper['url'][4:])
+        hub = reader.split('class="rp-hub"', 1)[1].split('</section>', 1)[0]
+        if slug == 'wlf-propaganda':
+            assert 'data-repo=' not in reader
+        else:
+            tabs = reader.split('class="pw-tabs" data-repo=', 1)[1].split('</nav>', 1)[0]
+            assert '(به انگلیسی)' not in tabs
+            assert 'href="#paper-summary"' in tabs
         assert '(به انگلیسی)' not in hub.replace('متن مقاله (به انگلیسی)', '').replace('پی‌دی‌اف (به انگلیسی)', '')
     for lang in ('en', 'fa'):
         learn = page(lang + '/learn')

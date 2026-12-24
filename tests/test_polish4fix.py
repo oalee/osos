@@ -19,9 +19,9 @@ import vm from 'node:vm';
 const source = readFileSync('shell/paper-bar.js', 'utf8');
 for (const built of [false, true]) {
   const element = () => ({dataset:{}, setAttribute(){}, append(){}, appendChild(){}});
-  const copy = () => ({dataset:{copy:''}, textContent:'Make your copy'});
+  const copy = () => ({dataset:{copy:''}, textContent:'Suggest a change'});
   let entry = built && copy();
-  const links = built ? [copy()] : [];
+  const links = [];
   const paragraph = {dataset:{copy:'p-one'}, textContent:'Change this paragraph'};
   const strip = {querySelector:()=>links[0], append:a=>links.push(a)};
   const bar = {...element(), getAttribute:k=>k==='data-paper'?'first':null,
@@ -34,12 +34,9 @@ for (const built of [false, true]) {
     {propose_url:'/edit/#paper=first'}});
   vm.runInNewContext(source, {document, fetch, window:{}, URLSearchParams});
   await new Promise(setImmediate);
-  assert.equal(links.length, 1);
-  assert.notEqual(links[0], entry);
+  assert.equal(links.length, 0);
   assert.equal(entry.href, '/edit/#fork=first&lang=en&anchor=');
-  assert.equal(entry.textContent, built?'Go to my copy':'Make your copy');
-  assert.equal(links[0].href, entry.href);
-  assert.equal(links[0].textContent, entry.textContent);
+  assert.equal(entry.textContent, 'Suggest a change');
   assert.equal(paragraph.href, entry.href+'p-one');
   assert.equal(paragraph.textContent, 'Change this paragraph');
 }

@@ -69,7 +69,7 @@ vm.runInNewContext(read('shell/paper-bar.js'), {document:doc,window:{},URLSearch
 await new Promise(setImmediate);
 assert.equal(bar.dataset.memberAccess, 'yes');
 assert.match(read('shell/paper-bar.css'), /data-member-access.*rp-invitation.*display:none/);
-assert.equal(bar.children[0].textContent,'Make your copy');
+assert.equal(bar.children[0].textContent,'Suggest a change');
 assert.match(bar.children[0].href,/^\/edit\/#fork=first&/);
 assert.doesNotMatch(JSON.stringify(bar), /invitation/);
 
@@ -95,7 +95,7 @@ for (const allowed of [true, false]) {
       {may_copy:allowed} : {propose_url:'/edit/#paper=first'}})
   });
   await new Promise(setImmediate);
-  assert.equal(JSON.stringify(entry).includes('Join free, edit a private copy'), allowed);
+  assert.equal(JSON.stringify(entry).includes('Suggest a change'), allowed);
 }
 
 const copy = {id:'copy', copy:{label:'Mine',of:'River'}, me:{account:true, proposals:{kind:'paper'}}};

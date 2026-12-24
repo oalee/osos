@@ -199,3 +199,42 @@
 @media (any-pointer:coarse) {
   #reading .rp-feedback,#reading .rp-feedback + details:not([open]) {opacity:1}
 }
+
+/* Project tabs share a single scroll port in both reading directions. */
+.pw-tabs[data-repo] {
+  display:flex; flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-inline:contain;
+  max-inline-size:100%; min-inline-size:0; gap:0 24px; scrollbar-width:thin;
+  margin:12px 0 16px; border-bottom:1px solid var(--line); font-family:var(--ds-body);
+}
+.pw-tabs[data-repo]>a {
+  flex:none; display:flex; gap:.4em; align-items:center; box-sizing:border-box;
+  min-height:44px; margin:0; padding:10px 0; white-space:nowrap; text-decoration:none;
+  font-size:16px; font-weight:600; line-height:24px; color:var(--muted);
+}
+.pw-tabs[data-repo]>a[aria-current] {color:var(--text);border-bottom:3px solid var(--accent)}
+.pw-tabs[data-repo]>a:hover {color:var(--accent);text-decoration:underline}
+.pw-tabs[data-repo]>a:focus-visible {outline-offset:-2px}
+.pw-tabs[data-repo] bdi {background:var(--ds-tint);border-radius:1em;padding:0 .45em;font-size:.88em}
+.repo-version {font-size:var(--ds-note);font-weight:600}
+.repo-header,#paper-bar,.repo-filters,.repo-pager {display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .85rem}
+.repo-header {justify-content:space-between;margin-block:1rem}
+.repo-header h2 {margin:0}
+.repo-entry,.repo-pick {display:block;border-block-start:1px solid var(--line);padding-block:1rem}
+.repo-entry time {font-variant-numeric:tabular-nums;color:var(--muted)}
+.repo-entry>p {margin:.4em 0}
+.rp .repo-entry blockquote {margin:1rem 0;font-size:1rem;background:var(--ds-tint);padding:.75rem 1rem}
+.repo-filters {margin-block:1rem}
+.repo-filters :is(button,input,select),.pb-issue,.repo-pager button {
+  max-width:100%; min-width:0; min-height:44px; box-sizing:border-box; font:inherit;
+  padding:.4rem .8rem; border:1px solid var(--muted); border-radius:8px;
+  color:var(--text);background:var(--panel)
+}
+.repo-filters button,.repo-pager button {cursor:pointer}
+.repo-filters button[aria-pressed=true]{color:var(--accent);border-color:currentColor;background:var(--ds-tint)}
+.repo-pager a,.repo-pick {min-height:44px}
+.rp .repo-pick {text-decoration:none}
+.repo-pick strong {display:block;text-decoration:underline}
+.repo-pick bdi {color:var(--text)}
+.repo-header .pb-issue {display:inline-flex;align-items:center;font-weight:600;text-decoration:none}
+@media(max-width:700px){.pw-tabs[data-repo]>a{font-size:14px}.pw-tabs[data-repo]{gap:0 18px}}
+@media print{.pw-tabs[data-repo],.repo-header #paper-bar{display:none}}

@@ -187,6 +187,14 @@ def history(root, source, draft=None, parse=snapshot):
                     if not ambiguous:
                         updated[i] = sorted(lineage, reverse=True)
         if changes:
+            if event['proposals']:
+                # Only a containing release tag establishes inclusion. Several
+                # decisions can share a day, and the draft can be ahead of it.
+                prefix = 'paper/' + source.parent.name + '/v'
+                tags = git('tag', '--contains', sha.strip(), '--list', prefix + '*')
+                numbers = [int(t[len(prefix):]) for t in tags.splitlines() if t[len(prefix):].isdigit()]
+                if numbers:
+                    event['version'] = min(numbers)
             events.append(dict(event, edits=changes))
         previous, paths, stopped = current, updated, cut
     # Never attach a stale paragraph's credit to an uncommitted preview.

@@ -1,5 +1,28 @@
 (() => {
   const page = document.querySelector('.contribute');
+  // Keep the numbered text readable without JavaScript. Link the first step
+  // to the catalogue and keep the open paper's own action directly below it.
+  const entry = page.querySelector('#participation')
+  const intro = entry?.firstChild
+  if (intro?.nodeType === Node.TEXT_NODE) {
+    const lines = intro.data.trim().split(/(?:^|\s)\d+\. /)
+    if (lines.length === 5) {
+      const list = document.createElement('ol')
+      const membership = lines.shift()
+      for (const [i, line] of lines.entries()) {
+        const item = document.createElement('li')
+        if (i === 0) {
+          const link = document.createElement('a')
+          link.href = '/en/papers/'
+          link.textContent = line
+          item.append(link)
+        } else item.textContent = line
+        list.append(item)
+      }
+      entry.before(list)
+      intro.data = membership
+    }
+  }
   const params = new URLSearchParams(location.search);
   const growth = page.querySelector('#growth');
   function reveal() {

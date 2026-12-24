@@ -66,7 +66,7 @@ with sync_playwright() as pw:
             visit('wlf-paper/')
             assert 'زن، زندگی، آزادی' in page.locator('.os-sheetbtn').inner_text()
             visit('papers/open-science-civic-tech/')
-            assert 'به انگلیسی' not in page.locator('.rp-work').inner_text()
+            assert 'به انگلیسی' not in page.locator('.pw-tabs[data-repo]').inner_text()
             visit('learn/')
         page.close()
     browser.close()

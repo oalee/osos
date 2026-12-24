@@ -51,15 +51,19 @@ for slug, paper in papers.items():
     assert fa_url in Page('/fa/papers/').links and fa_url in view.links and url in fa.links
     assert 'dir="rtl"' in fa.source and paper['summary_fa'] in fa.source
     for route, edition in ((url, view), (fa_url, fa)):
-        assert edition.source.count(f'id="paper-bar" data-paper="{slug}"') == 1
+        nav = re.findall(r'<nav class="pw-tabs" data-repo="[^"]+"[^>]*>(.*?)</nav>', edition.source)
+        if slug == 'wlf-propaganda':
+            assert not nav and 'paper-bar' not in edition.ids
+        else:
+            assert len(nav) == 1
+            assert re.findall(r'data-tab="([^"]+)"', nav[0]) == [
+                'read', 'issues', 'proposals', 'history', 'source', 'people']
+            assert 'aria-current="page"' in nav[0] and nav[0].count('<bdi>') == 3
         assert 'research-questions' in edition.ids
         assert '/en/_app/papers.js' in edition.source
         block = edition.source.split('class="rp-hub"', 1)[1].split('</section>', 1)[0]
-        assert re.findall(r'data-tab="([^"]+)"', block) == [
-            'read', 'errors', 'questions', 'changes', 'results', 'discussion', 'versions']
-        assert 'data-tab="read" aria-current="page"' in block
-        assert 'id="paper-versions"' in block and 'data-pdf=' in block
-        assert (f'data-slug="{slug}"' in block) == (slug != 'wlf-propaganda')
+        assert 'id="paper-versions"' in block
+        assert 'data-tab="questions"' in block
         result = f'/{"fa" if edition is fa else "en"}/papers/{slug}/results/'
         assert (result in edition.links) == (slug != 'wlf-propaganda')
         assert 'Git ' not in block
@@ -77,7 +81,7 @@ for slug, paper in papers.items():
             f'data-levels="[^"]*{level}', block) for level in ('new','background','expert'))
         for href in re.findall('href="([^"]+)"', block):
             target = urlsplit(urljoin(route, href))
-            if target.path.startswith('/git/'):
+            if target.path.startswith(('/git/', '/account/', '/edit/')):
                 assert slug != 'wlf-propaganda'
                 continue
             assert (dist/target.path.strip('/')).exists(), href
@@ -112,7 +116,7 @@ for slug, paper in papers.items():
         continue
     for href in view.links:
         link = urlsplit(urljoin(url,href))
-        if link.scheme or link.path.startswith(('/git/', '/explore/', '/add/')):
+        if link.scheme or link.path.startswith(('/git/', '/explore/', '/add/', '/account/', '/edit/')):
             continue
         if link.path == url and link.fragment:
             assert link.fragment in view.ids, href

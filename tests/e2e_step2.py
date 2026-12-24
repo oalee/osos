@@ -61,7 +61,7 @@ def journey(participant, capture, store, manuscript, width):
 
     writer = participant()
     writer.goto(walk.ORIGIN + walk.READ)
-    writer.locator("#paper-bar").get_by_role("link", name="Make your copy", exact=True).click()
+    writer.locator("#paper-bar").get_by_role("link", name="Suggest a change", exact=True).click()
     walk.signup(writer, NAMES[0])
     expect(writer.locator("#copybar")).to_contain_text("Your copy of " + walk.LABEL)
     walk.edit(writer, "Water flows", "Today water flows")

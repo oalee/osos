@@ -188,14 +188,12 @@ def farsi(browser, base):
     visit(p, base, '/fa/papers/')
     follow(p, base, '/fa/wlf-paper/', 'زن، زندگی، آزادی')
     see(p, '.os-sheetbtn', 'زن، زندگی، آزادی')
-    see(p, '.rp-work', 'خواندن')
-    press(p, '.rp-work button[data-tab=errors]', 'خطاها')
-    see(p, '#paper-errors', 'ویرایش گروهی این مقاله فعال نیست')
+    expect(p.locator('.pw-tabs[data-repo]')).to_have_count(0)
     expect(p.locator('.pb-btn,.pb-report')).to_have_count(0)
     visit(p, base, '/fa/papers/')
     follow(p, base, PAPER.replace('/en/', '/fa/'), 'فناوری مدنی')
-    see(p, '.rp-hub', 'خلاصه', 'پرسش‌ها', 'نسخه‌ها')
-    see(p, '#paper-bar', 'فقط با دعوت')
+    see(p, '.rp-hub', 'خلاصه')
+    see(p, '.pw-tabs[data-repo]', 'مسئله‌ها', 'پیشنهادها')
     follow(p, base, '/fa/contribute/', 'مشارکت')
     see(p, 'body', 'دعوت', 'گزارش خطا', 'فرم عمومی')
     visit(p, base, '/fa/')
@@ -227,11 +225,10 @@ def researcher(browser, base):
     follow(p, base, PAPER, 'Carrying ideas further')
     see(p, '#reading', 'no person has reviewed it', 'what would falsify the view',
         'Appendix A', 'No field trial is reported')
-    see(p, '#paper-bar', 'Co-writing requires an invitation')
-    expect(p.locator('.pb-btn,.pb-report')).to_have_count(0)
-    press(p, '.rp-work button[data-tab=errors]', 'Errors')
-    see(p, '#paper-errors', 'No errors have been reported publicly yet', 'invitation')
-    press(p, '.rp-work a[href$="#research-questions"]', 'Questions')
+    press(p, '.pw-tabs a[data-tab=issues]', 'Issues')
+    see(p, '#repo-issues', 'No public errors or questions yet')
+    press(p, '.pw-tabs a[data-tab=read]', 'Read')
+    press(p, '.rp-about > summary', 'About')
     if not p.locator('#research-questions[open]').count():
         press(p, '#research-questions summary', 'Research questions')
     see(p, '#research-questions a', 'What is open science')
@@ -271,7 +268,7 @@ def report(p, base, phone):
     press(p, '#welcome button', 'Confirm')
     expect(p.locator('#welcome')).to_be_hidden()
     visit(p, base, PAPER)
-    for selector, label in [('.pb-edit', 'Edit'), ('#paper-bar .pb-propose', 'Make your copy')]:
+    for selector, label in [('.pb-edit', 'Edit'), ('#paper-bar .pb-propose', 'Suggest a change')]:
         target(p, see(p, selector, label), label)
     link = p.locator('#reading .pb-report').nth(5 if phone else 3)
     para = link.locator('..')
@@ -298,7 +295,7 @@ def report(p, base, phone):
     if not phone:
         see(p, '.card.type-error:visible', message)
     visit(p, base, PAPER)
-    press(p, '#paper-bar .pb-propose', 'Make your copy')
+    press(p, '#paper-bar .pb-propose', 'Suggest a change')
     see(p, '#copybar.on', 'Your copy of', 'only what the author accepts reaches the paper.')
     see(p, RICH, 'Carrying ideas further')
 

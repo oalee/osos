@@ -71,8 +71,6 @@ with sync_playwright() as pw:
                     assert action.evaluate('a => a === document.activeElement')
                 page.locator('#paper-bar .pb-propose').focus()
                 page.keyboard.press('Tab')
-                assert page.locator('#paper-bar .rp-contribute:focus').count()
-                page.keyboard.press('Tab')
                 assert page.locator('.rp-about > summary:focus').count()
                 page.keyboard.press('Enter')
                 assert page.locator('#logic-map').is_visible()

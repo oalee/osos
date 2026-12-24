@@ -5313,3 +5313,20 @@
   type: task
   iteration: 2026-W52
   priority: p1
+- id: PAPER-REPO
+  title: Read a paper, raise an issue and propose a change
+  goal: Connect each paper to public issues, proposals, history, source files and credited people.
+  why: Readers need one way to suggest a correction and see what a person accepted.
+  owner: codex
+  area: contribute
+  kind: build
+  milestone: Researcher pull requests
+  status: in-review
+  links:
+  - I-069
+  - docs/design/researcher-pull-request.md
+  done-when: Check bilingual tabs, public links and credit, private reports and the collaboration walk on phones
+    and desktops.
+  type: task
+  iteration: 2026-W52
+  priority: p1

@@ -112,24 +112,17 @@ with sync_playwright() as p:
                     assert pg.locator('main a:visible, main summary:visible').evaluate_all('els => els.every(e => e.offsetHeight >= 44)')
                 if k == "research": pg.screenshot(path="%s/bar-%s-%d.png" % (OUT, lang, w))
                 if u.endswith('/papers/open-science-civic-tech/') and w == 1366:
-                    target = '/en/contribute/?paper=open-science-civic-tech#paper' if lang == 'en' else '/fa/contribute/#plain'
-                    assert pg.locator('#paper-bar .rp-contribute').get_attribute('href') == target
-                    if lang == 'en':
-                        pg.locator('.rp-activity > summary').click()
-                    for key in ('errors', 'changes'):
-                        tab = pg.locator(f'a[data-tab="{key}"]')
-                        assert tab.get_attribute('href') == (target if key == 'changes' else
-                            '/en/contribute/?do=error&on=%2Fen%2Fpapers%2Fopen-science-civic-tech%2F')
-                        assert tab.locator('small').inner_text() == ('none yet' if lang == 'en' else 'هنوز موردی نیست')
-                    assert pg.locator('a[data-tab="results"]').get_attribute('href') == f'/{lang}/papers/open-science-civic-tech/results/'
-                    for key in ('discussion',):
-                        tab = pg.locator(f'button[data-tab="{key}"]')
-                        assert tab.locator('small').inner_text() == ('none yet' if lang == 'en' else 'هنوز موردی نیست')
-                        tab.click()
-                        panel = pg.locator('.rp-empty:visible')
-                        assert panel.count() == 1 and panel.get_attribute('id') == 'paper-' + key
-                        assert panel.locator('a').get_attribute('href') == (
-                            f'/{lang}/contribute/?do=discussion&on=%2F{lang}%2Fpapers%2Fopen-science-civic-tech%2F')
+                    base = f'/{lang}/papers/open-science-civic-tech/'
+                    assert pg.locator('#paper-bar .pb-propose').count() == 1
+                    assert pg.locator('#paper-bar .pb-issue').get_attribute('href') == base + 'issues/new/'
+                    tabs = pg.locator('.pw-tabs[data-repo]')
+                    assert tabs.locator('a').count() == 6
+                    for key in ('issues', 'proposals', 'history', 'source', 'people'):
+                        tab = tabs.locator(f'a[data-tab="{key}"]')
+                        assert tab.get_attribute('href') == base + key + '/'
+                        if key in ('issues', 'proposals', 'history'):
+                            assert tab.locator('bdi').inner_text().isdecimal()
+                    pg.locator('.rp-about > summary').click()
                     pg.locator('.pv-cite summary').click()
                     pg.evaluate("()=>{Object.defineProperty(navigator,'clipboard',{value:{writeText:t=>window.copied=t}})}")
                     for button in pg.locator('.pv-cite button').all():
