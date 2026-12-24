@@ -127,7 +127,7 @@ class T(unittest.TestCase):
         extra = [prob("sample-%02d" % i, title="Example %02d" % i, level="world",
                       parent="science-hard-to-check", updated="2026-12-%02d" % i)
                  for i in range(1, 22)]
-        html = pr.problem_list(pr.Tree(ds + extra, []), dict.fromkeys(pr.ROOTS, (0, 0)), "en")
+        html = pr.problem_list(pr.Tree(ds + extra, []), {}, "en")
         self.assertIn('href="/en/problems/browse/area/education/">All 21', html)
         self.assertLess(html.index("Example 21"), html.index("Example 20"))
         self.assertLess(html.index("Example 20"), html.index("Example 19"))
@@ -141,6 +141,29 @@ class T(unittest.TestCase):
         self.assertEqual(pr.live_items(rows[1:]), rows[1:])
         self.assertEqual(pr.live_target("osos/I-017", "science-hard-to-understand"),
                          "personal-learning-at-scale")
+
+    def test_problem_detail_is_compact_and_labels_suggestions(self):
+        from bs4 import BeautifulSoup
+        ds = [d for _,d in pr.problems()]
+        tree = pr.Tree(ds, [])
+        graph = pr.graph()
+        for lang in ('en','fa'):
+            for d in ds:
+                with self.subTest(problem=d["id"],lang=lang):
+                    doc = BeautifulSoup(pr.page(d,*graph,ds=ds,lang=lang,tree=tree),'html.parser')
+                    self.assertEqual(len(doc.select('main h1')), 1)
+                    self.assertEqual(len(doc.select('.problem-intro')), 1)
+                    self.assertFalse(doc.select('details[open], .st-n'))
+                    self.assertEqual(len(doc.select('#known .fact')), len(d['facts']))
+                    links = doc.select('#proposals .ai-suggestions a')
+                    expected = {pr.idea_url(key,lang) for key,state in tree.answers[d["id"]].items()
+                                if state=='proposed'}
+                    self.assertEqual({a['href'] for a in links}, expected)
+                    if expected:
+                        self.assertIn('AI suggestions' if lang=='en' else 'هوش مصنوعی',
+                                      doc.select_one('.ai-suggestions summary').text)
+                    if not d.get('statements') and not pr.messages(d['id']):
+                        self.assertFalse(doc.select('#views .roundstate'))
 
     def test_redirect_and_legacy_membership(self):
         tmp = self.build_tmp()

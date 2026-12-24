@@ -208,3 +208,37 @@ button.metoo[aria-pressed=true]:hover{background:var(--accent)}
 .prob .problem-projects{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;font-size:1rem;margin:10px 0;padding:6px 12px;border-inline-start:3px solid var(--accent);background:var(--accent-bg)}
 .problem-projects a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
 .prob .pstations,.prob .st{min-width:0;overflow-wrap:anywhere}
+
+/* The full reading stays available behind native disclosures. */
+.prob.ds{--bg:var(--ds-page);--panel:var(--ds-sheet);--text:var(--ds-ink);
+  --muted:var(--ds-muted);--accent:var(--ds-accent);--accent-bg:var(--ds-tint)}
+.prob.ds .st{padding-block:var(--ds-space-1);scroll-margin-block-start:calc(var(--tb) + 60px)}
+.prob.ds #problem{padding-block-start:var(--ds-space-3)}
+.prob.ds h1{font-size:clamp(var(--ds-subtitle),4vw,var(--ds-title));text-wrap:pretty}
+.prob.ds h2{font-size:var(--ds-read);margin-block:var(--ds-space-1)}
+.prob.ds .problem-intro{font-size:var(--ds-read);line-height:1.55}
+.prob.ds :is(.pmeta,.aid,.ds-label){font-size:var(--ds-note);margin-block:var(--ds-space-1)}
+.prob.ds .quiet{color:var(--ds-muted);font:inherit}
+.prob.ds .pl-kids{list-style:none;padding:0;gap:var(--ds-space-1);margin-block:var(--ds-space-1)}
+.prob.ds .pl-kids a,.prob.ds .problem-projects a{display:flex;align-items:center}
+.prob.ds .problem-projects{display:block;border-radius:var(--ds-radius-control)}
+.prob.ds .problem-projects a{display:inline}
+.prob.ds .problem-projects b{display:block}
+.prob.ds .item-detail,.prob.ds .item-parts{padding:var(--ds-space-1) 0}
+.prob.ds:has(.item-detail) .problem-step{display:none}
+.prob.ds .st>details>summary,.prob.ds .item-fold>summary{padding-block:10px;min-height:44px;font-weight:600}
+.prob.ds .st>details[open]{background:var(--ds-sheet);padding:0 var(--ds-space-2) var(--ds-space-2);border-radius:var(--ds-radius-sheet)}
+.prob.ds .ai-suggestions .pk-list{display:block}
+.prob.ds .ai-suggestions li{border:0;border-radius:0;border-block-start:1px solid var(--line);padding:var(--ds-space-1) 0}
+.prob.ds .item-detail .actions>a:first-child{color:var(--ds-sheet);background:var(--ds-accent)}
+.prob.ds .item-detail #needs{margin-block-start:var(--ds-space-1)}
+.prob.ds #needs ul{margin-block:0;padding-inline-start:var(--ds-space-3)}
+.prob.ds #needs li a{display:inline}
+.prob.ds .prail a{display:flex;text-decoration:none}
+.prob.ds .prail .rc{font-size:var(--ds-note)}
+.prob.ds .item-parts{border-block-start:1px solid var(--line)}
+.prob.ds .item-fold:first-child{border:0}
+@media(max-width:899px){
+  .prob.ds .prail a{flex-direction:column;gap:4px}
+  .prob.ds .problem-intro{font-size:1.125rem}
+}

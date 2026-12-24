@@ -1,5 +1,4 @@
 """Offline system diagram regressions. Run python3 -B tests/test_how_diagram.py."""
-from copy import copy
 import gzip
 from pathlib import Path
 import sys
@@ -7,13 +6,11 @@ import unittest
 from unittest.mock import patch
 
 from bs4 import BeautifulSoup
-import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import contribute_page
 import how_page
-import landing_home
 
 
 def parse(html):
@@ -21,36 +18,23 @@ def parse(html):
 
 
 def render(lang):
-    cfg = yaml.safe_load((ROOT / 'site/landing.yml').read_text())
-    home = dict(cfg['home'], provenance=cfg['home_provenance'], _langs=['en', 'fa'])
-    return (parse(landing_home.page(home, lang, '<video></video>', None, None)),
-            parse(how_page.page(how_page.config(), lang)))
+    return parse(how_page.page(how_page.config(), lang))
 
 
 class SystemDiagram(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.home, cls.how = render('en')
-        cls.section = cls.home.select_one('section[aria-labelledby=h-sys]')
-        cls.flow = cls.section.select_one('.hs')
+        cls.how = render('en')
+        cls.flow = cls.how.select_one('#design .hs')
         cls.parts = cls.flow.select('ol[role=list] > li')
         cls.css = (ROOT / 'shell/how-system.css').read_bytes()
 
-    def test_one_list_on_both_pages(self):
-        how = copy(self.how.select_one('#design .hs'))
-        self.assertIn('reproduction reports are planned', how.select_one('.hs-checks').text)
-        self.assertNotIn('Reviewers check sources', how.text)
-        self.assertIn('Reviewers check sources', self.flow.select_one('.hs-checks').text)
-        how.select_one('.hs-checks').replace_with(copy(self.flow.select_one('.hs-checks')))
-        self.assertEqual(self.flow, how)
-        for page in (self.home, self.how):
-            self.assertEqual(len(page.select('.hs')), 1)
-            self.assertEqual(len(page.select('link[href="/en/_app/how-system.css"]')), 1)
-            self.assertFalse(page.select('.hc, [href$="/how-cycle.css"]'))
-        self.assertTrue(self.home.select_one('#video video'))
-        self.assertEqual(len(self.home.select('.ld-steps > li')), 4)
-        self.assertEqual([a['href'] for a in self.section.select('.ld-gos a')],
-                         ['/en/how-it-works/', '/en/how-it-works/#parts'])
+    def test_diagram_on_how_page(self):
+        self.assertIn('reproduction reports are planned', self.flow.select_one('.hs-checks').text)
+        self.assertNotIn('Reviewers check sources', self.flow.text)
+        self.assertEqual(len(self.how.select('.hs')), 1)
+        self.assertEqual(len(self.how.select('link[href="/en/_app/how-system.css"]')), 1)
+        self.assertFalse(self.how.select('.hc, [href$="/how-cycle.css"]'))
         self.assertTrue(self.how.select_one('#parts'))
         self.assertTrue(self.how.select_one('#recursive a[href="/en/decisions/#opening-writing"]'))
 
@@ -86,7 +70,7 @@ class SystemDiagram(unittest.TestCase):
             ('account', 'profile', 'sign up', 'free'),
             ('git repository', 'online editor', 'co-write', 'live', 'comments', 'suggestions'),
             ('open paper', 'sign in', 'private copy', 'send a proposal'),
-            ('reviewers', 'sources', 'error reports', 'people who repeated the work'),
+            ('moderator', 'source checks', 'error reports', 'reproduction reports'),
             ('author', 'accept all or part', 'ask for changes', 'credit', 'words they accept'),
             ('site and paper versions', 'paragraph', 'public releases', 'history', 'git mirrors', 'developers'),
         ), strict=True):
@@ -114,12 +98,10 @@ class SystemDiagram(unittest.TestCase):
             self.assertIn(line, md)
             self.assertNotIn('](', line)
         # A partial translation must never pair unrelated paragraphs by position.
-        home, how = render('fa')
-        self.assertEqual(home.select_one('.hc'), how.select_one('#design .hc'))
-        for page in (home, how):
-            self.assertTrue(page.select_one('html[dir=rtl] .hc'))
-            self.assertTrue(page.select_one('link[href="/en/_app/how-cycle.css"]'))
-            self.assertFalse(page.select('.hs'))
+        how = render('fa')
+        self.assertTrue(how.select_one('html[dir=rtl] #design .hc'))
+        self.assertTrue(how.select_one('link[href="/en/_app/how-cycle.css"]'))
+        self.assertFalse(how.select('.hs'))
         with (patch.object(how_page, 'config', return_value=cfg),
               patch.object(how_page, 'open') as output, patch('builtins.print')):
             how_page.text()

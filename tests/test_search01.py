@@ -50,7 +50,10 @@ class Discovery(unittest.TestCase):
             directory = doc('search')
             # Duplicates are redirect stubs now, so only the canonical item is listed.
             self.assertEqual(len(directory.select('.item-row .item-mark')),3)
-            self.assertTrue(directory.noscript)
+            query = directory.select_one('form[role=search] input[type=search]#all-query')
+            self.assertTrue(query and query['aria-label'])
+            self.assertFalse(query.has_attr('hidden') or query.find_parent(hidden=True))
+            self.assertTrue(directory.noscript.get_text(strip=True))
             for name,kind in items.LISTS.items():
                 a,b = [r for r in rows if r['kind']==kind]
                 self.assertEqual((a['counts']['metoo'],b['state']),(6,'aside'))

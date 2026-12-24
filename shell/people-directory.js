@@ -42,7 +42,7 @@
   const controls = form.elements
   const status = root.querySelector('[role=status]')
   const pager = root.querySelector('nav')
-  const list = root.querySelector('ol')
+  const list = root.querySelector('[data-people-results]')
   const live = root.dataset.liveList === 'person'
   let cache, pending
   function restore() {
@@ -53,6 +53,7 @@
       if (![...fields,'type','page','cursor'].includes(key)) params.delete(key)
     }
     form.reset()
+    form.querySelector('details').open = ['period','area','topic','does','sort'].some(k => params.has(k))
     for (const key of fields) if (params.has(key)) controls[key].value = params.get(key)
     const type = params.get('type')
     controls.people.checked = !type || type === 'people'
@@ -87,7 +88,7 @@
   }
   function card(row) {
     const li = element('li','')
-    const heading = element('h2','')
+    const heading = element('h3','')
     const name = link(row.url,'')
     name.append(element('bdi',row.title))
     heading.append(name)
@@ -134,7 +135,22 @@
     try {
       const data = await load(query,signal)
       if (signal.aborted) return
-      list.replaceChildren(...data.rows.map(card))
+      list.replaceChildren()
+      for (const [when,heading] of [['now','People active here'],['history','People of science (history)']]) {
+        const rows = data.rows.filter(row => (row.facets?.when[0] || row.when) === when)
+        if (!rows.length) continue
+        const section = element('section','')
+        section.append(element('h2',heading))
+        if (when === 'history') {
+          const note = element('p','Historical profiles are AI drafts with sources.')
+          note.className = 'ol-ai'
+          section.append(note)
+        }
+        const entries = element('ol','')
+        entries.append(...rows.map(card))
+        section.append(entries)
+        list.append(section)
+      }
       pager.replaceChildren()
       for (const [key,label] of [['previous','Previous'],['next','Next']]) {
         if (!data[key]) continue

@@ -36,11 +36,12 @@ msgstr ""
 msgid "taiwan"
 msgstr ""
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. type: Title #
 #: projects/taiwan-mask-map/taiwan-mask-map.md
 #, no-wrap
 msgid "COVID mask map and open data"
-msgstr ""
+msgstr "داده‌های باز و نقشهٔ موجودی ماسک در همه‌گیری کرونا"
 
 #. type: Plain text
 #: projects/taiwan-mask-map/taiwan-mask-map.md

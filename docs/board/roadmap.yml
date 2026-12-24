@@ -4,7 +4,7 @@
 # AI draft (claude-opus-5-5, 2026-12-22) from the strategies of Claude and Fable (osos-coordination/analysis/strategy/);
 # revised when the three-way synthesis is done. Dates are targets, not promises.
 vision: "The collective intelligence of humanity, working on science together: problems raised in the open, solutions found and checked together, every step on the record."
-today: 2026-12-22
+today: 2026-12-24
 horizon: {from: 2026-12-01, to: 2028-12-31, practical_until: 2027-12-31}
 capacity: "One author part-time with AI builders (Claude, Codex). Money: the AI subscription and a small rented server. Everything beyond that waits for funding (Q3)."
 
@@ -38,6 +38,8 @@ quarters:
     results: ["2 claims about AI tested in the open and rerun by someone else", "Farsi pages checked by a native speaker", "A governance document adopted through the platform's own process"]
     gate: "The platform runs a month without the author's daily work"
 
+# The Overview follows the first unfinished gate in plan order. Update result.count
+# with completed tests only. Omit it for an unknown count. Baseline from the 24 Dec review.
 items:
   # 2027-Q1 (and the last days of 2026)
   - {id: brand, theme: one-experience, quarter: 2027-Q1, title: "Name: Open Source Science", start: 2026-12-22, target: 2026-12-31, state: in-progress, owner: Codex, board: BRAND-OPEN-SCIENCE}
@@ -47,17 +49,45 @@ items:
   - {id: strategy, theme: platform-v2, quarter: 2027-Q1, title: "System design v2: architecture, storage, database, stack", start: 2026-12-22, target: 2027-01-10, state: in-progress, owner: Codex, board: STRATEGY-CODEX}
   - {id: ai-records, theme: ai-open-science, quarter: 2027-Q1, title: "AI problems and ideas in the record", start: 2026-12-22, target: 2026-12-31, state: in-progress, owner: Codex, board: AI-OPEN-SCIENCE}
   - {id: discord, design: design/community, theme: collective, quarter: 2027-Q1, title: "Discord for early discussion, with the chat-to-record rule", start: 2026-12-23, target: 2027-01-10, state: waiting, owner: Author, note: "The author creates the server"}
-  - {id: five-readers, theme: real-people, quarter: 2027-Q1, title: "Five outside readers try it; we write down what they understood", start: 2027-01-11, target: 2027-01-24, state: planned, depends: [landing-next], gate: true}
+  - id: five-readers
+    theme: real-people
+    quarter: 2027-Q1
+    title: "Five outside readers try it; we write down what they understood"
+    start: 2027-01-11
+    target: 2027-01-24
+    state: planned
+    depends: [landing-next]
+    gate: true
+    test: {en: "Can readers find the evidence for a claim and tell the author what confused them?", fa: "آیا خوانندگان می‌توانند شواهد یک ادعا را پیدا کنند و بگویند کجا سردرگم شدند؟"}
+    result: {count: 0, goal: 5, en: outside readers, fa: خوانندهٔ بیرون از گروه}
   - {id: hosting, design: system/infra-03-recovery, theme: platform-v2, quarter: 2027-Q1, title: "Rented server, real domain, rehearsed off-site restore", start: 2027-01-04, target: 2027-01-31, state: planned, depends: [strategy]}
   - {id: core-read, theme: platform-v2, quarter: 2027-Q1, title: "v2 core (Rust) serves the records, read only", start: 2027-01-11, target: 2027-02-14, state: planned, depends: [strategy, hosting]}
   - {id: platform-page, theme: collective, quarter: 2027-Q1, title: "Platform page: system design, plans, roadmap, decisions, live", start: 2027-01-25, target: 2027-02-21, state: planned, depends: [core-read]}
   - {id: paper-v2, design: design/paper-reading, theme: one-experience, quarter: 2027-Q1, title: "The paper page on v2 and the design system", start: 2027-02-01, target: 2027-03-07, state: planned, depends: [design-system, core-read]}
   - {id: accounts-v2, design: system/accounts, theme: platform-v2, quarter: 2027-Q1, title: "One account everywhere (pen names, optional ORCID)", start: 2027-02-15, target: 2027-03-21, state: planned, depends: [core-read]}
-  - {id: two-outsiders, theme: real-people, quarter: 2027-Q1, title: "Two outsiders complete a correction unaided", start: 2027-03-15, target: 2027-03-31, state: planned, depends: [paper-v2, five-readers], gate: true}
+  - id: two-outsiders
+    theme: real-people
+    quarter: 2027-Q1
+    title: "Two outsiders complete a correction unaided"
+    start: 2027-03-15
+    target: 2027-03-31
+    state: planned
+    depends: [paper-v2, five-readers]
+    gate: true
+    test: {en: "Can newcomers propose a correction and get a decision with a reason without help?", fa: "آیا تازه‌واردان می‌توانند بدون کمک اصلاحی پیشنهاد دهند و پاسخ مستدل بگیرند؟"}
+    result: {count: 0, goal: 2, en: outside contributors, fa: مشارکت‌کنندهٔ بیرون از گروه}
   # 2027-Q2
   - {id: loop-v2, theme: collective, quarter: 2027-Q2, title: "Question, propose, review, release on v2 for papers and records", start: 2027-04-01, target: 2027-05-15, state: planned, depends: [accounts-v2, paper-v2]}
   - {id: provenance, theme: ai-open-science, quarter: 2027-Q2, title: "Every change records who drafted it, for whom, who checked it; live AI-vs-human numbers", start: 2027-04-01, target: 2027-05-15, state: planned, depends: [core-read]}
-  - {id: moderation, theme: collective, quarter: 2027-Q2, title: "Moderators and appeals staffed by people other than the author", start: 2027-04-01, target: 2027-05-31, state: planned, gate: true}
+  - id: moderation
+    theme: collective
+    quarter: 2027-Q2
+    title: "Moderators and appeals staffed by people other than the author"
+    start: 2027-04-01
+    target: 2027-05-31
+    state: planned
+    gate: true
+    test: {en: "Can people besides the author handle reports and appeals?", fa: "آیا کسانی غیر از نویسنده می‌توانند به گزارش‌ها و اعتراض‌ها رسیدگی کنند؟"}
   - {id: reddit, design: design/community, theme: real-people, quarter: 2027-Q2, title: "Reddit launch and the first invited contributors", start: 2027-04-15, target: 2027-05-15, state: planned, depends: [two-outsiders]}
   - {id: three-papers, theme: real-people, quarter: 2027-Q2, title: "Three papers open for proposals, one not the author's", start: 2027-04-15, target: 2027-06-30, state: planned, depends: [loop-v2]}
   - {id: project-work, design: design/open-board, theme: collective, quarter: 2027-Q2, title: "Every project has a plan, a board and its open errors", start: 2027-05-01, target: 2027-06-15, state: planned, depends: [loop-v2], owner: Codex, board: PROJECT-WORK}
@@ -74,7 +104,16 @@ items:
   - {id: ai-failures, theme: ai-open-science, quarter: 2027-Q4, title: "AI failures recorded as research, with follow-up", start: 2027-10-15, target: 2027-12-15, state: planned, depends: [loop-v2]}
   - {id: farsi, design: system/farsi-texts, theme: real-people, quarter: 2027-Q4, title: "Farsi back, checked by a native speaker", start: 2027-10-01, target: 2027-11-30, state: planned}
   - {id: governance, theme: sustain, quarter: 2027-Q4, title: "Governance adopted through the platform's own process", start: 2027-10-01, target: 2027-12-15, state: planned, depends: [discussion]}
-  - {id: autonomy, theme: sustain, quarter: 2027-Q4, title: "A month without the author's daily work", start: 2027-12-01, target: 2027-12-31, state: planned, depends: [moderation, governance], gate: true}
+  - id: autonomy
+    theme: sustain
+    quarter: 2027-Q4
+    title: "A month without the author's daily work"
+    start: 2027-12-01
+    target: 2027-12-31
+    state: planned
+    depends: [moderation, governance]
+    gate: true
+    test: {en: "Can the site run for a month without the author’s daily work?", fa: "آیا سایت می‌تواند یک ماه بدون کار روزانهٔ نویسنده به کار خود ادامه دهد؟"}
 
 # 2028: direction, not a plan. Revisited at the end of 2027 with what we learned.
 later:

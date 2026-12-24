@@ -12,7 +12,9 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import postbuild
-from tools import fa_check, landing_home, project_pages
+from tools import fa_check, project_pages
+sys.path.insert(0, str(ROOT / "tools"))
+import landing_next
 
 READER = ROOT / "reader/src"
 NODE = os.environ.get("NODE") or shutil.which("node")
@@ -31,7 +33,7 @@ class FarsiPages(unittest.TestCase):
             self.assert_redirect(postbuild.redirect_page(target), target)
         self.assertIn('lang="en" dir="ltr"', postbuild.redirect_page("/en/"))
         with tempfile.TemporaryDirectory() as dist:
-            landing_home.redirect(dist, "fa")
+            landing_next.redirect(dist, "fa")
             self.assert_redirect((Path(dist) / "fa/landing-draft/index.html").read_text(), "/fa/")
 
     def test_astro_record_redirect(self):

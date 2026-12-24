@@ -259,6 +259,7 @@ en:
     text: "BrandNameEn is one of its own projects. What it asks of a paper, it asks of itself: its design, its code and its decisions are kept in the same record, and they are open to the same doubt and the same changes. A better design should be able to replace this one, with the reason on record."
     read_h: "Where to read it"
     read:
+      - {text: "Platform status", sub: "What works today, what we’re testing and how to help", href: "/en/projects/osos/"}
       - {text: "The design, part by part", sub: "On this page, in plain words, with links to the four design documents", href: "#parts"}
       - {text: "The decisions", sub: "What was asked, decided and tried, with reasons", href: "/en/decisions/"}
       - {text: "The roadmap", sub: "Follow milestones, weekly work and open bugs", href: "/en/roadmap/"}
@@ -508,6 +509,7 @@ fa:   # AI draft translation, not checked by a native speaker
     text: "BrandNameFa یکی از پروژه‌های خودش است. هر چه از یک مقاله می‌خواهد، از خودش هم می‌خواهد: طراحی، کد و تصمیم‌هایش در همین سابقه نگه داشته می‌شوند و در برابر همان تردید و همان تغییرها بازند. طراحیِ بهتر باید بتواند جای این یکی را بگیرد، و دلیلش ثبت شود."
     read_h: "کجا می‌شود آن را خواند"
     read:
+      - {text: "وضعیت سامانه", sub: "امکانات امروز، آزمون بعدی و راه‌های کمک", href: "/fa/projects/osos/"}
       - {text: "طراحی، بخش به بخش", sub: "در همین صفحه، به زبان ساده، با پیوند به چهار سندِ طراحی", href: "#parts"}
       - {text: "تصمیم‌ها", sub: "چه پرسیده شد، چه تصمیمی گرفته شد و چه امتحان شد، با دلیل", href: "/fa/decisions/"}
       - {text: "کد (به انگلیسی)", sub: "هر فایل و هر تغییر، در گیت", href: "/git/osos/osos"}

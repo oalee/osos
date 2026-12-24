@@ -18,12 +18,15 @@ pages:
     order: 1
     project: landing-page
     kind: page
-    sources: [shell/landing, shell/index]
+    sources: [shell/landing, shell/index, site/landing.yml, tools/landing_next.py, tools/landing_home.py]
     title: {en: Landing page, fa: صفحهٔ آغازین}
     addresses: {en: ["/en/"], fa: ["/fa/"]}
     own:
       - en/index.html
       - fa/index.html
+      - en/_app/landing-next.css
+      - en/_app/landing-next.js
+      # Keep assets referenced by older snapshots when backfilling history.
       - en/_app/landing-home.css
       - en/_app/landing-v3.css
       - en/_app/landing-v3.js

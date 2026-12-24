@@ -231,7 +231,7 @@ def audit(root, shell):
         shared = {}
         for theme in ('light','dark'):
             env = {}
-            for base in ('shell.css','topbar.css','look.css','pcards.css',name):
+            for base in ('shell.css','ds.css','topbar.css','look.css','pcards.css',name):
                 env.update(variables(sheets.get(base,[]),theme))
             if name == 'vision-draft.css':
                 env = {**variables(sheets.get('vision.css', []), theme), **env}

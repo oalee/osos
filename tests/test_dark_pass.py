@@ -58,7 +58,10 @@ class DarkPass(unittest.TestCase):
 
     def test_reader_cards_video_and_history(self):
         self.pairs(dark('reader/src/styles/global.css'), 'ink mute accent warn ok bad', 'bg surface code')
-        self.pairs(dark('shell/pcards.css'), 'pc-text pc-muted pc-accent pc-warn', 'pc-surface pc-bg')
+        cards = read('shell/pcards.css')
+        for key in ('text', 'muted', 'accent', 'warn', 'surface', 'bg'):
+            self.assertIn('--pc-' + key + ':var(--ds-', cards)
+        self.pairs(dark('shell/ds.css'), 'ds-ink ds-muted ds-accent ds-changes', 'ds-sheet ds-page')
         self.pairs(dark('shell/video.css'), 'text accent muted ok del warn', 'panel bg')
         self.pairs(dark('variants/history/common.css'), 'fg muted accent challenge', 'card bg')
         self.pairs(dark('tools/discussions.py'), 't m a', 's bg')

@@ -12,6 +12,7 @@ import time
 import unittest
 from unittest.mock import patch
 
+from bs4 import BeautifulSoup
 from items_fixture import generate
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -118,7 +119,10 @@ class Items(unittest.TestCase):
                 if r['kind'] not in items.LISTS.values():
                     continue
                 page = (dist/r['url'].strip('/')/'index.html').read_text()
-                for word in ('Overview','Discussion','Linked','People','History','Details'):
+                sections = ['Discussion','History','Details']
+                if r['kind']!='idea':
+                    sections += ['Overview','Linked','People']
+                for word in sections:
                     self.assertIn(word,page)
                 self.assertNotRegex(page,r'<(?:h[123]|summary)></')
                 self.assertNotRegex(page,r'\b[a-f0-9]{40}\b|/home/|/tmp/|\.yml|\.md\b')
@@ -128,6 +132,30 @@ class Items(unittest.TestCase):
             # Recompute from the source attached to each row, independently of the projection.
             _,detail = items.collect(dist)
             by_id = {r['id']:r for r in rows}
+            # Include detail-only ideas and folded public text, but not hrefs,
+            # English compounds in citations or the search index.
+            for path in dist.glob('*/ideas/i-*/index.html'):
+                lang, _, key, _ = path.relative_to(dist).parts
+                doc = BeautifulSoup(path.read_text(),'html.parser')
+                if doc.select_one('meta[http-equiv=refresh]'):
+                    continue
+                text = doc.main.get_text(' ',strip=True)
+                with self.subTest(lang=lang, idea=key):
+                    row = by_id.get(key)
+                    summary = (items.local(row,'summary',lang) if row else
+                               (doc.select_one('.ol-lead') or doc.h1).get_text(strip=True))
+                    self.assertEqual(text.count(summary),1)
+                    self.assertNotRegex(text, r'(?i)\(problem [a-z]|problem research behind paywalls|problem results that are never published|\b[A-Z]-[0-9]{3}\b')
+                    self.assertNotRegex(text, r'\b(?!(?:one-to-one|text-to-speech)\b)[a-z]+(?:-[a-z0-9]+){2,}\b')
+                    self.assertNotIn('gave no further reason',text)
+                    self.assertNotIn('People (0)', text)
+                    if row and row['people']:
+                        self.assertIn(items.label(lang,'People')+' ('+items.number(len(row['people']),lang)+')',text)
+                    if key=='i-062':
+                        self.assertIn(items.label(lang,'Raised by')+' '+items.label(lang,'AI'),text)
+                        self.assertTrue(doc.select_one(f'.idea-problem a[href="/{lang}/problems/science-out-of-reach/"]'))
+                    if key=='i-001':
+                        self.assertIn(items.label(lang,'Jolly Ocelot'),doc.header.text)
             for key in ('i-074', 'i-075', 'i-076'):
                 row = by_id[key]
                 self.assertEqual(row['area'], 'ai')

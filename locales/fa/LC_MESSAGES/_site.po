@@ -172,69 +172,85 @@ msgstr "سوابق"
 msgid "Take part"
 msgstr "مشارکت"
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. myst.yml
 msgid "AI dev workbench"
-msgstr ""
+msgstr "میز کار توسعه با هوش مصنوعی"
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. myst.yml
 msgid "Taiwan's digital democracy (case study)"
-msgstr ""
+msgstr "بررسی نمونهٔ دموکراسی دیجیتال در تایوان"
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. myst.yml
 msgid "vTaiwan and its four stages"
-msgstr ""
+msgstr "چهار مرحلهٔ گفت‌وگو در وی‌تایوان"
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. myst.yml
 msgid "Pol.is and opinion mapping"
-msgstr ""
+msgstr "ترسیم نقشهٔ دیدگاه‌ها با پلیس (Pol.is)"
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. myst.yml
 msgid "Join, participation officers and the Presidential Hackathon"
-msgstr ""
+msgstr "سامانهٔ «جوین»، مسئولان مشارکت و رویداد برنامه‌نویسی ریاست‌جمهوری"
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. myst.yml
 msgid "g0v civic tech"
-msgstr ""
+msgstr "فناوری مدنی گروه g0v"
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. myst.yml
 msgid "COVID mask map and open data"
-msgstr ""
+msgstr "داده‌های باز و نقشهٔ موجودی ماسک در همه‌گیری کرونا"
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. myst.yml
 msgid "1922 SMS contact tracing"
-msgstr ""
+msgstr "ردیابی تماس‌ها با سامانهٔ پیامکی ۱۹۲۲"
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. myst.yml
 msgid "Cofacts and humour over rumour"
-msgstr ""
+msgstr "کوفکتس و مقابله با شایعه از راه طنز"
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. myst.yml
 msgid "Alignment Assemblies on AI"
-msgstr ""
+msgstr "نشست‌های شهروندی برای همسوسازی هوش مصنوعی"
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. myst.yml
 msgid "Localization (Farsi first)"
-msgstr ""
+msgstr "بومی‌سازی، از زبان فارسی آغاز می‌کنیم"
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. myst.yml
 msgid "Farsi video explanations"
-msgstr ""
+msgstr "ویدیوهای آموزشی به زبان فارسی"
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. myst.yml
 msgid "Levels of depth: from 30 seconds to the paper"
-msgstr ""
+msgstr "از توضیح ۳۰ ثانیه‌ای تا متن کامل مقاله"
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. myst.yml
 msgid "Human knowledge tree"
-msgstr ""
+msgstr "درخت دانش بشر"
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. myst.yml
 msgid "Knowledge tree: education science and open science"
-msgstr ""
+msgstr "درخت دانش در علوم تربیتی و علم باز"
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. myst.yml
 msgid "Digital democracy for Iran: open science research (2023)"
-msgstr ""
+msgstr "دموکراسی دیجیتال برای ایران، پژوهشی با روش علم باز (۲۰۲۳)"
 
 msgid "Open Science"
 msgstr "علم باز"
@@ -245,13 +261,15 @@ msgstr "درباره‌ی علم باز"
 msgid "Open Science, the platform"
 msgstr "علم باز، بستر"
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. myst.yml
 msgid "What Open Science can learn from Taiwan"
-msgstr ""
+msgstr "درس‌های تایوان برای علم باز"
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. myst.yml
 msgid "Open Science ideas: a shared idea bank with profiles"
-msgstr ""
+msgstr "بانک ایده‌های علم باز و صفحهٔ هر مشارکت‌کننده"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #~ msgid "OSOS: Open Source Open Science"

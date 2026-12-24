@@ -166,7 +166,7 @@ python3 "$ROOT/tools/school_anchors.py" "$DIST"   # an id for each of the five s
 cp "$ROOT/shell/shell.js" "$ROOT/shell/shell.css" "$ROOT/shell/case.js" "$ROOT/shell/say.js" "$DIST/en/_app/"
 cp "$ROOT/shell/join.js" "$DIST/assets/join.js"
 # the case page (docs/CORE-EXPERIENCE.md T2): story from site/projects/wlf-propaganda/case.yml via content.json
-cat "$ROOT/shell/topbar.js" "$ROOT/shell/reader-help.js" > "$DIST/assets/osos-topbar.js"; cat "$ROOT/shell/topbar.css" "$ROOT/shell/look.css" > "$DIST/assets/osos-topbar.css"   # the one top bar of every page
+cat "$ROOT/shell/topbar.js" "$ROOT/shell/reader-help.js" > "$DIST/assets/osos-topbar.js"; cat "$ROOT/shell/ds.css" "$ROOT/shell/topbar.css" "$ROOT/shell/look.css" > "$DIST/assets/osos-topbar.css"   # the one top bar of every page
 cp "$VARIANTS/content.json" "$DIST/en/_app/content.json"
 python3 "$ROOT/tools/variant_data.py" --case-pages "$DIST"   # /en/case/ (list), /en/case/<project>/ for every site/projects/*/case.yml, /fa/case/<project>/ where case.fa.yml exists
 rm -rf "$DIST/en/_app/src"; cp -r "$VARIANTS/src" "$DIST/en/_app/src"
@@ -197,6 +197,7 @@ if [ -n "$HOOK_FAILS" ]; then
   exit 1
 fi
 python3 -B "$ROOT/tests/test_public_words.py" "$DIST"
+python3 -B "$ROOT/tests/test_navigation.py" "$DIST"
 date -u +%Y-%m-%dT%H:%M:%SZ > "$STAGE/.build-ok"   # tools/promote_staging.sh refuses a staging without this marker
 # the run this build belongs to (set by publish.sh): promote refuses a staging that another run built (BUGHUNT-01 item 5)
 if [ -n "$OSOS_RUN_ID" ]; then printf '%s\n' "$OSOS_RUN_ID" > "$STAGE/.build-run"; else rm -f "$STAGE/.build-run"; fi

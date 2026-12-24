@@ -59,6 +59,8 @@ class Work(unittest.TestCase):
                      "projects/index.html", "papers/open-science-civic-tech/index.html",
                      "roadmap/index.html", "roadmap/work/index.html"]:
             (self.root / "en" / path).write_text("")
+        for path in ["en/", "fa/", "fa/projects/", "fa/finances/", "fa/roadmap/", "fa/how-it-works/"]:
+            (self.root / path / "index.html").write_text("")
         for css in ("shell", "project", "pcards", "roadmap"):
             (self.root / "en/_app" / (css + ".css")).write_text("")
         self.assertEqual(internal_links.missing_links(self.root), {})

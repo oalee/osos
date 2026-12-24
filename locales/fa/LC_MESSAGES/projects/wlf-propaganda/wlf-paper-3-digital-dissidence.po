@@ -17,11 +17,12 @@ msgstr ""
 msgid "(chap:digital_dissidence_iran)="
 msgstr ""
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. type: Title #
 #: projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md
 #, no-wrap
 msgid "Chapter 3: Digital Dissidence: The Women Life Freedom Movement in Iran"
-msgstr ""
+msgstr "فصل سوم، اعتراض در فضای دیجیتال و جنبش زن، زندگی، آزادی در ایران"
 
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md

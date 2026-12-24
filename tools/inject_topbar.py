@@ -5,7 +5,9 @@ under /fa/ (H5). On the Farsi pages the project strip (assets/osos-doors.js/.css
 English (the addresses in api/doors.json "index", with the same exceptions as tools/inject_doors.py), when the Farsi page exists.
 Idempotent. Usage: inject_topbar.py DIST"""
 import json, os, re, sys
-from topbar_nav import DOORS_TAG, TAG, fallback, nav, with_theme
+from functools import lru_cache
+from urllib.parse import urlsplit
+from topbar_nav import DOORS_TAG, SCRIPT, STYLE, TAG, fallback, nav_data, nav_tag, with_theme
 from contribution_door import finding_footer
 from founder import introduce_founder
 
@@ -29,8 +31,47 @@ def author_id():
     return out
 
 
-def put(p, tag):
-    """Insert tag (a nav script plus the bar's own tag) at the start of the body. Idempotent; a nav script from an earlier build is replaced."""
+@lru_cache(None)
+def published(url):
+    # A translated stub can send the reader straight back to the original.
+    if not url.startswith(("/en/", "/fa/", "/versions/")) or ".." in url.split("/"):
+        return False
+    path = os.path.join(DIST, url[1:], "index.html")
+    if not os.path.isfile(path):
+        return False
+    with open(path, encoding="utf-8") as page:
+        return 'http-equiv="refresh"' not in page.read(8192)
+
+
+def language_link(path, source, other):
+    # Generated filters often inherit the index's hreflang, even when both
+    # filtered pages exist. Prefer the actual mirror over that general link.
+    relative = path.removesuffix("index.html")
+    root = "/" + other + "/"
+    if relative.startswith(("/en/", "/fa/")):
+        mirror = root + relative[4:]
+    else:
+        mirror = root + relative.lstrip("/")
+    if other == "en" and relative.startswith("/fa/versions/"):
+        mirror = relative[3:]
+    if published(mirror):
+        return {"href": mirror}
+    alternate = re.search(r'<link rel="alternate" hreflang="' + other + r'" href="([^"]+)"', source)
+    if alternate:
+        url = urlsplit(alternate[1]).path
+        if published(url):
+            return {"href": url}
+    # Avoid a loop through translated project stubs. A real translation
+    # automatically takes precedence on the next build.
+    while mirror.startswith(root) and mirror != root:
+        mirror = mirror.rstrip("/").rsplit("/", 1)[0] + "/"
+        if published(mirror):
+            return {"href": mirror, "fallback": True}
+    return {"href": root, "fallback": True}
+
+
+def put(p, lang=None):
+    """Refresh the shared bar, or add the project strip on a Farsi mirror."""
     s = open(p, encoding="utf-8", errors="surrogateescape").read()
     if 'http-equiv="refresh"' in s or 'id="lookup" method="post" action="/say?status"' in s:
         return False
@@ -40,32 +81,31 @@ def put(p, tag):
     for name in ("topbar", "doors", "learn"):
         src = f'<script src="/assets/osos-{name}.js"'
         s = s.replace(src + '>', src + ' defer>')
-    nav_s = tag[:tag.index("</script>") + 9] if tag.startswith("<script>window.OSOS_NAV=") else ""
-    old = re.search(r"<script>window\.OSOS_NAV=.*?</script>", s)
-    bar = tag[len(nav_s):]
-    if nav_s and old:
-        s = s[:old.start()] + nav_s + s[old.end():]
-    elif nav_s and bar in s:
-        s = s.replace(bar, nav_s + bar, 1)
-    elif tag not in s:
-        m = re.search(r"<body[^>]*>", s)
-        if not m:
-            return False
-        s = s[:m.end()] + tag + s[m.end():]
-    if nav_s and 'id="account-noscript"' not in s:
-        sign_in = fallback("fa" if tag == TAG_FA else "en")
-        s = re.sub(r"(<body[^>]*>)", lambda m: m[1]+sign_in, s, count=1)
-    if tag == TAG_EN:
+    if lang:
         path = "/" + os.path.relpath(p, DIST)
-        s = introduce_founder(finding_footer(s, path), path)
+        language = language_link(path, s, "en" if lang == "fa" else "fa")
+        tag = nav_tag(dict(NAV[lang], language=language)) + TAG
+        # Some templates split the stylesheet and script between head and body.
+        # Reuse the first script position, including on an already injected page.
+        s = re.sub(r"<script>window\.OSOS_NAV=.*?</script>", "", s).replace(STYLE, "")
+        if SCRIPT in s:
+            before, after = s.split(SCRIPT, 1)
+            s = before + tag + after.replace(SCRIPT, "")
+        else:
+            s = re.sub(r"(<body[^>]*>)", lambda m: m[1]+tag, s, count=1)
+        if 'id="account-noscript"' not in s:
+            s = re.sub(r"(<body[^>]*>)", lambda m: m[1]+fallback(lang), s, count=1)
+        if lang == "en":
+            s = introduce_founder(finding_footer(s, path), path)
+    elif DOORS_TAG not in s:
+        s = re.sub(r"(<body[^>]*>)", lambda m: m[1]+DOORS_TAG, s, count=1)
     if s == original:
         return False
     open(p, "w", encoding="utf-8", errors="surrogateescape").write(s)
     return True
 
 
-EN_NAV, FA_NAV = nav("en", DIST), nav("fa", DIST)
-TAG_EN, TAG_FA = EN_NAV + TAG, FA_NAV + TAG
+NAV = {lang: nav_data(lang, DIST) for lang in ("en", "fa")}
 PEOPLE = author_id()
 AUTHOR = next((pid for pid, a in PEOPLE.values() if a), "")
 
@@ -82,7 +122,7 @@ for lang in ("en", "fa"):
 files = [p for p in pages("") if os.path.relpath(p, DIST).split(os.sep)[0] not in ("fa", "assets", "api")]
 n = 0
 for p in files:
-    if os.path.exists(p) and put(p, TAG_EN):
+    if os.path.exists(p) and put(p, "en"):
         n += 1
 print(f"inject_topbar: {n} pages")
 
@@ -101,12 +141,12 @@ else:
     fa_strip_prefix = ()
 nf = ns = 0
 for p in pages("fa"):
-    if put(p, TAG_FA):
+    if put(p, "fa"):
         nf += 1
     rel = os.path.relpath(os.path.dirname(p), os.path.join(DIST, "fa")).replace(os.sep, "/")
     url = "/en/" + ("" if rel == "." else rel + "/")
     if url in fa_strip or url.startswith(fa_strip_prefix):
-        if put(p, DOORS_TAG):
+        if put(p):
             ns += 1
 print(f"inject_topbar: {nf} Farsi pages, strip on {ns}")
 

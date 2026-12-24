@@ -769,27 +769,25 @@ def home(lg, W, ctx):
     start = [p for p in paths if p["start"]]
     fst = {f["id"]: stats([p for p in paths if p["field"] == f["id"]], fa_keys) for f in fields}
     on = [f for f in fields if fst[f["id"]]["courses"]]
-    off = [f for f in fields if not fst[f["id"]]["courses"]]
     if lg == "fa":
         on.sort(key=lambda f: -fst[f["id"]]["fa"])
     sub = "".join('<li><a class="lcard" href="/%s/learn/subject/%s/"><strong><span class="lmark" aria-hidden="true">◐</span> %s</strong><span class="lab">%s</span><span class="lmeta">%s</span></a></li>'
                   % (lg, f["id"], e(f["title"][lg]), e(f["idea"][lg]), e(N(lg, W, "cnt_courses", fst[f["id"]]["courses"]))) for f in on)
-    chips = "".join('<li><a href="/%s/learn/subject/%s/"><span class="lmark" aria-hidden="true">○</span> %s</a></li>' % (lg, f["id"], e(f["title"][lg])) for f in off)
     lv = []
     for x in levels:
         n = len([p for p in paths if x["id"] in p["levels"]])
+        if not n:
+            continue
         lv.append('<li><a class="llevel" href="/%s/learn/level/%s/"><span class="lmark" aria-hidden="true">%s</span> <strong>%s</strong> <span class="lmeta">%s</span></a></li>'
-                  % (lg, x["id"], "◐" if n else "○", e(x["title"][lg]), e(N(lg, W, "cnt_courses", n) if n else W["st_not"])))
+                  % (lg, x["id"], "◐", e(x["title"][lg]), e(N(lg, W, "cnt_courses", n))))
     _, videos_h = video_row(lg, W, ctx)
+    label = "مسئله‌ها و ایده‌ها" if lg == "fa" else "Explore problems and ideas"
+    problems = f'<p id="open-problems"><a href="/{lg}/problems/">{label}</a></p>'
     if "browse" in W:
         b = W["browse"]
         cards = "".join(course_card(lg, W, p, fa_keys) for p in paths if not p["start"])
         first = "".join(course_card(lg, W, p, fa_keys) for p in start)
-        topics = topics_of([s for p in paths for s in p["steps"]])
-        problems = problems_row(lg, W, ctx, topics)
         more = f'<a href="#reading-guide">{e(b["guide_title"])}</a>'
-        if 'id="open-problems"' in problems:
-            more += f'<a href="#open-problems">{e(b["open"])}</a>'
         starter = (f'<section class="lstart"><h2>{e(W["start_here"])}</h2>'
                    f'<ul class="lcards">{first}</ul>{begin(lg, W, start[0])}</section>') if start else ""
         notice = review_count(lg, W, [s for p in paths for s in p["steps"]]) if any(
@@ -802,7 +800,7 @@ def home(lg, W, ctx):
                 + f'<section class="lothers"><h2>{e(b["course_list"])}</h2><ul class="lcards">{cards}</ul></section></div>'
                 + f'<div id="reading-guide"><h2>{e(b["guide_title"])}</h2>{guide(lg, ctx)}</div></div>'
                 f'<div class="lhomegrid"><section class="lsubj"><h2>{e(W["by_subject"])}</h2><ul class="lcards lsubjects">{sub}</ul>'
-                f'<h3 class="lnoth">{e(F(lg, W["not_yet"], n=len(off)))}</h3><ul class="lchips">{chips}</ul></section>'
+                '</section>'
                 f'<section class="llevels"><h2>{e(W["by_level"])}</h2><ul class="llist">{"".join(lv)}</ul></section></div>'
                 + videos_h + problems
                 + f'<p><a href="/{lg}/learn/progress/">{e(W["progress"])}</a></p></div>'
@@ -812,21 +810,21 @@ def home(lg, W, ctx):
 <form class="lfind" role="search" onsubmit="return false"><label for="lq">%s</label><input id="lq" type="search" placeholder="%s" autocomplete="off"></form>
 <ul class="lhits" id="lhits" hidden aria-live="polite"></ul>
 <div id="lbody">
-%s
 <div class="lhomegrid">
 <section class="lstart"><h2>%s</h2><ul class="lcards">%s</ul></section>
 <section class="lsubj"><h2>%s</h2><ul class="lcards lsubjects">%s</ul>
-<h3 class="lnoth">%s</h3><ul class="lchips">%s</ul></section>
+</section>
 <section class="llevels"><h2>%s</h2><ul class="llist">%s</ul></section>
 </div>
+%s
 %s
 %s
 <p class="lmeta"><a href="/%s/learn/progress/">%s</a></p>
 <p class="lmore"><a href="/%s/wiki/">%s &rarr;</a></p>
 </div>
 <p class="lhonest">%s</p>""" % (
-        e(W["title"]), e(first_sentence(ctx["edu"]["idea"][lg])), e(ctx["guide"]["words"][lg]["search"]), e(W["find_ph"]), guide(lg, ctx), e(W["paths"]), "".join(course_card(lg, W, p, fa_keys) for p in start),
-        e(W["by_subject"]), sub, e(F(lg, W["not_yet"], n=len(off))), chips, e(W["by_level"]), "".join(lv), videos_h + '<p><a href="/%s/video/">%s</a></p>' % (lg, e(ctx["guide"]["words"][lg]["videos"])), problems_row(lg, W, ctx, topics_of([s for p in paths for s in p["steps"]])), lg, e(W["progress"]), lg, e(W["all_topics"]), e(W["honest"]))
+        e(W["title"]), e(first_sentence(ctx["edu"]["idea"][lg])), e(ctx["guide"]["words"][lg]["search"]), e(W["find_ph"]), e(W["paths"]), "".join(course_card(lg, W, p, fa_keys) for p in start),
+        e(W["by_subject"]), sub, e(W["by_level"]), "".join(lv), guide(lg, ctx), videos_h + '<p><a href="/%s/video/">%s</a></p>' % (lg, e(ctx["guide"]["words"][lg]["videos"])), problems, lg, e(W["progress"]), lg, e(W["all_topics"]), e(W["honest"]))
 
 
 def level_page(lg, W, ctx, x):

@@ -36,11 +36,12 @@ msgstr ""
 msgid "taiwan"
 msgstr ""
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. type: Title #
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
 #, no-wrap
 msgid "Alignment Assemblies on AI"
-msgstr ""
+msgstr "نشست‌های شهروندی برای همسوسازی هوش مصنوعی"
 
 #. type: Plain text
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md

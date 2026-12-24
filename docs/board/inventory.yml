@@ -5131,3 +5131,122 @@
   type: feature
   iteration: 2026-W52
   priority: p2
+- id: UX-NAV
+  title: Fit the same navigation on every public page
+  goal: Give readers five clear sections, a Contribute button and a language switch.
+  why: On phones some section names were cut off, and changing language depended on the page.
+  owner: codex
+  area: organize
+  kind: design
+  milestone: Organize at scale
+  status: in-review
+  links:
+  - I-068
+  - docs/design/experience.md
+  done-when: All public pages pass the shared navigation check. English and Farsi labels fit at 360 pixels. Papers,
+    projects and lists share type, spacing and colours with phone and desktop captures.
+  type: feature
+  iteration: 2026-W52
+  priority: p1
+- id: UX-LISTS
+  title: Find ideas under Problems and projects under Research
+  goal: Help readers find what needs solving, who is working on it and how to learn more.
+  why: Repeated problem lists hid the work and made the sections hard to tell apart.
+  owner: codex
+  area: organize
+  kind: build
+  milestone: Organize at scale
+  status: in-review
+  links:
+  - I-066
+  - docs/design/experience.md
+  done-when: Search problems and ideas together, show project cards and a Papers tab, link from Learn to Problems,
+    and separate active people from history. Check English and Persian at phone and desktop widths.
+  type: feature
+  iteration: 2026-W52
+  priority: p2
+- id: UX-DETAIL
+  title: Explain projects, ideas and problems and show how to help
+  goal: Show the question, who raised it and what readers can do next.
+  why: Repeated introductions and empty sections make it hard to find the work and check the evidence.
+  owner: codex
+  area: organize
+  kind: build
+  milestone: Organize at scale
+  status: in-review
+  links:
+  - I-071
+  - docs/design/experience.md
+  done-when: Check project links against the list, idea summaries and credits, folded AI suggestions and search
+    without scripts. Compare English and Persian pages on phones and desktops.
+  type: task
+  iteration: 2026-W52
+  priority: p1
+- id: UX-WORDS
+  title: Use one public name and translate Farsi page titles
+  goal: Use the configured name in both languages and show readers which text is an English source.
+  why: Mixed names and untranslated headings make it hard to recognise a project across pages.
+  owner: codex
+  area: organize
+  kind: build
+  milestone: Organize at scale
+  status: in-review
+  links:
+  - I-071
+  - docs/design/experience.md
+  done-when: Check built pages for stray technical names and untranslated titles. Keep quoted history and source
+    names intact, label AI drafts and compare both languages at phone and desktop widths.
+  type: task
+  iteration: 2026-W52
+  priority: p1
+- id: LANDING-LIVE
+  title: Check a claim on the English and Farsi home pages
+  goal: Make the correction demonstration the first thing visitors see in either language.
+  why: New readers need a real example and a clear account of what members can do today.
+  owner: codex
+  area: learn
+  kind: build
+  milestone: Organize at scale
+  status: in-review
+  links:
+  - I-071
+  - docs/design/landing-next.md
+  done-when: Both home pages show six screens and link to the captioned introduction. The old preview redirects
+    home. Verify one-paper access wording, right-to-left layout, reduced motion, links and both themes at 375 and
+    1366 pixels.
+  type: task
+  iteration: 2026-W52
+  priority: p1
+- id: STATUS-PAGE
+  title: Show what works and where people can help
+  goal: Open the platform overview with current access, the next reader test and ways to help.
+  why: Readers need to see what they can try and how much has been tested by people outside the project.
+  owner: codex
+  area: organize
+  kind: build
+  milestone: Organize at scale
+  status: in-review
+  links:
+  - I-072
+  - docs/design/strategy.md
+  done-when: Check the English and Farsi overview on phones and desktops. Verify audited access, roadmap results,
+    missing visit counts and links from How it works and the roadmap.
+  type: task
+  iteration: 2026-W52
+  priority: p1
+- id: VISITS
+  title: Count public page visits without tracking readers
+  goal: Show weekly visits and the most requested English and Farsi pages alongside costs.
+  why: We need to know whether anyone reaches the site without keeping a record of who came.
+  owner: codex
+  area: infra
+  kind: build
+  milestone: Step 5
+  status: in-review
+  links:
+  - D-018
+  - docs/design/visits.md
+  type: task
+  priority: p1
+  done-when: Check filtered logs and seven-day retention. Test daily counts, bot and probe exclusions, privacy and
+    both finance pages.

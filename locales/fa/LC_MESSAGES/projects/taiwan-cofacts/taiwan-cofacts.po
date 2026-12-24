@@ -36,17 +36,19 @@ msgstr ""
 msgid "taiwan"
 msgstr ""
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. type: Yaml Front Matter Hash Value: title
 #: projects/taiwan-cofacts/taiwan-cofacts.md
 #, no-wrap
 msgid "Cofacts and humour over rumour"
-msgstr ""
+msgstr "کوفکتس و مقابله با شایعه از راه طنز"
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. type: Title #
 #: projects/taiwan-cofacts/taiwan-cofacts.md
 #, no-wrap
 msgid "Cofacts and \"humour over rumour\""
-msgstr ""
+msgstr "کوفکتس و مقابله با شایعه از راه طنز"
 
 #. type: Plain text
 #: projects/taiwan-cofacts/taiwan-cofacts.md

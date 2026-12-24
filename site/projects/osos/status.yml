@@ -1,0 +1,53 @@
+# AI draft by GPT-6, including Farsi. Needs human review.
+en:
+  works: Works today
+  read: Anyone can read without an account.
+  join: You can sign up free with a pen name.
+  copy: Members can propose edits from a private copy of the English Open science paper (version {version}).
+  report: They can also report errors there.
+  report_only: Members can report errors in the English Open science paper.
+  follow: Members can follow updates privately.
+  visits: Page views
+  testing: Testing next
+  unknown: not measured yet
+  plan: See the roadmap
+  needed: Needed from people
+  readers: Readers
+  start: Open the home page
+  try: on your phone. Tell us where you got stuck.
+  outsiders: Outside contributors
+  paper: Read the paper
+  correct: and propose a correction without help.
+  check: and flag a sentence you doubt for the author.
+  backup: Backup holder
+  restore: Offer to keep an encrypted copy off site and witness a restore.
+  farsi: Farsi reviewer
+  review: Check the Farsi instructions
+  reword: and suggest clearer wording.
+  reply: Send feedback or offers privately by replying to the person who invited you.
+fa:
+  works: امروز چه کارهایی می‌شود کرد؟
+  read: خواندن برای همه آزاد است و حساب نمی‌خواهد.
+  join: با نام مستعار رایگان ثبت‌نام کنید.
+  copy: اعضا می‌توانند در نسخهٔ شخصی خود از مقالهٔ انگلیسی «علم باز» (ویرایش {version}) اصلاح پیشنهاد دهند.
+  report: اعضا می‌توانند خطاهای همان مقاله را گزارش کنند.
+  report_only: اعضا می‌توانند خطاهای مقالهٔ انگلیسی «علم باز» را گزارش کنند.
+  follow: اعضا می‌توانند به‌طور خصوصی تغییرات را دنبال کنند.
+  visits: بازدید از صفحه‌ها
+  testing: آزمون بعدی
+  unknown: هنوز اندازه‌گیری نشده است
+  plan: نقشهٔ راه را ببینید
+  needed: از چه کسانی کمک می‌خواهیم؟
+  readers: خوانندگان
+  start: صفحهٔ اصلی را
+  try: با گوشی باز کنید و بگویید کجا به مشکل خوردید.
+  outsiders: مشارکت‌کنندگان بیرون از گروه
+  paper: مقالهٔ انگلیسی را بخوانید
+  correct: و بدون کمک اصلاحی پیشنهاد دهید.
+  check: و جمله‌ای را که به آن شک دارید به نویسنده نشان دهید.
+  backup: نگهدارندهٔ نسخهٔ پشتیبان
+  restore: برای نگهداری نسخهٔ رمزگذاری‌شده در جایی دیگر و نظارت بر آزمایش بازیابی داوطلب شوید.
+  farsi: بازبین فارسی
+  review: راهنمای فارسی را بخوانید
+  reword: و برای بخش‌های گنگ عبارت روشن‌تری پیشنهاد دهید.
+  reply: برای فرستادن بازخورد یا پیشنهاد کمک، به پیام کسی که شما را دعوت کرده خصوصی پاسخ دهید.

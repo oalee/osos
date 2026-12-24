@@ -94,6 +94,7 @@ def person_posting(row):
         return
     card = {k: row[k] for k in ("url", "title", "summary", "meta", "ai", "builds")}
     facets = row["facets"]
+    card["when"] = facets["when"][0]
     if (facets["type"] != ["agents" if card["ai"] else "people"]
             or (card["ai"] and "Run by " not in card["meta"])):
         return

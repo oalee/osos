@@ -118,10 +118,14 @@ class Browse(unittest.TestCase):
     def test_public_destinations_and_coverage(self):
         expected = {r["url"] for r in self.rows if r["kind"] in preview.FIELDS and scale_build.project(r)}
         targets = {a["href"] for doc in self.pages.values() for a in doc.select("main li a")}
+        for name in ("problems", "projects"):
+            doc = BeautifulSoup(self.outputs[f"/en/{name}/"], "html.parser")
+            targets.update(a["href"] for a in doc.select('article[data-kind=project] h2 a, article[data-kind=idea] h3 a'))
         self.assertEqual(targets, expected)
         self.assertIn("/en/ideas/i-073/", targets)
         self.assertNotIn("/en/ideas/i-073/", {r["url"] for r in self.files["items"]})
         allowed = expected | self.pages.keys() | {preview.finder_url(f"/en/{k}s/") for k in preview.FIELDS}
+        allowed.update(("/en/ideas/", "/en/projects/"))
         allowed.update(p["url"] for p in self.files["papers"]["papers"].values())
         allowed.update(f'/en/problems/{d["id"]}/' for _, d in problems.problems())
         for doc in self.pages.values():
@@ -158,14 +162,14 @@ class Browse(unittest.TestCase):
         scale_build.compile_index(db, self.rows, places=places)
         # Independently walk down problem branches, never through subjects.
         for kind, field in preview.FIELDS.items():
-            cards = self.pages[f"/en/{kind}s/"].select(".root")
-            for root, card in zip(preview.ROOTS, cards, strict=True):
+            for root in preview.ROOTS:
                 branch = {root}
                 while children := {k for k in places.cards if graph[k].get("parent") in branch} - branch:
                     branch.update(children)
                 expected = {c.url for k, c in places.cards.items()
                             if graph[k]["kind"] == kind and branch.intersection(graph[k].get(field, ()))}
-                self.assertEqual(self.listed(card["href"]), expected, (kind, root))
+                path = f"/en/{kind}s/by-subject/{root.split('/')[-1]}/"
+                self.assertEqual(self.listed(path), expected, (kind, root))
 
 
         def facet(kind, part):
@@ -193,38 +197,60 @@ class Browse(unittest.TestCase):
                     self.assertEqual(len(urls), len(group.select("li")))
                 self.assertEqual(group.select_one("h3 span").text, f"({len(urls)})")
                 self.assertEqual(urls, facet(kind, part), (kind, part))
-            for root, card in zip(problems.ROOTS, doc.select(".root")):
-                self.assertEqual(self.listed(card["href"]), facet(kind, f"/en/problems/{root}/"))
 
-    def test_common_frame_and_large_groups(self):
-        for kind in preview.FIELDS:
-            doc = self.pages[f"/en/{kind}s/"]
-            self.assertEqual([x.get_text() for x in doc.select(".root h3")], [c[0] for c in problems.CARDS])
-            self.assertEqual(len(doc.select(".filters select")), 3)
-            self.assertIn(preview.HEADINGS[kind], doc.get_text())
-            self.assertIn("No link yet", doc.get_text())
-        doc = self.pages["/en/ideas/"]
-        section = doc.select_one('a[href="/en/problems/science-hard-to-understand/"]').find_parent("section")
-        self.assertIn("personal teacher", section.get_text())
-        unlinked = doc.find(string=re.compile("^No link yet")).find_parent("section")
-        self.assertEqual(len(unlinked.select("li")), 3)
-        self.assertIn("All " + unlinked["data-count"], unlinked.select_one(".all").get_text())
-        self.assertIn("The platform", unlinked.select_one(".breakdown").get_text())
+    def test_lists_open_with_their_own_kind(self):
+        for lang in ("en", "fa"):
+            for name in ("problems", "projects", "questions", "ideas"):
+                page = BeautifulSoup(self.outputs[f"/{lang}/{name}/"], "html.parser")
+                self.assertEqual(len(page.select(".root")), 4 if name == "problems" else 0)
+                self.assertNotIn("Each card counts", page.get_text())
+            page = BeautifulSoup(self.outputs[f"/{lang}/projects/"], "html.parser")
+            tabs = page.select("nav.research-tabs a")
+            self.assertEqual([a["href"] for a in tabs], [f"/{lang}/projects/", f"/{lang}/papers/"])
+            self.assertEqual(tabs[0]["aria-current"], "page")
+            self.assertFalse(page.select(".area"))
+            rows = {r["s"]: r for r in self.files["projects-rows"]["rows"]}
+            graph = preview.idea_map.placement_graph(preview.idea_map.load_graph(), [])
+            cards = page.select('article[data-kind=project]')
+            self.assertTrue(cards)
+            self.assertEqual(len(cards), len({c.h2.a["href"] for c in cards}))
+            for card in cards:
+                slug = card.h2.a["href"].split("/")[-2]
+                self.assertTrue(card.p.text.endswith("؟" if lang == "fa" else "?"))
+                self.assertTrue(card.select_one(".ds-state").text)
+                if lang == "en":
+                    self.assertEqual(card.p.text, items_index.brand.expand(rows[slug]["q"]))
+                self.assertEqual({a["href"] for a in card.select(".related a")},
+                                 {f"/{lang}/problems/{k.split('/')[-1]}/" for k in graph[slug].get("works_on", [])
+                                  if k.startswith("problem/")})
+            self.assertTrue(page.select(f'article a[href="/{lang}/papers/open-science-civic-tech/"]'))
+            self.assertNotRegex(str(page), r"BrandName|/home/|/tmp/|wlf-propaganda")
 
-    def test_problem_counts_follow_screened_links(self):
-        doc = BeautifulSoup(self.outputs["/en/problems/"], "html.parser")
-        self.assertIn("AI draft", doc.footer.get_text())
-        self.assertNotIn("Preview", doc.get_text())
-        self.assertFalse(doc.select("meta[name=robots]"))
-        self.assertEqual(len(doc.select("[data-state]")), 6)
-        self.assertTrue(doc.select_one("#area-platform a"))
-        self.assertNotRegex(str(doc), r"WLF|P-001|I-073|personal-learning-at-scale|/home/")
-        for i, (slug, card) in enumerate(zip(problems.ROOTS, doc.select(".root"), strict=True)):
-            self.assertEqual(card["href"], f"/en/problems/{slug}/")
-            totals = [int(x.text.split()[0]) for x in card.select(".counts span")]
-            for index, name in enumerate(("ideas", "projects"), 1):
-                target = self.pages[f"/en/{name}/"].select(".root")[i]["href"]
-                self.assertEqual(totals[index], len(self.listed(target)))
+    def test_problem_cards_and_detail_agree_on_ideas(self):
+        tree = problems.Tree([d for _, d in problems.problems()], [])
+        for lang in ("en", "fa"):
+            doc = BeautifulSoup(self.outputs[f"/{lang}/problems/"], "html.parser")
+            self.assertFalse(doc.select("meta[name=robots]"))
+            self.assertNotRegex(doc.get_text(), r"No problems yet|[0-9]+ (positions|facts)|\(0\)|\b[A-Z]-[0-9]+")
+            self.assertEqual([a["value"] for a in doc.select("select[name=kind] option")], ["","problem","idea"])
+            self.assertTrue(doc.select_one("input[name=q][type=search]"))
+            self.assertTrue(doc.select_one("input[name=group][value=problem]"))
+            roots = doc.select(".root")
+            self.assertEqual([a.h3.text for a in roots],
+                             list(problems.CARD_LABELS_FA) if lang == "fa" else [c[0] for c in problems.CARDS])
+            for slug, card in zip(problems.ROOTS, roots, strict=True):
+                self.assertEqual(card["href"], f"/{lang}/problems/{slug}/")
+                linked = {a["href"] for a in card.parent.select(".suggestions a")}
+                self.assertEqual(linked, {url.replace("/en/", f"/{lang}/") for url in
+                                          self.listed(f"/en/ideas/by-subject/{slug}/")})
+                detail = BeautifulSoup(tree.proposals(tree.by_id[slug], lang), "html.parser")
+                self.assertTrue(linked.issubset({a["href"] for a in detail.select("a")}))
+            for area in doc.select("section[id^=area-]"):
+                self.assertTrue(area.select("article"))
+            for idea in doc.select("[data-ideas] article"):
+                self.assertTrue(idea.h3.a["href"].startswith(f"/{lang}/ideas/"))
+                self.assertTrue(idea.p.text and idea.p.text != idea.h3.text)
+                self.assertTrue(idea.select_one(".ds-state").text)
 
     def test_ai_world_branch_and_explicit_proposals(self):
         direct = {"ai-claims": "i-074", "ai-failures": "i-075", "ai-open-science": "i-076"}
@@ -237,14 +263,12 @@ class Browse(unittest.TestCase):
             self.assertEqual(graph["osos/" + idea.upper()]["addresses"], ["problem/" + slug])
         for lang in ("en", "fa"):
             index = BeautifulSoup(self.outputs[f"/{lang}/problems/"], "html.parser")
-            self.assertEqual({a["href"] for a in index.select("#area-ai li a")},
+            self.assertEqual({a["href"] for a in index.select("#area-ai .topic")},
                              {f"/{lang}/problems/{slug}/" for slug in direct})
-            ideas_page = BeautifulSoup(self.outputs[f"/{lang}/ideas/"], "html.parser")
             for slug, idea in direct.items():
-                heading = ideas_page.select_one(f'h3 a[href="/{lang}/problems/{slug}/"]')
-                group = heading.find_parent("section")
+                heading = index.select_one(f'#area-ai a[href="/{lang}/problems/{slug}/"]')
                 expected = direct.values() if slug == "ai-open-science" else [idea]
-                self.assertEqual({a["href"] for a in group.select("li a")},
+                self.assertEqual({a["href"] for a in heading.parent.select(".suggestions a")},
                                  {f"/{lang}/ideas/{key}/" for key in expected})
         self.assertTrue(self.listed("/en/ideas/by-subject/science-hard-to-check/").isdisjoint(
             {f"/en/ideas/{key}/" for key in direct.values()}))
@@ -253,31 +277,27 @@ class Browse(unittest.TestCase):
         for name in ("problems", "ideas", "questions", "projects"):
             for lang in ("en", "fa"):
                 base = f"/{lang}/{name}/"
-                if lang == "fa" and name == "projects":
-                    self.assertNotIn(base, self.outputs)
-                    continue
                 page = self.outputs[base]
                 finder = preview.finder_url(base)
                 self.assertIn(f"Finder {name}", self.outputs[finder])
-                self.assertIn(f'location.replace("{finder}"+location.search+location.hash)', page)
-                self.assertIn(f'href="{finder}"', page)
+                doc = BeautifulSoup(page, "html.parser")
+                if name == "ideas":
+                    target = f"/{lang}/problems/?kind=idea"
+                    self.assertEqual(doc.select_one("meta[http-equiv=refresh]")["content"], "0; url=" + target)
+                    self.assertEqual(doc.a["href"], target)
+                    self.assertIn(finder, page)
+                else:
+                    self.assertIn(f'href="{finder}"', page)
                 if lang == "fa":
-                    doc = BeautifulSoup(page, "html.parser")
                     self.assertEqual(doc.html["dir"], "rtl")
-                    self.assertEqual([x.text for x in doc.select(".root h3")], list(problems.CARD_LABELS_FA))
-                    self.assertIn(problems.words("fa")["foot"]["note"], doc.footer.text)
-                    self.assertTrue(doc.select(".root p wbr"))
-                    first = next(d for _, d in problems.problems() if d["id"] == problems.ROOTS[0])
-                    self.assertEqual(doc.select_one(".root p").text, first.get("card_fa") or first["summary_fa"])
-                    self.assertTrue(all(a["href"].startswith("/fa/") for a in doc.select(".root")))
-                    self.assertTrue(doc.select('li a[href^="/fa/"]'))
+                    if name != "ideas":
+                        self.assertIn(problems.words("fa")["foot"]["note"], doc.footer.text)
         self.assertNotIn("/en/questions/page/2/", self.outputs)
         self.assertIn("/en/questions/by-subject/page/2/", self.outputs)
-        self.assertIn("هنوز پیوندی ندارد", self.outputs["/fa/ideas/"])
 
     def test_farsi_audit_including_paginated_groups(self):
         for url, page in self.outputs.items():
-            if url.startswith("/fa/") and 'class="levels' in page:
+            if url.startswith("/fa/") and ('class="levels' in page or 'class="ds listings"' in page):
                 report = fa_check.check(page)
                 self.assertFalse(report["counts"], (url, report))
         for script in ("browse-preview", "problems-preview"):
@@ -306,7 +326,7 @@ class Browse(unittest.TestCase):
             self.skipTest("Node unavailable")
         routes = []
         for lang in ("en", "fa"):
-            for name in ("ideas", "problems", "questions", "projects"):
+            for name in ("questions",):
                 base = f"/{lang}/{name}/"
                 if base not in self.outputs:
                     continue

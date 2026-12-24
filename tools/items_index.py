@@ -253,6 +253,7 @@ def collect(dist, scale_rows=None):
     # original seven rows, including the two addresses that now redirect.
     canonical = ds
     ds = problems.live_list(ds)
+    problem_records = {p['id']: p for p in canonical}
     problem_areas = {p['id']:p.get('area') for p in ds}
 
     def add(key, kind, obj, url, path, status, summary, title_fa='', summary_fa='',
@@ -265,7 +266,12 @@ def collect(dist, scale_rows=None):
         raw = record if record is not None else obj
         related = edges[key]
         author = obj.get('by') if isinstance(obj.get('by'),str) else None
-        names = {nodes[k]['title'] for k in related | {author} if k in nodes and nodes[k]['kind'] == 'person'
+        # Only the people who brought an idea belong in its byline. An AI
+        # origin in the published history takes precedence over a person edge.
+        brought = [item for step in obj.get('life', {}).get('steps', []) if step['id']=='brought'
+                   for item in step['items'] if item['rel'] in ('raised_by', 'raised_ai')] if kind=='idea' else []
+        authors = {item.get('id') for item in brought} if brought else related | {author}
+        names = {nodes[k]['title'] for k in authors if k in nodes and nodes[k]['kind'] == 'person'
                  and not re.search(r'[/@\\]|\b[A-Z]-\d+',nodes[k]['title'])}
         names.update(credits)
         names.update(n for n in raised.get(key, {}).get("raised_by", []) if status_page.public_text(n))
@@ -316,6 +322,8 @@ def collect(dist, scale_rows=None):
         detail[key] = dict(path=path, people=sorted(names), body=plain(summary),
                            original=original, original_fa=translated.get(original), marks=marks,
                            record=raw, same_as=raw.get('same_as'), redirect=aliases.get(uid))
+        if any(item['rel']=='raised_ai' for item in brought):
+            detail[key]['raised_ai'] = True
         if any('wlf' in str(value).lower() for value in (key, path, *project, *related)):
             detail[key]['discussion_excluded'] = True
             rows[key]['discussion_excluded'] = True
@@ -333,6 +341,14 @@ def collect(dist, scale_rows=None):
     tried = catalog('explorations')
     bank = read('site/map/ideas.yml')
     hidden = set(bank['hidden'])
+    answers_by_idea = defaultdict(list)
+    for link in problems.idea_matches(bank):
+        if link['problem'] in problem_records:
+            answers_by_idea['osos/'+link['idea']].append((problem_records[link['problem']], link['state']))
+    work = defaultdict(list)
+    for slug, project in projects.items():
+        for target in project.get('works_on', []):
+            work[target].append(dict(url=f'/en/projects/{slug}/', title=project['title'], title_fa='', languages=['en']))
     for key, n in nodes.items():
         kind = n['kind']
         if key.startswith('open/') and kind in ('idea','question','problem'):
@@ -378,7 +394,13 @@ def collect(dist, scale_rows=None):
             # Explorer notes can contain wiki markup. Use paired plain readings on bilingual idea pages.
             if kind == 'idea' and r.get('body') and r.get('body_fa'):
                 detail[key].update(body=plain(r['body']), body_fa=persian(plain(r['body_fa'])))
-            detail[key]['why'] = [plain(x) for x in n.get('why', []) if not re.search(r'[/@]|\b[A-Z]-\d', x)]
+            if kind == 'idea':
+                detail[key].update(problems=answers_by_idea[key], work=work[key])
+            # Internal rationale can quote old problem ids and design notes.
+            # The reader gets the canonical problem link instead.
+            detail[key]['why'] = [plain(x) for x in n.get('why', []) if not re.search(r'[/@]|\b[A-Z]-\d', x)
+                                  and not (kind == 'idea' and re.search(
+                                      r'\(problem |design document|gave no further reason|\[|\*', x, re.I))]
 
     def add_problem(p):
         file = ROOT/'site/problems'/(p['id']+'.yml')
@@ -578,12 +600,15 @@ ASSETS = ('<link rel="stylesheet" href="/en/_app/items.css">'
           '<script defer src="/en/_app/items.js"></script><script defer src="/en/_app/item-browse.js"></script>')
 
 
-def document(lang, title, body, mirror=None):
+DS = '<link rel="stylesheet" href="/en/_app/ds.css">'
+
+
+def document(lang, title, body, mirror=None, styles=''):
     direction = 'rtl' if lang == 'fa' else 'ltr'
     alternate = f'<link rel="alternate" hreflang="{mirror[1:3]}" href="{esc(mirror)}">' if mirror else ''
     return f'''<!doctype html><html lang="{lang}" dir="{direction}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-{alternate}<title>{esc(title)} · {esc(brand.name(lang))}</title>{THEME}{SHELL}{BAR}{ASSETS}</head><body>
+{alternate}<title>{esc(title)} · {esc(brand.name(lang))}</title>{THEME}{SHELL}{BAR}{styles}{ASSETS}</head><body>
 <main id="main" class="items">{body}</main></body></html>'''
 
 
@@ -1010,9 +1035,11 @@ def discussion_part(r, closed, preview):
 def item_page(dist,r,d,lang,source,discuss=False):
     def tr(word):
         return esc(label(lang,word))
+    problem_source = r['kind']=='problem' and '<!--problem-tools-->' in source
     def section(title, content, count=None, opened=False):
         suffix = ' ('+number(count,lang)+')' if count is not None else ''
-        return ('<details class="part"'+(' open' if opened else '')+'><summary>'+tr(title)+suffix+
+        cls = 'item-fold' if problem_source or r['kind']=='idea' else 'part'
+        return (f'<details class="{cls}"'+(' open' if opened else '')+'><summary>'+tr(title)+suffix+
                 '</summary>'+content+'</details>')
     kind = r['kind']
     record_panel = ''
@@ -1040,12 +1067,26 @@ def item_page(dist,r,d,lang,source,discuss=False):
                 +tr(name)+'</a> · '+anchor(area_url,label(lang,r['area']))+'</nav>')
     people = [tr(x) for x in d['people']]
     credits = [tr('Raised by')+' '+p for p in people]
+    if d.get('raised_ai'):
+        credits.append(tr('Raised by')+' '+tr('AI'))
     ai = byline(r,lang)
     if ai:
         credits.append(tr('Written by')+' '+esc(ai))
-    stamp = tr(r['review'])+(' · '+credits[0] if credits else '')+' · '+tr('Changed')+' '+display_day(r['updated'],lang)
+    origin = ' · '.join(credits) if kind=='idea' else (credits[0] if credits else '')
+    stamp = tr(r['review'])+(' · '+origin if origin else '')+' · '+tr('Changed')+' '+display_day(r['updated'],lang)
+    summary = local(r,'summary',lang)
+    lead = f'<p class="ol-lead" dir="auto">{esc(summary)}</p>'
+    if kind=='idea' and summary==title:
+        lead = ''
     head = (back+'<header>'+mark(r,lang)+' '+tr(kind)+' · '+esc(standing(r,lang))+
-            f'<h1 class="ol-h1" dir="auto">{esc(title)}</h1><p class="ol-lead" dir="auto">{esc(local(r,"summary",lang))}</p><p>{stamp}</p></header>')
+            f'<h1 class="ol-h1" dir="auto">{esc(title)}</h1>{lead}<p>{stamp}</p></header>')
+    if kind == 'idea':
+        for problem, state in d.get('problems', []):
+            link = anchor(f'/{lang}/problems/{problem["id"]}/', local(problem,'title',lang))
+            note = tr('problem')
+            if state=='proposed':
+                note += ' · '+tr('Link proposed by AI')
+            head += f'<p class="idea-problem"><strong>{note}</strong> · {link}</p>'
     if lang == 'en' and d.get('start_project'):
         head += '<p>' + anchor('/account/projects/?from=' + d['start_project'], tr('Start a project from this')) + '</p>'
         if d.get('built_on'):
@@ -1083,7 +1124,7 @@ def item_page(dist,r,d,lang,source,discuss=False):
         actions += record_panel
         if parts['needs']:
             needs = '<p><strong>'+tr('Needs')+'</strong> '+esc(parts['needs'])+'</p>'+needs
-        if parts['body']:
+        if parts['body'] and (kind!='idea' or parts['body'].strip()!=parts['summary'].strip()):
             actions += '<p dir="auto">'+esc(parts['body']).replace('\n','<br>')+'</p>'
         if reader_question:
             source = re.sub(r'(<h1\b[^>]*>).*?</h1>', lambda m:m[1]+esc(title)+'</h1>', source, count=1, flags=re.S)
@@ -1097,9 +1138,9 @@ def item_page(dist,r,d,lang,source,discuss=False):
     overview = ''
     if r['counts']['metoo']:
         overview += '<p>'+tr('Me too')+' · '+number(r['counts']['metoo'],lang)+'</p>'
-    if d['original']!=r['title']:
+    if kind!='idea' and d['original']!=r['title']:
         overview += '<p>'+esc(d['original_fa'] if lang=='fa' and d['original_fa'] else d['original'])+'</p>'
-    if d.get('steps'):
+    if d.get('steps') and not problem_source:
         words = problems.words(lang)
         overview += '<ol class="steps">'
         for key,(status,count) in d['steps'][lang].items():
@@ -1114,20 +1155,26 @@ def item_page(dist,r,d,lang,source,discuss=False):
                     text += ' · '+tr('Needs')+' '+tr(NEEDS[gap]).lower()
             overview += '<li>'+heading+esc(text)+'</li>'
         overview += '</ol>'
-    else:
+    elif not problem_source:
         text = d['body'] if lang=='en' else d.get('body_fa',local(r,'summary',lang))
+        if kind=='idea' and short(text or '')==local(r,'summary',lang):
+            text = ''
         if not parts and text and (not source or kind!='question'):
             overview += '<p>'+esc(text)+'</p>'
         for why in d.get('why',[]):
             if why and (lang=='en' or why in catalog('items')):
-                overview += '<p>'+tr(why)+'</p>'
+                if kind!='idea' or label(lang,why)!=local(r,'summary',lang):
+                    overview += '<p>'+tr(why)+'</p>'
     if kind == 'idea' and d['record'].get('facts'):
-        overview += problems.idea_evidence(d['record'], lang)
+        overview += section(problems.words(lang)['stations']['known']['name'],problems.idea_evidence(d['record'], lang))
     if d.get('case'):
         overview += anchor(f'/{lang}/projects/{d["case"]}/',label(lang,'Project'))
     if d.get('source'):
         overview += anchor(f'/{lang}/'+d['source'],label(lang,'FAQ' if d['source']=='faq/' else 'Questions'))
-    if not overview:
+    if kind=='idea' and d.get('work'):
+        overview += '<h3>'+('پروژه‌ها' if lang=='fa' else 'Projects working on this')+'</h3><ul>'
+        overview += ''.join('<li>'+item_link(project,lang)+'</li>' for project in d['work'])+'</ul>'
+    if not overview and kind!='idea':
         overview = esc(standing(r,lang))
     linked = ''
     groups = defaultdict(list)
@@ -1161,27 +1208,43 @@ def item_page(dist,r,d,lang,source,discuss=False):
             and 'maintainer' in owner.get('role','') else 'Not recorded')
     side = '<dl>'
     area = anchor(area_url, label(lang, r['area'])) if reader_question else tr(r['area'])
+    citation = label(lang,'Link to this question') if paper_question else title
+    if kind=='idea' and summary==title:
+        citation = 'Link to this idea' if lang=='en' else 'پیوند این ایده'
     for key,value in [('Status',esc(standing(r,lang))),('Owner',tr(role)),('Area',area),
                       ('Topics',' · '.join(map(tr,r['topics']))),('Languages',' · '.join(map(tr,r['languages']))),
-                      ('Cite as',anchor(url,label(lang,'Link to this question') if paper_question else title))]:
-        if value:
+                      ('Cite as',anchor(url,citation))]:
+        if value and not (kind=='idea' and key=='Owner' and role=='Not recorded'):
             side += f'<dt>{tr(key)}</dt><dd>{value}</dd>'
     side += '</dl>'
     # Keep the existing long reading, its anchors, styles and scripts in place.
     marker = ' data-member-discussion' if (lang == 'en' and not discuss and discussion.eligible(r)
             and not d.get('discussion_excluded')) else ''
     messages, count = discussion_part(r, '<p'+marker+'>'+tr(DISCUSSION)+'</p>', discuss and not d.get('discussion_excluded'))
-    context = (section('Discussion',messages,count,True)+
-               section('Linked',linked or tr('No linked items'),n)+
-               section('People','<p>'+' · '.join(credits)+'</p>' if credits else tr('No public credits'),len(credits))+
+    compact = problem_source or kind=='idea'
+    people_panel = ''
+    if people or not compact:
+        names = people if compact else credits
+        people_panel = section('People','<p>'+' · '.join(names)+'</p>' if names else tr('No public credits'),len(names))
+    context = (section('Discussion',messages,None if compact and not count else count,not compact)+
+               (section('Linked',linked or tr('No linked items'),n) if n or not compact else '')+
+               people_panel+
                section('Earlier activity' if parts else 'History',changes,len(history)))
-    start = ('<div class="items item-detail">'+head+actions+'<div class="columns"><section><h2>'+tr('Overview')+
-             '</h2>'+overview+'</section><aside>'+needs+section('Details',side,opened=True)+'</aside></div></div>')
+    if kind=='idea':
+        reading = ('<section><h2>'+tr('Overview')+'</h2>'+overview+'</section>') if overview else ''
+        start = ('<div class="items item-detail"><div class="ds idea-intro">'+head+'</div>'+actions+
+                 needs+reading+section('Details',side)+'</div>')
+    else:
+        start = ('<div class="items item-detail">'+head+actions+'<div class="columns"><section><h2>'+tr('Overview')+
+                 '</h2>'+overview+'</section><aside>'+needs+section('Details',side,opened=True)+'</aside></div></div>')
     import item_browse
     # Detail-only records have no topic intersections in the live browser.
     browse_row = r if listed else dict(r, topic=[])
-    end = ('<div class="items item-parts">'+item_browse.sideways(lang,browse_row,d.get('siblings',[]),area_url)
-           +context+'</div>')
+    nearby = item_browse.sideways(lang,browse_row,d.get('siblings',[]),area_url)
+    if problem_source:
+        context = section('Details',side+nearby)+context
+        nearby = ''
+    end = '<div class="items item-parts">'+(context+nearby if compact else nearby+context)+'</div>'
     if source:
         # Astro emits canonical door links. Plain forms need the server URL
         # on enabled builds because a static page cannot read its query.
@@ -1190,7 +1253,15 @@ def item_page(dist,r,d,lang,source,discuss=False):
                 source = source.replace(esc(contribution_link(lang,key,url,())), esc(contribution_link(lang,key,url)))
         def block(content):
             return '<!--items-->'+content+'<!--/items-->'
-        if reader_question:
+        if problem_source:
+            # Keep one native title and summary, including on shell-only rebuilds.
+            tools = '<div class="items item-detail">'+actions+needs+'</div>'
+            source = source.replace('<!--problem-tools-->', '<!--problem-tools-->'+block(tools), 1)
+            if parts:
+                source = re.sub(r'(<h1>).*?</h1>',lambda m:m[1]+esc(title)+'</h1>',source,count=1,flags=re.S)
+                source = re.sub(r'(<p class="problem-intro">).*?</p>',
+                                lambda m:m[1]+esc(parts['summary'])+'</p>',source,count=1,flags=re.S)
+        elif reader_question:
             tools = '<div class="items item-detail">' + actions + needs + '</div>'
             source = source.replace(slot, slot + block(tools), 1)
             end = '<div class="items">' + section('Details','<p>'+stamp+'</p>'+side) + '</div>' + end
@@ -1203,10 +1274,11 @@ def item_page(dist,r,d,lang,source,discuss=False):
             source = source.replace('</head>',block(extra)+'</head>',1)
         else:
             source = block(extra)+source
-        html = source if reader_question else re.sub(r'<main\b[^>]*>',lambda m:m[0]+block(start),source,count=1)
+        html = source if reader_question or problem_source else re.sub(r'<main\b[^>]*>',lambda m:m[0]+block(start),source,count=1)
         return html.replace('</main>',block(end)+'</main>',1)
     other = 'en' if lang=='fa' else 'fa'
-    return document(lang,title,start+end,href(r,other) if other in r['languages'] else None)
+    return document(lang,title,start+end,href(r,other) if other in r['languages'] else None,
+                    styles=DS if kind=='idea' else '')
 
 
 def details(dist, rows, detail, discuss=False):

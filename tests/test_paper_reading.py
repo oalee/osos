@@ -116,7 +116,9 @@ class Reading(unittest.TestCase):
         blobs = [papers.path(dist, PAPER).read_text().encode()]
         self.assertIn('paper-reading.css', assets)
         for name in assets:
-            if name == 'paper-reading.css':
+            if name == 'topbar.css':
+                blobs.append((ROOT/'shell/ds.css').read_bytes() + (ROOT/'shell/topbar.css').read_bytes())
+            elif name == 'paper-reading.css':
                 blobs.append((dist/'en/_app'/name).read_text().encode())
             else:
                 blobs.append((ROOT/'shell'/name).read_bytes())

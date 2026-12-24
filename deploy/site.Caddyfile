@@ -11,8 +11,12 @@
 		trusted_proxies_strict
 	}
 }
+(visits_off) {
+}
 http://:{$SITE_PORT:8091} {
 	bind 127.0.0.1
+	# Only run-site.sh with OSOS_VISITS=1 mounts the logging snippet.
+	import {$SITE_VISITS:visits_off}
 	# PERF-WEB proposal. Keep existing gzip until separately approved.
 	encode {$SITE_ENCODINGS:gzip}
 	header -Server

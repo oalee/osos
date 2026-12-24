@@ -36,11 +36,12 @@ msgstr ""
 msgid "taiwan"
 msgstr ""
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. type: Title #
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
 #, no-wrap
 msgid "1922 SMS contact tracing"
-msgstr ""
+msgstr "ردیابی تماس‌ها با سامانهٔ پیامکی ۱۹۲۲"
 
 #. type: Plain text
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md

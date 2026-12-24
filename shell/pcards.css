@@ -1,16 +1,14 @@
-/* The Explorer's look for the static project pages (docs/DESIGN-2026-12-12-PROJECTS.md, ticket P2): card, tile, chip and the
-   five-step track as variables plus plain HTML and CSS. Values are those of explorer/src/styles.css (copied, not imported:
-   the Explorer is built by another step). Loaded by /en/projects/ and /en/problems/<id>/ after shell.css. */
-.pcx{--pc-bg:#fafafb;--pc-surface:#fff;--pc-text:#1c2230;--pc-muted:#596273;--pc-border:#d3d8e0;--pc-accent:#1f5f8b;--pc-accent-ink:#fff;--pc-soft:#e6f0f7;
-  --pc-shadow:0 1px 2px rgba(20,30,50,.06),0 4px 16px rgba(20,30,50,.06);--pc-warn:#7a4b00;--pc-plate:#fff}
-[data-theme=dark] .pcx{--pc-bg:#0f1218;--pc-surface:#171b23;--pc-text:#e6e8ec;--pc-muted:#9aa3b2;--pc-border:#3a4250;--pc-accent:#86c0e8;--pc-accent-ink:#0b2230;--pc-soft:#1f2f3b;
-  --pc-shadow:0 1px 2px rgba(0,0,0,.4),0 4px 16px rgba(0,0,0,.35);--pc-warn:#e0b45f}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pcx{--pc-bg:#0f1218;--pc-surface:#171b23;--pc-text:#e6e8ec;--pc-muted:#9aa3b2;--pc-border:#3a4250;--pc-accent:#86c0e8;--pc-accent-ink:#0b2230;--pc-soft:#1f2f3b;
-  --pc-shadow:0 1px 2px rgba(0,0,0,.4),0 4px 16px rgba(0,0,0,.35);--pc-warn:#e0b45f}}
+/* Project and problem cards inherit the shared theme. */
+.pcx{
+  --pc-bg:var(--ds-page);--pc-surface:var(--ds-sheet);--pc-text:var(--ds-ink);
+  --pc-muted:var(--ds-muted);--pc-border:var(--line);--pc-accent:var(--ds-accent);
+  --pc-accent-ink:var(--ds-sheet);--pc-soft:var(--ds-tint);--pc-shadow:var(--ds-shadow-low);
+  --pc-warn:var(--ds-changes);--pc-plate:white
+}
 
 /* card: one link target (the title, stretched) plus its own inner links, which sit above it */
-.pcard{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0;padding:14px 16px;background:var(--pc-surface);color:var(--pc-text);
-  border:1px solid var(--pc-border);border-radius:14px;box-shadow:var(--pc-shadow)}
+.pcard{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0;padding:var(--ds-space-2);background:var(--pc-surface);color:var(--pc-text);
+  border:1px solid var(--pc-border);border-radius:var(--ds-radius-sheet);box-shadow:var(--pc-shadow)}
 .pcard:hover{background:var(--pc-soft)}
 .pcard:focus-within{outline:3px solid var(--pc-accent);outline-offset:2px}
 .pcard .pc-t{margin:0;font-size:1.05rem;line-height:1.3;font-weight:650}

@@ -24,3 +24,5 @@
  .browse-preview li{padding:10px 0}
 }
 .browse-preview .scope{margin:-6px 0 12px}
+.levels.browse-preview header{gap:8px 20px}
+.levels.browse-preview header p{margin:0}

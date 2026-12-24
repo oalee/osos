@@ -7,10 +7,10 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 
-def check(page, variant, width, theme, how, out):
+def check(page, variant, width, theme, out):
     page.set_viewport_size(dict(width=width, height=844))
     page.emulate_media(color_scheme=theme, reduced_motion="reduce")
-    url = 'https://preview.invalid/en/' + ('how-it-works/' if how else '')
+    url = 'https://preview.invalid/en/how-it-works/'
     page.goto(url + ('?how=b' if variant == 'b' else ''))
     page.evaluate("theme => document.documentElement.dataset.theme = theme", theme)
     page.evaluate("document.fonts.ready")
@@ -57,7 +57,7 @@ def check(page, variant, width, theme, how, out):
       main.style.paddingBlock='12px 20px'
       scrollTo(0,0)
     }""")
-    name = f'{"how" if how else "landing"}-{variant}-{width}-{theme}.png'
+    name = f'how-{variant}-{width}-{theme}.png'
     page.screenshot(full_page=True, path=out / name)
     print(name)
 
@@ -79,15 +79,14 @@ def run(root, out):
         browser = pw.chromium.launch()
         page = browser.new_page(service_workers='block')
         page.route('**/*', serve)
-        for args in product(('a','b'), (1366,375), ('light','dark'), (False,True)):
+        for args in product(('a','b'), (1366,375), ('light','dark')):
             check(page, *args, out)
         plain = browser.new_page(java_script_enabled=False, service_workers='block')
         plain.route('**/*', serve)
-        for path in ('/en/', '/en/how-it-works/'):
-            plain.goto('https://preview.invalid' + path + '?how=b')
-            assert plain.locator('.hs').get_attribute('data-how') is None
-            assert plain.locator('.hs ol li:visible').count() == 7
-            assert plain.locator('.hs a:visible').count() == 13
+        plain.goto('https://preview.invalid/en/how-it-works/?how=b')
+        assert plain.locator('.hs').get_attribute('data-how') is None
+        assert plain.locator('.hs ol li:visible').count() == 7
+        assert plain.locator('.hs a:visible').count() == 13
         browser.close()
 
 

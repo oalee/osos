@@ -36,11 +36,12 @@ msgstr ""
 msgid "taiwan"
 msgstr ""
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. type: Title #
 #: projects/taiwan-polis/taiwan-polis.md
 #, no-wrap
 msgid "Pol.is and opinion mapping"
-msgstr ""
+msgstr "ترسیم نقشهٔ دیدگاه‌ها با پلیس (Pol.is)"
 
 #. type: Plain text
 #: projects/taiwan-polis/taiwan-polis.md

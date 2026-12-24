@@ -55,7 +55,7 @@ class PriorityThree(unittest.TestCase):
         self.assertEqual(reader.select_one('#paper-versions .pv-cite summary').text, 'Cite version 2')
         self.assertIn('/versions/#v2', reader.select_one('.pv-cite').text)
         css = (ROOT/'shell/papers.css').read_text()
-        self.assertRegex(css, r'#reading\{font:[^}]*Georgia,serif')
+        self.assertRegex(css, r'#reading\{font:var\(--ds-read\)')
         for sheet in (css, (ROOT/'shell/paper-bar.css').read_text()):
             self.assertIn('var(--ol-accent)', sheet)
             self.assertNotRegex(sheet, '#00695e|#94dfca')

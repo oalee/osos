@@ -174,8 +174,11 @@ require('node:assert/strict').equal(data.counts.answered,2)
         with patch.object(items,'live_kinds',return_value={'source'}):
             row = next(r for r in self.rows if r['url']==PAYWALLS)
             self.assertIn('Needs sources</strong> · Open',items.render_row(row,'en'))
-        self.assertEqual(len(detail.select('.steps li')),5)
-        self.assertEqual([a['href'] for a in detail.select('.steps a')],['#problem','#known'])
+        self.assertEqual(len(detail.select('main h1')),1)
+        self.assertEqual(len(detail.select('.problem-intro')),1)
+        self.assertFalse(detail.select('.steps'))
+        self.assertEqual([a['href'] for a in detail.select('.prail a')],
+                         ['#problem','#known','#views','#proposals','#results'])
         for stage in ('problem','known','views','proposals','results'):
             self.assertTrue(detail.find(id=stage))
 

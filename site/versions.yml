@@ -14,12 +14,12 @@ versions:
     id: live
     kind: release
     state: live
-    title: {en: The picture of open science, fa: تصویر علم باز}
-    what: {en: "Open science in the middle, its six named parts around it, the vision above and the video beside it.", fa: "علم باز در مرکز، شش بخش نام‌دار آن پیرامونش، چشم‌انداز بالای آن و ویدیو در کنار آن."}
-    changed: {en: "This is what everyone gets at the normal address.", fa: "این همان چیزی است که همه در نشانی معمول می‌بینند."}
-    date: 2026-12-12
-    by: {kind: ai, name: claude-opus-5-5}
-    commits: {tip: 430c9db}
+    title: {en: Science you can check, fa: علمی که می‌توانید بررسی کنید}
+    what: {en: "Compare a claim with its source and follow a possible correction through review.", fa: "یک ادعا را با منبعش مقایسه کنید و روند بررسی یک اصلاح پیشنهادی را دنبال کنید."}
+    changed: {en: "The example opens both home pages. The introduction video is linked from the learning section.", fa: "هر دو صفحهٔ آغازین با این مثال شروع می‌شوند. پیوند ویدیوی معرفی در بخش یادگیری است."}
+    date: 2026-12-24
+    by: {kind: ai, name: GPT-6}
+    commits: {tip: b8a314f0}
 
   - page: landing
     id: 2026-12-12-84521c1

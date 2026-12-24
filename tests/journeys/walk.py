@@ -27,7 +27,7 @@ ASSETS = {
     "/assets/osos-topbar.js": "topbar.js", "/assets/osos-topbar.css": "topbar.css",
     "/topbar.js": "topbar.js",
     **{"/en/_app/" + name: name for name in
-       ("problem.css", "pcards.css", "projects.css", "shell.css", "say.js", "problem.js",
+       ("listings.js", "listings.css", "ds.css", "problem.css", "pcards.css", "projects.css", "shell.css", "say.js", "problem.js",
         "items.css", "items.js", "item-browse.js")},
 }
 

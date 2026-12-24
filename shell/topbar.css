@@ -3,7 +3,7 @@
 :root{--ob-bg:#fbfaf7;--ob-panel:#fff;--ob-text:#1d1f23;--ob-muted:#585d65;--ob-line:#d9d5cb;--ob-accent:#1f5f8b;--ob-accent-bg:#e6f0f7}
 [data-theme=dark]{--ob-figure:brightness(.82);--ob-bg:#14171a;--ob-panel:#1b1f23;--ob-text:#e8e6e1;--ob-muted:#a5aab1;--ob-line:#30363c;--ob-accent:#86c0e8;--ob-accent-bg:#1f2f3b}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ob-figure:brightness(.82);--ob-bg:#14171a;--ob-panel:#1b1f23;--ob-text:#e8e6e1;--ob-muted:#a5aab1;--ob-line:#30363c;--ob-accent:#86c0e8;--ob-accent-bg:#1f2f3b}}
-#osos-bar{display:flex;align-items:center;gap:10px;padding:8px 16px;border-bottom:1px solid var(--ob-line);background:var(--ob-bg);color:var(--ob-text);position:sticky;top:0;z-index:1000;flex-wrap:wrap;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-sizing:border-box;min-height:56px}
+#osos-bar{display:flex;align-items:center;gap:10px;padding:8px 16px;border-bottom:1px solid var(--ob-line);background:var(--ob-bg);color:var(--ob-text);position:sticky;top:0;z-index:1000;flex-wrap:wrap;font:16px/1.4 var(--ds-body,system-ui);box-sizing:border-box;min-height:56px}
 #osos-bar *{box-sizing:border-box}
 #osos-bar .ob-brand{font-weight:700;font-size:20px;text-decoration:none;color:var(--ob-text);letter-spacing:.02em;padding:4px 2px}
 #osos-bar .ob-search{flex:1 1 220px;position:relative;max-width:520px;min-width:0}
@@ -50,11 +50,8 @@ body>header.top{display:none!important}
   #osos-bar .ob-searchbtn{display:inline-flex;justify-content:center;min-width:44px;padding:0}
   #osos-bar .ob-searchbtn[aria-expanded=true]{background:var(--ob-accent-bg);border-color:var(--ob-accent)}
   #osos-bar .ob-brand{display:inline-flex;align-items:center;min-height:44px;margin-inline-end:2px}
-      #osos-bar .ob-btn{padding:6px 10px;min-height:44px;font-size:15px}
+  #osos-bar .ob-btn{padding:6px 10px;min-height:44px;font-size:15px}
   #osos-bar input{min-height:44px}
-  #osos-bar .ob-themebtn{min-width:44px;justify-content:center;padding:0}
-  #osos-bar .ob-themebtn .ob-tx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  #osos-bar .ob-themebtn .ob-ic{display:inline;font-size:20px;line-height:1}
   #osos-bar .ob-results{min-width:0}
 }
 /* reader pages: the list of changes is not part of reader view; one quiet link to the source stays (see topbar.js) */
@@ -64,7 +61,8 @@ body>header.top{display:none!important}
 body:has(#osos-bar .ob-lang) .pagebar .langsw{display:none}
 @media print{#osos-bar,.osos-sub,.osos-note{display:none!important}}
 
-/* the bottom bar of the phone: seven targets, 44 px or more high, fixed (UX 2) */
+/* Reader pages enlarge the root font. Keep bar type independent of the article.
+   Phone navigation. Each target keeps its full label, including at text zoom. */
 .ob-dock{display:none}
 .ob-foot{margin:2rem 0 0;padding:14px 16px 18px;border-top:1px solid var(--ob-line);background:var(--ob-bg);color:var(--ob-muted);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .ob-foot .ob-footh{margin:0 0 4px;font-weight:600;color:var(--ob-text)}
@@ -78,15 +76,19 @@ body:has(#osos-bar .ob-lang) .pagebar .langsw{display:none}
 body:has(.ob-foot) footer.bar .sitenav{display:none}
 @media (max-width:760px){
   #osos-bar .ob-doors,#osos-bar .ob-add{min-height:44px;display:none}
-  .ob-foot{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
-  .ob-dock{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:1000;height:calc(60px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:var(--ob-bg);border-top:1px solid var(--ob-line);font:14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  .ob-dock a{min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 8px;color:var(--ob-text);text-decoration:none;font-weight:550}
-  .ob-dockrow{flex:1 1 auto;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;}
-  .ob-dockrow::-webkit-scrollbar{display:none}
-  .ob-dock > .ob-contribute{flex:none;border-inline-start:1px solid var(--ob-line);color:var(--ob-accent);font-weight:700}
-  .ob-dockrow a{flex:1 0 auto;min-width:44px;padding:0;white-space:nowrap}
-  /* Give longer labels their natural width and share spare space. */
-  .ob-dockrow:not(:lang(fa)){font-size:clamp(11px,3.1vw,14px)}
+  .ob-foot{padding-bottom:calc(16px + var(--ob-bottom,60px))}
+  .ob-dock{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:1000;
+    min-height:calc(56px + env(safe-area-inset-bottom,0px));box-sizing:border-box;
+    padding-bottom:env(safe-area-inset-bottom,0px);background:var(--ob-bg);border-top:1px solid var(--ob-line);
+    font:14px/1.4 var(--ds-body,system-ui)}
+  .ob-dockrow{display:flex;flex:1;flex-wrap:wrap}
+  #ob-dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;min-height:44px;min-width:44px;padding-inline:3px;
+    box-sizing:border-box;text-decoration:none;white-space:nowrap;font-weight:550}
+  .ob-dockrow a{flex:1 0 auto;color:var(--ob-text)}
+  .ob-dock > .ob-contribute{flex:none;background:var(--ob-accent);color:var(--ob-panel)}
+  #ob-dock > .ob-contribute{padding-inline:var(--ds-space-1);font-weight:700}
+  #ob-dock > .ob-contribute[aria-current]{background:var(--ob-accent-bg)}
   .ob-dock a[aria-current]{color:var(--ob-accent);font-weight:700;box-shadow:inset 0 3px 0 var(--ob-accent)}
   .ob-dock .ob-dockadd{flex:0 0 56px;padding:0;font-size:30px;font-weight:400;color:var(--ob-accent)}
   .ob-dock a:focus-visible{outline:3px solid var(--ob-accent);outline-offset:-3px}
@@ -94,7 +96,6 @@ body:has(.ob-foot) footer.bar .sitenav{display:none}
 @media print{.ob-dock,.ob-foot{display:none!important}}
 
 /* Versions control: the versions of this page (V4). A panel under the bar; on a phone a sheet from the bottom. */
-#osos-bar .ob-vers .ob-ic{display:none}
 #osos-bar .ob-versheet{position:absolute;top:100%;inset-inline-end:16px;width:min(26rem,calc(100vw - 24px));max-height:75vh;overflow:auto;background:var(--ob-panel);color:var(--ob-text);border:1px solid var(--ob-line);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.25);padding:12px 14px;z-index:1003;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 #osos-bar .ob-versheet[hidden]{display:none}
 #osos-bar .ob-vclose{float:inline-end;border:1px solid var(--ob-line);background:var(--ob-bg);color:var(--ob-text);border-radius:8px;min-height:44px;padding:0 10px;font:inherit;cursor:pointer}
@@ -110,9 +111,6 @@ body:has(.ob-foot) footer.bar .sitenav{display:none}
 #osos-bar .ob-vlinks{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 0;padding-top:8px;border-top:1px solid var(--ob-line)}
 #osos-bar .ob-vlinks a{color:var(--ob-accent);padding:10px 0;min-height:44px;display:inline-block}
 @media (max-width:760px){
-  #osos-bar .ob-vers{min-width:44px;justify-content:center;padding:0}
-  #osos-bar .ob-vers .ob-tx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  #osos-bar .ob-vers .ob-ic{display:inline;font-size:20px;line-height:1}
   #osos-bar .ob-versheet{position:fixed;inset-inline:0;top:auto;bottom:0;width:auto;max-height:70vh;border-radius:14px 14px 0 0;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
 }
 body:has(#ob-versheet:not([hidden])) .ob-dock{display:none}
@@ -130,7 +128,7 @@ details.ob-design{font-size:14px;color:var(--ob-muted);border-bottom:1px solid v
 .ob-designs a[aria-current] strong:after{content:" ✓"}
 #osos-bar .ob-designs{grid-template-columns:1fr}
 
-/* The eight platforms (docs/DESIGN-2026-12-16-PLATFORMS.md section 2): one row that never wraps; the note (basics, invite, English) under the word */
+/* Section links and optional access notes. */
 #osos-bar .ob-door{min-width:44px;flex-direction:column;justify-content:center;line-height:1.15;white-space:nowrap;flex:0 0 auto}
 #osos-bar .ob-dn,.ob-dock .ob-dn{display:block;font-size:11px;font-weight:400;color:var(--ob-muted);line-height:1.1}
 #osos-bar .ob-door[aria-current] .ob-dn,.ob-dock a[aria-current] .ob-dn{color:inherit}
@@ -143,7 +141,7 @@ details.ob-design{font-size:14px;color:var(--ob-muted);border-bottom:1px solid v
   #osos-bar .ob-brand,#osos-bar .ob-btn,#osos-bar .ob-lang{flex:0 0 auto;white-space:nowrap}
   #osos-bar .ob-search{flex:1 1 160px;min-width:120px;margin-inline-start:auto}
 }
-@media (min-width:1280px) and (max-width:1440px){
+@media (min-width:1280px) and (max-width:1599px){
   #osos-bar{gap:6px}
   #osos-bar .ob-door{padding-inline:9px}
   #osos-bar .ob-btn{padding-inline:10px}
@@ -156,7 +154,7 @@ details.ob-design{font-size:14px;color:var(--ob-muted);border-bottom:1px solid v
   #osos-bar .ob-addtx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   #osos-bar .ob-add{min-width:44px;justify-content:center;padding:0}
 }
-@media (min-width:761px) and (max-width:1440px), (max-width:599px){
+@media (max-width:1599px){
   #osos-bar .ob-morebtn{display:inline-flex;justify-content:center;min-width:44px;padding:0}
   #osos-bar .ob-extra{display:none;position:absolute;top:100%;inset-inline-end:16px;flex-direction:column;gap:4px;padding:8px;background:var(--ob-panel);border:1px solid var(--ob-line);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.22);z-index:1002;min-width:180px}
   #osos-bar .ob-extra.ob-open{display:flex}
@@ -185,25 +183,30 @@ html:root{scroll-padding-block:var(--ob-top,56px) var(--ob-bottom,0px)}
 @media print{#ob-skip{display:none}}
 
 #osos-bar .ob-action{display:none}
-@media (min-width:600px){
+@media (min-width:1000px){
   #osos-bar .ob-action{display:inline}
   #osos-bar :is(.ob-searchbtn,.ob-morebtn){padding-inline:8px;gap:4px}
 }
-@media (min-width:600px) and (max-width:760px){
-  #osos-bar :is(.ob-themebtn,.ob-vers) .ob-tx{position:static;width:auto;height:auto;clip:auto}
-  #osos-bar :is(.ob-themebtn,.ob-vers){padding-inline:10px}
-  #osos-bar :is(.ob-themebtn,.ob-vers) .ob-ic{display:none}
+#osos-bar > .ob-contribute {
+  display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none;
+  background:var(--ob-accent);color:var(--ob-panel);border-radius:var(--ds-radius-control);
+  padding-inline:var(--ds-space-2);
 }
-#osos-bar > .ob-contribute,.ob-about a,.ob-about button{display:inline-flex;align-items:center;min-height:44px;color:var(--ob-accent);padding-inline:6px}
+.ob-about a,.ob-about button{display:inline-flex;align-items:center;min-height:44px;color:var(--ob-accent);padding-inline:6px}
 .ob-about{background:var(--ob-bg);color:var(--ob-text);border:1px solid var(--ob-line);border-radius:14px;min-inline-size:75vw;max-inline-size:95vw}
 .ob-about::backdrop{background:#0006}
 .ob-about a{display:flex;padding-inline-end:52px}
 .ob-about button{position:absolute;inset-inline-end:8px;inset-block-start:12px;justify-content:center;min-width:44px;background:transparent;border:none;font-size:24px}
 @media(max-width:760px){#osos-bar > .ob-contribute{display:none}}
-@media(min-width:761px) and (max-width:1100px){
+@media(min-width:761px) and (max-width:1199px){
   #osos-bar .ob-door{padding-inline:4px;font-size:14px}
   #osos-bar{gap:3px;padding-inline:5px}
   #osos-bar > .ob-contribute{font-size:14px}
+  #osos-bar .ob-btn{font-size:14px;padding-inline:6px;min-width:44px;justify-content:center}
+}
+@media(min-width:761px) and (max-width:999px){
+  #osos-bar .ob-brand{font-size:16px;line-height:1.15;letter-spacing:normal;max-width:7em;white-space:normal}
+  #osos-bar > .ob-contribute{padding-inline:var(--ds-space-1)}
 }
 
 #osos-bar .ob-account{flex:none;display:flex;gap:4px}
@@ -212,18 +215,20 @@ html:root{scroll-padding-block:var(--ob-top,56px) var(--ob-bottom,0px)}
 #osos-bar .ob-account summary::-webkit-details-marker{display:none}
 #osos-bar .ob-account-links{position:absolute;inset-inline-end:10px;top:100%;display:grid;max-width:min(20rem,90vw);overflow-wrap:anywhere;padding:14px;background:var(--ob-panel);border:1px solid var(--ob-line);border-radius:10px;box-shadow:0 6px 24px #0002;z-index:1004}
 #osos-bar .ob-account-links a,#account-noscript a{display:flex;align-items:center;color:var(--ob-accent);padding-inline:6px;min-height:44px}
+/* Keep the brand, language and both account links on the same row. */
 @media(max-width:599px){
   #osos-bar{gap:3px;padding-inline:5px}
-  #osos-bar .ob-account .ob-btn,#osos-bar .ob-lang{padding-inline:6px}
-}
-/* Keep both account links and the language switch on the 375px row. */
-@media(max-width:599px){
-  html:lang(en) #osos-bar .ob-brand{font-size:15px;margin-inline-end:0}
-  html:lang(en) #osos-bar .ob-account .ob-btn,html:lang(en) #osos-bar .ob-lang{
+  #osos-bar .ob-brand{font-size:15px;line-height:1.15;letter-spacing:normal;margin-inline-end:auto;flex:1;min-width:0}
+  #osos-bar .ob-lang,#osos-bar .ob-account .ob-btn{
     font-size:14px;min-width:44px;justify-content:center;padding-inline:4px}
-  #osos-bar .ob-brand{line-height:1.1;max-width:7em;letter-spacing:normal;white-space:normal;overflow-wrap:anywhere}
 }
-@media(max-width:1440px){
+@media(max-width:349px){
+  #osos-bar{gap:1px;padding-inline:2px}
+  #osos-bar .ob-brand{font-size:14px;padding-inline:0}
+  #osos-bar .ob-account{gap:1px}
+  #osos-bar .ob-lang,#osos-bar .ob-account .ob-btn{padding-inline:2px}
+}
+@media(max-width:1599px){
   #osos-bar .ob-join-full{display:none}
   #osos-bar .ob-join-short{display:inline}
 }
@@ -269,8 +274,6 @@ html:root{scroll-padding-block:var(--ob-top,56px) var(--ob-bottom,0px)}
   }
   #osos-bar .ob-extra .ob-btn { flex-shrink: 0; }
   #osos-bar input { font-size: 16px; }
-  .ob-dockrow:lang(en), .ob-dockrow:lang(en) .ob-dn { font-size: max(13px, 1em); }
-  .ob-dockrow:lang(en) a { padding-inline: 5px; }
   body, .ob-foot, main, article, [role=main], dialog { overflow-wrap: anywhere; }
   /* Keep mixed-direction runs and wide formulae in the reader column. */
   article#reading > div, article#reading > section { max-width: 100%; overflow-x: auto; }
@@ -315,13 +318,6 @@ html:root{scroll-padding-block:var(--ob-top,56px) var(--ob-bottom,0px)}
 }
 #osos-bar .ob-unread{padding-inline:.38em;border-radius:1em;background:var(--ob-accent);color:var(--ob-bg);font-size:.8rem;font-variant-numeric:tabular-nums}
 #osos-bar .ob-notice-status{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
-.ob-dockrow.more-left{--fade-left:transparent}
-.ob-dockrow.more-right{--fade-right:transparent}
-.ob-dockrow.more-left,.ob-dockrow.more-right{
-  mask-image:linear-gradient(to right,var(--fade-left,black),black 26px,black calc(100% - 26px),var(--fade-right,black));
-  scroll-padding-inline:26px
-}
-
 [data-record-version]:not([hidden]) {
   margin-block:1rem; padding:.85rem 1rem; border-inline-start:.25rem solid var(--ob-accent);
   color:var(--ob-text); background:var(--ob-accent-bg); overflow-wrap:anywhere; line-height:1.55;

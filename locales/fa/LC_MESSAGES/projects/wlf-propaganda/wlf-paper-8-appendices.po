@@ -12,11 +12,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. type: Title #
 #: projects/wlf-propaganda/wlf-paper-8-appendices.md
 #, no-wrap
 msgid "Appendices"
-msgstr ""
+msgstr "پیوست‌ها"
 
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper-8-appendices.md

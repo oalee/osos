@@ -1,5 +1,9 @@
-"""Offline EN/FA brand checks. Run python3 -B tests/test_brand.py."""
+"""Run python3 -B tests/test_brand.py [DIST] to include the built EN/FA pages."""
+from html.parser import HTMLParser
+import json
 from pathlib import Path
+import re
+from tempfile import TemporaryDirectory
 import sys
 import unittest
 from unittest.mock import patch
@@ -11,9 +15,94 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import brand
 import about_page
-from build_hooks.reader_brand import render
+from build_hooks.reader_brand import build, render
 import how_page
-import landing_home
+import landing_fixture
+
+
+class PublicWords(HTMLParser):
+    """Check reader text independently of the builder, including accessible names."""
+    ignored = {"script", "style", "pre", "code", "q", "blockquote", "cite", "textarea", "ins", "del"}
+    titles = {"title", "h1", "h2", "h3", "h4", "h5", "h6"}
+    technical = brand.TECHNICAL.removesuffix(" (OSOS)")
+
+    def __init__(self, route):
+        super().__init__()
+        self.route = route
+        self.skip = []
+        self.heading = None
+        self.source_name = False
+        self.errors = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.ignored:
+            self.skip.append(tag)
+        if self.skip:
+            return
+        attrs = dict(attrs)
+        if tag in self.titles:
+            self.heading = attrs.get("lang", "")
+        if tag == "bdi" and attrs.get("lang") == "en" and self.route.startswith("fa/people/"):
+            self.source_name = True
+        for key in ("aria-label", "alt", "placeholder", "title"):
+            self.check(attrs.get(key) or "")
+        if tag == "meta" and attrs.get("name") == "description":
+            self.check(attrs.get("content") or "")
+
+    def handle_endtag(self, tag):
+        if self.skip and self.skip[-1] == tag:
+            self.skip.pop()
+        if tag in self.titles:
+            self.heading = None
+        if tag == "bdi":
+            self.source_name = False
+
+    def check(self, text):
+        for phrase in (brand.TECHNICAL, f"OSOS stands for {self.technical}", f"OSOS ({self.technical})"):
+            text = text.replace(phrase, "")
+        # File names are identifiers, not public labels.
+        text = re.sub(r"[\w-]+-OSOS\.md\b", "", text)
+        if re.search(r"\bOSOS\b|اوسوس|BrandName(?:En|Fa)", text):
+            self.errors.append(text.strip()[:120])
+
+    def handle_data(self, text):
+        if self.skip:
+            return
+        self.check(text)
+        if self.heading is not None and self.route.startswith("fa/"):
+            source = self.route.startswith("fa/item/work/") and self.heading == "en"
+            if not source and not self.source_name and re.search(r"[A-Za-z][A-Za-z ,’'():-]{23,}[A-Za-z]", text):
+                self.errors.append(text.strip()[:120])
+
+
+def problems(source, route):
+    # Commit messages, release text and revision diffs quote historical wording.
+    if re.match(r"^(en|fa)/(versions/|(papers/[^/]+|osos-paper)/(changes/|versions/v[0-9]))", route):
+        return []
+    parser = PublicWords(route)
+    parser.feed(source)
+    parser.close()
+    return parser.errors
+
+
+def scan(root):
+    count = 0
+    failed = []
+    for lang in ("en", "fa"):
+        pages = 0
+        for path in (root / lang).rglob("*.html"):
+            if path.is_symlink():
+                continue
+            pages += 1
+            route = path.relative_to(root).as_posix()
+            errors = problems(path.read_text(encoding="utf-8"), route)
+            if errors:
+                failed.append((route, errors[:2]))
+        if not pages:
+            raise ValueError(f"No {lang} HTML pages in {root}")
+        count += pages
+    print(f"Checked {count} HTML pages. {len(failed)} pages need attention.")
+    return failed
 
 
 class Brand(unittest.TestCase):
@@ -69,15 +158,13 @@ class Brand(unittest.TestCase):
                          f"<h1>The vision of {brand.EN}</h1>")
 
     def test_public_and_technical_names(self):
-        cfg = yaml.safe_load((ROOT / "site/landing.yml").read_text())
-        home = dict(cfg["home"], provenance=cfg["home_provenance"], _langs=["en", "fa"])
         about = yaml.safe_load((ROOT / "site/about.yml").read_text())
         for lang, name in brand.DATA["name"].items():
-            landing = BeautifulSoup(landing_home.page(home, lang, "", None, None), "html.parser")
+            landing = BeautifulSoup(landing_fixture.home(lang), "html.parser")
             directory = BeautifulSoup(about_page.page(about[lang], lang), "html.parser")
             how = BeautifulSoup(how_page.page(how_page.config(), lang), "html.parser")
-            self.assertEqual(landing.title.text, name)
-            self.assertEqual(landing.select_one(".ld-kicker").text, name + " · " + brand.DATA["descriptor"][lang])
+            self.assertTrue(landing.title.text.endswith(" · " + name))
+            self.assertEqual(landing.select_one(".hero .label").text, name)
             self.assertIn(name, directory.title.text)
             self.assertTrue(directory.select_one(f'a[href="/{lang}/how-it-works/#method"]'))
             self.assertEqual(how.text.count("OSOS"), 1)
@@ -103,10 +190,75 @@ class Brand(unittest.TestCase):
         self.assertIn(f'href="/fa/">{brand.FA}</a>', result)
         self.assertIn(protected, result)
         self.assertEqual(render(result, "fa/wiki-science/index.html"), result)
-        record = '<title>OSOS in 2026 · OSOS</title><main><p>We chose OSOS in 2026.</p><p>About OSOS</p></main>'
+        record = '<title>About OSOS · OSOS</title><main><q>We chose OSOS in 2026.</q><p>About OSOS</p></main>'
         self.assertEqual(render(record, "en/record/osos-i-001/index.html"),
-                         record.replace(" · OSOS", f" · {brand.EN}"))
+                         f'<title>About {brand.EN} · {brand.EN}</title><main><q>We chose OSOS in 2026.</q>'
+                         f'<p>About {brand.EN}</p></main>')
+
+    def test_running_text_and_accessible_labels(self):
+        for route in ("en/people/maintainer/", "en/projects/osos/", "en/records/osos/I-001/"):
+            page = ('<p>Started OSOS.</p><h2>What OSOS is for</h2>'
+                    '<a href="/en/projects/osos/" aria-label="OSOS project">OSOS</a>'
+                    f'<p>{brand.TECHNICAL}. More about OSOS.</p>')
+            self.assertEqual(len(problems(page, route)), 5)
+            result = render(page, route)
+            self.assertEqual(problems(result, route), [])
+            self.assertIn(f"Started {brand.EN}.", result)
+            self.assertIn(brand.TECHNICAL, result)
+            self.assertIn('href="/en/projects/osos/"', result)
+            self.assertEqual(render(result, route), result)
+        self.assertEqual(problems('<q>OSOS</q><code>OSOS</code>', 'fa/about/'), [])
+        self.assertEqual(problems('<p>OSOS</p>', 'en/osos-paper/changes/1/'), [])
+
+    def test_filters_and_project_trail_use_the_rendered_names(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            rows = root / "fa/people/rows.json"
+            doors = root / "api/doors.json"
+            script = root / "assets/osos-doors.js"
+            for path in (rows, doors, script):
+                path.parent.mkdir(parents=True, exist_ok=True)
+            rows.write_text(json.dumps([{"title": "BrandNameEn platform", "url": "/fa/projects/osos/",
+                                         "search": "OSOS", "summary": "ساختن OSOS"}], ensure_ascii=False))
+            doors.write_text(json.dumps({"projects": {"join": {
+                "title": "Join, participation officers and the Presidential Hackathon"}}}))
+            script.write_text((ROOT / "assets/osos-doors.js").read_text())
+            build(root)
+            data = json.loads(rows.read_text())[0]
+            self.assertIn(brand.FA, data["title"])
+            self.assertIn(brand.FA, data["summary"])
+            self.assertEqual(data["url"], "/fa/projects/osos/")
+            self.assertEqual(data["search"], "OSOS")
+            self.assertIn("مشارکت", json.loads(doors.read_text())["projects"]["join"]["title_fa"])
+            self.assertNotIn("text: 'OSOS'", script.read_text())
+            self.assertIn(brand.FA, script.read_text())
+            self.assertIn(brand.EN, script.read_text())
+
+    def test_translated_title_and_source(self):
+        page = ('<title>Join, participation officers and the Presidential Hackathon · OSOS</title>'
+                '<h1 lang="en" dir="ltr">Join, participation officers and the Presidential Hackathon</h1>'
+                '<p>اوسوس</p><a href="/fa/item/work/abc/">A history of digital democracy</a>')
+        route = "fa/taiwan-join/index.html"
+        self.assertTrue(problems(page, route))
+        result = render(page, route)
+        self.assertEqual(problems(result, route), [])
+        doc = BeautifulSoup(result, "html.parser")
+        self.assertEqual(doc.h1["dir"], "rtl")
+        self.assertEqual(doc.h1["lang"], "fa")
+        self.assertIn("مشارکت", doc.h1.text)
+        self.assertEqual(doc.title.text, doc.h1.text + " · " + brand.FA)
+        self.assertEqual(doc.a["lang"], "en")
+        self.assertIn("پیش‌نویس هوش مصنوعی", doc.text)
+        self.assertEqual(render(result, route), result)
+        self.assertTrue(problems('<h1>Research titles must be translated</h1>', "fa/item/work/a/"))
+        self.assertFalse(problems('<h1 lang="en">Title of an original English source</h1>', "fa/item/work/a/"))
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 2 and Path(sys.argv[1]).is_dir():
+        failures = scan(Path(sys.argv.pop()))
+        for route, texts in failures[:30]:
+            print(route, texts)
+        if failures:
+            sys.exit(1)
     unittest.main()

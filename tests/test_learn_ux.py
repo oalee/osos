@@ -168,7 +168,11 @@ class Learn(unittest.TestCase):
         self.assertTrue(doc.select_one('.lg-gaps .lg-missing li'))
         for slug in ('learn', 'learn/what-open-science-is'):
             doc = soup(self.site.page(slug))
-            self.assertTrue(doc.select_one('a[href="#open-problems"]'))
+            if slug == 'learn':
+                self.assertEqual([a['href'] for a in doc.select('main a[href^="/en/problems/"]')], ['/en/problems/'])
+                self.assertFalse(doc.select('.lnoth'))
+            else:
+                self.assertTrue(doc.select_one('a[href="#open-problems"]'))
             self.assertTrue(doc.select_one('#open-problems a[href^="/en/problems/"]'))
             group = doc.select_one('[data-topic="what-open-science-is"]')
             self.assertIn('?path=what-open-science-is', group.select_one('ol a')['href'])

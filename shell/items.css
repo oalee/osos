@@ -1,8 +1,6 @@
 .items{--ink:var(--ob-text,var(--text));--blue:var(--ol-accent,var(--accent));
   --tint:var(--ol-accent-bg,var(--accent-bg));color:var(--ink);
-  font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  max-width:1100px;margin:auto;padding:12px 16px 40px;overflow-wrap:anywhere}
-.items:lang(fa){font-family:Vazirmatn,Tahoma,system-ui,sans-serif}
+  max-width:1100px;margin:auto;overflow-wrap:anywhere}
 .items,.items *{box-sizing:border-box}
 .items dialog:not([open]),.items [hidden]{display:none!important}
 .items a{color:var(--blue);text-underline-offset:.2em;display:inline-flex;align-items:center;min-height:44px;min-width:44px}
@@ -85,7 +83,6 @@
   .items .part summary{font-size:20px}
 }
 @media(max-width:760px){
-  .items{padding-inline:12px}
   .item-nav{gap:12px;margin-bottom:12px}.item-nav a{font-size:14px;gap:4px}
   .item-tabs a{padding-inline:10px}
   .item-map{font-size:14px}
@@ -278,3 +275,13 @@
 .items .idea-example h2{font-size:19px;margin:0 0 6px}
 .items .idea-example a{text-decoration:underline}
 .rp .rp-experiment a{display:inline-flex;align-items:center;min-block-size:44px;font-weight:600}
+
+.items .idea-intro{padding:0 0 var(--ds-space-2);background:transparent}
+.items .idea-intro h1{font-size:clamp(var(--ds-subtitle),4vw,var(--ds-title));margin-block:var(--ds-space-1)}
+.items .idea-intro .ol-lead{font-size:var(--ds-read);line-height:1.55}
+.items .idea-intro .idea-problem{border-inline-start:3px solid var(--ds-accent);padding:var(--ds-space-1) var(--ds-space-2);background:var(--ds-tint)}
+.items .idea-problem a{display:inline}
+.items .item-fold{border-block-start:1px solid var(--line)}
+.items .item-fold>summary{padding-block:10px}
+.items .search-form{background:transparent;margin-block-end:var(--ds-space-1)}
+.items .search-form input{width:min(100%,68ch);background:var(--ds-sheet);border-radius:var(--ds-radius-control);padding:var(--ds-space-2)}

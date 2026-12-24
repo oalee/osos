@@ -48,15 +48,21 @@ class Research(unittest.TestCase):
                 self.assertEqual(header.h1.text, r['t'])
                 self.assertTrue(header.select_one('.project-question').text.endswith('?'))
                 self.assertIn(r['q'].lower(), r['y'])
-                self.assertEqual([x.text for x in header.select('dt')],
-                                 ['Status', 'People', 'Repository', 'Papers', 'Problems', 'Help needed'])
+                fields = [x.text for x in header.select('dt')]
+                order = ['Status', 'People', 'Help needed', 'Papers', 'Problems', 'Repository']
+                self.assertEqual(fields, [f for f in order if f in fields])
+                self.assertEqual(fields[0], 'Status')
+                self.assertEqual('Papers' in fields, bool(r.get('paper')))
+                self.assertEqual('Problems' in fields, bool(r['problems']))
+                self.assertLessEqual(len(header.select('.summary-help a')), 1)
+                self.assertNotRegex(doc.text, 'No public credits|No paper listed|No problem linked|No current request|Not yet:')
                 self.assertTrue(all(x.text.strip() for x in header.select('dd')))
                 self.assertTrue(header.select_one('.summary-repo a[href^="/git/"]'))
                 self.assertNotRegex(header.text, r'\b[A-Z]+-\d+|/home/|/tmp/|localhost|127\.0\.0\.1|requirement/')
                 for a in header.select('a[href^="#"]'):
                     self.assertTrue(doc.find(id=a['href'][1:]))
-        self.assertIn('No public credits', self.home('taiwan-join'))
-        self.assertIn('No paper listed', self.home('taiwan-join'))
+        self.assertNotIn('People', soup(self.home('taiwan-join')).header.text)
+        self.assertNotIn('Papers', soup(self.home('taiwan-join')).header.text)
         self.assertIn('The ladder on the landing page', self.home('levels-of-depth'))
         self.assertEqual(pp.state_of('done', False, [], False), 'Done')
 
@@ -100,6 +106,30 @@ class Research(unittest.TestCase):
         self.assertTrue(doc.select_one('#help'))
         self.assertTrue(doc.select_one('#answer'))
 
+    def test_project_list_and_overview_agree_for_every_project(self):
+        import idea_map
+        from scale_places import subjects
+        errors = []
+        graph = idea_map.placement_graph(idea_map.load_graph(), errors)
+        self.assertFalse(errors)
+        self.assertEqual(set(self.projects), {k for k, v in graph.items() if v['kind']=='project'})
+        for slug, row in self.projects.items():
+            with self.subTest(slug=slug):
+                direct, _ = subjects(graph, graph, slug)
+                expected = {'/en/problems/'+ref.split('/')[1]+'/':graph[ref]['title']
+                            for ref in direct if ref.startswith('problem/')}
+                nav = pp.tabs(slug, None)
+                header = soup(pp.home_body(slug, self.entries[slug], self.entries,
+                                           '/fixture', row, nav)).select_one('.project-summary')
+                card = soup(pp.card_html(row, pp.STR['en']))
+                for doc, selector in [(header,'.summary-problems a'),(card,'.pc-ans')]:
+                    links = doc.select(selector)
+                    self.assertEqual(len(links), len(expected))
+                    self.assertEqual({a['href']:a.text for a in links}, expected)
+                self.assertEqual(len(header.select('.summary-help a')), 1)
+        self.assertEqual(len(self.projects['osos']['problems']), 2)
+        self.assertNotIn('P-005', pp.ladder.inline('It matters ([P-005](../../decisions.md#p-005)).'))
+
     def test_bidirectional_links_only_for_registered_problems(self):
         ds = [d for _, d in problems.problems()]
         with patch.object(problems, 'messages', return_value=[]):
@@ -107,14 +137,11 @@ class Research(unittest.TestCase):
             for d in ds:
                 doc = soup(problems.page(d, *graph, self.rows, ds))
                 url = f'/en/problems/{d["id"]}/'
-                expected = {r['u'] for r in self.projects.values()
-                            if r['s'] == d.get('case') or 'problem/'+d['id'] in r['m']}
+                expected = {r['u'] for r in self.projects.values() if r['s']==d.get('case')
+                            or url in {x['url'] for x in r['problems']}}
                 for selector in ('.problem-projects a', '#results .pc-t a'):
                     self.assertEqual({a['href'] for a in doc.select(selector)}, expected)
-                for r in self.projects.values():
-                    self.assertEqual(url in {x['url'] for x in r['problems']}, r['u'] in expected)
         self.assertGreaterEqual(len(self.projects[STUDY]['problems']), 2)
-        self.assertFalse(self.projects['osos']['problems'])
 
     def test_all_static_views_filter_individual_matches(self):
         for group in pp.GROUPS:

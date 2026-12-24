@@ -310,7 +310,7 @@ class Reader:
             if asset == 'topbar.js':
                 text = brand.script(text)
             if asset=='topbar.css':
-                text += (items.ROOT/'shell/look.css').read_text()
+                text = (items.ROOT/'shell/ds.css').read_text() + text + (items.ROOT/'shell/look.css').read_text()
             return 200,mime,text
         match = re.fullmatch(r'/(en|fa)/(ideas|problems|questions)/((?:[a-z0-9_-]+/)*)',path)
         if not match:

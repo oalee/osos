@@ -32,7 +32,7 @@ en:
         - {text: "Costs", sub: "What this has cost so far", href: "/en/finances/"}
         - {text: "Who made what", sub: "Who wrote and checked each page", href: "/en/provenance/"}
         - {text: "Versions", sub: "Every stored version of every main page", href: "/versions/"}
-        - {text: "Who is here", sub: "The people on the platform", href: "/en/people/"}
+        - {text: "People active here", sub: "People of science (history)", href: "/en/people/"}
     - h: "Tools"
       items:
         - {text: "Write and review", sub: "Sign up for free to propose changes to open papers. Co-writing takes an invitation.", href: "/edit/"}
@@ -64,7 +64,7 @@ fa:
         - {text: "هزینه‌ها", sub: "تا اینجا چه هزینه‌ای داشته", href: "/fa/finances/"}
         - {text: "چه کسی چه ساخته", sub: "خاستگاه هر صفحه", href: "/fa/provenance/"}
         - {text: "نسخه‌ها", sub: "هر نسخهٔ ذخیره‌شدهٔ هر صفحهٔ اصلی", href: "/fa/versions/"}
-        - {text: "چه کسانی اینجا هستند", sub: "افراد روی پلتفرم", href: "/fa/people/"}
+        - {text: "افراد فعال اینجا", sub: "دانشمندان در تاریخ", href: "/fa/people/"}
     - h: "ابزار‌ها"
       items:
         - {text: "نوشتن و بازبینی", sub: "ویرایشگر مشترک مقاله‌ها (فعلاً با دعوت)", href: "/edit/"}

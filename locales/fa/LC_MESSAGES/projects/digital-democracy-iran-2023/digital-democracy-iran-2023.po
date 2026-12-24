@@ -42,11 +42,12 @@ msgstr ""
 msgid "iranian-studies"
 msgstr ""
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. type: Title #
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
 #, no-wrap
 msgid "Digital democracy for Iran: open science research (2023)"
-msgstr ""
+msgstr "دموکراسی دیجیتال برای ایران، پژوهشی با روش علم باز (۲۰۲۳)"
 
 #. type: Plain text
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md

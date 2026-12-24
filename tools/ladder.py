@@ -79,11 +79,11 @@ def video_info(stem, title, pub):
 
 
 def inline(s):
-    s = re.sub(r"\s*\((?:[A-Z]{1,2}-\d+(?:[,;] ?)?)+\)", "", s)     # record codes are for addresses, not for people
     s = E(s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
     s = re.sub(r"\[([^\]]+)\]\((?:https?:|/)[^)]*\)", r"\1", s)
     s = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", s)
+    s = re.sub(r"\s*\((?:[A-Z]{1,2}-\d+(?:[,;] ?)?)+\)", "", s)     # record codes are for addresses, not for people
     return re.sub(r"`([^`]+)`", r"\1", s)
 
 

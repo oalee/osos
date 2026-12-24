@@ -21,8 +21,8 @@ SLUG = "open-science-civic-tech"
 PDF = f"/papers/{SLUG}/latest.pdf"
 ACTIVITY = f"/api/papers/{SLUG}/activity.json"
 MARKERS = {
-    "/en/": (b'<html lang="en"', b"landing-v3.css"),
-    "/fa/": (b'<html lang="fa" dir="rtl"', b"landing-v3.css"),
+    "/en/": (b'<html lang="en"', b"landing-next.css"),
+    "/fa/": (b'<html lang="fa" dir="rtl"', b"landing-next.css"),
     "/en/papers/": (b"<h1>Papers</h1>", SLUG.encode()),
     f"/en/papers/{SLUG}/": (f'data-paper="{SLUG}"'.encode(), b'id="reading"'),
     PDF: (b"%PDF-",),

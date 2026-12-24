@@ -28,3 +28,12 @@ en:
   trials: Landing page trials
   live: Live page
   versions: Versions
+  kicker: BrandNameEn · BrandDescriptorEn
+  system: How it works
+  parts: The system design
+  credit: AI draft, not reviewed by a person.
+  links:
+    - {text: Read the papers, href: /en/papers/}
+    - {text: Start learning, href: /en/learn/}
+    - {text: See the problems, href: /en/problems/}
+    - {text: Contribute to a paper or the platform, href: /en/contribute/}

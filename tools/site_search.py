@@ -294,13 +294,17 @@ def results_page(root, lang, rows, projection):
                       f'<p class="item-summary" dir="auto">{escape(row["text"][:150])}</p>'
                       f'<div class="item-meta">{escape(row["label"])}</div></div></li>')
         groups[kind].append(markup)
-    hints = '' if fa else (f'data-hint="{escape(items.label(lang,"Type a word or a name to search " + brand.EN + "."))}" '
+    hints = 'placeholder="جست‌وجو در سایت"' if fa else (f'data-hint="{escape(items.label(lang,"Type a word or a name to search " + brand.EN + "."))}" '
                            f'data-error="{items.label(lang,"Search unavailable")}" '
                            f'placeholder="{escape(items.label(lang,"Search " + brand.EN))}"')
-    body = (f'<h1>{title}</h1><input hidden type="search" id="all-query" maxlength="120" '
-            f'{hints} aria-label="{items.label(lang,"Search")}" autocomplete="off" dir="auto">'
-            '<nav class="item-tabs"></nav><p role="status" id="search-total"></p>'
-            f'<noscript>{hint}</noscript><div id="all-results">')
+    # Search stays in the browser. Do not send the query to a static URL
+    # when scripts are unavailable or the index is still loading.
+    body = (f'<h1>{title}</h1><form class="ds search-form" role="search">'
+            f'<input type="search" id="all-query" maxlength="120" {hints} '
+            f'aria-label="{items.label(lang,"Search")}" aria-describedby="search-total" autocomplete="off" dir="auto">'
+            '<button hidden disabled type="submit"></button></form>'
+            f'<nav class="item-tabs"></nav><p role="status" id="search-total"><noscript>{hint}</noscript></p>'
+            '<div id="all-results">')
     for kind, group in groups.items():
         body += (f'<section data-kind="{kind}"><h2>{kind_label(kind, lang)}</h2>'
                  f'<ol class="item-list">{"".join(group)}</ol></section>')
@@ -311,7 +315,7 @@ def results_page(root, lang, rows, projection):
         body += ('<script defer src="../_app/search.js"></script>'
                  '<script defer src="../_app/search-page.js"></script>')
     mirror = '/en/search/' if fa else '/fa/search/'
-    html = items.document(lang,title,body,mirror)
+    html = items.document(lang,title,body,mirror,styles=items.DS)
     if not fa:
         html = html.replace('href="/en/_app/', 'href="../_app/')
     write_asset(root, f'{lang}/search/index.html', html)

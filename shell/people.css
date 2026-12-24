@@ -56,13 +56,8 @@
 .people .profile-work dd{font-weight:bold;font-variant-numeric:tabular-nums}
 .people :is(h1,.lead,.pm){overflow-wrap:anywhere}
 
-/* The old timeline anchors still work, including with scripts disabled. */
-@supports selector(:has(*)){
-  .directory:not(:has(#science:target,#science :target)) #science,
-  .directory:has(#science:target,#science :target) #members{display:none}
-}
 .directory #science,.directory #members{scroll-margin-block-start:5rem}
-.directory #science{max-width:760px;margin:auto}
+.directory #science{max-width:760px;margin:48px auto 0}
 .directory .item-row{grid-template-columns:42px minmax(0,1fr) auto;align-items:start;padding-block:8px}
 .directory .initial{display:inline-grid;place-items:center;vertical-align:middle;border-radius:50%;
   width:40px;height:40px;font-size:18px;font-weight:650;background:var(--tint);color:var(--blue)}
@@ -175,7 +170,7 @@
 .people-one{max-width:980px;margin:auto;font-size:16px}
 .people-one h1{margin:8px 0 16px;line-height:1.2;font-size:34px}
 .people-one .find,.people-one .picks,.people-one .picks label,
-.people-one .scope,.people-one h2,.people-one nav{display:flex;align-items:center}
+.people-one .scope,.people-one h3,.people-one nav{display:flex;align-items:center}
 .people-one input[type=search],.people-one select,.people-one button{
   min-height:44px;background:var(--panel);color:var(--ink);border:1px solid var(--muted);
   border-radius:8px;padding:8px 10px;font:inherit}
@@ -188,6 +183,7 @@
 .people-one legend{padding:0}
 .people-one .picks label{display:inline-flex;min-height:44px;margin-right:14px;cursor:pointer}
 .people-one .picks input{width:18px;height:18px;min-width:0;min-height:0;margin:0 6px 0 0;accent-color:var(--blue)}
+.people-one summary{padding-block:8px;cursor:pointer;color:var(--blue)}
 .people-one .facets{display:flex;flex-wrap:wrap;align-items:flex-end;margin:0 -6px}
 .people-one .facets label{flex:1 1 0;min-width:0;padding:4px 6px}
 .people-one .facets label:nth-child(5){flex:0 0 252px}
@@ -197,7 +193,8 @@
 .people-one ol{padding:0;list-style:none;margin:0}
 .people-one li{padding:12px 0;border-top:1px solid var(--line);display:flex;align-items:center}
 .people-one li>div{flex:2;min-width:0;margin-right:28px}
-.people-one h2{flex-wrap:wrap;gap:0 8px;font-size:19px;line-height:1.35;margin:0}
+.people-one h2{margin:28px 0 8px;font-size:22px}
+.people-one h3{display:flex;align-items:center;flex-wrap:wrap;gap:0 8px;font-size:19px;line-height:1.35;margin:0}
 .people-one li>div>span{font-size:14px;color:var(--muted)}
 .people-one li p{flex:3;min-width:0}
 .people-one .chain{display:flex;width:fit-content;font-weight:600}

@@ -47,7 +47,8 @@ def load(path):
 
 
 def slugs():
-    return sorted(f[:-4] for f in os.listdir(DIR) if f.endswith(".yml") and f not in ("settings.yml", "ai-prices.yml", "ai-usage.yml", "task-map.yml", "tasks.yml") and not f.endswith(".hours.yml"))
+    auxiliary = {"settings.yml", "ai-prices.yml", "ai-usage.yml", "task-map.yml", "tasks.yml", "visits.yml"}
+    return sorted(f[:-4] for f in os.listdir(DIR) if f.endswith(".yml") and f not in auxiliary and not f.endswith(".hours.yml"))
 
 
 def repo_of(slug):

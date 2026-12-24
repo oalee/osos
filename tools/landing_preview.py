@@ -8,6 +8,7 @@ import sys
 from bs4 import BeautifulSoup
 import yaml
 
+import brand
 import how_page
 import paper_workspace
 import topbar_nav
@@ -81,11 +82,9 @@ def opening(key, t, links):
 <div class="lp-action"><p>{escape(t["check"])}</p>{action}</div></section>'''
 
 
-def page(key, lang, t, links, home, how):
+def page(key, lang, t, links, how):
     design = t["designs"][key]
-    system = home["system"]
-    paths = [part["link"] for part in home["open"]["parts"][:3]] + [home["contribute"]]
-    ways = "".join(f'<li>{link(item["href"], item["text"])}</li>' for item in paths)
+    ways = "".join(f'<li>{link(item["href"], item["text"])}</li>' for item in t["links"])
     other = "".join(link(f"/{lang}/preview/landing-{k}/", d["label"])
                     for k, d in t["designs"].items() if k != key)
     return f'''<!doctype html>
@@ -94,18 +93,18 @@ def page(key, lang, t, links, home, how):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="/{lang}/">
-<title>{escape(design["title"])} · {escape(design["label"])} · {escape(home["title"])}</title>
+<title>{escape(design["title"])} · {escape(design["label"])} · {escape(brand.name(lang))}</title>
 <link rel="stylesheet" href="/en/_app/shell.css">
 <link rel="stylesheet" href="/en/_app/{how_page.diagram_css(how["design"])}">
 <link rel="stylesheet" href="/en/_app/landing-preview.css">
 </head><body>
 <main class="lp lp-{key}" data-pagefind-ignore>
-<div class="lp-mast"><span>{escape(home["kicker"])}</span><strong>{escape(design["label"])}</strong></div>
+<div class="lp-mast"><span>{escape(t["kicker"])}</span><strong>{escape(design["label"])}</strong></div>
 {opening(key, t, links)}
 <section class="lp-system" aria-labelledby="system">
-<h2 id="system">{escape(system["h"])}</h2>
+<h2 id="system">{escape(t["system"])}</h2>
 {how_page.gloss(how_page.diagram(how, lang), lang)}
-{link(system["links"][1]["href"], system["links"][1]["text"])}
+{link(f"/{lang}/how-it-works/#parts", t["parts"])}
 </section>
 <section class="lp-ways" aria-labelledby="ways">
 <h2 id="ways">{escape(t["ways"])}</h2>
@@ -114,7 +113,7 @@ def page(key, lang, t, links, home, how):
 <nav class="lp-trials" aria-label="{escape(t["trials"])}">
 {link(f"/{lang}/", t["live"])}{other}{link("/versions/#p-landing", t["versions"])}
 </nav>
-<p class="ol-ai">{escape(home["foot_note"])}</p>
+<p class="ol-ai">{escape(t["credit"])}</p>
 </main></body></html>
 '''
 
@@ -130,15 +129,14 @@ def build(dist):
             if path.is_file():
                 path.unlink()
         return
-    t = yaml.safe_load((ROOT / "site/landing-preview.yml").read_text())[lang]
-    home = yaml.safe_load((ROOT / "site/landing.yml").read_text())["home"][lang]
+    t = brand.expand(yaml.safe_load((ROOT / "site/landing-preview.yml").read_text())[lang])
     how = how_page.config()[lang]
     reader = dist / PAPER.strip("/") / "index.html"
     links = evidence(reader.read_text(), t)
     style.write_text((ROOT / "shell" / css).read_text())
     for key, path in outputs.items():
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(page(key, lang, t, links, home, how))
+        path.write_text(page(key, lang, t, links, how))
 
 
 if __name__ == "__main__":

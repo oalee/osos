@@ -36,3 +36,44 @@ button.osos-term, button.osos-draft {
   text-decoration:underline dotted; text-underline-offset:.2em; cursor:pointer; text-align:start;
 }
 button.osos-draft { font-size:max(14px, 1em); }
+
+/* The research pages and list renderers use the same type scale and surfaces.
+   Map the shell variables here so nested filters, tables and controls inherit them. */
+@media screen {
+  body:is(.projhome,.rp-page,:has(main.levels,main.items,main .rp-hub)) {
+    --bg:var(--ds-page); --panel:var(--ds-sheet); --text:var(--ds-ink);
+    --accent:var(--ds-accent); --accent-bg:var(--ds-tint); --warn:var(--ds-changes);
+    --muted:var(--ds-muted); --line:color-mix(in srgb,var(--ds-muted) 24%,var(--ds-sheet));
+    --ob-bg:var(--bg); --ob-panel:var(--panel); --ob-text:var(--text); --ob-muted:var(--muted);
+    --ob-line:var(--line); --ol-accent:var(--accent); --ol-accent-bg:var(--accent-bg); --ol-accent-ink:var(--panel);
+    --ol-h1:var(--ds-title); --ol-h1-weight:700; --ol-h1-lh:1.22; --ol-h1-ls:normal;
+    --ol-lead:var(--ds-read); --ol-lead-lg:var(--ds-read);
+    background:var(--bg); color:var(--text); font:var(--ds-base)/1.65 var(--ds-body);
+  }
+  main:is(.ph,.pj,.pw,.levels,.items),.rp-page main.rp {
+    box-sizing:border-box;
+    padding:var(--ds-space-4) var(--ds-space-3) var(--ds-space-8);
+  }
+  :is(main.ph,main.pj,main.pw,main.levels,main.items,.rp-page main.rp) :is(h1,h2,h3),
+  main:has(.rp-hub) h1 {
+    font-family:var(--ds-heading); text-wrap:balance; letter-spacing:normal;
+  }
+  :is(main.ph,main.pj,main.pw,main.levels,main.items,.rp-page main.rp) h1,
+  main:has(.rp-hub) h1 {
+    font-size:var(--ol-h1); line-height:var(--ol-h1-lh); font-weight:700;
+    margin:0 0 var(--ds-space-2);
+  }
+  body:lang(fa) :is(main.ph,main.pj,main.pw,main.levels,main.items,.rp-page main.rp) :is(h1,h2,h3) {line-height:1.55}
+  main.levels > header {column-gap:var(--ds-space-2)}
+  main.levels h2 {font-size:var(--ds-subtitle);margin-block:var(--ds-space-4) var(--ds-space-2)}
+  main.levels h3 {font-size:var(--ds-read)}
+  main.levels :is(select,input) {font:inherit;font-size:var(--ds-base)}
+  main.levels .root {padding:var(--ds-space-2);border-radius:var(--ds-radius-sheet)}
+}
+@media screen and (max-width:40rem) {
+  body:is(.projhome,.rp-page,:has(main.levels,main.items,main .rp-hub)) {--ol-h1:var(--ds-subtitle)}
+  main:is(.ph,.pj,.pw,.levels,.items),.rp-page main.rp {
+    padding:var(--ds-space-2) var(--ds-space-2) var(--ds-space-4);
+  }
+  main.levels h2 {font-size:var(--ds-read)}
+}

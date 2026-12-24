@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import contribute_page
 import ideas
+import landing_fixture
 import page_weights
 import perf_web
 import time_variants
@@ -49,7 +50,10 @@ class PublicWeight(unittest.TestCase):
         self.assertEqual(Image.open(BytesIO(small)).size, (960, 540))
         self.assertEqual(perf_web.poster(small), small)
         self.assertIn('aspect-ratio:16/9', (ROOT / 'shell/ladder.css').read_text())
-        self.assertIn('preload="none"', (ROOT / 'tools/landing.py').read_text())
+        for lang in ("en", "fa"):
+            html = landing_fixture.home(lang)
+            self.assertNotIn("<video", html)
+            self.assertNotIn(".mp4", html)
 
     def test_font(self):
         page = contribute_page.page(contribute_page.read('contribute.yml'), 'en', 7, True, True)

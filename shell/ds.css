@@ -1,11 +1,11 @@
-/* Opt in with .ds. A nested .ds-light or .ds-dark is a complete theme boundary. */
+/* Share tokens on body. Opt in to component styles with .ds. A nested .ds-light or .ds-dark is a complete theme boundary. */
 @font-face {
   font-family: Vazirmatn;
   src: url("/assets/fonts/Vazirmatn-Variable.woff2") format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
-.ds {
+body, .ds {
   --ds-body: Vazirmatn, sans-serif;
   --ds-heading: "DejaVu Sans", Vazirmatn, sans-serif;
   --ds-note: .875rem;
@@ -30,7 +30,7 @@
   --ds-motion-reveal: 160ms;
   --ds-motion-locate: 400ms;
 }
-.ds, .ds.ds-light {
+body, .ds, .ds.ds-light {
   --ds-page: #f5f6f7;
   --ds-sheet: #ffffff;
   --ds-tint: #e4effb;
@@ -42,7 +42,7 @@
   --ds-changes: #914000;
   color-scheme: light;
 }
-html[data-theme="dark"] .ds:not(.ds-light), .ds.ds-dark {
+html[data-theme="dark"] body, html[data-theme="dark"] .ds:not(.ds-light), .ds.ds-dark {
   --ds-page: #10161f;
   --ds-sheet: #19212d;
   --ds-tint: #23344b;
@@ -53,6 +53,11 @@ html[data-theme="dark"] .ds:not(.ds-light), .ds.ds-dark {
   --ds-accepted: #85e1bc;
   --ds-changes: #ffc088;
   color-scheme: dark;
+}
+#osos-bar,#ob-dock,.ob-foot{
+  --ob-bg:var(--ds-page);--ob-panel:var(--ds-sheet);--ob-text:var(--ds-ink);
+  --ob-muted:var(--ds-muted);--ob-line:var(--ds-tint);
+  --ob-accent:var(--ds-accent);--ob-accent-bg:var(--ds-tint)
 }
 .ds-page { margin: 0; }
 .ds-page > .ds { min-height: 100vh; display: flow-root; }

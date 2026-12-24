@@ -1,0 +1,2136 @@
+msgid ""
+msgstr ""
+"Language: fa\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Open Science platform"
+msgstr "سامانهٔ علم باز"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Open Science"
+msgstr "علم باز"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "The landing page"
+msgstr "صفحهٔ نخست"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Project finances"
+msgstr "هزینه‌های پروژه"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Estimated project hours"
+msgstr "برآورد ساعت‌های کار روی پروژه"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "How it works"
+msgstr "چگونه کار می‌کند؟"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Going to"
+msgstr "در حال رفتن به"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Science that everyone can learn, check and carry further"
+msgstr "علمی که همه می‌توانند بیاموزند، بررسی کنند و گسترش دهند"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Digital democracy under dictatorship: Iran as a case study"
+msgstr "دموکراسی دیجیتال در حکومت استبدادی، نمونهٔ ایران"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Digital democracy under dictatorship"
+msgstr "دموکراسی دیجیتال در حکومت استبدادی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Open science: everyone can access and understand research"
+msgstr "علم باز برای دسترسی همگان به پژوهش و درک آن"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Open science: citizens take part"
+msgstr "مشارکت شهروندان در علم باز"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Open science as civic technology"
+msgstr "علم باز به‌عنوان فناوری مدنی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Carrying ideas further: open science as civic technology"
+msgstr "پرورش ایده‌ها با علم باز به‌عنوان فناوری مدنی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Research is locked away from many of the people who need it"
+msgstr "پژوهش از دسترس بسیاری از کسانی که به آن نیاز دارند بیرون است"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "I can't tell what is true about Iran online"
+msgstr "نمی‌دانم کدام خبرهای اینترنتی دربارهٔ ایران درست است"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "What is propaganda, and what did we find on Persian Twitter?"
+msgstr "پروپاگاندا چیست و در توییتر فارسی چه یافتیم؟"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Propaganda on Twitter around Woman Life Freedom"
+msgstr "پروپاگاندا در توییتر پیرامون جنبش زن، زندگی، آزادی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "What is Open Science?"
+msgstr "علم باز چیست؟"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "How we put open science into practice"
+msgstr "چگونه علم باز را به کار می‌بریم"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "How can anyone be heard or propose an idea on OSOS?"
+msgstr "چگونه می‌توان در اوسوس نظر داد یا ایده‌ای پیشنهاد کرد؟"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "How is content verified before it counts as reviewed?"
+msgstr "پیش از تأیید بازبینی، درستی محتوا چگونه بررسی می‌شود؟"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Which method defines audience levels?"
+msgstr "سطح مخاطبان را با چه روشی تعیین می‌کنیم؟"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "People can be manipulated: propaganda works"
+msgstr "پروپاگاندا می‌تواند بر قضاوت افراد اثر بگذارد"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Iran: digital democracy under dictatorship"
+msgstr "ایران و دموکراسی دیجیتال زیر حکومت استبدادی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "AI draft, awaiting author"
+msgstr "پیش‌نویس هوش مصنوعی در انتظار بررسی نویسنده"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "AI draft, not checked by a person"
+msgstr "پیش‌نویس هوش مصنوعی، هنوز کسی آن را بررسی نکرده است"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "An AI draft is waiting for a person to check it."
+msgstr "پیش‌نویس هوش مصنوعی در انتظار بازبینی انسانی است."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Treat it as a starting point, not as a checked answer."
+msgstr "می‌توانید آن را نقطهٔ شروع بدانید. پاسخ هنوز بررسی نشده است."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Question status: Answered: a person checked the answer."
+msgstr "وضعیت پرسش، پاسخ داده شده و یک نفر پاسخ را بررسی کرده است."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Question"
+msgstr "پرسش"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Where the answer comes from"
+msgstr "پاسخ بر چه پایه‌ای است؟"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Overleaf Community Edition به‌عنوان ویرایشگر"
+msgstr "نسخهٔ رایگان اورلیف به‌عنوان ویرایشگر"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "AI usage (tokens)"
+msgstr "میزان استفاده از هوش مصنوعی (توکن)"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Cost per task"
+msgstr "هزینهٔ هر کار"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "as in the English script, mirrored right to left."
+msgstr "مانند متن انگلیسی، با چیدمان راست به چپ."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "People fund proposals in steps, with a public ledger. Open Science itself never holds the money."
+msgstr "مردم در چند مرحله هزینهٔ پیشنهادها را می‌پردازند و پرداخت‌ها در دفتر عمومی ثبت می‌شوند. علم باز پول را نزد خود نگه نمی‌دارد."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Support is shown as reasons and sources, never as a score; “I have this problem too” is a count in words that orders nothing"
+msgstr "پشتیبانی با دلیل و منبع"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "A tree of science through time, with videos at every branch"
+msgstr "درخت علم در گذر زمان"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Documentaries that grow: 1 hour, then 2, then 10"
+msgstr "مستند‌های دنباله‌دار"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Learn X: the prerequisites come with it"
+msgstr "یادگیری همراه با پیش‌نیاز‌ها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Moshkelat: raise a problem, see who shares it, and carry it to a funded project"
+msgstr "از مسئلهٔ مشترک تا پروژهٔ دارای بودجه"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Write charters and other democratic texts in the open, with every revision visible"
+msgstr "نگارش باز منشور"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Collect the public’s questions and criticism, and answer them in one place"
+msgstr "پاسخ یکجا به پرسش‌های عمومی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "A collaborative writing platform: a wiki joined with Git, with questions, discussions and Pol.is"
+msgstr "ویکی همراه با گیت و گفت‌وگو"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Every text at rising levels of difficulty, down to a version for children"
+msgstr "سطح‌های مختلف برای هر نوشته"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Trial zones for new technology: relax a rule in one place for a year, measure, then decide"
+msgstr "مناطق آزمایشی فناوری"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Hand decisions on OSOS from the steward to the community, by a proposal anyone can comment on"
+msgstr "تصمیم‌گیری جمعی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "A collaboration measure for every person: how much each one contributed, shown on their profile"
+msgstr "سهم هر فرد در همکاری"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Historical scientists on the platform: a profile for each, with their ideas, placed in the tree of knowledge"
+msgstr "نمایهٔ دانشمندان گذشته"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "From the study to papers and proposals"
+msgstr "تبدیل مطالعه به مقاله‌ها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Our own Farsi voice: an open recording, then a model trained on it"
+msgstr "صدای فارسی خودمان"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Profiles on the open social web (a small ActivityPub server)"
+msgstr "نمایه در شبکهٔ اجتماعی باز"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Learn the errors in your own thinking: fallacies, cognitive biases and critical thinking, as the defence against propaganda"
+msgstr "شناخت خطا‌های فکری خود"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Use good educational videos that already exist, topic by topic, instead of making every video ourselves"
+msgstr "استفاده از ویدیو‌های خوب موجود"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Every paper comes with a video and other artefacts, so each reader finds the form that suits them"
+msgstr "ویدیو و پیوست‌های هر مقاله"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Registered Reports: a journal accepts a study before its results exist"
+msgstr "پذیرش پیش از روشن شدن نتایج"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Every clinical trial is registered before it starts and reports its results in the registry"
+msgstr "ثبت عمومی نتایج کارآزمایی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Preprints: authors post the manuscript on a free public server"
+msgstr "پیش‌چاپ در دسترس همه"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Diamond open access: journals that charge neither the reader nor the writer"
+msgstr "مجلهٔ رایگان برای خواننده و نویسنده"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Rights retention: the author keeps the right to share the accepted manuscript at once"
+msgstr "حفظ حق اشتراک‌گذاری مقاله"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "A personal teacher for everyone, in every language and culture"
+msgstr "یک آموزگار شخصی برای هر کس، به هر زبان و در هر فرهنگ"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Test claims about AI in the open"
+msgstr "آزمون ادعا‌ها دربارهٔ هوش مصنوعی در برابر چشم همگان"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "AI failures as research records"
+msgstr "ثبت خطا‌های هوش مصنوعی به‌عنوان سوابق پژوهشی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Humans and AI doing research together, in the open"
+msgstr "پژوهش مشترک انسان و هوش مصنوعی در برابر چشم همگان"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Moshkelat P1: how are users kept safe from surveillance?"
+msgstr "حفاظت از کاربران در برابر نظارت"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Moshkelat P2: how are people who share a problem counted without identities and without fake accounts?"
+msgstr "شمارش افراد بدون افشای هویت یا حساب‌های جعلی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Moshkelat P3: how is discussion kept from manipulation with no central moderator to trust?"
+msgstr "جلوگیری از دستکاری گفت‌وگو بدون ناظر مرکزی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Moshkelat P4: how can anonymous experts be trusted?"
+msgstr "اعتماد به متخصصان ناشناس"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Moshkelat P5: how can projects be funded from or into a sanctioned or censored country?"
+msgstr "تأمین مالی در شرایط تحریم یا سانسور"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Fidus Writer as the writing and review editor"
+msgstr "Fidus Writer به‌عنوان ویرایشگر نوشتن و بازبینی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Six layers of an idea, then a levels × artifacts grid"
+msgstr "شش لایه‌ی یک ایده، سپس شبکه‌ی سطح × خروجی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Numbered projects"
+msgstr "پروژه‌های شماره‌دار"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Explainers with one tab per audience level"
+msgstr "توضیح‌دهنده‌ها با یک زبانه برای هر سطح مخاطب"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "A hand-copied Farsi site"
+msgstr "یک سایت فارسی که با دست کپی شد"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Decorative images, share cards and a silent video"
+msgstr "تصویر‌های تزئینی، کارت‌های اشتراک و یک ویدیوی بی‌صدا"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "A separate Learn view"
+msgstr "یک نمای جداگانه‌ی یادگیری"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Project cards in a grid"
+msgstr "کارت‌های پروژه در یک شبکه"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Projects listed in the wiki sidebar"
+msgstr "فهرست پروژه‌ها در نوار کناری ویکی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Overleaf Community Edition as the editor"
+msgstr "نسخهٔ رایگان اورلیف به‌عنوان ویرایشگر"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Audience levels from a method (PIAAC and plain language)"
+msgstr "سطح‌های مخاطب از یک روش (PIAAC و زبان ساده)"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "A read-only MCP server for AI assistants"
+msgstr "یک سرور MCP فقط‌خواندنی برای دستیار‌های هوش مصنوعی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Static idea maps drawn with Graphviz"
+msgstr "نقشه‌های ایده‌ی ایستا با Graphviz"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Explorer map layout: force layout, then project hubs, then semantic zoom"
+msgstr "چیدمان نقشه‌ی کاوشگر: چیدمان نیرویی، سپس مرکز‌های پروژه، سپس بزرگ‌نمایی معنایی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "A wiki seed of main scientific topics from Wikipedia"
+msgstr "بذر ویکی از موضوع‌های علمی اصلی ویکی‌پدیا"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "MediaWiki for the wiki layer"
+msgstr "MediaWiki برای لایه‌ی ویکی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "A custom reader for the wiki layer"
+msgstr "یک خواننده‌ی سفارشی برای لایه‌ی ویکی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Plain wiki with a reader setting"
+msgstr "ویکی ساده با امکان تنظیم شیوهٔ خواندن"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Narrated video"
+msgstr "ویدیوی گفتاری"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Linear learning paths"
+msgstr "مسیرهای گام‌به‌گام یادگیری"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Maps, goal trees and timelines"
+msgstr "نقشه‌ها، درخت هدف‌ها و خط زمان"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Argument views and open records"
+msgstr "نمای استدلال‌ها و سوابق عمومی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Deliberation"
+msgstr "هم‌اندیشی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Translation (Farsi first)"
+msgstr "ترجمه، نخست به فارسی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "AI assistants (MCP, API)"
+msgstr "دستیارهای هوش مصنوعی (MCP و API)"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Open writing and review"
+msgstr "نوشتن و بازبینی در برابر چشم همگان"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Proposals anyone can write"
+msgstr "پیشنهادهایی که هر کسی می‌تواند بنویسد"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Democratic school of open science"
+msgstr "مکتب دموکراتیک علم باز"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Infrastructure school of open science"
+msgstr "مکتب زیرساختی علم باز"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Pragmatic school of open science"
+msgstr "مکتب عمل‌گرا علم باز"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Public school of open science"
+msgstr "مکتب عمومی علم باز"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Annotation agreement should be reported with chance-corrected coefficients such as Krippendorff's alpha"
+msgstr "برای گزارش توافق برچسب‌گذاران باید اثر توافق تصادفی را با شاخص‌هایی مانند آلفای کریپندورف در نظر گرفت"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Claude API prices, December 2026"
+msgstr "تعرفهٔ رابط برنامه‌نویسی کلود در دسامبر ۲۰۲۶"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Computational propaganda is the use of algorithms, automation and human curation to spread misleading information"
+msgstr "پروپاگاندای رایانشی از الگوریتم، خودکارسازی و گزینش انسانی برای انتشار اطلاعات گمراه‌کننده بهره می‌گیرد"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Computational propaganda is on the rise worldwide"
+msgstr "پروپاگاندای رایانشی در سراسر جهان رو به گسترش است"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Critical thinking can be taught"
+msgstr "تفکر نقادانه را می‌توان آموزش داد"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Deliberation changes considered opinions"
+msgstr "گفت‌وگو در نظرسنجی‌های مشورتی دیدگاه‌ها را تغییر می‌دهد"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Under dictatorship the same tools meet surveillance, censorship and organised manipulation"
+msgstr "در حکومت استبدادی همین ابزارها با نظارت، سانسور و دستکاری سازمان‌یافته روبه‌رو می‌شوند"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Docmost offers comments with resolvable threads and is AGPL-licensed, with paid enterprise parts"
+msgstr "داک‌موست امکان بستن رشتهٔ نظرها را دارد و با مجوز AGPL عرضه می‌شود. برخی امکانات سازمانی آن پولی است"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Research uses named techniques; one widely used scheme labels text with eighteen of them"
+msgstr "پژوهشگران برای شگردها نام می‌گذارند. یک روش رایج از هجده برچسب برای متن استفاده می‌کند"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "The English Wikipedia text dump is about 26 GB"
+msgstr "حجم نسخهٔ متنی ویکی‌پدیای انگلیسی حدود ۲۶ گیگابایت است"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "1.1 to 1.8 million English Wikipedia articles are about science and society"
+msgstr "بین ۱ تا ۱٫۸ میلیون مقالهٔ ویکی‌پدیای انگلیسی دربارهٔ علم و جامعه است"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "English Wikipedia has about 7.3 million articles"
+msgstr "ویکی‌پدیای انگلیسی حدود ۷٫۳ میلیون مقاله دارد"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "False news spreads further and faster than true news on Twitter"
+msgstr "خبر نادرست در توییتر سریع‌تر و گسترده‌تر از خبر درست پخش می‌شود"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Fidus Writer is an open-source collaborative editor made for academics who need citations and formulas"
+msgstr "فیدوس رایتر ویرایشگر متن‌باز گروهی برای پژوهشگرانی است که به ارجاع و فرمول نیاز دارند"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Exposure to Russian troll accounts on Twitter was narrow and not linked to changed views"
+msgstr "شمار کمی از کاربران با حساب‌های اخلالگر روسی روبه‌رو شدند و ارتباطی با تغییر دیدگاه‌ها دیده نشد"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Cloud server prices, December 2026"
+msgstr "قیمت سرورهای ابری در دسامبر ۲۰۲۶"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Mental shortcuts cause systematic errors"
+msgstr "میان‌برهای ذهنی به خطاهای نظام‌مند می‌انجامند"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Humour over rumour: two hours, two pictures, under 200 characters"
+msgstr "طنز در برابر شایعه، دو ساعت، دو تصویر و کمتر از ۲۰۰ نویسه"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Teaching people to recognise propaganda has a long history, from the 1930s Institute for Propaganda Analysis"
+msgstr "پیشینهٔ آموزش تشخیص پروپاگاندا به مؤسسهٔ تحلیل پروپاگاندا در دههٔ ۱۹۳۰ می‌رسد"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "About 4 in 10 successful Join petitions changed policy (reported, not confirmed)"
+msgstr "طبق گزارشی تأییدنشده، حدود چهار دادخواست موفق از هر ده دادخواست در جوین به تغییر سیاست انجامید"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Iranian Twitter activism around #MahsaAmini took place in times of computational propaganda"
+msgstr "کنشگری توییتری ایرانیان با هشتگ مهسا امینی هم‌زمان با پروپاگاندای رایانشی بود"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Language models can be unfaithful to their source"
+msgstr "مدل‌های زبانی گاهی از محتوای منبع فاصله می‌گیرند"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Multimedia learning research gives design principles with experimental support (coherence, signalling, redundancy, segmenting, pre-training, modality)"
+msgstr "پژوهش‌های یادگیری چندرسانه‌ای برای اصولی مانند انسجام و نشانه‌گذاری شواهد تجربی دارند"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Engagement dropped sharply for videos longer than about six minutes"
+msgstr "مشارکت مخاطبان برای ویدیوهای طولانی‌تر از حدود شش دقیقه به‌شدت افت کرد"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Amazon Mechanical Turk is closed, so it is not an option"
+msgstr "سامانهٔ مکانیکال ترک آمازون بسته شده و دیگر در دسترس نیست"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Nextcloud Collectives is a Markdown page editor for groups, built on the Text app"
+msgstr "کلکتیوز نکست‌کلاد ویرایشگر گروهی صفحه‌های مارک‌داون بر پایهٔ برنامهٔ تکست است"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Open systems already generate explanatory video from papers (Paper2Video, Code2Video), so the project can reuse them"
+msgstr "می‌توان ابزارهای باز موجود برای ساخت ویدیوی آموزشی از مقاله، مانند Paper2Video و Code2Video، را دوباره به کار گرفت"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Overleaf's free edition lacks tracked changes; they are in the paid Server Pro"
+msgstr "ردیابی تغییرات در نسخهٔ رایگان اورلیف وجود ندارد و در نسخهٔ پولی سرور پرو ارائه می‌شود"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Pol.is is open source (AGPL-3.0), so it can be self-hosted"
+msgstr "پلیس متن‌باز است و با مجوز AGPL-3.0 می‌توان آن را روی سرور خود راه‌اندازی کرد"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Pol.is lets thousands of people state positions, vote on each other's statements and see where they agree"
+msgstr "پلیس به هزاران نفر امکان می‌دهد نظر بدهند، به گفته‌های دیگران رأی دهند و نقاط توافقشان را بیابند"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Short prebunking videos help people spot manipulation"
+msgstr "ویدیوهای کوتاه هشداردهنده به تشخیص دستکاری کمک می‌کنند"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Prolific requires at least USD 8 per hour, recommends USD 12, and charges academics 33.3%"
+msgstr "پرولیفیک ساعتی دست‌کم ۸ دلار را الزامی و ۱۲ دلار را پیشنهاد می‌کند و از دانشگاهیان ۳۳٫۳ درصد کارمزد می‌گیرد"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "A widely used definition: propaganda is the deliberate, systematic attempt to shape perceptions and direct behaviour for the propagandist's intent"
+msgstr "در تعریفی رایج، پروپاگاندا تلاشی عمدی و نظام‌مند برای شکل دادن به برداشت‌ها و هدایت رفتار در راستای هدف تبلیغ‌کننده است"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Detecting propaganda automatically depends on labelled data, and labelling is hard"
+msgstr "تشخیص خودکار پروپاگاندا به داده‌های برچسب‌خورده نیاز دارد و برچسب‌گذاری دشوار است"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "SemEval-2023 Task 3 defines 23 persuasion techniques in six groups, the scheme used here"
+msgstr "در بخش سوم مسابقهٔ SemEval سال ۲۰۲۳، ۲۳ شگرد اقناع در شش گروه تعریف شده که مبنای این کار است"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "1922 data was never used in criminal investigations (regulator)"
+msgstr "به گفتهٔ نهاد ناظر، از داده‌های ۱۹۲۲ هرگز در تحقیقات کیفری استفاده نشد"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Police used 1922 check-in data (human-rights group)"
+msgstr "به گفتهٔ یک گروه حقوق بشری، پلیس از داده‌های ثبت حضور سامانهٔ ۱۹۲۲ استفاده کرد"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "A random-sample assembly wanted platforms to take responsibility for information integrity"
+msgstr "مجمعی با اعضای تصادفی خواستار مسئولیت‌پذیری سکوها در قبال درستی اطلاعات شد"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Open mask-stock data led to over 100 apps in six weeks"
+msgstr "انتشار آزاد داده‌های موجودی ماسک در شش هفته به ساخت بیش از ۱۰۰ برنامه انجامید"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "German state guidelines cap student assistant pay at €15.20 and graduate assistant pay at €21.03 an hour"
+msgstr "طبق دستورالعمل ایالت‌های آلمان سقف دستمزد ساعتی دستیار دانشجو ۱۵٫۲۰ یورو و دستیار دانش‌آموخته ۲۱٫۰۳ یورو است"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Replacing teaching with video gave a small learning gain (g = 0.28), adding video a larger one (g = 0.80)"
+msgstr "جایگزینی آموزش با ویدیو کمی به یادگیری کمک کرد (۰٫۲۸) و افزودن ویدیو اثر بیشتری داشت (۰٫۸۰)"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "About 5,000 vital articles are about science"
+msgstr "حدود پنج هزار مقالهٔ ضروری به علم می‌پردازند"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "vTaiwan says 80% of its cases led to government action"
+msgstr "به گفتهٔ وی‌تایوان، دولت در ۸۰ درصد موارد اقدام کرده است"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "vTaiwan was not binding and faded after 2018"
+msgstr "نتیجهٔ وی‌تایوان الزام‌آور نبود و نقش آن پس از ۲۰۱۸ کم‌رنگ شد"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Taiwan's vTaiwan used such tools in open consultations with the government"
+msgstr "تایوان در وی‌تایوان از این ابزارها برای رایزنی عمومی با دولت بهره گرفت"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "vTaiwan's Uber case ended in a new regulation"
+msgstr "بررسی اوبر در وی‌تایوان به مقررات تازه انجامید"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "vTaiwan has run on volunteers since 2024"
+msgstr "وی‌تایوان از سال ۲۰۲۴ به دست داوطلبان اداره می‌شود"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Wikidata lists 4,639 academic disciplines"
+msgstr "ویکی‌داده ۴۶۳۹ رشتهٔ دانشگاهی را فهرست کرده است"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Wikimedia asks API clients to identify themselves and go slowly"
+msgstr "ویکی‌مدیا از کاربران رابط برنامه‌نویسی می‌خواهد خود را معرفی کنند و درخواست‌ها را با فاصله بفرستند"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Wikipedia text is CC BY-SA 4.0"
+msgstr "متن ویکی‌پدیا با مجوز CC BY-SA 4.0 منتشر می‌شود"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "A link to the article counts as credit"
+msgstr "پیوند به مقاله برای ذکر منبع کافی است"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Wikipedia's science articles were nearly as accurate as Britannica's"
+msgstr "دقت مقاله‌های علمی ویکی‌پدیا نزدیک به بریتانیکا بود"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Most of the first tweets with a partisan slogan came from one network"
+msgstr "بیشتر نخستین توییت‌های حامل یک شعار جانبدارانه از یک شبکه آمده بود"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "How we chose"
+msgstr "شیوهٔ انتخاب"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Home"
+msgstr "خانه"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Reading setting"
+msgstr "تنظیمات خواندن"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "How asking will work"
+msgstr "روش پرسیدن"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Short answer"
+msgstr "پاسخ کوتاه"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Full answer"
+msgstr "پاسخ کامل"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Full"
+msgstr "کامل"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Short"
+msgstr "کوتاه"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Map"
+msgstr "نقشه"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "The three approaches it proposes"
+msgstr "سه راه پیشنهادی پژوهش"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "How it relates to Open Science today"
+msgstr "پیوند این پژوهش با علم باز امروز"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Research topics for the knowledge tree"
+msgstr "موضوع‌های پژوهشی برای درخت دانش"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "What Open Science can learn"
+msgstr "آنچه علم باز می‌تواند بیاموزد"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "What Open Science can take from it"
+msgstr "آنچه علم باز می‌تواند از این تجربه بیاموزد"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Plain-language interpretation"
+msgstr "توضیح به زبان ساده"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Threshold that forces an answer"
+msgstr "حد نصابی که پاسخ دادن را الزامی می‌کند"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Minimum data, deletion dates, “who looked at my data”"
+msgstr "حداقل دادهٔ لازم، زمان حذف و فهرست کسانی که داده‌هایم را دیده‌اند"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Non-consensual intimate images"
+msgstr "تصاویر خصوصی منتشرشده بدون رضایت"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "How this project is built"
+msgstr "این پروژه چگونه ساخته می‌شود؟"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "the author (Claude subscription, 140 EUR/month)"
+msgstr "نویسنده (اشتراک کلود، ماهی ۱۴۰ یورو)"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "the author (own time, unpaid)"
+msgstr "نویسنده (وقت شخصی، بدون دستمزد)"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "AI at API list prices (comparison, not added):"
+msgstr "هزینهٔ هوش مصنوعی بر اساس تعرفهٔ رابط برنامه‌نویسی (فقط برای مقایسه، جدا از جمع کل)"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "This is not added to the total: it is a comparison, not money spent. The AI was paid by the flat subscription, which is already in the total; adding the API-equivalent as well would count the AI twice."
+msgstr "این برآورد فقط برای مقایسه است. هزینهٔ اشتراک ثابت در جمع کل آمده است. اگر هزینهٔ معادل استفاده از رابط برنامه‌نویسی را هم اضافه کنیم، مبلغ را دو بار حساب کرده‌ایم."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Plain explanations of how propaganda works, for the propaganda paper to build on."
+msgstr "توضیح سادهٔ سازوکار پروپاگاندا برای استفاده در مقاله"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "A revised, checkable method for the WLF tweet dataset: robust groups, human-labelled tweets, and no output…"
+msgstr "روشی بازبینی‌پذیر برای تحلیل توییت‌ها با دسته‌بندی دقیق و برچسب‌گذاری انسانی، بدون افشای هویت افراد"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Trained people label 3,000 Persian tweets three times each for stance and persuasion technique; agreement is…"
+msgstr "سه نفر آموزش‌دیده موضع و شگرد اقناع را در هر یک از سه هزار توییت فارسی مشخص می‌کنند تا میزان توافقشان سنجیده شود."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "An open platform where research is written, reviewed, explained and reproduced in public."
+msgstr "سامانه‌ای باز برای نوشتن، بازبینی، توضیح و تکرار پژوهش در برابر چشم همگان"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "One place to see a person's ideas, go in depth (idea, reasons, related ideas, discussion, proposals) and add…"
+msgstr "جایی برای دیدن ایده‌های هر شخص، بررسی دلیل‌ها و ایده‌های مرتبط و افزودن نظر و پیشنهاد"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Research to find an editor where people write, review and comment together."
+msgstr "پژوهشی برای یافتن ویرایشگری که در آن بتوان با دیگران نوشت، بازبینی کرد و نظر داد."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Software that helps people use AI to build software: the agent keeps working while a person answers questions…"
+msgstr "ابزاری برای ساخت نرم‌افزار با هوش مصنوعی که هنگام پاسخ‌گویی فرد به پرسش‌ها، کار را ادامه می‌دهد."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Questions anyone can ask, answered from sourced claims and checked by a person; a first read-only slice…"
+msgstr "هر کس می‌تواند بپرسد. پاسخ‌ها از منابع مشخص می‌آیند و یک نفر آن‌ها را بررسی می‌کند."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Every explanation on this site is offered as a ladder: the idea in 30 seconds, then one step deeper and…"
+msgstr "هر موضوع با توضیحی ۳۰ ثانیه‌ای آغاز می‌شود و می‌توان آن را مرحله به مرحله عمیق‌تر خواند."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "The first page a visitor sees: what Open Science is, in plain words, with the picture of open science…"
+msgstr "در اولین صفحه، بازدیدکننده با علم باز و شیوهٔ کار آن به زبان ساده آشنا می‌شود."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Find which pipeline makes narrated explainer videos that people learn from."
+msgstr "کدام روش ساخت ویدیوهای آموزشی با گفتار به یادگیری کمک می‌کند؟"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Persian speakers need the explainers in Farsi, spoken. Voices, pronunciation, right-to-left captions and…"
+msgstr "برای توضیح‌های گفتاری فارسی به صدای مناسب، تلفظ درست و زیرنویس راست به چپ نیاز داریم."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Explain the same case in Farsi, to test video generation and the explanations feature. Goal: the first case…"
+msgstr "توضیح همان نمونه به فارسی برای آزمودن ساخت ویدیو و شیوهٔ توضیح مطالب"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "How Taiwan's government and civic hackers let citizens shape decisions online since 2014: vTaiwan, Pol.is, Join, g0v, COVID open data and…"
+msgstr "مردم تایوان از سال ۲۰۱۴ با کمک دولت، برنامه‌نویسان داوطلب و داده‌های باز در تصمیم‌گیری‌های عمومی مشارکت کرده‌اند."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "The author's 2023 research project, kept in a public GitHub repository: an unfinished paper that asks how…"
+msgstr "مقالهٔ ناتمام نویسنده از سال ۲۰۲۳ دربارهٔ مشارکت دیجیتال که در گیت‌هاب در دسترس همگان است."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Literature review, threat model and, only if safe, a Pol.is-style deliberation pilot with the Iranian…"
+msgstr "مرور پژوهش‌ها و ارزیابی خطر پیش از هر آزمایش گفت‌وگوی جمعی با ایرانیان خارج از کشور"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Study how people can check scientific claims and propose changes to research tools and rules."
+msgstr "مردم چگونه می‌توانند ادعاهای علمی را بررسی کنند و برای تغییر ابزارها و قواعد پژوهش پیشنهاد بدهند؟"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "A tree of what humans know: every topic in two versions (plain and expert), every claim tied to a source that was checked, with links for…"
+msgstr "درخت دانش بشر با دو توضیح ساده و تخصصی برای هر موضوع و منبعی بررسی‌شده برای هر ادعا"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "The first, small part of the human knowledge tree: a topic list and data model for two fields (education…"
+msgstr "نخستین بخش درخت دانش بشر شامل موضوع‌ها و ساختار داده‌ها برای علوم تربیتی و علم باز است."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "The author's 2023 research project, kept in a public GitHub repository: an unfinished paper that asks how digital tools can give the people…"
+msgstr "پژوهش ناتمام نویسنده در سال ۲۰۲۳ دربارهٔ نقش ابزارهای دیجیتال در مشارکت مردم. متن آن در گیت‌هاب در دسترس است."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "A learning path from the history of propaganda to how it works on the mind teaches people to see it."
+msgstr "آشنایی با تاریخ پروپاگاندا و تأثیر آن بر ذهن به تشخیص آن کمک می‌کند."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Learning to spot your own thinking errors is the guard against manipulation that this problem says few people have."
+msgstr "شناخت خطاهای فکری خودمان ما را در برابر فریب مقاوم‌تر می‌کند. کمتر کسی این مهارت را آموخته است."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Turning the Woman Life Freedom study into checkable papers makes the study of how that propaganda worked usable by others."
+msgstr "با تبدیل پژوهش زن، زندگی، آزادی به مقاله‌هایی که دیگران می‌توانند بررسی کنند، یافته‌های آن دربارهٔ شیوهٔ اثرگذاری پروپاگاندا در دسترس دیگران قرار می‌گیرد."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "A paper on propaganda on Twitter around the Woman Life Freedom movement, revised in the open."
+msgstr "مقاله‌ای دربارهٔ پروپاگاندا در توییتر پیرامون جنبش زن، زندگی، آزادی که در برابر چشم همگان بازبینی می‌شود."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "A journal that accepts a study before its results exist cannot turn a result away for showing nothing."
+msgstr "مجله‌ای که پیش از روشن شدن نتایج پژوهش را بپذیرد، نمی‌تواند آن را به دلیل نیافتن اثر رد کند."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "A public register holds the results of a trial that no journal published, and shows which trials stayed silent."
+msgstr "سامانهٔ ثبت عمومی نتایجی را که هیچ مجله‌ای منتشر نکرده نگه می‌دارد و نشان می‌دهد کدام کارآزمایی‌ها هنوز نتیجه‌ای گزارش نکرده‌اند."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Showing each claim's history, counter-claims and who accepts it tells a reader which results are holding up."
+msgstr "با دیدن پیشینهٔ هر ادعا، ادعاهای مخالف و کسانی که آن را می‌پذیرند، می‌توان دید کدام نتایج همچنان معتبرند."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "A bug report against a claim or argument gives a public place to say a result did not hold."
+msgstr "می‌توان ایراد یک ادعا یا استدلال را در جایی عمومی ثبت کرد و گفت کدام نتیجه در بررسی دوباره تأیید نشد."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Data and code with every paper let others rerun the study, which is how a result is tested again."
+msgstr "انتشار داده و کد همراه با هر مقاله به دیگران امکان می‌دهد پژوهش را تکرار و نتیجه را دوباره آزمایش کنند."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "The teacher could find out what the learner knows before introducing a new term."
+msgstr "آموزگار می‌تواند پیش از معرفی اصطلاح تازه بپرسد یادگیرنده چه می‌داند."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "A teacher could choose examples from the learner’s culture."
+msgstr "آموزگار می‌تواند مثال‌هایی از فرهنگ خود یادگیرنده بیاورد."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Plain versions and learning material on top of free science articles give every learner a way in without a tutor."
+msgstr "توضیح ساده و درس‌های همراه مقاله‌های علمی رایگان به همه امکان می‌دهد بدون معلم خصوصی شروع کنند."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "A tree of science with a video at every branch lets a learner find their own path through a subject."
+msgstr "درخت علم با ویدیویی در هر شاخه به یادگیرنده کمک می‌کند مسیر خود را در هر موضوع پیدا کند."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "A series that starts with an hour and goes deeper lets each learner stop at the depth they need."
+msgstr "مجموعه‌ای که از یک ساعت آغاز می‌شود و به‌تدریج به جزئیات می‌پردازد به هر کس امکان می‌دهد تا جایی که نیاز دارد پیش برود."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "It loads what a subject builds on, so a learner is not stuck on a missing prerequisite, as a tutor would notice."
+msgstr "پیش‌نیازهای هر موضوع همراه آن باز می‌شود تا یادگیرنده به دلیل ندانستن مطلبی از ادامه بازنماند."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Videos made from a script anyone can improve can be redone in more languages and for more audiences."
+msgstr "اگر هر کس بتواند متن ویدیو را بهتر کند، می‌توان آن را به زبان‌های بیشتر و برای مخاطبان گوناگون ساخت."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Every text at rising levels, down to children, fits the explanation to the learner like a tutor would."
+msgstr "هر نوشته با چند سطح دشواری، از جمله برای کودکان، مانند آموزش خصوصی با نیاز یادگیرنده هماهنگ می‌شود."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "An open Farsi voice helps reach learners who have no teaching in a language they understand."
+msgstr "صدای فارسی با مجوز باز به کسانی کمک می‌کند که به آموزش به زبان خود دسترسی ندارند."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Pointing to the best existing video for each topic brings good teaching to many learners at no extra cost."
+msgstr "معرفی بهترین ویدیوی موجود برای هر موضوع بدون هزینهٔ اضافه به آموزش خوب دسترسی می‌دهد."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "A personal teacher can try a different explanation when a learner gets stuck."
+msgstr "آموزگار شخصی می‌تواند هر وقت یادگیرنده به مشکل خورد توضیح دیگری را امتحان کند."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "The teacher could explain the same idea in the language the learner understands."
+msgstr "آموزگار می‌تواند همان مفهوم را به زبانی توضیح دهد که یادگیرنده می‌فهمد."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "A manuscript on a free public server can be read by anyone and costs its writer nothing, though it is not peer reviewed."
+msgstr "پیش‌نویس روی سرور عمومی رایگان برای همه خواندنی است و هزینه‌ای برای نویسنده ندارد، هرچند هنوز داوری نشده است."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "A journal with no fee to read and no fee to publish removes both walls, as long as someone keeps paying for it."
+msgstr "مجله‌ای که از خواننده و نویسنده پول نمی‌گیرد هر دو مانع را برمی‌دارد، تا زمانی که کسی هزینهٔ آن را بدهد."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "An author who keeps the right to share the accepted manuscript can make it free to read even when the journal is not."
+msgstr "نویسنده‌ای که حق انتشار نسخهٔ پذیرفته‌شده را حفظ کند می‌تواند آن را رایگان در اختیار دیگران بگذارد، حتی اگر دسترسی به مجله پولی باشد."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "It lets many people state positions and find what they agree on, which is the missing step between one vote and a real say."
+msgstr "افراد زیادی می‌توانند نظر خود را بیان کنند و نقاط توافقشان را بیابند. این گامی از رأی دادن به اثرگذاری واقعی است."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "It researches how to run real deliberation online, which is what taking part between elections needs."
+msgstr "این پژوهش دربارهٔ چگونگی هم‌اندیشی واقعی در اینترنت برای مشارکت میان دو انتخابات است."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "It ranks social media for solutions and common ground, so everyday talk can become input to decisions."
+msgstr "راه‌حل‌ها و نقاط توافق در شبکه‌های اجتماعی را برجسته می‌کند تا گفت‌وگوهای روزمره بر تصمیم‌ها اثر بگذارند."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "A discussion under every record gives ordinary people a place to weigh in on decisions at any time."
+msgstr "گفت‌وگو زیر هر سابقه به مردم امکان می‌دهد هر زمان دربارهٔ تصمیم‌ها نظر بدهند."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "A simple form turns anyone's idea into an open proposal, so people can shape decisions without waiting for an election."
+msgstr "با فرمی ساده هر کس می‌تواند ایده‌اش را به پیشنهادی عمومی تبدیل کند و پیش از انتخابات بعدی بر تصمیم‌ها اثر بگذارد."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "It studies how people can take part in decisions online where an election gives them no say at all, starting with Iran."
+msgstr "این پژوهش از ایران آغاز می‌کند و راه‌های مشارکت اینترنتی در شرایطی را می‌سنجد که انتخابات به مردم امکان اثرگذاری نمی‌دهد."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "It carries a problem that many people share into a funded project, a way to act between elections."
+msgstr "از یک مسئلهٔ مشترک به پروژه‌ای با بودجه می‌رسیم تا میان دو انتخابات نیز بتوان اقدام کرد."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Writing a charter in the open lets everyone see and shape the rules that govern them."
+msgstr "وقتی منشور علنی نوشته شود همه می‌توانند قواعدی را که بر آن‌ها حاکم است ببینند و در تدوینشان نقش داشته باشند."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "It collects the questions and criticism people post in public and answers them in one open place."
+msgstr "پرسش‌ها و نقدهای علنی مردم را گرد می‌آورد و در یک جای عمومی به آن‌ها پاسخ می‌دهد."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "It moves OSOS decisions from one steward to the people taking part, a small working example of shared decisions."
+msgstr "سپردن تصمیم‌های سامانه از یک گرداننده به مشارکت‌کنندگان نمونه‌ای کوچک از تصمیم‌گیری جمعی است."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Papers that others can check, with their future work as proposals, answer the call to see who pushed what."
+msgstr "مقاله‌های بازبینی‌پذیر و پیشنهادهایی برای ادامهٔ پژوهش کمک می‌کنند بفهمیم چه کسی کدام پیام را ترویج کرده است."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "این صفحه هنوز کاملاً ترجمه نشده: نام و توضیح پروژه‌ها انگلیسی است. ترجمهٔ هوش مصنوعی، بررسی‌نشده."
+msgstr "برخی پیوندها به متن انگلیسی می‌رسند. ترجمهٔ فارسی پیش‌نویس هوش مصنوعی است و هنوز کسی آن را بررسی نکرده است."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Questions"
+msgstr "پرسش‌ها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Answered"
+msgstr "پاسخ داده شده"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "History"
+msgstr "تاریخچه"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Better later (not designed)"
+msgstr "بهبودهای پیشنهادی برای آینده که هنوز طراحی نشده‌اند"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Candidate solutions to explore"
+msgstr "راه‌حل‌های پیشنهادی برای بررسی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Platform"
+msgstr "سامانه"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Design"
+msgstr "طراحی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "vTaiwan (Taiwan)"
+msgstr "وی‌تایوان (تایوان)"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "The first way for a visitor to send something"
+msgstr "اولین راه برای فرستادن مطلب از طرف بازدیدکننده"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Where articles are edited by the public later"
+msgstr "محل ویرایش مقاله‌ها در آینده به دست عموم"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "How a project gets opened"
+msgstr "چگونه یک پروژه آغاز می‌شود"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Video pipeline for explainers"
+msgstr "مراحل ساخت ویدیوی آموزشی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Problem → proposal process (from vTaiwan)"
+msgstr "از مسئله تا پیشنهاد، با الگوگیری از وی‌تایوان"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Where Open Science goes next (concepts)"
+msgstr "گام‌های بعدی علم باز در حد ایده"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Farsi voice for the videos"
+msgstr "صدای فارسی ویدیوها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Writing in your preferred editor on the same Git data"
+msgstr "نوشتن در ویرایشگر دلخواه روی همان داده‌های گیت"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Switching the whole platform to an earlier version"
+msgstr "برگرداندن کل سامانه به نسخهٔ پیشین"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "The core experience, from landing to editing"
+msgstr "از ورود به سایت تا ویرایش"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Map: one thing in the middle, its connections around"
+msgstr "نقشه‌ای با یک موضوع در مرکز و پیوندهای آن در اطراف"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "How ideas in a field developed over time"
+msgstr "سیر تحول ایده‌های یک رشته"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Supervisor feedback without the online editor"
+msgstr "نظر استاد راهنما بدون ویرایشگر آنلاین"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "The map opened on Open Science: what to show first"
+msgstr "نخستین نمای نقشهٔ علم باز"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Phases and costs (estimates; the method is in the proposal, section 8)"
+msgstr "مرحله‌ها و برآورد هزینه‌ها بر اساس روش بخش هشتم پیشنهاد"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Where the idea comes from"
+msgstr "ایده از کجا آمده است؟"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "How a project adds a topic"
+msgstr "چگونه یک پروژه موضوعی اضافه می‌کند؟"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "How it relates to other projects"
+msgstr "ارتباط با پروژه‌های دیگر"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "3.2 How research is published, reviewed and corrected"
+msgstr "۳٫۲ انتشار، بازبینی و اصلاح پژوهش"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "3.3 Where ideas and doubts get lost"
+msgstr "۳٫۳ ایده‌ها و تردیدها کجا گم می‌شوند؟"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "4. The view: open science as civic technology"
+msgstr "۴. دیدگاه مقاله دربارهٔ علم باز به‌عنوان فناوری مدنی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "4.2 Science as a civic process"
+msgstr "۴٫۲ علم به‌عنوان فرایندی مدنی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "4.3 Continuity: an idea outlives the person who brought it"
+msgstr "۴٫۳ تداوم ایده پس از درگذشت کسی که آن را مطرح کرده است"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "5.1 One record, and a life strip on every item"
+msgstr "۵٫۱ یک سابقهٔ مشترک و نمایش مراحل هر مورد"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "5.2 A change request that carries its claims"
+msgstr "۵٫۲ درخواست تغییر همراه با ادعاهای آن"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "5.4 Roles, decisions and appeal"
+msgstr "۵٫۴ نقش‌ها، تصمیم‌ها و درخواست بازنگری"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "5.7 Recursive design: the platform under its own process"
+msgstr "۵٫۷ به‌کارگیری فرایند سامانه برای طراحی خود آن"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "6. A design case: Open Science on 17 December 2026"
+msgstr "۶. بررسی طراحی علم باز در ۱۷ دسامبر ۲۰۲۶"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "6.1 What exists, what is planned, what failed"
+msgstr "۶٫۱ آنچه هست، آنچه در برنامه است و آنچه شکست خورد"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "6.2 A worked example: claims, doubts and revision in one study"
+msgstr "۶٫۲ بررسی ادعاها، تردیدها و بازنگری در یک پژوهش"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "6.3 The historical case on the strip"
+msgstr "۶٫۳ جایگاه نمونهٔ تاریخی در نمایش مراحل"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "7. Limits, and what would falsify the view"
+msgstr "۷. محدودیت‌ها و راه ابطال دیدگاه"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "8.1 Experiment: two features, crossed"
+msgstr "۸٫۱ آزمایش ترکیب دو ویژگی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "11. Earlier version and credit"
+msgstr "۱۱. نسخهٔ پیشین و سهم مشارکت‌کنندگان"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Appendix B. The change request form, in full"
+msgstr "پیوست ب، فرم کامل درخواست تغییر"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "PIAAC describes what adult readers at each proficiency level can do, from an international survey of adult reading skills."
+msgstr "پیمایش جهانی مهارت خواندن بزرگسالان در برنامهٔ پیاک نشان می‌دهد خوانندگان در هر سطح چه توانایی‌هایی دارند."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Plain language means readers can find what they need, understand it and use it."
+msgstr "زبان ساده به خوانندگان کمک می‌کند آنچه را نیاز دارند پیدا کنند، بفهمند و به کار ببرند."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Readability formulas are only warning signals, and a weak guide for Farsi."
+msgstr "فرمول‌های سنجش خوانایی فقط هشداری اولیه می‌دهند و برای فارسی چندان قابل اتکا نیستند."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Test-reader profiles should validate the levels, not be separate versions of the text."
+msgstr "از ویژگی‌های خوانندگان آزمایشی باید برای سنجش سطح‌ها استفاده کرد. نیازی به تهیهٔ نسخه‌ای جدا برای هر خواننده نیست."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "The first five levels were chosen by feel and were arbitrary."
+msgstr "پنج سطح نخست بر پایهٔ برداشت شخصی و بدون معیاری مشخص انتخاب شدند."
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "The dispute about police access"
+msgstr "اختلاف بر سر دسترسی پلیس"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Deliberative polling versus"
+msgstr "مقایسهٔ نظرسنجی مشورتی با"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Humour over rumour in more depth"
+msgstr "نگاهی دقیق‌تر به مقابله با شایعه از راه طنز"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Who is who (public roles only)"
+msgstr "چه کسی چه نقشی دارد؟ فقط نقش‌های عمومی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Participation officers (POs)"
+msgstr "مسئولان مشارکت"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "How the open data was built"
+msgstr "داده‌های باز چگونه تهیه شدند؟"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "How decisions were made and communicated"
+msgstr "چگونه تصمیم‌ها گرفته و اعلام شدند؟"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "What worked, and what is not shown"
+msgstr "آنچه کار کرد و آنچه شواهد نشان نمی‌دهند"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "How it works, step by step"
+msgstr "مراحل کار"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Who makes it and the licence"
+msgstr "سازندگان و مجوز استفاده"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Diagrams, share cards and video"
+msgstr "نمودارها، کارت‌های اشتراک‌گذاری و ویدیو"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "English pages: provenance"
+msgstr "منشأ صفحه‌های انگلیسی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "One, knowledge is for everyone"
+msgstr "یک، دانش برای همه است"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Two, people outside science take part"
+msgstr "دو، مشارکت مردم بیرون از جامعهٔ علمی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Three, researchers work together"
+msgstr "سه، همکاری پژوهشگران"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Four, shared tools and data"
+msgstr "چهار، ابزارها و داده‌های مشترک"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Five, new ways to value research"
+msgstr "پنج، راه‌های تازهٔ ارزش‌گذاری پژوهش"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "What Open Science is"
+msgstr "علم باز چیست؟"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "V-B: From Freud to Bernays"
+msgstr "ویدیوی ب، از فروید تا برنیز"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "V-A: How your unconscious works and how it misleads you"
+msgstr "ویدیوی الف، ناخودآگاه چگونه کار می‌کند و ما را به اشتباه می‌اندازد؟"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "V-C: How propaganda taps the unconscious and cognitive errors"
+msgstr "ویدیوی پ، پروپاگاندا چگونه از ناخودآگاه و خطاهای شناختی بهره می‌گیرد؟"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Added for the impersonation scene (V-C scene 7)"
+msgstr "مطالب افزوده برای صحنهٔ جعل هویت (صحنهٔ هفتم ویدیوی پ)"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "The word and the old practice (part 1)"
+msgstr "واژه و شیوهٔ دیرینهٔ آن (بخش یکم)"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Suggestion and hypnosis (part 2)"
+msgstr "تلقین و هیپنوتیزم (بخش دوم)"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Bernays in his own words (part 3)"
+msgstr "از زبان خود برنیز (بخش سوم)"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Roosevelt and polling (part 3)"
+msgstr "روزولت و نظرسنجی (بخش سوم)"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Public relations today (part 4)"
+msgstr "روابط عمومی امروز (بخش چهارم)"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Where the sources and the author’s version differ"
+msgstr "تفاوت روایت نویسنده با منابع"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Public Opinion: people act on 'pictures in their heads'"
+msgstr "«افکار عمومی» و نقش تصویرهای ذهنی در رفتار مردم"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Wartime propaganda is studied as a technique"
+msgstr "بررسی پروپاگاندای زمان جنگ به‌عنوان یک شگرد"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Bernays: propaganda as organised persuasion by experts"
+msgstr "برنیز و پروپاگاندا به‌عنوان اقناع سازمان‌یافته به دست متخصصان"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Teaching people to recognise propaganda"
+msgstr "آموزش تشخیص پروپاگاندا"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "The People's Choice: campaigns mostly reinforce"
+msgstr "«انتخاب مردم» و نقش کارزارها در تقویت نظرهای پیشین"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Two-step flow: opinion leaders pass messages on"
+msgstr "جریان دومرحله‌ای پیام از راه رهبران فکری"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Inoculation theory: a weak dose builds resistance"
+msgstr "نظریهٔ تلقیح و ایجاد مقاومت با دوز کم"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Propaganda model: news is filtered by ownership and sources"
+msgstr "الگوی پروپاگاندا و نقش مالکان و منابع در گزینش خبر"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "The 'hypodermic needle' model is questioned as a history"
+msgstr "تردید دربارهٔ اعتبار تاریخی الگوی «سوزن تزریقی»"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Computational propaganda gets a name"
+msgstr "نام‌گذاری پروپاگاندای رایانشی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Fake news in 2016: widely shared, little seen per person"
+msgstr "خبر جعلی در ۲۰۱۶ بسیار بازنشر شد اما سهم هر فرد از مشاهدهٔ آن اندک بود"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Country studies show organised social media manipulation"
+msgstr "شواهد دستکاری سازمان‌یافته در شبکه‌های اجتماعی کشورهای مختلف"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "False news spreads further and faster than true news"
+msgstr "خبر نادرست سریع‌تر و گسترده‌تر از خبر درست پخش می‌شود"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Russian troll exposure did not change views in a panel study"
+msgstr "در یک مطالعهٔ طولی، دیدگاه کسانی که با حساب‌های اخلالگر روسی روبه‌رو شدند تغییر نکرد"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Propaganda techniques can be detected automatically"
+msgstr "امکان تشخیص خودکار شگردهای پروپاگاندا"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Prebunking videos help people spot manipulation"
+msgstr "ویدیوهای هشداردهنده به تشخیص دستکاری کمک می‌کنند"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Russian troll exposure on Twitter in 2016 was narrow"
+msgstr "دامنهٔ برخورد کاربران توییتر با حساب‌های اخلالگر روسی در سال ۲۰۱۶ محدود بود"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Why the method starts from hashtags"
+msgstr "چرا بررسی از هشتگ‌ها آغاز می‌شود؟"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "What the method does, in the author’s words of 12 December 2026"
+msgstr "شرح روش از زبان نویسنده در ۱۲ دسامبر ۲۰۲۶"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Propaganda and its Techniques"
+msgstr "پروپاگاندا و شگردهای آن"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Problems of Computational Propaganda"
+msgstr "مسائل پروپاگاندای رایانشی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Challenges in Addressing Computational Propaganda"
+msgstr "چالش‌های مقابله با پروپاگاندای رایانشی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Textual Analysis Perspective"
+msgstr "دیدگاه تحلیل متن"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Detailed Propaganda Analysis"
+msgstr "تحلیل تفصیلی پروپاگاندا"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Shared Tasks in Propaganda Detection"
+msgstr "آزمون‌های مشترک تشخیص پروپاگاندا"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Network Analysis Perspective"
+msgstr "دیدگاه تحلیل شبکه"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Grassroots Movements and Social Media Activism"
+msgstr "جنبش‌های مردمی و کنشگری در شبکه‌های اجتماعی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Iran’s Historical Context"
+msgstr "زمینهٔ تاریخی ایران"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Pre-1979: The Pahlavi Dynasty’s Governance"
+msgstr "شیوهٔ حکومت پهلوی پیش از ۱۳۵۷"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "1979 Islamic Revolution and the Establishment of the Islamic Republic"
+msgstr "انقلاب اسلامی ۱۳۵۷ و تأسیس جمهوری اسلامی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Women and Feminist Digital Activism in the Iranian Context"
+msgstr "زنان و کنشگری دیجیتال فمینیستی در ایران"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Political Field on Iranian Twittersphere"
+msgstr "فضای سیاسی توییتر ایران"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Background Information and Related Work"
+msgstr "پیشینه و پژوهش‌های مرتبط"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Statistical Topic Modeling"
+msgstr "مدل‌سازی آماری موضوع"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Direct Topic Identification"
+msgstr "تشخیص مستقیم موضوع"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Term Frequency-Inverse Document Frequency (TF-IDF)"
+msgstr "بسامد واژه و معکوس بسامد سند (TF-IDF)"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Preprocessing Pipeline for Topic Identification"
+msgstr "مراحل پیش‌پردازش برای تشخیص موضوع"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Social Network Analysis (SNA)"
+msgstr "تحلیل شبکه‌های اجتماعی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Related Work in Iranian Tweetersphere Propaganda Analysis"
+msgstr "پژوهش‌های مرتبط دربارهٔ تحلیل پروپاگاندا در توییتر ایران"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Rationale for Methodology Selection:"
+msgstr "دلیل انتخاب روش پژوهش"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Assigning Ideological Affiliation"
+msgstr "تعیین گرایش فکری"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Visualization and Analysis"
+msgstr "نمایش تصویری و تحلیل"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Choosing N-grams Over Other Topic Modeling"
+msgstr "دلیل انتخاب چندواژه‌ها در مقایسه با دیگر روش‌های مدل‌سازی موضوع"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Islamic Republic’s Hashtag Analysis:"
+msgstr "تحلیل هشتگ‌های جمهوری اسلامی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Monarchy’s Hashtag Analysis:"
+msgstr "تحلیل هشتگ‌های سلطنت‌طلبان"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "The Emergence of Men Homeland Prosperity"
+msgstr "پیدایش شعار «مرد، میهن، آبادی»"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Natural Language Processing"
+msgstr "پردازش زبان طبیعی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Historical Development of NLP"
+msgstr "تاریخچهٔ پردازش زبان طبیعی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "LLaMA: Open and Efficient Foundation Language Models"
+msgstr "لاما، مدل‌های زبانی پایهٔ باز و کارآمد"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Explaining AI in Natural Language"
+msgstr "توضیح هوش مصنوعی به زبان طبیعی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Related Work in Explainable Propaganda Detection"
+msgstr "پژوهش‌های مرتبط با تشخیص توضیح‌پذیر پروپاگاندا"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Linguistic and Game-Theoretic Approach to Propaganda Detection"
+msgstr "تشخیص پروپاگاندا با بهره‌گیری از زبان‌شناسی و نظریهٔ بازی‌ها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Interpretable Propaganda Detection Using Semantic and Syntactic Features"
+msgstr "تشخیص تفسیرپذیر پروپاگاندا با ویژگی‌های معنایی و نحوی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Related Work in AI Generated Explanations"
+msgstr "پژوهش‌های مرتبط با توضیح‌های تولیدشده با هوش مصنوعی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Curation of Training Data"
+msgstr "گزینش و آماده‌سازی داده‌های آموزشی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Explanation Augmented PTD (exAug-PTD) Dataset"
+msgstr "مجموعه‌دادهٔ تشخیص شگردهای پروپاگاندا همراه با توضیح (exAug-PTD)"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "A Methodology for PropagandaTeacherGPT"
+msgstr "روش کار ابزار PropagandaTeacherGPT"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Appendix A: Unsupervised clustered community word clouds"
+msgstr "پیوست الف، ابر واژه‌های گروه‌های حاصل از خوشه‌بندی بدون نظارت"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Appendix B: Labeled hashtags"
+msgstr "پیوست ب، هشتگ‌های برچسب‌خورده"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Appendix C: Algorithmically affiliation-assigned community word clouds"
+msgstr "پیوست پ، ابر واژه‌های گروه‌هایی که گرایششان با الگوریتم تعیین شده است"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Architecture view"
+msgstr "نمای معماری"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "What the map shows first"
+msgstr "نخستین نمای نقشه"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Home first screen"
+msgstr "نمای نخست صفحهٔ اصلی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Light"
+msgstr "روشن"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Reading"
+msgstr "خواندن"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "A study repeated"
+msgstr "تکرار یک مطالعه"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Review"
+msgstr "بازبینی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Evidence"
+msgstr "شواهد"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Foundations"
+msgstr "مبانی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Type and colour"
+msgstr "قلم و رنگ"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Spacing"
+msgstr "فاصله‌ها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Corners"
+msgstr "گوشه‌ها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Shadows"
+msgstr "سایه‌ها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Motion"
+msgstr "حرکت"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Dark"
+msgstr "تیره"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "What the person sees"
+msgstr "آنچه فرد می‌بیند"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "How the agent uses it"
+msgstr "روش استفادهٔ دستیار از آن"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Why"
+msgstr "چرا؟"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Deliverables"
+msgstr "نتایج مورد انتظار"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "What it is"
+msgstr "چیست؟"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "References, verified on 2026-12-11"
+msgstr "منابع بررسی‌شده در ۱۱ دسامبر ۲۰۲۶"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Care with names"
+msgstr "دقت در ذکر نام‌ها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Next steps"
+msgstr "گام‌های بعدی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "By project: who paid"
+msgstr "پرداخت‌کنندگان هر پروژه"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "By task"
+msgstr "به تفکیک کار"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "What is wanted and why"
+msgstr "چه می‌خواهیم و چرا؟"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Where it stands"
+msgstr "وضعیت کنونی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Projects"
+msgstr "پروژه‌ها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Proposals"
+msgstr "پیشنهادها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Bugs"
+msgstr "ایرادها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Claims"
+msgstr "ادعاها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Case studies"
+msgstr "مطالعه‌های موردی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Problems"
+msgstr "مسئله‌ها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Ideas"
+msgstr "ایده‌ها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Decisions"
+msgstr "تصمیم‌ها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Topics"
+msgstr "موضوع‌ها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Works"
+msgstr "آثار"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Sources"
+msgstr "منابع"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "What is in it"
+msgstr "محتوا"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "What is needed"
+msgstr "نیازها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Abstract"
+msgstr "چکیده"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Lay summary"
+msgstr "خلاصه به زبان ساده"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "1. Introduction"
+msgstr "۱. مقدمه"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "2. Method"
+msgstr "۲. روش"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "3. What exists today"
+msgstr "۳. آنچه امروز وجود دارد"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "3.1 What \"open science\" means"
+msgstr "۳٫۱ معنای علم باز"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "3.4 Who can take part"
+msgstr "۳٫۴ چه کسانی می‌توانند مشارکت کنند؟"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "3.5 What is missing"
+msgstr "۳٫۵ چه کم داریم؟"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "4.1 Civic technology"
+msgstr "۴٫۱ فناوری مدنی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "4.4 Where the analogy stops"
+msgstr "۴٫۴ محدودیت‌های این قیاس"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "5. An implementation"
+msgstr "۵. نمونهٔ پیاده‌سازی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "5.3 Issue findings"
+msgstr "۵٫۳ یافته‌های مربوط به ایرادها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "5.5 Moderation and privacy"
+msgstr "۵٫۵ نظارت و حریم خصوصی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "5.6 Funding"
+msgstr "۵٫۶ تأمین مالی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "8. A proposed evaluation"
+msgstr "۸. روش پیشنهادی برای ارزیابی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "8.2 Field observation"
+msgstr "۸٫۲ مشاهدهٔ میدانی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "9. Discussion"
+msgstr "۹. بحث"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "10. Conclusion"
+msgstr "۱۰. نتیجه‌گیری"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "References"
+msgstr "منابع"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Appendix A. Sources and reading"
+msgstr "پیوست الف، منابع و مطالب خواندنی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Claims and sources"
+msgstr "ادعاها و منابع"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Related"
+msgstr "مطالب مرتبط"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "tested"
+msgstr "آزموده‌شده"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "led-to"
+msgstr "نتیجه"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Consequences"
+msgstr "پیامدها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Claim"
+msgstr "ادعا"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Options"
+msgstr "گزینه‌ها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Reasons"
+msgstr "دلیل‌ها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "How decided"
+msgstr "شیوهٔ تصمیم‌گیری"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Limits"
+msgstr "محدودیت‌ها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Serves"
+msgstr "در خدمت"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Depends on"
+msgstr "وابسته به"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Problem addressed"
+msgstr "مسئلهٔ مورد بررسی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Idea"
+msgstr "ایده"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Coordinator’s notes"
+msgstr "یادداشت‌های هماهنگ‌کننده"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Problems to explore"
+msgstr "مسئله‌هایی برای بررسی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Simple for now"
+msgstr "راه سادهٔ فعلی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Raised by"
+msgstr "مطرح‌کننده"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Why it matters"
+msgstr "اهمیت موضوع"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Current answer"
+msgstr "پاسخ کنونی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "How it was designed"
+msgstr "روش طراحی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Scale and end"
+msgstr "دامنه و پایان"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "What happened"
+msgstr "چه اتفاقی افتاد؟"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "The March 2024 assembly in more depth"
+msgstr "بررسی دقیق‌تر نشست مارس ۲۰۲۴"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "The setting in 2025–2026"
+msgstr "شرایط سال‌های ۲۰۲۵ و ۲۰۲۶"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Cofacts in more depth"
+msgstr "نگاهی دقیق‌تر به کوفکتس"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "The parts"
+msgstr "بخش‌ها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "The story in five steps"
+msgstr "ماجرا در پنج گام"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Honest summary"
+msgstr "جمع‌بندی صریح"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "In more depth"
+msgstr "شرح بیشتر"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "How g0v relates to government"
+msgstr "رابطهٔ گروه g0v با دولت"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Join in more depth"
+msgstr "نگاهی دقیق‌تر به جوین"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Presidential Hackathon"
+msgstr "رویداد برنامه‌نویسی ریاست‌جمهوری"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Criticism"
+msgstr "نقدها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "What transfers"
+msgstr "آنچه جای دیگر هم کاربرد دارد"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "What does not transfer"
+msgstr "آنچه ویژهٔ همین شرایط است"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Open questions"
+msgstr "پرسش‌های باز"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Timeline"
+msgstr "خط زمان"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Example: Uber, 2015"
+msgstr "نمونهٔ اوبر در ۲۰۱۵"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Newer developments (2023–2026)"
+msgstr "تحولات تازه‌تر در سال‌های ۲۰۲۳ تا ۲۰۲۶"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "In short"
+msgstr "خلاصه"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "The stages in more depth"
+msgstr "شرح بیشتر مرحله‌ها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Tools over time"
+msgstr "ابزارها در گذر زمان"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Cases and outcomes"
+msgstr "نمونه‌ها و نتایج"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Criticism and decline"
+msgstr "نقدها و افول"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Farsi (fa)"
+msgstr "فارسی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "What science is for"
+msgstr "هدف علم چیست؟"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "What is closed today"
+msgstr "آنچه امروز از دسترس دور است"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Transparency"
+msgstr "شفافیت"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "What you can do"
+msgstr "آنچه از شما برمی‌آید"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "The problem"
+msgstr "مسئله"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "What exists already"
+msgstr "آنچه هم‌اکنون داریم"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Needed from you"
+msgstr "چه کمکی از شما می‌خواهیم؟"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Finances"
+msgstr "هزینه‌ها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "The three videos"
+msgstr "سه ویدیو"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Added on 2026-12-13: the rewritten series"
+msgstr "بازنویسی مجموعه، افزوده‌شده در ۱۳ دسامبر ۲۰۲۶"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Do not say"
+msgstr "آنچه نباید گفت"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Pushback for the author"
+msgstr "نقدی برای نویسنده"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "What I could not verify"
+msgstr "آنچه نتوانستم تأیید کنم"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Limits the author names"
+msgstr "محدودیت‌هایی که نویسنده برمی‌شمارد"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Computational Propaganda"
+msgstr "پروپاگاندای رایانشی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Early Efforts"
+msgstr "تلاش‌های نخستین"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Early Approaches"
+msgstr "رویکردهای نخستین"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Evolving Challenges"
+msgstr "چالش‌های در حال تغییر"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Modern Approaches"
+msgstr "رویکردهای امروزی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Future Outlook"
+msgstr "چشم‌انداز آینده"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Mujahedin-e Khalq"
+msgstr "مجاهدین خلق"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Flight PS752 Incident"
+msgstr "سانحهٔ پرواز ۷۵۲"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Data Collection"
+msgstr "گردآوری داده‌ها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Data Characteristics"
+msgstr "ویژگی‌های داده‌ها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Top Hashtags"
+msgstr "پرتکرارترین هشتگ‌ها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Topic Analysis"
+msgstr "تحلیل موضوع"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "N-Grams"
+msgstr "چندواژه‌ها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Lemmatization"
+msgstr "یافتن صورت پایهٔ واژه‌ها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Community Detection"
+msgstr "شناسایی گروه‌ها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Related Work in SNA"
+msgstr "پژوهش‌های مرتبط با تحلیل شبکه‌های اجتماعی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Methodology"
+msgstr "روش‌شناسی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Research Design"
+msgstr "طرح پژوهش"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Unsupervised Clustering"
+msgstr "خوشه‌بندی بدون نظارت"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Hashtag Labeling"
+msgstr "برچسب‌گذاری هشتگ‌ها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Trend Analysis"
+msgstr "تحلیل روند"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Pipeline Overview"
+msgstr "نمای کلی فرایند"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Results and Analysis"
+msgstr "نتایج و تحلیل"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Addressing RQ1"
+msgstr "پاسخ به پرسش نخست پژوهش"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "MEK’s Hashtag Analysis"
+msgstr "تحلیل هشتگ‌های مجاهدین خلق"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Affiliation Assignment"
+msgstr "تعیین گرایش"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Addressing RQ2"
+msgstr "پاسخ به پرسش دوم پژوهش"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Monarchy"
+msgstr "سلطنت‌طلبان"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Islamic Republic"
+msgstr "جمهوری اسلامی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "People"
+msgstr "افراد"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Peak of the Bi-gram “Reza Pahlavi\" on January 18, 2023"
+msgstr "اوج کاربرد ترکیب «رضا پهلوی» در ۱۸ ژانویهٔ ۲۰۲۳"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Addressing RQ3"
+msgstr "پاسخ به پرسش سوم پژوهش"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Deadends"
+msgstr "بن‌بست‌ها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Labeling Twitter Data"
+msgstr "برچسب‌گذاری داده‌های توییتر"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Large Language Models"
+msgstr "مدل‌های زبانی بزرگ"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "LLaMA 2"
+msgstr "لاما ۲"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Explainable AI"
+msgstr "هوش مصنوعی توضیح‌پذیر"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Dataset"
+msgstr "مجموعه‌داده"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Augmenting PTD with GPT3.5 Explanations"
+msgstr "افزودن توضیح‌های جی‌پی‌تی ۳٫۵ به مجموعه‌دادهٔ تشخیص شگردهای پروپاگاندا"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Downsampling of Datasets"
+msgstr "کاهش تعداد نمونه‌های مجموعه‌داده‌ها"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Experimental Setting"
+msgstr "شرایط آزمایش"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Evaluation"
+msgstr "ارزیابی"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Results"
+msgstr "نتایج"
+
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
+msgid "Addressing RQ4"
+msgstr "پاسخ به پرسش چهارم پژوهش"

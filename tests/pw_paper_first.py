@@ -33,6 +33,8 @@ def serve(route):
     elif name.endswith(('.css', '.js')):
         asset = fixture.ROOT / 'shell' / name
         body = (asset if asset.exists() else dist / path.lstrip('/')).read_text()
+        if name == 'topbar.css':
+            body = (fixture.ROOT / 'shell/ds.css').read_text() + body
         route.fulfill(content_type='text/css' if name.endswith('.css') else 'text/javascript', body=body)
     elif path.endswith('activity.json'):
         route.fulfill(json={'propose_url': '/edit/', 'counts': {}})

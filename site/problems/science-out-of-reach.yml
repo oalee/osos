@@ -7,6 +7,7 @@ id: science-out-of-reach
 aliases: [research-behind-paywalls]
 level: open-science
 # AI draft, not reviewed by a person.
+card_fa: هزینهٔ خواندن مقاله‌ها و انتشار آن‌ها می‌تواند مانع دسترسی خوانندگان و نویسندگان شود.
 card: A paywall can keep readers out and publishing fees can keep authors out.
 title: "Research is locked away from many of the people who need it"
 title_fa: "پژوهش از دسترس بسیاری از کسانی که به آن نیاز دارند بیرون است"

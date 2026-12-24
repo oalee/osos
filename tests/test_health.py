@@ -16,8 +16,8 @@ import health
 
 NOW = datetime(2026, 12, 18, tzinfo=timezone.utc)
 BODIES = {
-    "/en/": b'<html lang="en" dir="ltr">landing-v3.css',
-    "/fa/": b'<html lang="fa" dir="rtl">landing-v3.css',
+    "/en/": b'<html lang="en" dir="ltr">landing-next.css',
+    "/fa/": b'<html lang="fa" dir="rtl">landing-next.css',
     "/en/papers/": b'<h1>Papers</h1>/en/papers/open-science-civic-tech/',
     "/en/papers/open-science-civic-tech/": b'data-paper="open-science-civic-tech" id="reading"',
     "/papers/open-science-civic-tech/latest.pdf": b"%PDF-1.6",

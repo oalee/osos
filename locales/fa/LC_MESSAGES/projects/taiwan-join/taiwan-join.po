@@ -36,11 +36,12 @@ msgstr ""
 msgid "taiwan"
 msgstr ""
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. type: Title #
 #: projects/taiwan-join/taiwan-join.md
 #, no-wrap
 msgid "Join, participation officers and the Presidential Hackathon"
-msgstr ""
+msgstr "سامانهٔ «جوین»، مسئولان مشارکت و رویداد برنامه‌نویسی ریاست‌جمهوری"
 
 #. type: Plain text
 #: projects/taiwan-join/taiwan-join.md

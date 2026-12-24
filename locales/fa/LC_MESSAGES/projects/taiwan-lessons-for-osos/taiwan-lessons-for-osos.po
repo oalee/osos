@@ -36,11 +36,12 @@ msgstr ""
 msgid "taiwan"
 msgstr ""
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. type: Title #
 #: projects/taiwan-lessons-for-osos/taiwan-lessons-for-osos.md
 #, no-wrap
 msgid "What Open Science can learn from Taiwan"
-msgstr ""
+msgstr "درس‌های تایوان برای علم باز"
 
 #. type: Plain text
 #: projects/taiwan-lessons-for-osos/taiwan-lessons-for-osos.md

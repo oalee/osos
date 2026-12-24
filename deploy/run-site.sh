@@ -25,5 +25,8 @@ if [ -z "$TEST_PORT" ] && [ -z "$PREVIEW" ] && D "docker inspect --type containe
   else D "docker rm -f osos-site" >/dev/null; fi
 fi
 EXTRA=""; [ -n "$STAGING_DIR" ] && EXTRA="-v $STAGING_DIR:/srv/_build/staging:ro"
+if [ "${OSOS_VISITS:-0}" = 1 ]; then
+  EXTRA="$EXTRA -e SITE_VISITS=visits.caddy -v $ROOT/deploy/visits.caddy:/etc/caddy/visits.caddy:ro --tmpfs /visits:rw,noexec,nosuid,nodev,size=32m,mode=0700"
+fi
 D "docker run -d --name $NAME --restart unless-stopped --network host $PORTENV \
   -v $ROOT/deploy/site.Caddyfile:/etc/caddy/Caddyfile:ro -v $ROOT/site/_build:/srv/_build:ro $EXTRA caddy:2-alpine"

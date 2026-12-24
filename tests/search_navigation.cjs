@@ -58,6 +58,7 @@ const itemSource=fs.readFileSync(__dirname+'/../shell/items.js','utf8')
 async function itemActions(lang) {
   const follow=element()
   follow.dataset={follow:'/en/ideas/sun/',version:'now'}
+  follow.parentElement={querySelector:()=>null}
   const nodes={'[data-follow]':follow}
   const document={
     documentElement:{lang},createElement:element,querySelector:key=>nodes[key]

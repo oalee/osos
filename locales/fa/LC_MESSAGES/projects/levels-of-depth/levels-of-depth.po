@@ -24,11 +24,12 @@ msgstr ""
 msgid "open-science"
 msgstr ""
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. type: Title #
 #: projects/levels-of-depth/levels-of-depth.md
 #, no-wrap
 msgid "Levels of depth: from 30 seconds to the paper"
-msgstr ""
+msgstr "از توضیح ۳۰ ثانیه‌ای تا متن کامل مقاله"
 
 #. type: Plain text
 #: projects/levels-of-depth/levels-of-depth.md

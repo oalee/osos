@@ -23,12 +23,11 @@
   var FAW = { brand: 'BrandNameFa', search: 'جستجو در BrandNameFa', theme: 'تغییر میان روشن و تاریک', themeBtn: 'پوسته', home: 'BrandNameFa، صفحهٔ اصلی', doors: 'بخش‌های BrandNameFa', parts: 'همهٔ بخش‌ها', partsLabel: 'همهٔ بخش‌های BrandNameFa', light: 'روشن', dark: 'تاریک', searchBtn: 'جستجو', source: 'متن در گیت', versions: 'نسخه‌ها', more: 'بیشتر' };
   /* Footer sections contain a heading, URL and bilingual links. */
   var GROUPS = [
-    ['Learn', '/en/learn/', 'یادگیری', [['Basics', '/en/what-is-science/', 'مبانی'], ['Wiki', '/en/wiki/', 'ویکی'], ['Videos', '/en/video/', 'ویدیوها'], ['Knowledge', '/explore/#/knowledge', 'دانش'], ['People of science', '/en/people/#science', 'دانشمندان']]],
-    ['Research', '/en/projects/', 'پژوهش', [['Projects', '/en/projects/', 'پروژه‌ها'], ['Cases and videos', '/en/case/', 'پرونده‌ها و ویدیوها']]],
-    ['Papers', '/en/papers/', 'مقاله‌ها', [['All papers', '/en/papers/', 'همهٔ مقاله‌ها']]],
-    ['Ideas', '/en/ideas/', 'ایده‌ها', [['All ideas', '/en/ideas/', 'همهٔ ایده‌ها']]],
-    ['Problems', '/en/problems/', 'مسئله‌ها', [['Problems and questions', '/en/problems/', 'مسئله‌ها و پرسش‌ها']]],
-    ['About', '/en/about/', 'درباره', [['Vision', '/en/vision/', 'چشم‌انداز'], ['How it works', '/en/how-it-works/', 'BrandNameFa چگونه کار می‌کند'], ['Decisions', '/en/decisions/', 'تصمیم‌ها'], ['Costs', '/en/finances/', 'هزینه‌ها'], ['Who made what', '/en/provenance/', 'چه کسی چه ساخته'], ['Versions', '/versions/', 'نسخه‌ها'], ['Write and review', '/edit/', 'نوشتن و بازبینی'], ['Dashboard', '/en/dashboard/', 'داشبورد'], ['For programs', '/llms.txt', 'برای برنامه‌ها']]]
+    ['Learn', '/en/learn/', 'یادگیری', [['Basics', '/en/what-is-science/', 'مبانی'], ['Wiki', '/en/wiki/', 'ویکی'], ['Videos', '/en/video/', 'ویدیوها'], ['Knowledge', '/explore/#/knowledge', 'دانش']]],
+    ['Problems', '/en/problems/', 'مسئله‌ها', [['Problems and questions', '/en/problems/', 'مسئله‌ها و پرسش‌ها'], ['All ideas', '/en/ideas/', 'همهٔ ایده‌ها']]],
+    ['Research', '/en/projects/', 'پژوهش', [['Projects', '/en/projects/', 'پروژه‌ها'], ['Papers', '/en/papers/', 'مقاله‌ها'], ['Cases and videos', '/en/case/', 'پرونده‌ها و ویدیوها']]],
+    ['People', '/en/people/', 'افراد', [['People of science', '/en/people/#science', 'دانشمندان']]],
+    ['About', '/en/about/', 'درباره', [['Vision', '/en/vision/', 'چشم‌انداز'], ['How it works', '/en/how-it-works/', 'BrandNameFa چگونه کار می‌کند'], ['Roadmap', '/en/roadmap/', 'نقشهٔ راه'], ['Decisions', '/en/decisions/', 'تصمیم‌ها'], ['Costs', '/en/finances/', 'هزینه‌ها'], ['Who made what', '/en/provenance/', 'چه کسی چه ساخته'], ['Versions', '/versions/', 'نسخه‌ها'], ['Write and review', '/edit/', 'نوشتن و بازبینی'], ['Dashboard', '/en/dashboard/', 'داشبورد'], ['For programs', '/llms.txt', 'برای برنامه‌ها']]]
   ];
   function W(k, d) { return ROOT === '/fa' ? FAW[k] : d; }
 
@@ -40,17 +39,21 @@
   var searchBtn = el('button', { 'class': 'ob-btn ob-searchbtn', type: 'button', id: 'ob-searchbtn', title: W('searchBtn', 'Search'), 'aria-label': W('searchBtn', 'Search'), 'aria-expanded': 'false', 'aria-controls': 'ob-q' });
   searchBtn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
   searchBtn.appendChild(el('span', { 'class': 'ob-action', text: W('searchBtn', 'Search') }));
-  /* the other language, by its own name: only where the page names its mirror (link rel=alternate hreflang) */
-  var OTHER = ROOT === '/fa' ? 'en' : 'fa', langBtn = null;
-  (function () {
-    var l = document.querySelector('link[rel="alternate"][hreflang="' + OTHER + '"]'); if (!l) return;
-    var h = l.getAttribute('href') || ''; try { h = new URL(h, location.href).pathname; } catch (e) {}
-    langBtn = el('a', { 'class': 'ob-btn ob-lang', id: 'ob-lang', href: h, hreflang: OTHER, lang: OTHER, dir: OTHER === 'fa' ? 'rtl' : 'ltr', rel: 'alternate', text: OTHER === 'fa' ? '\u0641\u0627\u0631\u0633\u06CC' : 'English' });
-  })();
+  /* Late-generated pages can also declare their alternate directly. */
+  var NAV = window.OSOS_NAV || { doors: [], add: null, status: null };
+  var OTHER = ROOT === '/fa' ? 'en' : 'fa';
+  var alternate = document.querySelector('link[rel="alternate"][hreflang="' + OTHER + '"]');
+  var language = NAV.language || {href: alternate ? new URL(alternate.href, location.href).pathname : '/' + OTHER + '/'};
+  var langBtn = el('a', { 'class': 'ob-btn ob-lang', id: 'ob-lang', href: language.href,
+    hreflang: OTHER, lang: OTHER, dir: OTHER === 'fa' ? 'rtl' : 'ltr', text: OTHER === 'fa' ? 'فارسی' : 'English' });
+  if (language.fallback) {
+    var explanation = OTHER === 'fa' ? 'فارسی — نزدیک‌ترین صفحهٔ موجود' : 'English — nearest available page';
+    langBtn.title = explanation;
+    langBtn.setAttribute('aria-label', explanation);
+  } else langBtn.rel = 'alternate';
   var brand = el('a', { 'class': 'ob-brand', href: ROOT + '/', id: 'ob-brand', 'aria-label': W('home', 'BrandNameEn, home'), text: W('brand', 'BrandNameEn') });
   /* tools/inject_topbar.py supplies doors from site/map/views.yml. */
   var EXFA = location.pathname.indexOf('/explore') === 0 && /[?&]lang=fa/.test(location.search);   /* the Explorer's own ?lang=fa: door words in Farsi */
-  var NAV = window.OSOS_NAV || { doors: [], add: null, status: null };
   function here(m) {   /* an address prefix: "/path/" or "/path/#/hash" */
     var h = m.indexOf('#'), path = h < 0 ? m : m.slice(0, h), hash = h < 0 ? '' : m.slice(h);
     var lp = location.pathname.replace(/^\/(en|fa)\//, '/en/'); if (lp.slice(-1) !== '/' && !/\.\w+$/.test(lp)) lp += '/';
@@ -83,12 +86,10 @@
       if (takingPart) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
-    var cur = dockDoors[best];   /* the current platform is in view in the strips that scroll */
-    if (cur && cur.scrollIntoView) { try { cur.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {} }
   }
   window.addEventListener('hashchange', mark); window.addEventListener('osos-route', mark);
   var doorNav = el('nav', { 'class': 'ob-doors', 'aria-label': W('doors', 'Sections of BrandNameEn') }, topDoors);
-  /* phone: the platforms are a strip at the bottom that scrolls sideways; Add is pinned at its end */
+  /* The phone dock uses the same section order as the desktop bar. */
   var dock = el('nav', { 'class': 'ob-dock', id: 'ob-dock', 'aria-label': W('doors', 'Sections of BrandNameEn') },
     [el('div', { 'class': 'ob-dockrow' }, dockDoors)].concat(addDock ? [addDock] : []));
   /* Load /osos-versions.json on demand. Keep a plain Versions link. */
@@ -238,7 +239,7 @@
   document.addEventListener('click', function (e) { if (extra.classList.contains('ob-open') && !extra.contains(e.target) && !moreBtn.contains(e.target)) { extra.classList.remove('ob-open'); moreBtn.setAttribute('aria-expanded', 'false'); } });
   versBtn.addEventListener('click', function () { extra.classList.remove('ob-open'); moreBtn.setAttribute('aria-expanded', 'false'); });
   var bar = el('header', { id: 'osos-bar', role: 'banner' }, [brand, doorNav, searchBtn,
-    el('div', { 'class': 'ob-search', role: 'search' }, [input, results])].concat(addTop ? [addTop] : [], langBtn ? [langBtn] : [], [moreBtn, extra, versSheet]));
+    el('div', { 'class': 'ob-search', role: 'search' }, [input, results])].concat(addTop ? [addTop] : [], [langBtn, moreBtn, extra, versSheet]));
   var accountLang = ROOT === '/fa' ? '?lang=fa' : '';
   function accountWord(en, fa) { return ROOT === '/fa' && fa ? fa : en; }
   var signIn = el('a', { 'class': 'ob-btn ob-signin', href: '/account/login/' + accountLang + (accountLang ? '&' : '?') + 'next=' + encodeURIComponent(location.pathname),
@@ -449,7 +450,7 @@
   });
   var contribute, sheetContribute, pinned;
   if (NAV.contribute) {
-    pinned = NAV.pinContribute && !EXFA;
+    pinned = NAV.pinContribute !== false;
     contribute = el('a', { 'class': 'ob-contribute', href: EXFA ? '/fa/contribute/' : NAV.contribute.target,
       text: EXFA ? NAV.contribute.label_fa : NAV.contribute.label });
     doorNav.after(contribute);
@@ -473,23 +474,10 @@
   /* Open the full footer on demand. */
   var fdet = el('details', { 'class': 'ob-footdet' }, [el('summary', { 'class': 'ob-footh', text: W('parts', 'All parts') })]);
   foot.appendChild(fdet);
-  var FAPAGES = /^\/en\/(learn|video|what-is-science|wiki|people|projects|papers|problems|dashboard|vision|how-it-works|roadmap|decisions|finances|provenance|contribute|about)\//;
+  var FAPAGES = /^\/en\/(learn|video|what-is-science|wiki|people|projects|papers|problems|ideas|dashboard|vision|how-it-works|roadmap|decisions|finances|provenance|contribute|about)\//;
   function fhref(h) { return ROOT === '/fa' && FAPAGES.test(h) ? '/fa/' + h.slice(4) : h; }   /* Farsi pages link to the Farsi mirror where the page has one */
   var fgrid = el('div', { 'class': 'ob-footgrid' });
-  if (ROOT === '/en' && NAV.standaloneIndexes) {
-    var people = NAV.doors.find(function (door) { return door.id === 'people'; });
-    if (people) {
-      var learn = GROUPS.find(function (g) { return g[1] === '/en/learn/'; });
-      var science = learn[3].filter(function (p) { return p[1] === '/en/people/#science'; });
-      learn[3] = learn[3].filter(function (p) { return p[1] !== '/en/people/#science'; });
-      GROUPS.splice(GROUPS.length - 1, 0, [people.label, people.target, '', science]);
-    }
-  }
-  var codeLinks = [['Code and history', '/git/osos/osos', 'کد و تاریخچه']];
-  if (ROOT === '/fa' || !/^\/(?:en\/?)?(?:index\.html)?$/.test(location.pathname)) {
-    codeLinks.push(['Roadmap', '/en/roadmap/', 'نقشهٔ راه']);
-  }
-  GROUPS.push(['Code', '/git/osos', 'کد', codeLinks]);
+  GROUPS.push(['Code', '/git/osos', 'کد', [['Code and history', '/git/osos/osos', 'کد و تاریخچه']]]);
   GROUPS.forEach(function (g) {
     var fa = ROOT === '/fa', ul = el('ul', {});
     g[3].forEach(function (p) { ul.appendChild(el('li', {}, [el('a', { href: fa ? fhref(p[1]) : p[1], text: fa ? p[2] : p[0] })])); });
@@ -528,16 +516,7 @@
       if (fallback) fallback.hidden = true;
     }
     document.body.append(foot, dock);
-    var row = dock.querySelector('.ob-dockrow');
-    function edges() {
-      var x = Math.abs(row.scrollLeft), rtl = getComputedStyle(row).direction === 'rtl';
-      var start = x > 1, end = x + row.clientWidth < row.scrollWidth - 1;
-      row.classList.toggle('more-left', rtl ? end : start);
-      row.classList.toggle('more-right', rtl ? start : end);
-    }
-    row.addEventListener('scroll', edges, {passive:true});
     function measure() {
-      edges();
       root.style.setProperty('--ob-top', bar.offsetHeight + 'px');
       root.style.setProperty('--ob-bottom', (getComputedStyle(dock).position === 'fixed' ? dock.offsetHeight : 0) + 'px');
     }
@@ -545,8 +524,6 @@
     var observer = new ResizeObserver(measure);
     observer.observe(bar);
     observer.observe(dock);
-    observer.observe(row);
-    dockDoors.forEach(function (item) { observer.observe(item); });
     window.addEventListener('resize', measure);
     focusFragment();
   }

@@ -12,17 +12,19 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. type: Yaml Front Matter Hash Value: title
 #: projects/explaining-propaganda/research/video-series-facts.md
 #, no-wrap
 msgid "Explaining propaganda: fact sheet for the video series"
-msgstr ""
+msgstr "داده‌ها و منابع مجموعهٔ ویدیویی «پروپاگاندا چگونه کار می‌کند؟»"
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. type: Title #
 #: projects/explaining-propaganda/research/video-series-facts.md
 #, no-wrap
 msgid "Fact sheet for the video series on propaganda"
-msgstr ""
+msgstr "داده‌ها و منابع مجموعهٔ ویدیویی دربارهٔ پروپاگاندا"
 
 #. type: Plain text
 #: projects/explaining-propaganda/research/video-series-facts.md

@@ -42,11 +42,12 @@ msgstr ""
 msgid "open-science"
 msgstr ""
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. type: Title #
 #: projects/human-knowledge-tree/human-knowledge-tree.md
 #, no-wrap
 msgid "Human knowledge tree"
-msgstr ""
+msgstr "درخت دانش بشر"
 
 #. type: Plain text
 #: projects/human-knowledge-tree/human-knowledge-tree.md

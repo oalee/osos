@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import about_page
 import contribute_page
 import how_page
-import landing_home
+import landing_fixture
 import vision_page
 
 # Check displayed words, leaving route names, templates and workflow keys alone.
@@ -31,12 +31,10 @@ def read(path):
 
 class ReaderWords(unittest.TestCase):
     def test_public_pages(self):
-        cfg = yaml.safe_load(read("site/landing.yml"))
-        home = dict(cfg["home"], provenance=cfg["home_provenance"], _langs=["en"])
         with patch.object(about_page.field, "profile_name", return_value="Robin"):
             pages = {
                 "about": about_page.page(yaml.safe_load(read("site/about.yml"))["en"], "en"),
-                "home": landing_home.page(home, "en", "<video></video>", None, None),
+                "home": landing_fixture.home(),
                 "how": how_page.page(how_page.config(), "en"),
                 "vision": vision_page.page(vision_page.config(), "en"),
                 "contribute": contribute_page.page(contribute_page.read("contribute.yml"), "en", 7, True, True),
@@ -58,7 +56,8 @@ class ReaderWords(unittest.TestCase):
         with patch.dict("os.environ", OSOS_SIGNUP="open"):
             page = BeautifulSoup(contribute_page.page(cfg, "en", 7, True, True), "html.parser")
         self.assertRegex(page.header.get_text(" ", strip=True),
-                         r"private copy.*send a proposal.*moderator takes a first look.*author decides")
+                         r"private copy.*send a proposal.*moderator takes a first look.*"
+                         r"author can ask for another round or accept individual edits")
         study = page.select_one("[data-paper=wlf-propaganda]")
         self.assertIn("not open for contributions", study.text)
         self.assertNotRegex(study.text, r"(?i)thesis|\b(?:19|20)\d\d\b")

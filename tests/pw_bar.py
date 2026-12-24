@@ -1,14 +1,14 @@
-"""Check all seven doors, active routes, target sizes and label fit in both languages.
+"""Check all five doors, active routes, target sizes and label fit in both languages.
 Run: sg docker -c "docker run --rm --network host --user 1000:1000 -e HOME=/tmp -v $PWD/tests:/t -v $PWD/dev/shots/2026-12-16/platforms:/out osos-pw python3 /t/pw_bar.py"
 """
 import os, sys
 from playwright.sync_api import sync_playwright
 BASE = os.environ.get("BASE", "http://127.0.0.1:8094")
 OUT = os.environ.get("OUT", "/out")
-IDS = ["learn", "research", "papers", "ideas", "problems", "people", "about"]
+IDS = ["learn", "problems", "research", "people", "about"]
 N = len(IDS)
-SAMPLES = {"people": "/en/people/", "learn": "/en/what-is-science/", "ideas": "/en/ideas/", "problems": "/en/problems/", "research": "/en/projects/", "about": "/en/about/"}
-FA_SAMPLES = {"ideas": "/fa/ideas/", "learn": "/fa/what-is-science/", "research": "/fa/projects/", "about": "/fa/about/"}
+SAMPLES = {"people": "/en/people/", "learn": "/en/what-is-science/", "problems": "/en/problems/", "research": "/en/projects/", "about": "/en/about/"}
+FA_SAMPLES = {"problems": "/fa/problems/", "learn": "/fa/what-is-science/", "research": "/fa/projects/", "about": "/fa/about/"}
 # Check both indexes and detail routes.
 EXTRA = {"en": ["/en/contribute/", "/en/contribute/rules/", "/en/contribute/tasks/", "/en/papers/", "/en/papers/open-science-civic-tech/", "/en/questions/", "/en/questions/research/open-science/"],
          "fa": ["/fa/contribute/", "/fa/contribute/rules/", "/fa/contribute/tasks/", "/fa/papers/", "/fa/papers/open-science-civic-tech/", "/fa/questions/"]}
@@ -23,12 +23,12 @@ def fault(m):
 with sync_playwright() as p:
     b = p.chromium.launch()
     for lang in ("en", "fa"):
-        for w, h in ((320, 568), (375, 700), (414, 896), (1024, 600), (1366, 600)):
+        for w, h in ((320, 568), (360, 740), (375, 700), (414, 896), (1024, 600), (1366, 600)):
             if lang != "en" and w in (320, 414):
                 continue
             phone = w < 761
             c = b.new_context(viewport={"width": w, "height": h}); pg = c.new_page()
-            for k, u in list((SAMPLES if lang == "en" else FA_SAMPLES).items()) + [("about" if "/contribute/" in x else "papers" if "/papers/" in x else "research", x) for x in EXTRA[lang]]:
+            for k, u in list((SAMPLES if lang == "en" else FA_SAMPLES).items()) + [("about" if "/contribute/" in x else "research", x) for x in EXTRA[lang]]:
                 tag = "%s %s@%d" % (lang, u, w)
                 r = pg.goto(BASE + u, wait_until="networkidle")
                 if r is None: pg.reload(wait_until="networkidle")    # only the #route changed
@@ -71,7 +71,7 @@ with sync_playwright() as p:
                         fault(tag + " label exceeds target %d" % i)
                 row = pg.locator(".ob-dockrow" if phone else ".ob-doors")
                 sw, cw = row.evaluate("e=>[e.scrollWidth,e.clientWidth]")
-                if sw > cw + 2 and not pinned: fault(tag + " the row of places scrolls (%d > %d)" % (sw, cw))
+                if sw > cw + 2: fault(tag + " the row of places scrolls (%d > %d)" % (sw, cw))
                 if phone and u == '/en/papers/open-science-civic-tech/':
                     if pinned:
                         action = pg.locator('.ob-dock > .ob-contribute')

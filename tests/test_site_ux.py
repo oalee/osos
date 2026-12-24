@@ -9,11 +9,10 @@ import unittest
 from unittest.mock import patch
 
 from bs4 import BeautifulSoup
-import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
-import landing_home
+import landing_fixture
 import learn_pages
 import project_pages
 import topbar_nav
@@ -42,7 +41,7 @@ class PublicSite(unittest.TestCase):
 
     def test_versions_use_the_same_destinations_and_fallbacks(self):
         self.assertEqual([x['label'] for x in self.nav['doors']],
-                         ['Learn', 'Research', 'Papers', 'Ideas', 'Problems', 'People', 'About'])
+                         ['Learn', 'Problems', 'Research', 'People', 'About'])
         self.assertEqual(self.nav['contribute']['target'], '/en/contribute/')
         for page in self.pages:
             with self.subTest(page=page.title.text):
@@ -111,14 +110,11 @@ class PublicSite(unittest.TestCase):
     def test_vision_reaches_the_existing_open_science_section(self):
         source = soup(vision_page.page(vision_page.config(), 'en'))
         url = source.select_one('a[href^="/en/#open-science"]')['href']
-        data = yaml.safe_load((ROOT / 'site/landing.yml').read_text())
-        cfg = dict(data['home'], _langs=['en'], provenance=data['home_provenance'])
-        home = soup(landing_home.page(cfg, 'en', '<video></video>', None, {}))
+        home = soup(landing_fixture.home())
         section, = home.find_all(id=url.split('#')[1])
-        self.assertEqual(section.h2['id'], 'h-open')
-        self.assertEqual(len(section.select('.ld-parts > li')), 4)
-        self.assertEqual(len(home.select('main > section')), 5)
-        self.assertTrue(home.select_one('.ld-hero video'))
+        self.assertEqual(len(section.select('.trio > li')), 3)
+        self.assertTrue(section.select_one('a#video[href="/en/video/osos-pilot-layman/"]'))
+        self.assertTrue(section.select_one('a[href="/en/learn/"]'))
 
     def test_door_names_match_the_page_heading(self):
         labels = {row['target']: row['label'] for row in self.nav['doors']}

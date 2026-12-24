@@ -127,12 +127,42 @@ def project_join_link(slug, title):
     return ""
 
 
+def help_step(row, doors, ctx, nav, blind):
+    """Offer one available action. A request for feedback does not open intake."""
+    slug = row.get("s")
+    if blind:
+        return ""
+    if slug == "osos" and 'id="ways-to-help"' in nav:
+        return anchor("#ways-to-help", "Ways to help")
+    join = project_join_link(slug, STR["en"]["tasks"])
+    if join:
+        return join
+    if row.get("ask"):
+        target = "#help" if ctx else (row.get("paper") or {}).get("url")
+        return anchor(target, row["ask"]) if target else E(row["ask"])
+    check = next((n for n in row["n"] if n["k"] == "check" and n.get("items")), None)
+    if check:
+        task = "Check " + check["items"][0]
+        return anchor(doors["read"], task) if "read" in doors else E(task)
+    if any(n["k"] == "funding" for n in row["n"]) and "read" in doors:
+        return anchor(doors["read"], "Review the proposal for funding")
+    if row.get("paper"):
+        return anchor(row["paper"]["url"], "Check the evidence in the paper")
+    if "read" in doors:
+        return anchor(doors["read"], "Check whether the explanation answers the question")
+    if nav:
+        return anchor(row["u"] + "work/", "See what needs doing")
+    return ""
+
+
 def overview(row, e, ctx=None, nav=""):
     """The same public summary precedes every story, study or project package."""
     t = STR["en"]
     blind = e.get("blind")
     doors = {d["id"]: d["url"] for d in e["doors"] if d["state"] == "ok"}
     def field(key, body):
+        if not body:
+            return ""
         return f'<div class="summary-{key}"><dt>{E(t[key])}</dt><dd>{body}</dd></div>'
     people = []
     if not blind:
@@ -140,29 +170,18 @@ def overview(row, e, ctx=None, nav=""):
             if w.get("name") and not credit_labels.is_test(w):
                 name = anchor(f'/en/people/{w["id"]}/', w["name"]) if w.get("id") else E(w["name"])
                 people.append(name + (f' ({E(w["role"])})' if w.get("role") else ""))
-    credits = E(t["blind"]) if blind else " · ".join(people) or E(t["no_people"])
+    credits = E(t["blind"]) if blind else " · ".join(people)
     repo = []
     if not blind and row["src"]:
         repo.append(anchor(row["src"], t["files"]))
         if doors.get("history"):
             repo.append(anchor(row.get("history") or doors["history"], t["history"]))
     paper = row.get("paper") if not blind else None
-    papers = anchor(paper["url"], t["read_paper"]) if paper else E(t["no_paper"])
+    papers = anchor(paper["url"], t["read_paper"]) if paper else ""
     if paper:
         papers += " · " + anchor(paper["url"] + "#research-questions", t["questions"])
     problems = "".join(anchor(x["url"], x["title"]) for x in row["problems"])
-    help_links = []
-    if row.get("ask"):
-        help_links.append(anchor("#help", row["ask"]) if ctx else E(row["ask"]))
-    for n in row["n"]:
-        if n.get("study"):
-            continue
-        if n["k"] == "view":
-            help_links.append(anchor("#saybox", t["feedback"]))
-        elif n["k"] == "check":
-            help_links.append(E(n["t"] + " · " + ", ".join(n["items"])))
-        elif n["k"] == "funding":
-            help_links.append(E(t["n_funding"]))
+    step = help_step(row, doors, ctx, nav, blind)
     status = row.get("study_status") or row["st"]
     last = e.get("last") if not blind else None
     date = " · " + anchor(last["url"], t["last"] + " " + last["date"]) if last else ""
@@ -171,20 +190,17 @@ def overview(row, e, ctx=None, nav=""):
         actions.append(anchor("#answer", t["findings"]))
         if ctx.get("watch"):
             actions.append(anchor(ctx["watch"], t["watch"]))
-    if not blind and (join := project_join_link(row.get("s"), t["tasks"])):
-        actions.append(join)
     if doors.get("case"):
         actions.append(anchor(doors["case"], t["story"]))
     b = [f'<p class="crumb">{anchor("/en/projects/", t["back"])}</p>',
          '<header class="project-summary">',
          f'<p class="project-type">{E(t[row["f"] or "kind_none"])} · {E(t["draft"])}</p>',
-         f'<h1>{E(e["title"])}</h1>' + nav, f'<p class="project-question">{E(row["q"] or t["no_question"])}</p>',
-         '<p class="project-actions">' + " ".join(actions) + '</p>' if actions else "",
-         '<dl>', field("status", E(status) + date),
-         field("people", credits),
-         field("repo", E(t["blind"]) if blind else " · ".join(repo) or E(t["norepo"])),
-         field("papers", papers), field("problems", problems or E(t["no_problem"])),
-         field("help", " · ".join(help_links) or E(t["no_help"])), '</dl>']
+         f'<h1>{E(e["title"])}</h1>' + nav,
+         f'<p class="project-question">{E(row["q"])}</p>' if row["q"] else "",
+         '<dl class="ds">', field("status", E(status) + date), field("people", credits),
+         field("help", step), field("papers", papers), field("problems", problems),
+         field("repo", " · ".join(repo)), '</dl>',
+         '<p class="project-actions">' + " ".join(actions) + '</p>' if actions else ""]
     return "\n".join(b + ['</header>'])
 
 
@@ -209,15 +225,13 @@ def home_body(slug, e, all_, dist=None, row=None, nav=""):
     if st is not None:
         return b[0] + study_html.page(slug, e, all_, dist, st, ctx)
     sw = (yaml.safe_load(open(os.path.join(ROOT, "site/map/views.yml"), encoding="utf-8")) or {}).get("source_words", {}).get("en", {})
-    has_paper = bool(row.get("paper"))
     if e.get("goal"):
         b.append(f'<p class="goal">{E(e["goal"])}</p>')
     rd = next((d for d in e["doors"] if d["id"] == "read" and d["state"] == "ok"), None)
     story = project_story.render(slug, dist)
-    btn = False
-    if rd and not story:
+    btn = rd and not story
+    if btn and f'href="{E(rd["url"])}"' not in b[0]:
         b.append(f'<p class="lad-open"><a class="lad-btn" href="{E(rd["url"])}">Read the plain explanation \u203a</a></p>')
-        btn = True
     if story:   # the page itself is the plain explanation: the idea, the story, then the depth behind it (no step printed twice)
         b.append("<!-- ladder idea nogo --><!-- /ladder -->" + story + "<!-- ladder paper technical --><!-- /ladder -->")
     else:
@@ -230,9 +244,6 @@ def home_body(slug, e, all_, dist=None, row=None, nav=""):
             continue
         b.append(f'<li><a class="door" href="{E(d["url"])}" data-door="{d["id"]}"><span class="dn">{E(d["label"])}</span><span class="df">{E(d.get("fact", ""))}</span><span class="go" aria-hidden="true">›</span></a></li>')
     b.append("</ul>")
-    grey = [d["label"].lower() for d in e["doors"] if d["id"] not in shown and d["state"] != "ok" and not (has_paper and d["id"] == "read")]
-    if grey:    # missing parts collapse into one quiet line, never a list of apologies
-        b.append(f'<p class="notyet">Not yet: {E(", ".join(grey))}.</p>')
     b.append(f'<p class="aid2"><a href="/explore/#/map?focus={E(slug)}">See on the map</a></p>')
     b.append(f'<p class="aid2"><a href="/explore/#/r/{E(slug)}">{E(sw.get("connections", ""))}</a></p>')
     rel = e.get("related") or []
@@ -251,7 +262,7 @@ def home_body(slug, e, all_, dist=None, row=None, nav=""):
             more.append(f'<li><a href="{E(a["url"])}">{E(a["label"])}</a> <span class="muted">({E(d["label"])})</span></li>')
     if more:
         b.append('<h2>More</h2><ul class="plain">' + "".join(more) + "</ul>")
-    b.append(f'<h2>Say something about this project</h2><div id="saybox"><p class="ainote">{E(STR["en"]["closed"])}</p></div>')
+    b.append('<div id="saybox"></div>')
     return "\n".join(b)
 
 
@@ -263,16 +274,42 @@ def farsi_fallback(dist, slug, title):
         page.write_text(redirect_page("fa", f"/en/projects/{slug}/", title), encoding="utf-8")
 
 
-def tabs(slug, history, active=""):
+def tabs(slug, history, active="", lang="en"):
     base = f"/en/projects/{slug}/"
     links = []
+    fa = lang == "fa"
+    labels = {"": "نمای کلی", "work": "کارها", "plan": "برنامه", "issues": "مسئله‌ها", "history": "تاریخچه"}
     for key in ("", "work", "plan", "issues", "history"):
-        name = key.title() or "Overview"
+        name = labels[key] if fa else key.title() or "Overview"
         href = history if key == "history" else base + (key + "/" if key else "")
+        if fa and not key:
+            href = f"/fa/projects/{slug}/"
         current = ' aria-current="page"' if key == active else ""
-        links.append(f'<a href="{E(href)}"{current}>{name}</a>' if href else
-                     '<span title="No public history yet">History</span>')
-    return '<nav class="pw-tabs" aria-label="Project">' + "".join(links) + "</nav>"
+        if href:
+            links.append(f'<a href="{E(href)}"{current}>{name}</a>')
+        else:
+            missing = "تاریخچهٔ عمومی هنوز در دسترس نیست" if fa else "No public history yet"
+            links.append(f'<span title="{missing}">{name}</span>')
+    label = "پروژه" if fa else "Project"
+    return f'<nav class="pw-tabs" aria-label="{label}">' + "".join(links) + "</nav>"
+
+
+def platform_farsi(dist, tpl, history, status):
+    """Keep the project shell and link to the existing English work views."""
+    title = E(brand.name("fa"))
+    body = f"""<p class="crumb"><a href="/fa/projects/">پروژه‌ها</a></p>
+<header class="project-summary">
+<p class="project-type">پیش‌نویس هوش مصنوعی · بخش‌های دیگر پروژه به انگلیسی است.</p>
+<h1>{title}</h1>{tabs("osos", history, lang="fa")}{status}</header>
+<a href="/en/projects/osos/" hreflang="en">شرح کامل پروژه به انگلیسی</a>"""
+    page = (tpl.split("<footer", 1)[0].replace('lang="en" dir="ltr"', 'lang="fa" dir="rtl"')
+            .replace('/en/projects/{{SLUG}}/', '/fa/projects/osos/')
+            .replace("</head>", '<link rel="stylesheet" href="/assets/vazirmatn.css"></head>')
+            .replace("BrandNameEn", title).replace("{{TITLE}}", "نمای کلی").replace("{{SLUG}}", "osos")
+            .replace("{{DESC}}", "وضعیت پروژه و راه‌های همکاری").replace("{{BODY}}", body))
+    folder = dist / "fa/projects/osos"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "index.html").write_text(page + "</body></html>", encoding="utf-8")
 
 
 def paper_issues(slug, paper):
@@ -422,7 +459,13 @@ def project_work(dist, tpl, slug, entry, row, catalog):
         folder = dist / "en/projects" / slug / key
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "index.html").write_text(page, encoding="utf-8")
-    return tabs(slug, history)
+    nav = tabs(slug, history)
+    if slug == "osos":
+        from tools import status_page
+        status = status_page.render()
+        platform_farsi(dist, tpl, history, status["fa"])
+        nav += status["en"]
+    return nav
 
 
 def homes(dist):
@@ -463,6 +506,7 @@ def homes(dist):
         if slug in catalog and board_sync.visible(e):
             template = tpl.replace("</head>", '<link rel="stylesheet" href="/en/_app/roadmap.css"></head>')
         nav = project_work(Path(dist), template, slug, e, rows[slug], catalog)
+        template = template.replace("</head>", '<link rel="stylesheet" href="/en/_app/ds.css"></head>')
         body = home_body(slug, e, doors["projects"], dist, rows[slug], nav)
         body = re.sub(r'<p class="crumb">.*?</p>', lambda m: m[0] + part_of_html(slug, doors["projects"]),
                       body, count=1, flags=re.S)
@@ -641,7 +685,7 @@ def by_line(r):
     return E(r["by"]) if r.get("by") else ""
 
 
-def project_details(slug, view, problems, legacy, door, row):
+def project_details(slug, view, problems, legacy, door, row, subjects=()):
     """Only real problem pages are problems. Keep requirements in the original records."""
     root = Path(ROOT) / "site/projects" / slug
     case = root / "case.yml"
@@ -651,9 +695,10 @@ def project_details(slug, view, problems, legacy, door, row):
     row["ask"] = view.get("lead_needs")
     if row["ask"] and view.get("request") in NEEDS_KINDS:
         row["n"].append({"k": view["request"], "t": row["ask"], "study": True})
-    refs = set(row["m"])
-    row["problems"] = [{"url": problem_link(ref), "title": d["title"]} for ref, d in problems.items()
-                       if d.get("case") == slug or ref in refs]
+    # Proposal requirements and the study a problem came from have separate
+    # meanings. Only show explicit project subjects with public problem pages.
+    row["problems"] = [{"url": problem_link(ref), "title": d["title"]} for ref in subjects
+                       if (d := problems.get(ref))]
     if door.get("blind"):
         row.pop("paper", None)
         row.pop("history", None)
@@ -684,6 +729,10 @@ def build_rows(dist=None, doors=None):
                 if any(x["id"] == b and x.get("level") == 1 for x in g["topics"])}   # a level-1 topic that holds other level-1 topics
     ttitle = {t["id"]: t["title"] for t in g.get("topics") or []}
     ptitle = {ref: d["title"] for ref, d in problems.items()}
+    subjects = {p["slug"]: dict.fromkeys(p.get("works_on", ())) for p in g["projects"]}
+    for link in g.get("links", ()):
+        if link["from"] in subjects and link["type"] in ("addresses", "works_on"):
+            subjects[link["from"]][link["to"]] = None
     rows = []
     view = view_fields()
     spent = spent_by_project(dist) if dist else {}
@@ -744,7 +793,7 @@ def build_rows(dist=None, doors=None):
         make(slug, p["title"], p.get("status"), fm, deliverables.load(slug), d.get("home") or f"/en/projects/{slug}/",
              p.get("nested_in"), p.get("topics") or [], (d.get("last") or {}).get("date"), "project", os.path.exists(pf))
         row = rows[-1]
-        project_details(slug, view.get(slug, {}), problems, legacy, d, row)
+        project_details(slug, view.get(slug, {}), problems, legacy, d, row, subjects[slug])
         row["y"] += " " + " ".join([row["q"] or "", *(x["title"] for x in row["problems"])]).lower()
     for p in g.get("proposals") or []:
         slug = p["slug"]

@@ -20,11 +20,11 @@ class Navigation(unittest.TestCase):
     def test_paper_routes(self):
         with open(os.path.join(ROOT, "site/map/views.yml"), encoding="utf-8") as source:
             nav = yaml.safe_load(source)["doors"]
-        self.assertEqual([d["id"] for d in nav], ["learn", "research", "papers", "ideas", "problems", "people", "about"])
-        self.assertEqual((nav[2]["label"], nav[2]["label_fa"], nav[2]["target"]), ("Papers", "مقاله‌ها", "/en/papers/"))
-        for path in ("papers/", "papers/example/versions/", "wlf-paper/", "osos-paper/", "projects/", "questions/"):
+        self.assertEqual([d["id"] for d in nav], ["learn", "problems", "research", "people", "about"])
+        self.assertEqual((nav[2]["label"], nav[2]["label_fa"], nav[2]["target"]), ("Research", "پژوهش", "/en/projects/"))
+        for path in ("papers/", "papers/example/versions/", "wlf-paper/", "osos-paper/", "projects/", "questions/", "ideas/", "ideas/entry/example/", "problems/"):
             matches = [d["id"] for d in nav if ("/en/" + path).startswith(tuple(d["match"]))]
-            self.assertEqual(matches, ["research" if path in ("projects/", "questions/") else "papers"])
+            self.assertEqual(matches, ["problems" if path.startswith(("ideas/", "problems/")) else "research"])
 
 
 class Blind(unittest.TestCase):

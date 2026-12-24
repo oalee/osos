@@ -42,11 +42,12 @@ msgstr ""
 msgid "knowledge-graphs"
 msgstr ""
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. type: Title #
 #: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md
 #, no-wrap
 msgid "Knowledge tree: education science and open science"
-msgstr ""
+msgstr "درخت دانش در علوم تربیتی و علم باز"
 
 #. type: Plain text
 #: projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md

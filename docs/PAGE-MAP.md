@@ -23,10 +23,10 @@ author one question: "which page?".
 
 | Page (address) | Its one job | Belongs there | Data, builder | Must NOT go there |
 |---|---|---|---|---|
-| **Landing** `/en/`, `/fa/` | Introduce Open Science and what readers can check and correct | See section 2: a fixed list of blocks | `site/landing.yml` (`home`; its `video` and `schools` are read by `tools/landing.py` and `tools/vision_page.py`), `tools/landing_home.py`, `shell/landing-home.css` (the Landing V3 files are kept only as the stale fallback shell) | Any single problem, idea, project, video series, decision, news, status, counts, lists of parts |
-| **Vision** `/en/vision/`, `/fa/vision/` | The world OSOS wants, in a minute: the points of the vision, each as an end state | Per point: the world today, the world we want, one quiet "how we get there" line, one honest line of what exists today; how to take part. The vision sentence itself is the objective record, shared with the landing | `site/vision.yml` (the vision sentence is typed there since 2026-12-17; the older wording is history in `site/vision-2026-12-16.yml`), `tools/vision_page.py`, `shell/vision.css`, `shell/vision-draft.css` (`site/vision.md` and its PO file are written by `vision_page.py --text`) | Implementation ideas as headings (they are Ideas). AI process rules, record ids, status lists. A point the vision sentence does not have |
+| **Landing** `/`, `/en/`, `/fa/` | Show how to check one claim and help correct it | Six screens in section 2 | `site/landing.yml`, `site/brand.yml`, `tools/landing_next.py`, `shell/landing-next.css` and `.js` | Unrelated cases, new projects, news, decisions, video series or lists of platform features |
+| **Vision** `/en/vision/`, `/fa/vision/` | The world OSOS wants, in a minute: the points of the vision, each as an end state | Per point: the world today, the world we want, one quiet "how we get there" line, one honest line of what exists today; how to take part. The vision sentence itself is the objective record | `site/vision.yml` (the vision sentence is typed there since 2026-12-17; the older wording is history in `site/vision-2026-12-16.yml`), `tools/vision_page.py`, `shell/vision.css`, `shell/vision-draft.css` (`site/vision.md` and its PO file are written by `vision_page.py --text`) | Implementation ideas as headings (they are Ideas). AI process rules, record ids, status lists. A point the vision sentence does not have |
 | **Roadmap** `/en/roadmap/` | Follow work on OSOS | Milestone dates and completion, the current ISO week in UTC by status, owners and open bugs. Static area and type filters include matching counts and keep the same timeline scale. Enter from How OSOS works under Where to read it or the Code footer outside the landing. | `tools/build_hooks/roadmap.sh` runs `roadmap.py` over the English overview. `shell/roadmap.css`, `docs/board/inventory.yml` and Forgejo numbers from `docs/board/issues.yml`. Run board sync apply and export before release. New rows link to issue search until exported. | Live writes, internal task IDs, credentials and GitHub API calls. The Farsi overview stays separate. |
-| **How it works** `/en/how-it-works/`, `/fa/how-it-works/` | Explain corrections, open methods and Git at `#method`, linked from About, then the open design | What open science means in the author's definition; how people and open questions feed projects, how proposed changes reach review and release, and how results raise new questions; free pen-name sign-up without email, the first-week limit of 5 proposals, comments or replies per day in total, private copies of the released Open science paper, first look, numbered revision rounds, invitation-only co-writing and disabled pilots; **the system, part by part** (since 2026-12-18 this page is the system design page for readers: the seven kinds of infrastructure and the technical layer, per part what it does for a person, what it runs on today, what is missing, in plain words from `docs/system/02-infrastructure.md` and `03-infrastructure-kinds.md`, with links to the four design documents); where to read the design, the weekly roadmap (English), the decisions and the code, and how to raise an issue or propose a change today; "make it better together". Plain first, deeper on request | `site/how-it-works.yml`, `tools/how_page.py` (the landing shares its ordered list and `shell/how-system.css` in English), hook `tools/build_hooks/how-page.sh`, `shell/how.css` (`how_page.py --text` updates the English text copy and preserves the paused translation catalogue) | The design documents themselves (they stay in `docs/system/`, linked). Internal ids. The vision (Vision page) and the governance rules (`/en/governance/`). A state typed as built when it is not: check `docs/system/01-subsystems.md`. The older content of this address (principles, levels grid, planned workflow, MCP set-up) is history in Git since 2026-12-17 |
+| **How it works** `/en/how-it-works/`, `/fa/how-it-works/` | Explain corrections, open methods and Git at `#method`, linked from About, then the open design | What open science means in the author's definition; how people and open questions feed projects, how proposed changes reach review and release, and how results raise new questions; free pen-name sign-up without email, the first-week limit of 5 proposals, comments or replies per day in total, private copies of the released Open science paper, first look, numbered revision rounds, invitation-only co-writing and disabled pilots; **the system, part by part** (since 2026-12-18 this page is the system design page for readers: the seven kinds of infrastructure and the technical layer, per part what it does for a person, what it runs on today, what is missing, in plain words from `docs/system/02-infrastructure.md` and `03-infrastructure-kinds.md`, with links to the four design documents); where to read the design, the weekly roadmap (English), the decisions and the code, and how to raise an issue or propose a change today; "make it better together". Plain first, deeper on request | `site/how-it-works.yml`, `tools/how_page.py`, hook `tools/build_hooks/how-page.sh`, `shell/how.css` (`how_page.py --text` updates the English text copy and preserves the paused translation catalogue) | The design documents themselves (they stay in `docs/system/`, linked). Internal ids. The vision (Vision page) and the governance rules (`/en/governance/`). A state typed as built when it is not: check `docs/system/01-subsystems.md`. The older content of this address (principles, levels grid, planned workflow, MCP set-up) is history in Git since 2026-12-17 |
 | **Search** `/en/search/`, `/fa/search/` | Find public material | Released pages and public feed entries | `tools/site_search.py`, `tools/search_shards.py` | Private copies, held reports, account data, drafts |
 | **Questions** `/en/questions/`, `/en/questions/research/<slug>/` | Find a question by what it asks about | Existing Q&A and paper links | `site/qa/`, `tools/papers.py`, `tools/build_hooks/browse_previews.py` | Proposal threads |
 | **Contribute** `/en/contribute/`, `/en/contribute/review/` | Explain available actions | Paper copy entry, review guidance and links to tasks. Applications and practice at `/account/reviewers/` are off | `site/contribute.yml`, `tools/contribute_page.py` | Promises of open comments, reports or offers |
@@ -91,36 +91,32 @@ directory addresses to Versions and groups People of science under People. Older
 
 ## 2. The landing page
 
-What it holds today, top to bottom (`page()` in `tools/landing_home.py`). Redesigned on 2026-12-18; the author: "the landing page is
-not good, we are repeating different things, and the style and everything is bad". One story, each thing said once. This is the
-whole list:
+The author named the landing redesign on 24 December 2026. The [landing brief](design/landing-next.md)
+and the review in `docs/design/review-2026-12-24.md` describe the change. The previous home pages and their
+builder remain in Git at `89f4c739`.
 
-1. Hero: the small label "Vision" (links to `/en/vision/`, `/fa/vision/`), the headline `h1` (the head of the vision sentence, read
-   from the objective record, site/map/graph.yml, goals), `lead` (what OSOS is, one sentence) and the "What is OSOS" video with
-   `script_link`. The parts of the vision sentence are on the vision page, not here.
-2. What open science means here: the author's four parts. The heading, the opening line, the name and the sentence of each part and
-   the link to the author's words are read from `open` in `site/how-it-works.yml` (the single source); `open.parts` in
-   `site/landing.yml` adds, per part, what exists here today and one link.
-3. `idea`: how an idea lives here. The four steps, once (names from `design.idea_steps` in `site/how-it-works.yml`), each shown
-   on one real idea from history, with the source line.
-4. `system` shows the parts of OSOS and the work that passes between them. The English landing and How page share
-   `design.flow` in `site/how-it-works.yml`, `diagram()` in `tools/how_page.py` and `shell/how-system.css`.
-   [The system diagram](design/how-system.md) explains the default and `?how=b` comparison. The existing Farsi pages
-   retain `design.cycle` and `shell/how-cycle.css` during the translation pause. Keep the links to How it works and
-   The system design (`/en/how-it-works/#parts`).
-5. `close`: where this stands today (two sentences), and the links to the open record.
+At `/`, `postbuild.py` keeps the saved language choice, then checks the browser language, with English
+as the default. The late `landing-next` hook builds both `/en/` and `/fa/` after the paper and lesson.
+The former preview `/en/landing-next/` redirects to `/en/`. Each language’s `landing-draft/` redirects
+to its own home page. The shared navigation uses the alternate language links.
 
-Each thing has one block: what you can do here is in block 2 and nowhere else; the steps of an idea are in block 3 and nowhere else;
-the system as a whole is block 4 and nowhere else;
-what exists today is a line per part in block 2 and the two sentences of block 5. Before adding a sentence, check that no block
-says it already.
+1. **Check a claim.** The opening highlights a sentence from section 3.3 of the open paper and links
+   to its English paragraph. The Farsi page translates the example and identifies the English original.
+2. **The PDF.** A marked-up page asks how the next reader would learn about a mistake.
+3. **Correction demo.** At `#check`, follow the sentence, source 12, a narrower proposal, the author’s
+   decision and a possible new edition. The edits and release are examples. The build checks the English
+   quotation, evidence and edition against the public reader. The five steps stay readable without scripts
+   or motion. Wide screens can show a fixed paragraph alongside the scrolling steps.
+4. **Learn.** Three explanations of open science at `#open-science` lead to the lesson, the captioned
+   introduction at `#video` and Learn. The video opens on its own language’s video page and waits for play.
+5. **Working together.** Four open science problems link to their pages. Idea and project totals use the
+   same public records as the problem directory. The example of people checking AI work is illustrative.
+6. **Ideas over time.** The continental drift timeline leads back to the demo, the board and the contribution
+   guide. Anyone can read. Signed-in members can report errors in English and propose private changes on one paper.
 
-Look (`shell/landing-home.css`): one column (every block on the same two edges), one heading style, one accent colour (`--ol-accent`
-of `shell/look.css`), one link style, body text at the shell's size, no separate illustration. The English diagram uses linked text and CSS arrows.
-
-The page of 2026-12-17 (vision parts as links, four cards, "How it works" with a diagram, the Wegener timeline, the "today" box and
-the quiet links) is history in Git. Codex's `vision_story` words stay in `site/landing.yml`, not shown.
-The older landing (picture of the five schools, three doors) is history in `site/landing-2026-12-16.yml`.
+Edit the bilingual words under `home` in `site/landing.yml`. The same file’s `schools` list belongs to Vision.
+Names come from `site/brand.yml`. The system diagram lives on How it works. Keep the two optional English
+design trials separate in `site/landing-preview.yml`.
 
 Rules:
 
@@ -147,7 +143,7 @@ Worked examples from this project:
 | Content | Goes to | Not to |
 |---|---|---|
 | "The first problem is propaganda; first case study Woman Life Freedom" (2026-12-16) | `site/problems/propaganda.yml`, with `case: wlf-propaganda`; the story stays on `/en/case/wlf-propaganda/` | A landing block |
-| The vision sentence reworded, labelled "Vision:" (2026-12-16) | The objective record plus `vision_word` in `site/landing.yml` (`home`): the author named the landing | Any other landing block |
+| The vision sentence reworded, labelled "Vision:" (2026-12-16) | The objective record and the landing of that date, preserved in Git | Any other landing block |
 | "Language switch crashed" (2026-12-10) | Dev workbench and the decisions log: "technical problem, not a Problem about the idea" | Problems, idea map, Explorer |
 | "Papers are written on the platform, not in Overleaf" (D-042) | A D record in `site/decisions.md` and graph.yml, linked from its principle | A landing claim, a project page paragraph |
 | Ideas in five categories: education, open science, platform, digital democracy, computational propaganda | `site/map/areas.yml` and `ideas.yml`, shown in Ideas | Landing tiles (rejected 2026-12-12) |
@@ -159,12 +155,8 @@ Worked examples from this project:
 | A list of every part of the site | The top bar footer (`PARTS`) | The landing ("the landing no longer repeats it") |
 | A design for invited reviewers | `docs/DESIGN-*.md`, and a D record once the author decides | Any public page |
 
-## 4. A check that could be automated (suggestion, not built)
+## 4. Checks for landing changes
 
-- Add `allowed_blocks:` to `site/landing.yml`: the keys of section 2 (`title, description, h1, vision_label, vision_links,
-  vision, lead, ai, why, script_link, schools, doors, quiet, honest, source*, foot_note` and the small word keys).
-  `tools/landing_v3.py` or `tools/ux-lint.py` stops the build when the `v3.en` or `v3.fa` block has a key that is not on the
-  list, with the message "new landing block: did the author name the landing? See docs/PAGE-MAP.md".
-- A commit check: a commit that touches `site/landing.yml` or `tools/landing_v3.py` must say in its message which words of
-  the author named the landing, as the existing "(the author, date)" notes already do.
-- Count the sections `body()` writes; a change in the count fails `tests/` until the expected number is changed by hand.
+- Run `python3 -B tests/test_landing_next.py` to check the six sections, evidence, reading order, access wording and redirects.
+- Run `python3 -B tests/pw_landing.py HTML_ROOT OUTPUT` on an isolated build for both languages, themes, phone and desktop.
+- When the author names a landing change, record the request in the commit message.

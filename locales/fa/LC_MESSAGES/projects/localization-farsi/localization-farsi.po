@@ -30,11 +30,12 @@ msgstr ""
 msgid "video"
 msgstr ""
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. type: Title #
 #: projects/localization-farsi/localization-farsi.md
 #, no-wrap
 msgid "Localization (Farsi first)"
-msgstr ""
+msgstr "بومی‌سازی، از زبان فارسی آغاز می‌کنیم"
 
 #. type: Plain text
 #: projects/localization-farsi/localization-farsi.md

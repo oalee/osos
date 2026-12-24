@@ -147,13 +147,13 @@ def timeline(lg, d):
     pager = (f'<nav class="item-pages" hidden aria-label="{e(W["contributions"])}"><button type="button">{tr("Previous")}</button>'
              f'<button type="button">{tr("Next")}</button></nav>')
     draft = re.sub(r"(claude-[a-z0-9-]+)", r"<bdi>\1</bdi>", e(W["draft"]))
-    heading = '<h1 class="ol-h1">%s</h1>'
+    heading = '<h2 class="ol-h1">%s</h2>'
     if lg == "en":
         t = people_index.words(lg)
         heading = ('<h2>%s</h2>' + f'<p class="ol-ai">{draft}</p>'
                    + f'<a class="plearn" href="/{lg}/learn/">{e(t("Learn"))}</a>')
         draft = ""
-    return (heading % e(W["title"]) + '<p class="lead ol-lead">%s</p>'
+    return (heading % e("دانشمندان در تاریخ" if lg == "fa" else W["title"]) + '<p class="lead ol-lead">%s</p>'
             '%s<nav aria-label="%s"><h2 class="pjump">%s</h2><ul class="pchips">%s</ul></nav>'
             '%s<ol class="plist" aria-label="%s">%s</ol>%s%s'
             '<script defer src="/assets/osos-people.js"></script>'
@@ -496,7 +496,7 @@ def person_card(row):
     if n := row["builds"]:
         label = "1 idea builds" if n == 1 else f"{n} ideas build"
         link = f'<a class="chain" href="{e(row["url"])}#further">→ {label} on it</a>'
-    return (f'<li><div><h2><a href="{e(row["url"])}">{title}</a>{badge}</h2>'
+    return (f'<li><div><h3><a href="{e(row["url"])}">{title}</a>{badge}</h3>'
             f'<span>{e(row["meta"])}</span></div><p dir="auto">{e(row["summary"])}{link}</p></li>')
 
 
@@ -525,26 +525,32 @@ def directory(emit, rows):
             '<label><input type="radio" name="when" value="history">In history</label></fieldset>'
             '<fieldset><legend>Kind</legend><label><input type="checkbox" name="people" checked>People</label>'
             '<label><input type="checkbox" name="agents" checked>AI agents</label></fieldset></div>'
-            '<div class="facets">' + select("period", "Period", periods) +
+            '<details><summary>More filters</summary><div class="facets">' + select("period", "Period", periods) +
             select("area", "Area", [(v, v) for v in choices("area")]) +
             select("topic", "Topic", [(v, v) for v in choices("topic")]) +
             select("does", "Does", [(v, v) for v in ACTIVITIES]) +
             select("sort", "Sort", [("recent", "Most recent contribution"), ("name", "Name")], False) +
-            '<a href="/en/people/">Reset</a></div></form>')
+            '<a href="/en/people/">Reset</a></div></details></form>')
 
     def address(n):
         return PEOPLE if n == 1 else PEOPLE+f"page/{n}/"
 
     for start in range(0, max(1, len(rows)), PAGE_SIZE):
         n = start//PAGE_SIZE + 1
-        cards = "".join(person_card(row) for row in rows[start:start+PAGE_SIZE])
+        cards = ""
+        chunk = rows[start:start+PAGE_SIZE]
+        for when, heading in (("now", "People active here"), ("history", "People of science (history)")):
+            group = "".join(person_card(r) for r in chunk if when in r["facets"]["when"])
+            if group:
+                note = '<p class="ol-ai">Historical profiles are AI drafts with sources.</p>' if when == "history" else ""
+                cards += f'<section><h2>{heading}</h2>{note}<ol>{group}</ol></section>'
         prev = items.anchor(address(n-1), "Previous") if n > 1 else ""
         more = items.anchor(address(n+1), "Next") if start+PAGE_SIZE < len(rows) else ""
         count = f"{start+1}–{min(start+PAGE_SIZE,len(rows))} of {len(rows)}" if rows else "No public profiles yet."
         body = (f'<section class="people-one" data-page="{n}"><h1 class="ol-h1">People</h1>' +
                 form + '<div class="scope"><span role="status" aria-live="polite" tabindex="-1">' + count +
-                '</span><span>Historical profiles are AI drafts with sources.</span></div>'
-                f'<ol data-search-ignore>{cards}</ol><nav aria-label="People pages">{prev}{more}</nav>'
+                '</span></div>'
+                f'<div data-people-results data-search-ignore>{cards}</div><nav aria-label="People pages">{prev}{more}</nav>'
                 '</section><script defer src="/en/_app/people-directory.js"></script>')
         # The Farsi timeline has different membership and pagination.
         emit(address(n), people_index.document("en", "People", PEOPLE, body, n > 1))

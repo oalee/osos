@@ -1,4 +1,5 @@
 """Public copy shared by the static builders and the editor, loaded once per process."""
+from functools import lru_cache
 from html import escape, unescape
 from pathlib import Path
 import json
@@ -69,3 +70,83 @@ READER_LABEL = re.compile(
     r"(?<!Open Source )(?<!Center for )(?<!Recommendation on )(?<!Royal Society )"
     r"(?<!aims of )\b" + re.escape(PREVIOUS["en"]) +
     r"\b(?! Collaboration| Framework| now:|: One Term)")
+
+
+# Old gettext keys still use the short name. Only the displayed copy changes.
+# File names, identifiers and the three ways the technical name is defined
+# are not mentions of the product.
+_EXPANSION = re.escape(TECHNICAL.removesuffix(" (OSOS)"))
+MENTION = re.compile(
+    rf"{_EXPANSION} \(OSOS\)|OSOS (?:stands for {_EXPANSION}|\({_EXPANSION}\))"
+    r"|(?:[\w/.-]+-)?OSOS\.(?:md|yml|py|js)\b"
+    r"|(?P<name>\bOSOS\b|اوسوس)"
+)
+
+
+def public_text(text, lang, *, html=True):
+    """HTML text or a display attribute, never a URL, script or source record."""
+    if "OSOS" not in text and "اوسوس" not in text:
+        return text
+    label = escape(name(lang)) if html else name(lang)
+    if lang == "fa":
+        text = text.replace(PREVIOUS["fa"] + " (OSOS)", label)
+    return MENTION.sub(lambda m: label if m["name"] else m[0], text)
+
+
+def _key(text):
+    return " ".join(text.replace("’", "'").split())
+
+
+@lru_cache(maxsize=1)
+def reader_catalog():
+    """Share the translations of page headings with cards, breadcrumbs and links."""
+    import translate
+
+    root = Path(__file__).resolve().parents[1] / "locales/fa/LC_MESSAGES"
+    labels = {}
+    for path in [root / "items.po", root / "decisions.po", root / "_site.po",
+                 *sorted((root / "projects").rglob("*.po")), root / "reader.po"]:
+        for block in translate.parse_blocks(path.read_text(encoding="utf-8")):
+            if not block["msgid"] or not block["msgstr"] or block["obsolete"] or "fuzzy" in block["flags"]:
+                continue
+            # Only take titles from prose catalogues, never Markdown or paragraphs.
+            if path.parent != root and not any(line in block["lines"] for line in
+                    ("#. type: Title #", "#. type: Yaml Front Matter Hash Value: title")):
+                continue
+            key = _key(block["msgid"].strip("*")).replace("$", "USD ")
+            value = block["msgstr"].strip("*")
+            if (path.name != "reader.po" and len(key) < 12 and key != "Appendices"
+                    or "\n" in block["msgid"] or "[" in key):
+                continue
+            if PREVIOUS["en"] in key and READER_LABEL.search(key):
+                value = value.replace(PREVIOUS["fa"], FA)
+            if "OSOS" in key:
+                value = value.replace("اوسوس", FA)
+            labels[key] = value
+            current = reader_text(key).replace("OSOS", EN)
+            labels[current] = value
+            if EN in current:
+                labels[current.replace(EN, "OSOS")] = value
+                labels[current.replace(EN, FA)] = value
+    return labels
+
+
+def farsi_label(text, *, html=True):
+    """Translate a whole label, allowing reader suffixes and record prefixes."""
+    if not re.search("[A-Za-z]", text) and "ترجمه نشده" not in text:
+        return text
+    labels = reader_catalog()
+
+    def local(match):
+        raw = match[0]
+        label = raw.strip()
+        # Reader titles may carry a record number or the name of a view.
+        label = re.sub(r"^[A-Z]-[0-9]+ +|^پاسخ به: +|: نسخه‌ها$| +\(به انگلیسی\)$", "", label)
+        source = _key(unescape(label) if html else label).replace("$", "USD ")
+        value = labels.get(source)
+        if value is None:
+            return raw
+        return raw.replace(label, escape(value) if html else value)
+
+    # A title may also be the last part of a breadcrumb or a caption.
+    return re.sub(r"[^·›]+", local, text)

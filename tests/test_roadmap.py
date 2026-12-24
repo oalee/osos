@@ -35,6 +35,7 @@ class Roadmap(unittest.TestCase):
         for name in ("shell.css", "ds.css"):
             (cls.dist / "en/_app" / name).write_text((ROOT / "shell" / name).read_text())
         (cls.dist / "fa/roadmap/index.html").write_text("unchanged")
+        (cls.dist / "en/projects/osos/index.html").write_text("")
         with patch.object(board.mirror, "admin_secret", side_effect=AssertionError):
             roadmap.build(cls.dist, TODAY)
         cls.plan = yaml.safe_load((ROOT / "docs/board/roadmap.yml").read_text())

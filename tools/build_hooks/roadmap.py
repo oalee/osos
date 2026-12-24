@@ -10,7 +10,7 @@ from urllib.parse import urlencode
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from tools import board_sync as board
+from tools import board_sync as board, status_page
 
 PLAN = "/en/roadmap/"
 BASE = PLAN + "work/"
@@ -227,7 +227,8 @@ def overview(plan, year):
 <a href="#later">Later</a><a href="{BASE}">Work</a></nav>
 <h1>Roadmap <span>{year}</span></h1>
 <p class="rp-vision">{escape(plan['vision'])}</p>
-<p><strong>Capacity</strong> · {escape(plan['capacity'])}</p></header>
+<p><strong>Capacity</strong> · {escape(plan['capacity'])}</p>
+<a href="/en/projects/osos/">Platform status and how to help</a></header>
 <section><h2>The year by quarter</h2>
 <div class="rp-quarters">{''.join(quarters)}</div></section>
 <section><h2>Six outcomes</h2><ul class="rp-outcomes">{themes}</ul></section>"""
@@ -294,6 +295,9 @@ def detail(item, theme, owner, items, inventory, numbers):
     key = item["id"]
     blocked = [k for k, other in items.items() if key in other.get("depends", [])]
     note = f'<p>{escape(item["note"])}</p>' if item.get("note") else ""
+    if item.get("gate"):
+        progress = status_page.gate_result(item, "en") or "not measured yet"
+        note += f'<p>Result so far · {escape(progress)}</p>'
     return f"""<article class="rp-detail" id="item={key}" tabindex="-1">
 <a class="rp-return" href="#plan">Back to plan</a>
 <p>{escape(theme['title'])} · {escape(item['quarter'].replace('-', ' '))}</p>
@@ -404,6 +408,14 @@ def roadmap(plan, rows, numbers, today):
 
 
 def build(dist, today=None):
+    # Keep the translated reader page. MyST requires identical link targets
+    # in both languages, so add the language-specific destination here.
+    fa = dist / "fa/roadmap/index.html"
+    if fa.is_file():
+        source = fa.read_text()
+        link = '<p><a href="/fa/projects/osos/">وضعیت سامانه و راه‌های کمک</a></p>'
+        if "</h1>" in source and link not in source:
+            fa.write_text(source.replace("</h1>", "</h1>" + link, 1))
     if not (dist / "en").is_dir():
         return
     today = today or datetime.now(timezone.utc).date()

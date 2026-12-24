@@ -30,11 +30,12 @@ msgstr ""
 msgid "civic-tech"
 msgstr ""
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. type: Title #
 #: projects/osos-ideas/osos-ideas.md
 #, no-wrap
 msgid "Open Science ideas: a shared idea bank with profiles"
-msgstr ""
+msgstr "بانک ایده‌های علم باز و صفحهٔ هر مشارکت‌کننده"
 
 #. type: Plain text
 #: projects/osos-ideas/osos-ideas.md

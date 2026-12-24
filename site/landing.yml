@@ -1,50 +1,5 @@
-# The landing's video, per language (docs/PLAN-2026-12-11-LANDING-V2.md). Read by tools/landing.py at build time.
-# For each language the first stem of `stems` that is allowed on the site (video/publish.txt) and was copied to the build is shown.
-# When none is, the page shows the `coming` line: never an empty player. Nothing here is typed in code.
-video:
-  en:
-    stems: [osos-pilot-layman-v4-en]
-    label: "Watch · {length} · draft, nobody has listened to it yet"
-    aria: "Draft video: how open science works here, {length}, with captions"
-    play: "Play the video, {length}, with captions"
-    captions: English
-    coming: "The video isn’t ready yet."
-    seconds: "{n} seconds"
-    minute: "1 minute"
-    minutes: "{n} minutes"
-  fa:   # AI translation, not checked by a native speaker
-    stems: [osos-pilot-layman-fa]
-    label: "ببینید · {length} · صدای ماشینی؛ هنوز کسی آن را بازبینی نکرده است"
-    aria: "ویدیوی پیش‌نویس: BrandNameFa چیست، {length}، با زیرنویس"
-    play: "پخش ویدیو، {length}، با زیرنویس"
-    captions: فارسی
-    coming: "ویدیوی فارسی هنوز آماده نیست. به‌زودی همین‌جا می‌آید."
-    seconds: "{n} ثانیه"
-    minute: "۱ دقیقه"
-    minutes: "{n} دقیقه"
-    persian_digits: true
-# ---------------------------------------------------------------------------------------------------------------------------------
-# The home page (/en/, /fa/), written by tools/landing_home.py. Redesigned on 2026-12-18 (the author: "the landing page is not good, we
-# are repeating different things, and the style and everything is bad"): each thing said once. Five blocks since the system block of the same day. Its words are here, except
-# things with their own single source: the vision sentence (the objective record, site/map/graph.yml, goals; `h1` below is only the
-# fallback, and in Farsi `vision` is the translation, used only while `of` is still the record's sentence), the definition of open
-# science (`open` in site/how-it-works.yml) and the four steps of an idea and the example edit (`design`, same file).
-# `vision_story` (Codex, LANDING-VISION-01) is kept but not shown. The page of 2026-12-17 (four cards, How it works, the Wegener
-# timeline) is history in Git; the older Landing V3 is in site/landing-2026-12-16.yml.
-# `idea.steps`, facts read on 2026-12-18: lecture in Frankfurt, 6 January 1912; book 1915; the jigsaw fit, fossils and rock on both
-# sides of the Atlantic (NASA Earth Observatory, Alfred Wegener, 2001; Wikipedia, Alfred Wegener); "the lack of a credible driving force
-# was the main objection" (NASA); "not accepted by mainstream geology until the 1960s, when numerous discoveries such as
-# palaeomagnetism provided strong support" (Wikipedia lead); Wegener died in 1930.
-# Provenance: AI DRAFT (claude-fable-5-2, 2026-12-18), not reviewed by a person. The `fa` block is an AI draft translation, not checked
-# by a native speaker.
-# ---------------------------------------------------------------------------------------------------------------------------------
-home_provenance:
-  made_by: 'AI: claude-fable-5-2, from the author''s direction of 2026-12-18'
-  model: claude-fable-5-2
-  date: '2026-12-18'
-  human_reviewed: false
-  fa: AI draft translation (claude-fable-5-2, 2026-12-18), not checked by a native speaker
-
+# The author named the landing redesign on 24 December 2026.
+# AI draft by GPT-6. The Farsi translation awaits native review.
 # The plain names of the five schools of open science (Fecher and Friesike, 2014), read by tools/vision_page.py for the vision page.
 schools:
   en:
@@ -72,178 +27,135 @@ schools:
 
 home:
   en:
-    dir: ltr
-    title: 'BrandNameEn'
-    description: 'With open science, everyone can see how researchers got their results. Here you can check their work and build on it.'
-    kicker: BrandNameEn · BrandDescriptorEn
-    h1: Science that everyone can learn, check and carry further
-    lead: "Here you can learn how science works, check a claim against its evidence and suggest a correction. You can try this on our first open paper. More problems and papers will open as people join."
-    # lead until 2026-12-22: "On OSOS, researchers share their work as they go, like people who write open-source software. Anyone can check the work, spot a mistake and propose a fix." Replaced after the classroom-and-lab review (osos-coordination/analysis/classroom-lab-*.md): it spoke only to researchers.
-    contribute: {text: Contribute to a paper or the platform, href: /en/contribute/}
-    # LANDING-VISION-01, 2026-12-17. Codex AI draft, not reviewed by a person.
-    vision_story:
-      alt: A locked notebook opens to drawings of ferns under a magnifying glass. Two people compare a drawing with a living fern.
-      steps:
-        - h: The world today
-          text: >-
-            You hear about a discovery, but you may have to pay to read the paper. Even if you can read it,
-            you may never see the data or learn what the researchers still doubt. If they stop,
-            how can you pick up where they left off?
-        - h: What could be
-          text: >-
-            Imagine every idea comes with its evidence, its history and the questions still open.
-            Years later, anyone could learn how it started, check the evidence and propose a change,
-            explaining what they think is true and why.
-        - h: Let’s build it together
-          text: >-
-            We’re trying this with BrandNameEn itself. Review the ideas behind the platform, its design or its code.
-            Spot a problem? Raise an issue and suggest a fix. Or pick a problem we share and work on it
-            with others in the open.
-      links:
-        - {text: About, href: /en/about/}
-        - {text: Ideas, href: /explore/#/ideas}
-        - {text: Problems, href: /en/problems/}
-        - {text: Code on Git, href: /git/osos}
-    # LANDING-REDESIGN-02 (the author, 2026-12-18: "the landing page is not good, we are repeating different things, and the style and
-    # everything is bad"): one story, each thing said once. `open`: per part of the author's definition (names and sentences are read
-    # from `open.points` in site/how-it-works.yml, in that order) what exists here today and one link. `idea`: the four steps (names
-    # read from `design.idea_steps` in site/how-it-works.yml, in that order) on one real idea. `close`: today, and the open record.
-    # The four cards (`do`), the block `how`, the timeline `life` and the list `more` of 2026-12-17 are history in Git.
-    open:
-      today_label: 'Here today:'
-      parts:
-      - today: you can read the first draft papers for free.
-        link: {text: Read the papers, href: /en/papers/}
-      - today: a first course on how science works, in plain words, and the first videos.
-        link: {text: Start learning, href: /en/learn/}
-      - today: each problem lists the facts and sources. Anyone can sign up for a free account with a pen name. No email is needed.
-        link: {text: See the problems, href: /en/problems/}
-      - today: follow a study from its question to its data.
-        link: {text: Follow one real study, href: /en/case/wlf-propaganda/}
-    idea:
-      h: How an idea lives here
-      text: 'Every idea and every problem here shows the same four steps, so an idea can outlive the person who brought it. Here
-        they are on a real idea from history: that the continents move.'
-      steps:
-      - when: '1912'
-        text: In a lecture in Frankfurt, Alfred Wegener proposes that the continents once were joined and have drifted apart.
-      - when: '1915'
-        text: 'His book shows what the idea rests on: the continents fit like a jigsaw puzzle, and the same fossils and rocks lie
-          on both sides of the Atlantic.'
-      - when: For decades
-        text: Most geologists do not accept it. Nobody, Wegener included, can name a force strong enough to move a continent.
-      - when: 1960s
-        text: New discoveries, such as the magnetism kept in old rocks, give it strong support. Geology accepts it, decades after
-          Wegener died.
-      source: {text: "Sources: NASA Earth Observatory, Alfred Wegener (2001); Wikipedia, Alfred Wegener (read 2026-12-18)", href: "https://science.nasa.gov/earth/earth-observatory/alfred-wegener"}
-    # The diagram and its links come from design.flow in site/how-it-works.yml.
-    system:
-      h: How it works
-      links:
-      - {text: How it works, href: /en/how-it-works/}
-      - {text: The system design, href: '/en/how-it-works/#parts'}
-    close:
-      h: Where this stands today
-      text: 'One researcher started this site in December 2026 with a draft paper and a few problems to explore. Anyone can read the work. AI drafted most of the text. We label those drafts until a person reviews them.'
-      open_label: 'Everything is in the open:'
-      links:
-      - {text: the projects, href: /en/projects/}
-      - {text: what it has cost, href: /en/finances/}
-      - {text: 'who made what, people and AI', href: /en/provenance/}
-      - {text: every decision, href: /en/decisions/}
-      - {text: the design, href: /git/osos/osos/src/branch/main/docs/system/00-overview.md}
-      - {text: the code and every change, href: /git/osos/osos}
-    vision_label: 'Vision:'
-    vision_word: Vision
-    script_link: 'The text this video is made from: read it, see how it is made, suggest a change'
-    foot_note: AI draft, not reviewed by a person.
+    brand: BrandNameEn
+    paragraph: Read the paragraph
+    citation: Source 12 · eLife
+    original: Original
+    proposed: Proposed
+    accepted: Accepted in this demo · v2 still public
+    versions: See actual editions
+    demo_only: Demo only
+    edition: v2
+    next_edition: v3
+    demo_edition: Demo v3
+    stamp: Final
+    lesson: Read the lesson
+    video: Watch the introduction
+    contribute: How to contribute
+    headline: Science you can
+    accent: check.
+    lead: Read the evidence behind a claim. Spot a mistake? Help fix it.
+    action: Try checking a claim
+    paper: Open science as civic technology
+    draft: AI draft
+    context: Doubts are lost at the decision. In the standard model the reviews are written for the editor and then discarded [12].
+    claim: A rejected paper leaves no public trace of why.
+    source: Peer review without gatekeeping
+    excerpt: discarded once a decision is made
+    problem: What if the PDF is wrong?
+    gap: You can circle a sentence in your copy. How will the next reader see what you found?
+    demo: Correction demo
+    change: Follow one sentence.
+    explain: Compare the draft with its source. The edit, decision and release below are examples.
+    steps:
+      - title: Question the claim
+        note: Does the evidence rule out every public explanation?
+      - title: Check the source
+        note: The editors describe what happens to reviews. Could someone still publish the reason for a rejection?
+      - title: Suggest a smaller claim
+        note: In a private copy, keep only what the source supports. Members can send a proposal with a reason for the change.
+      - title: The author decides
+        note: In this example, a moderator passes the proposal to the author, who agrees. The source covers discarded reviews but leaves open other ways the reason could become public.
+      - title: A possible new edition
+        note: If the author publishes the revision, readers can still check the earlier version.
+    edit: When editors discard reviews, readers may never see the reviewers’ objections.
+    learn: Learn at your level.
+    depth: What does open science mean? Start with a familiar example or go straight to the research.
+    levels:
+      - [Easy, "Think of a cook who shows the full recipe, including the failed tries."]
+      - [Standard, "Open science means doing research in a way that everyone can see, read, use and join in."]
+      - [Research, "transparent and accessible knowledge that is shared and developed through collaborative networks"]
+    attribution: Vicente-Saez & Martinez-Fuentes, 2018
+    learn_action: Start learning
+    together: Work on the problems together.
+    vision: The collective intelligence of humanity, working on science in the open.
+    example: For example, AI drafts an explanation. People check it.
+    problems_action: See the problems
+    future: Ideas outlive their authors.
+    history: Wegener was right that continents move. His critic showed why the proposed mechanism failed.
+    events:
+      - ['1912', Alfred Wegener, Proposes in a lecture that the continents were once joined and drifted apart.]
+      - [The objection, Harold Jeffreys, Argues that continents would break up if they ploughed through the ocean floor.]
+      - [1960s, Vine and Matthews, Find evidence of seafloor spreading in magnetic stripes on the ocean floor.]
+    board: See what we’re working on
+    today: Anyone can read. On one paper, signed-in members can report errors in English and propose changes privately.
+    how: How BrandNameEn works
+    credit: AI draft, not reviewed by a person.
   fa:
-    dir: rtl
-    title: 'BrandNameFa'
-    description: 'علم باز یعنی خودِ کار هم باز باشد، نه فقط نتیجه: هر کسی بتواند آن را ببیند، بسنجد و چیزی به آن اضافه کند.'
-    kicker: BrandNameFa · BrandDescriptorFa
-    h1: علمی که هر کسی بتواند یاد بگیرد، بسنجد و ادامه بدهد
-    lead: 'BrandNameFa جایی است برای علم‌ورزی به همان شیوه‌ای که نرم‌افزار متن‌باز ساخته می‌شود: جلوی چشم همه، طوری که
-      هر کسی بتواند کار را ببیند، اشتباهی پیدا کند و اصلاحی پیشنهاد بدهد.'
-    # LANDING-VISION-01, 2026-12-17. Codex AI draft translation, not checked by a native speaker.
-    vision_story:
-      alt: دفتر قفل‌شده‌ای باز می‌شود. زیر ذره‌بین طرح‌هایی از سرخس دیده می‌شود. دو نفر یکی از طرح‌ها را با سرخسی زنده مقایسه می‌کنند.
-      steps:
-        - h: دنیای امروز
-          text: >-
-            خبر کشفی را می‌شنوید، اما شاید برای خواندن مقاله مجبور شوید پول بدهید. حتی اگر مقاله را بخوانید، شاید هرگز
-            داده‌ها را نبینید یا نفهمید پژوهشگران هنوز به چه چیزی شک دارند. اگر آن‌ها کار را کنار بگذارند،
-            شما چطور می‌توانید از همان‌جا ادامه بدهید؟
-        - h: چه می‌شود اگر…
-          text: >-
-            تصور کنید همراه هر ایده، شواهد، سرگذشت و پرسش‌های بی‌پاسخش هم بماند. سال‌ها بعد هر کسی می‌تواند
-            بفهمد ایده از کجا آمده، شواهد را بسنجد و تغییری پیشنهاد کند و بگوید چه چیزی را درست می‌داند و چرا.
-        - h: بیایید با هم بسازیم
-          text: >-
-            داریم همین روش را روی خودِ BrandNameFa امتحان می‌کنیم. ایده‌های پشت این سامانه، طراحی یا کد آن را بررسی کنید.
-            ایرادی دیدید؟ آن را گزارش کنید و راه‌حلی پیشنهاد بدهید. یا یکی از مشکلات مشترکمان را انتخاب کنید
-            و در برابر چشم همه با دیگران برای حلش کار کنید.
-      links:
-        - {text: دربارهٔ ما, href: /fa/about/}
-        - {text: ایده‌ها, href: /explore/#/ideas}
-        - {text: مشکلات, href: /fa/problems/}
-        - {text: کد در گیت, href: /git/osos}
-    # LANDING-REDESIGN-02, 2026-12-18. AI draft translation, not checked by a native speaker.
-    open:
-      today_label: 'امروز این‌جا:'
-      parts:
-      - today: اولین مقاله‌ها را می‌شود رایگان خواند؛ هنوز پیش‌نویس‌اند.
-        link: {text: مقاله‌ها را بخوانید, href: /fa/papers/}
-      - today: اولین درس دربارهٔ این‌که علم چطور کار می‌کند، به زبان ساده، و اولین ویدیوها.
-        link: {text: یادگیری را شروع کنید, href: /fa/learn/}
-      - today: اولین مسئله‌ها نوشته شده‌اند، هر کدام با واقعیت‌ها و منبع‌هایش. نوشتن فعلاً با دعوت است.
-        link: {text: مسئله‌ها را ببینید, href: /fa/problems/}
-      - today: یک پژوهش را می‌شود از پرسشش تا داده‌هایش دنبال کرد.
-        link: {text: یک پژوهشِ واقعی را دنبال کنید, href: /fa/case/wlf-propaganda/}
-    idea:
-      h: یک ایده این‌جا چطور زندگی می‌کند
-      text: 'هر ایده و هر مسئله در BrandNameFa همین چهار گام را نشان می‌دهد، تا ایده بیشتر از کسی که آن را آورده عمر کند. این‌جا همین گام‌ها روی
-        یک ایدهٔ واقعی از تاریخ: این‌که قاره‌ها حرکت می‌کنند.'
-      steps:
-      - when: '۱۹۱۲'
-        text: آلفرد وگنر در سخنرانی‌ای در فرانکفورت می‌گوید قاره‌ها زمانی به هم چسبیده بوده‌اند و از هم دور شده‌اند.
-      - when: '۱۹۱۵'
-        text: 'کتابش نشان می‌دهد ایده به چه تکیه دارد: قاره‌ها مثل تکه‌های پازل کنار هم جا می‌افتند، و در دو سوی اقیانوس اطلس همان
-          سنگواره‌ها و همان سنگ‌ها پیدا می‌شود.'
-      - when: چند دهه
-        text: بیشترِ زمین‌شناسان آن را نمی‌پذیرند. هیچ‌کس، حتی خودِ وگنر، نمی‌تواند بگوید چه نیرویی می‌تواند یک قاره را جابه‌جا کند.
-      - when: دههٔ ۱۹۶۰
-        text: کشف‌های تازه، مثلِ مغناطیسی که در سنگ‌های کهن مانده، از آن پشتیبانیِ محکمی می‌کنند. زمین‌شناسی آن را می‌پذیرد، دهه‌ها پس
-          از مرگِ وگنر.
-      source: {text: "منبع‌ها (به انگلیسی): رصدخانهٔ زمینِ ناسا، آلفرد وگنر (۲۰۰۱)؛ ویکی‌پدیا، آلفرد وگنر (خوانده‌شده در ۲۰۲۶-۱۲-۱۸)", href: "https://science.nasa.gov/earth/earth-observatory/alfred-wegener"}
-    # The example and its links come from design.cycle in site/how-it-works.yml.
-    system:
-      h: BrandNameFa چگونه کار می‌کند
-      links:
-      - {text: BrandNameFa چگونه کار می‌کند, href: /fa/how-it-works/}
-      - {text: طراحیِ سامانه, href: '/fa/how-it-works/#parts'}
-    close:
-      h: امروز کجا هستیم
-      text: 'این سایت در دسامبر ۲۰۲۶ شروع شده و هنوز کوچک است: یک پژوهشگر، اولین مقاله که در حال نوشته شدن است، و اولین مسئله‌ها که نوشته
-        شده‌اند. خواندن برای همه آزاد است؛ بیشترِ متن‌ها را هوش مصنوعی پیش‌نویس کرده است، و تا وقتی کسی آن‌ها را بازبینی نکرده، همین
-        روی آن‌ها نوشته شده است.'
-      open_label: 'همه‌چیز جلوی چشم همه است:'
-      links:
-      - {text: پروژه‌ها, href: /fa/projects/}
-      - {text: هزینه‌ها تا امروز, href: /fa/finances/}
-      - {text: 'چه کسی چه چیزی را ساخته، آدم‌ها و هوش مصنوعی', href: /fa/provenance/}
-      - {text: همهٔ تصمیم‌ها, href: /fa/decisions/}
-      - {text: "مشارکت: بپرسید، ساده توضیح بدهید یا خودِ BrandNameFa را بهتر کنید", href: /fa/contribute/}
-      - {text: طراحی (به انگلیسی), href: /git/osos/osos/src/branch/main/docs/system/00-overview.md}
-      - {text: کد و همهٔ تغییرها (به انگلیسی), href: /git/osos/osos}
-    vision_label: 'چشم‌انداز:'
-    vision_word: چشم‌انداز
-    script_link: 'متنی که این ویدیو از آن ساخته شده: آن را بخوانید، ببینید چطور ساخته می‌شود، تغییری پیشنهاد کنید'
-    foot_note: AI translation, not checked by a native speaker
-    vision:
-      of: 'Science that everyone can learn, check and carry further: anyone can learn anything, in the way and at the depth that suits them; anyone
-        can check an idea against its evidence and carry it further, whoever they are and whenever they come; and together we work on the problems
-        we share, in the open.'
-      text: 'علمی که هر کسی بتواند یاد بگیرد، بسنجد و ادامه بدهد: هر کسی می‌تواند هر چیزی را یاد بگیرد، به شیوه و در عمقی که به کارش می‌آید؛ هر
-        کسی می‌تواند یک ایده را با شواهدش بسنجد و آن را ادامه بدهد، هر که باشد و هر زمان که بیاید؛ و با هم، جلوی چشم همه، روی مشکل‌های مشترکمان
-        کار می‌کنیم.'
+    brand: BrandNameFa
+    paragraph: متن اصلی بند را به انگلیسی بخوانید
+    citation: منبع ۱۲، ای‌لایف
+    original: متن اصلی
+    proposed: پیشنهاد
+    accepted: در این مثال پذیرفته شد. نسخهٔ ۲ همچنان در دسترس است.
+    versions: نسخه‌های منتشرشده را ببینید
+    demo_only: فقط یک مثال
+    edition: نسخهٔ ۲
+    next_edition: نسخهٔ ۳
+    demo_edition: نسخهٔ فرضی ۳
+    stamp: نهایی
+    lesson: درس را بخوانید
+    video: ویدیوی معرفی را ببینید
+    contribute: راهنمای مشارکت
+    headline: علمی که می‌توانید
+    accent: بررسی کنید.
+    lead: شواهد یک ادعا را بخوانید. اشتباهی پیدا کردید؟ در اصلاحش کمک کنید.
+    action: یک ادعا را بررسی کنید
+    paper: علم باز به‌عنوان فناوری مدنی (متن انگلیسی)
+    draft: ترجمهٔ پیش‌نویس هوش مصنوعی
+    context: هنگام تصمیم‌گیری، تردیدها گم می‌شوند. در روش رایج، داوران برای سردبیر می‌نویسند و بعد نظرشان کنار گذاشته می‌شود [۱۲].
+    claim: وقتی مقاله‌ای رد می‌شود، هیچ ردّی از دلیل آن در دسترس عموم نمی‌ماند.
+    source: داوری علمی بدون دروازه‌بانی
+    excerpt: به‌محض اینکه تصمیم گرفته می‌شود، کنار گذاشته می‌شوند
+    problem: اگر در مقاله اشتباهی باشد چه؟
+    gap: می‌توانید در نسخهٔ خودتان دور جمله‌ای خط بکشید. خوانندهٔ بعدی چطور از آنچه پیدا کردید باخبر می‌شود؟
+    demo: نمونه‌ای از اصلاح متن
+    change: سرگذشت یک جمله را دنبال کنید.
+    explain: پیش‌نویس را با منبعش مقایسه کنید. تغییر متن، تصمیم نویسنده و انتشار نسخهٔ تازه در اینجا فرضی‌اند.
+    steps:
+      - title: ادعا را به پرسش بکشید
+        note: آیا شواهد نشان می‌دهند که دلیل رد مقاله به هیچ شکلی نمی‌تواند علنی شود؟
+      - title: منبع را بررسی کنید
+        note: سردبیران توضیح می‌دهند چه بر سر نظر داوران می‌آید. آیا باز هم ممکن است کسی دلیل رد مقاله را منتشر کند؟
+      - title: ادعای محدودتری پیشنهاد کنید
+        note: در نسخهٔ خصوصی خود فقط آنچه را منبع تأیید می‌کند نگه دارید. اعضا می‌توانند متن پیشنهادی را همراه با دلیل تغییر بفرستند.
+      - title: نویسنده تصمیم می‌گیرد
+        note: در این مثال، پیشنهاد پس از بررسی اولیه به نویسنده می‌رسد و او می‌پذیرد. منبع از کنار گذاشتن نظر داوران می‌گوید، اما راه‌های دیگر انتشار دلیل رد مقاله را منتفی نمی‌داند.
+      - title: نسخهٔ تازه چه شکلی خواهد بود؟
+        note: اگر نویسنده متن اصلاح‌شده را منتشر کند، خوانندگان همچنان به نسخهٔ قبلی دسترسی دارند.
+    edit: وقتی سردبیران نظر داوران را کنار می‌گذارند، شاید خوانندگان هرگز از ایرادهای داوران باخبر نشوند.
+    learn: در سطح خودتان یاد بگیرید.
+    depth: علم باز یعنی چه؟ از مثالی آشنا شروع کنید یا مستقیم سراغ پژوهش بروید.
+    levels:
+      - [ساده، با یک مثال, آشپزی را در نظر بگیرید که دستور کامل را نشان می‌دهد، با تلاش‌های ناموفق.]
+      - [معمولی, علم باز یعنی پژوهش را طوری انجام دهیم که همه بتوانند آن را ببینند، بخوانند، به کار ببرند و در آن شریک شوند.]
+      - [پژوهشی, دانشی شفاف و در دسترس که از طریق شبکه‌های همکاری به اشتراک گذاشته می‌شود و گسترش می‌یابد]
+    attribution: ویسنته‌سائز و مارتینز‌فوئنتس، ۲۰۱۸
+    learn_action: یادگیری را شروع کنید
+    together: با هم روی مسئله‌ها کار کنیم.
+    vision: هدف ما این است که هوش جمعی بشر را در خدمت پژوهش علمیِ باز بگذاریم.
+    problem_titles: [دور از دسترس, فهم دشوار, بررسی دشوار, ایده‌های گم‌شده]
+    idea: ایده
+    project: پروژه
+    example: مثلاً هوش مصنوعی پیش‌نویس توضیحی را می‌نویسد و انسان‌ها آن را بررسی می‌کنند.
+    problems_action: مسئله‌ها را ببینید
+    future: ایده‌ها بیش از صاحبانشان عمر می‌کنند.
+    history: وگنر درست می‌گفت که قاره‌ها حرکت می‌کنند. منتقدش نشان داد چرا سازوکار پیشنهادی او کار نمی‌کند.
+    events:
+      - ['۱۹۱۲', آلفرد وگنر, در یک سخنرانی می‌گوید قاره‌ها زمانی به هم پیوسته بودند و بعد از هم دور شدند.]
+      - [اعتراض, هارولد جفریز, استدلال می‌کند که اگر قاره‌ها بستر اقیانوس را می‌شکافتند و پیش می‌رفتند، خودشان از هم می‌پاشیدند.]
+      - [دههٔ ۱۹۶۰, واین و متیوز, در نوارهای مغناطیسی کف اقیانوس شواهدی از گسترش بستر اقیانوس پیدا می‌کنند.]
+    board: ببینید روی چه موضوعی کار می‌کنیم
+    today: همه می‌توانند مقاله‌ها را بخوانند. فعلاً فقط برای یک مقاله، اعضا پس از ورود می‌توانند به انگلیسی خطا گزارش کنند و به‌صورت خصوصی پیشنهاد تغییر بفرستند.
+    how: BrandNameFa چگونه کار می‌کند؟
+    credit: پیش‌نویس و ترجمهٔ هوش مصنوعی، هنوز بازبینی نشده است.

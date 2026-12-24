@@ -91,8 +91,8 @@ ideas:
   I-068: {area: platform, infrastructures: [software]}
   I-069: {area: platform, infrastructures: [software]}
   I-070: {area: platform, infrastructures: [software]}
-  I-071: {proposed_addresses: [science-out-of-reach, science-hard-to-understand, science-hard-to-check, ideas-get-lost], area: science, infrastructures: [democratic]}
-  I-072: {area: platform, infrastructures: [software]}
+  I-071: {sentence: "Use digital tools to let people read, check and build on research together.", sentence_fa: "ابزار‌های دیجیتال به مردم کمک می‌کنند پژوهش را بخوانند، بررسی کنند و با هم ادامه دهند.", proposed_addresses: [science-out-of-reach, science-hard-to-understand, science-hard-to-check, ideas-get-lost], area: science, infrastructures: [democratic]}
+  I-072: {sentence: "Publish the design of the site so readers can suggest changes to the tools they use.", sentence_fa: "طرح سایت را منتشر کنیم تا خوانندگان بتوانند برای بهبود ابزار‌هایی که به کار می‌برند پیشنهاد بدهند.", area: platform, infrastructures: [software]}
 
   # AI draft, including Farsi. Carries the former learning page's wording and evidence.
   I-073:

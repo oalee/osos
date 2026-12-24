@@ -17,12 +17,13 @@ msgstr ""
 msgid "(sec:snap)="
 msgstr ""
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. type: Title #
 #: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md
 #, no-wrap
 msgid ""
 "Chapter 5: Propaganda Analysis: Case Study of Women Life Freedom Movement"
-msgstr ""
+msgstr "فصل پنجم، تحلیل پروپاگاندا در نمونهٔ جنبش زن، زندگی، آزادی"
 
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md

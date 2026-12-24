@@ -17,11 +17,12 @@ msgstr ""
 msgid "(sec:ptc)="
 msgstr ""
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. type: Title #
 #: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md
 #, no-wrap
 msgid "Chapter 6: Explaining Persuasion Techniques With LLMs"
-msgstr ""
+msgstr "فصل ششم، توضیح شگردهای اقناع با مدل‌های زبانی بزرگ"
 
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md

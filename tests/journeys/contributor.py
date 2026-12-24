@@ -35,8 +35,10 @@ def exercise(w):
     w.click(page.locator(f'main a[href="{TOPIC}"]'), "Choose Hard to check")
     expect(page.locator(".problem-projects")).to_contain_text("Explaining propaganda")
     w.click(page.locator('.prail a[href="#proposals"]'), "Look for ideas under Proposals")
+    w.click(page.locator(".ai-suggestions summary"), "Inspect AI suggestions")
     expect(page.locator("#proposals .pk-list a").first).to_be_visible()
-    w.click(page.locator('#proposals a[href="#results"]'), "Inspect related projects and help needed")
+    w.click(page.locator('.prail a[href="#results"]'), "Find related projects")
+    w.click(page.locator("#results .project-cards summary"), "Inspect help needed")
     expect(page.locator("#results")).to_contain_text("Help needed")
     w.click(page.locator(f'#problem a[href="{DETAIL}"]'), "Choose the narrower replication problem",
             "The broad topic has no browser Follow menu.")

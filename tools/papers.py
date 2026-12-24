@@ -49,6 +49,14 @@ def tabs(active):
                 ('Questions', '/en/questions/')], active, 'Research')
 
 
+def research_tabs(lang, active):
+    labels = ('پروژه‌ها', 'مقاله‌ها') if lang == 'fa' else ('Projects', 'Papers')
+    title = 'پژوهش' if lang == 'fa' else 'Research'
+    links = ''.join(link(f'/{lang}/{slug}/', label, slug == active)
+                    for slug, label in zip(('projects', 'papers'), labels))
+    return f'<nav class="ds research-tabs" aria-label="{title}">{links}</nav>'
+
+
 def path(dist, url):
     return dist / url.strip('/') / 'index.html'
 
@@ -85,9 +93,12 @@ def page(dist, url, title, contents):
     file = path(dist, url)
     file.parent.mkdir(parents=True, exist_ok=True)
     lang, direction = ('fa', 'rtl') if url.startswith('/fa/') else ('en', 'ltr')
+    styles = stylesheet(contents)
+    if url in ('/en/papers/', '/fa/papers/'):
+        styles += '<link rel="stylesheet" href="/en/_app/ds.css"><link rel="stylesheet" href="/en/_app/listings.css">'
     file.write_text(f'''<!doctype html><html lang="{lang}" dir="{direction}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)} · {esc(brand.name(lang))}</title>{stylesheet(contents)}
+<title>{esc(title)} · {esc(brand.name(lang))}</title>{styles}
 <script>try{{if(localStorage.getItem('osos.theme')==='dark')document.documentElement.dataset.theme='dark'}}catch(e){{}}</script>
 </head><body class="rp-page"><main id="main" class="rp" data-pagefind-body>{contents}</main></body></html>''')
 
@@ -595,9 +606,9 @@ def build(dist):
     doors = json.loads(doors_file.read_text())
     doors['search'] = [r for r in doors['search'] if r['k'] not in ('paper', 'research-question')]
     shutil.copyfile(ROOT/'shell/papers.css', dist/'en/_app/papers.css')
-    # One stylesheet on the English reader. Keep chapter controls off the index.
+    # The shared bar already supplies ds.css. Keep chapter controls off the index.
     (dist/'en/_app/paper-reading.css').write_text('\n'.join(
-        (ROOT/'shell'/name).read_text() for name in ('ds.css', 'papers.css', 'paper.css')))
+        (ROOT/'shell'/name).read_text() for name in ('papers.css', 'paper.css')))
     for slug, paper in records.items():
         project = projects[slug]
         if slug == 'wlf-propaganda' and (
@@ -679,8 +690,7 @@ def build(dist):
         fa_hub = hub(dist, slug, p, 'fa', videos, allowed, changes=bool(history_assets))
         if url == notes.PAPER and 'id="s-lay-summary"' in article:
             guide = read(directory / 'in-short.yml')
-            fa_hub += ('<link rel="stylesheet" href="/en/_app/ds.css">' +
-                       evidence_guide(article, guide, 'fa'))
+            fa_hub += evidence_guide(article, guide, 'fa')
             heading = '<h2 id="s-lay-summary">Lay summary</h2>'
             article = article.replace(heading, heading + evidence_guide(article, guide, 'en'), 1)
         cards.append(paper_card(slug, p, 'en', review=review))
@@ -741,12 +751,15 @@ def build(dist):
         insert(home, intro)
         doors['search'].append(dict(k='paper', t=title, x=p['summary'], u=url, p=slug, d='read'))
 
-    page(dist, '/en/papers/', 'Papers', '<div class="rp-index"><h1>Papers</h1>'
-         f'<p>{esc(READING["browse"])}</p><script defer src="/en/_app/papers.js"></script>'+
-         ''.join(cards)+tabs(None)+link('/fa/papers/', 'فارسی')+'</div>')
-    page(dist, '/fa/papers/', 'مقاله‌ها', nav([('پروژه‌ها','/fa/projects/'),
-         ('پرسش‌ها','/fa/questions/')], None, 'پژوهش')+link('/en/papers/', 'English')+
-         '<script defer src="/en/_app/papers.js"></script><h1>مقاله‌ها</h1>'+''.join(fa_cards))
+    for lang, title, rows in (('en', 'Papers', cards), ('fa', 'مقاله‌ها', fa_cards)):
+        fa = lang == 'fa'
+        other = link('/en/papers/', 'English') if fa else link('/fa/papers/', 'فارسی')
+        questions_link = link(f'/{lang}/questions/', 'پرسش‌ها' if fa else 'Questions')
+        intro = '' if fa else f'<p>{esc(READING["browse"])}</p>'
+        page(dist, f'/{lang}/papers/', title,
+             f'<div class="rp-index"><h1>{title}</h1>' + research_tabs(lang, 'papers') + intro +
+             '<script defer src="/en/_app/papers.js"></script>' + ''.join(rows) +
+             '<p>' + questions_link + ' · ' + other + '</p></div>')
     listing = []
     for q in questions.values():
         url, title = q['url'], q['title']

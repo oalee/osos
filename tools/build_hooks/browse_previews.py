@@ -12,6 +12,7 @@ import idea_map
 import items_index
 import problems
 import project_pages
+import projects_index
 import scale_build
 from scale_places import FIELDS, subjects
 
@@ -39,9 +40,11 @@ def public_cards(graph, items, projects, papers, nodes):
             if card:
                 card["area"] = nodes.get(key, {}).get("area") or row.get("area")
                 if row.get("title_fa"):
-                    translated = scale_build.project(dict(row, title=row["title_fa"]), papers=True)
+                    translated = scale_build.project(dict(row, title=row["title_fa"],
+                                                          summary=row.get("summary_fa", "")), papers=True)
                     if translated:
                         card["title_fa"] = translated["title"]
+                        card["summary_fa"] = translated["summary"]
                         card["languages"] = row["languages"]
                 cards[key] = card
     for card in cards.values():
@@ -102,6 +105,8 @@ def pages(url, entries, lang="en", more=None):
 def finder_url(base):
     if base == "/en/projects/":
         return project_pages.vurl("en", "kind", "")
+    if base == "/fa/projects/":
+        return base + "view/kind-all/"
     return base + "browse/all/"
 
 
@@ -192,17 +197,6 @@ class Directory:
                        f'<span class="quiet">{area}</span>{link(self.cards[k], self.lang)}</li>')
         return "".join(out) + "</ul>"
 
-    def root_cards(self):
-        out = [problems.science_heading(self.lang)]
-        for i, root in enumerate(ROOTS):
-            d = self.ds[root]
-            n = len(self.roots[root])
-            noun = FA_KINDS[self.kind] if self.fa else self.kind + ("" if n == 1 else "s")
-            out.append(problems.root_card(d, i, self.more + d["id"] + "/", f"{items_index.number(n, self.lang)} {noun}", self.lang))
-        note = ("هر مورد با پیوند عمومی به این مسئله یا یکی از زیرمسئله‌های آن در هر کارت یک بار شمرده می‌شود." if self.fa else
-                "Each card counts items with a public link to that problem or to a narrower problem. Each item counts once per card.")
-        return "".join(out) + f'</div><p class="quiet">{note}</p>'
-
     def counted(self, url, heading, keys):
         for path, chunk, nav in pages(url, self.ordered(keys), self.lang):
             back = "بازگشت به " if self.fa else "← Back to "
@@ -278,9 +272,20 @@ class Directory:
                 n = items_index.number(len(self.groups[None]), self.lang)
                 note += f'<p class="trail"><a href="{self.more}page/{last}/#unlinked">{unlinked} ({n})</a></p>'
             heading = (FA_HEADINGS if self.fa else HEADINGS)[self.kind]
-            body = (self.root_cards() + f'<h2>{heading}</h2>' +
+            body = (f'<h2>{heading}</h2>' +
                     note + self.controls(shown) + "".join(sections) + nav)
             yield path, document(self.base, path, self.title, body, self.lang)
+
+
+def redirect_ideas(lang):
+    target = f"/{lang}/problems/?kind=idea"
+    html = project_pages.redirect_page(lang, target, items_index.label(lang, "ideas"))
+    # Keep old bookmarks with advanced filters on their original finder.
+    script = (f'<script>const params=new URLSearchParams(location.search);'
+              'if(location.hash || Array.from(params.keys()).some(k=>k!=="q"))'
+              f'location.replace("/{lang}/ideas/browse/all/"+location.search+location.hash);'
+              f'else location.replace("{target}"+(params.size?"&"+params:""))</script>')
+    return html.replace('<meta http-equiv', script + '<meta http-equiv').replace("Going to ", "")
 
 
 def build(dist):
@@ -296,7 +301,8 @@ def build(dist):
     nodes = {n["id"]: n for n in read("graph-views")["nodes"] if n["kind"] in ("project", "idea")}
     blind = {p["slug"] for p in source["projects"] if p.get("blind")}
     doors = {k: v for k, v in read("doors")["projects"].items() if k not in blind}
-    projects = scale_build.project_rows(read("projects-rows"), doors, {})
+    data = read("projects-rows")
+    projects = scale_build.project_rows(data, doors, {})
     papers = scale_build.paper_rows(dist, doors)
     # The classic API omits the personal teacher idea and several narrower
     # problems. Use the same canonical rows as the placement-enabled browser.
@@ -304,20 +310,25 @@ def build(dist):
     items_index.collect(dist, rows)
     cards = public_cards(graph, rows, projects, papers, nodes)
     groups, branches = placements(graph, cards)
-    counts = {root.removeprefix("problem/"): (len(groups["idea"].get(root, ())), len(groups["project"].get(root, ())))
-              for root in ROOTS}
     tree = problems.Tree(list(ds.values()), [])
     for lang in ("en", "fa"):
         base = f"/{lang}/problems/"
         preserve_finder(dist, base)
-        title = problems.words(lang)["list"]["title"]
-        items_index.write(dist, base, document(base, base, title, problems.problem_list(tree, counts, lang), lang))
+        items_index.write(dist, base, projects_index.problems_home(
+            lang, graph, cards, ds, tree, groups["idea"], finder_url(base)))
+        research = f"/{lang}/projects/"
+        preserve_finder(dist, research)
+        items_index.write(dist, research, projects_index.research(
+            lang, graph, cards, ds, data["rows"], finder_url(research)))
+        ideas = f"/{lang}/ideas/"
+        preserve_finder(dist, ideas)
+        items_index.write(dist, ideas, redirect_ideas(lang))
         for kind in FIELDS:
-            # The projects projection has no translated titles. Keep its bilingual finder.
             if lang == "fa" and kind == "project":
                 continue
             listing = Directory(kind, graph, cards, groups[kind], branches, ds, lang)
-            preserve_finder(dist, listing.base)
+            if kind == "question":
+                preserve_finder(dist, listing.base)
             old = f"/en/{kind}s-preview/"
             # Shell rebuilds may shorten a paginated group. Retire obsolete comparison
             # pages too, so no old preview can keep serving stale data or broken links.
@@ -329,7 +340,8 @@ def build(dist):
             if folder.is_dir():
                 shutil.rmtree(folder)
             for path, html in listing.render():
-                items_index.write(dist, path, html)
+                if path != listing.base or kind == "question":
+                    items_index.write(dist, path, html)
                 if lang == "en":
                     suffix = path.removeprefix(listing.more) if path != listing.base else ""
                     prior.discard(dist / (old + suffix).strip("/") / "index.html")
@@ -343,6 +355,8 @@ def build(dist):
 def write_assets(dist):
     """Use the same filter logic for both languages, including dynamic result counts."""
     items_index.write(dist, "/en/_app/browse-preview.css", (items_index.ROOT / "shell/browse-preview.css").read_text())
+    for asset in ("listings.css", "listings.js"):
+        items_index.write(dist, "/en/_app/" + asset, (items_index.ROOT / "shell" / asset).read_text())
     for name, source in (("browse-preview", "shell/browse-preview.js"), ("problems-preview", "site/problems/preview.js")):
         script = (items_index.ROOT / source).read_text()
         if name == "browse-preview":
@@ -363,7 +377,7 @@ def preserve_finder(dist, base):
     """Keep the original page, including any optional SCALE-LIVE enhancement."""
     source = dist / base.strip("/") / "index.html"
     html = source.read_text()
-    if 'class="levels' not in html:
+    if 'class="levels' not in html and 'data-list="' not in html and 'http-equiv="refresh"' not in html:
         items_index.write(dist, finder_url(base), html)
 
 

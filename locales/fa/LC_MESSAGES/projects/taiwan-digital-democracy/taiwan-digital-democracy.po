@@ -42,17 +42,19 @@ msgstr ""
 msgid "case-study"
 msgstr ""
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. type: Yaml Front Matter Hash Value: title
 #: projects/taiwan-digital-democracy/taiwan-digital-democracy.md
 #, no-wrap
 msgid "Taiwan's digital democracy (case study)"
-msgstr ""
+msgstr "بررسی نمونهٔ دموکراسی دیجیتال در تایوان"
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. type: Title #
 #: projects/taiwan-digital-democracy/taiwan-digital-democracy.md
 #, no-wrap
 msgid "Taiwan's digital democracy"
-msgstr ""
+msgstr "دموکراسی دیجیتال در تایوان"
 
 #. type: Plain text
 #: projects/taiwan-digital-democracy/taiwan-digital-democracy.md

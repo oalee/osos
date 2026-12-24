@@ -33,7 +33,7 @@ class KeyboardTests(unittest.TestCase):
             shared = {}
             for theme in ('light', 'dark'):
                 env = {}
-                for base in ('shell.css', 'topbar.css', 'look.css', 'pcards.css', name):
+                for base in ('shell.css', 'ds.css', 'topbar.css', 'look.css', 'pcards.css', name):
                     env.update(audit.variables(sheets[base], theme))
                 shared[theme] = env
             # Reuse A11Y-01 with ordinary text thresholds for every size.
@@ -46,7 +46,7 @@ class KeyboardTests(unittest.TestCase):
     def test_paper_surfaces(self):
         shell = ROOT / 'shell'
         rows = list(audit.rules((shell/'papers.css').read_text()))
-        bar = list(audit.rules((shell/'topbar.css').read_text()))
+        bar = list(audit.rules((shell/'ds.css').read_text() + (shell/'topbar.css').read_text()))
         for theme in ('light', 'dark'):
             def declaration(selector, prop):
                 return next(d[prop] for _, s, c, d in reversed(rows)
@@ -88,6 +88,12 @@ class NewPages(unittest.TestCase):
         for name in ('ideas', 'problems', 'questions', 'people'):
             with self.subTest(name=name):
                 doc = self.check_page(pages[f'/en/{name}/'])
+                if name == 'people':
+                    # The directory has a search form and a named pager instead of tabs.
+                    self.assertTrue(doc.select_one('.people-one [role=status][tabindex="-1"]'))
+                    self.assertTrue(doc.select_one('.people-one nav[aria-label]'))
+                    self.assertTrue(doc.select_one('.people-one [role=search] button').get_text(strip=True))
+                    continue
                 self.assertTrue(doc.select_one('.item-total [role=status][tabindex="-1"]'))
                 self.assertTrue(doc.select_one('nav.item-tabs[aria-label]'))
                 if name != 'problems':  # PAPER-FIRST hides filters on short English problem lists

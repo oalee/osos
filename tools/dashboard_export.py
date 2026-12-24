@@ -142,7 +142,7 @@ li.it{border:1px solid var(--ob-line);border-radius:10px;padding:.7rem 1rem;marg
 GROUPS = (("waiting", "waiting_h", None), ("applied", "applied_h", "applied_intro"), ("decided", "decided_h", None), ("closed", "closed_h", "closed_intro"))
 
 
-def build(lang, items, W, versions):
+def build(lang, items, W, versions, dist=None):
     D = W["dashboard"]
     by = {k: [] for k, _, _ in GROUPS}
     for it in items:
@@ -159,12 +159,12 @@ def build(lang, items, W, versions):
         out += "<ul>" + "".join(render_item(i, k, lang, W, versions) for i in by[k]) + "</ul></section>"
         if not by[k] and k != "waiting":
             out = out.replace('<section aria-labelledby="g-%s"><h2 id="g-%s">%s</h2><ul></ul></section>' % (k, k, E(L.tr(D[h], lang))), "")
-    other = "fa" if lang == "en" else "en"
     return ('<!doctype html><html lang="%s" dir="%s"><head><meta charset="utf-8">' + topbar_nav.THEME +
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta name="color-scheme" content="light dark"><title>%s</title>'
             '<link rel="alternate" hreflang="en" href="/en/dashboard/"><link rel="alternate" hreflang="fa" href="/fa/dashboard/">'
-            '<link rel="stylesheet" href="/assets/osos-topbar.css"><script src="/assets/osos-topbar.js"></script><style>%s</style></head><body><main>'
+            + topbar_nav.nav(lang, dist) + topbar_nav.TAG + '<style>%s</style></head><body>' +
+            topbar_nav.fallback(lang) + '<main>'
             '<h1>%s</h1><p class="first">%s</p><p class="m">%s</p>%s'
             '<p><a href="%s/versions/">%s</a></p><script src="/osos-version-bar.js" defer></script></main></body></html>') % (
         lang, "rtl" if lang == "fa" else "ltr", E(L.tr(D["title"], lang)), CSS, E(L.tr(D["title"], lang)), E(L.tr(D["first_line"], lang)),
@@ -210,7 +210,7 @@ def main(argv):
             versions["%s/%s" % (e["page"], e["id"])] = "/v/%s/%s/" % (e["page"], e["id"])
     pages, problems = {}, []
     for lang in L.LANGS:
-        pages[lang] = build(lang, items, W, versions)
+        pages[lang] = build(lang, items, W, versions, dist)
         problems += privacy(pages[lang], lang)
     if problems:
         print("dashboard_export: STOPPED, nothing written:\n  " + "\n  ".join(problems), file=sys.stderr)

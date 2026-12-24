@@ -144,6 +144,8 @@ Open Source Science is one of its own projects. What it asks of a paper, it asks
 
 ### Where to read it
 
+Platform status: What works today, what we’re testing and how to help
+
 The design, part by part: On this page, in plain words, with links to the four design documents
 
 The decisions: What was asked, decided and tried, with reasons

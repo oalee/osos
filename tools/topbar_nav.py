@@ -7,7 +7,9 @@ import yaml
 
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TAG = '<link rel="stylesheet" href="/assets/osos-topbar.css"><script src="/assets/osos-topbar.js" defer></script>'
+STYLE = '<link rel="stylesheet" href="/assets/osos-topbar.css">'
+SCRIPT = '<script src="/assets/osos-topbar.js" defer></script>'
+TAG = STYLE + SCRIPT
 DOORS_TAG = '<link rel="stylesheet" href="/assets/osos-doors.css"><script src="/assets/osos-doors.js" defer></script>'
 
 
@@ -31,8 +33,8 @@ def with_theme(page):
                   page, count=1, flags=re.I)
 
 
-def nav(lang, dist=None):
-    """The doors, Add and the Status link from site/map/views.yml, as the page-level script tag shell/topbar.js reads (T4).
+def nav_data(lang, dist=None):
+    """The doors, Add and the Status link from site/map/views.yml, for shell/topbar.js.
     On a Farsi page a door goes to /fa/... where that page exists."""
     with open(os.path.join(ROOT, "site", "map", "views.yml"), encoding="utf-8") as f:
         v = yaml.safe_load(f) or {}
@@ -52,12 +54,19 @@ def nav(lang, dist=None):
     data = {"doors": [one(d) for d in v.get("doors") or []], "add": one(v["add"]) if v.get("add") and v.get("show_add") else None,
             "contribute": one(v["contribute"]) if v.get("contribute") else None,
             "status": one(v["status_link"]) if v.get("status_link") else None}
-    if lang == "en":
-        data["pinContribute"] = True
+    data["pinContribute"] = True
     if lang == "en" and os.getenv("OSOS_STANDALONE_INDEXES") == "1":
         data["standaloneIndexes"] = True
     if lang == "en" and os.getenv("OSOS_ACCOUNT_THEME") == "1":
         data["accountTheme"] = True
+    return data
+
+
+def nav(lang, dist=None):
+    return nav_tag(nav_data(lang, dist))
+
+
+def nav_tag(data):
     return '<script>window.OSOS_NAV=%s</script>' % json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 
 

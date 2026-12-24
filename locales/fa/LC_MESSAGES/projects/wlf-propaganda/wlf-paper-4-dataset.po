@@ -17,11 +17,12 @@ msgstr ""
 msgid "(chap:dataset)="
 msgstr ""
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. type: Title #
 #: projects/wlf-propaganda/wlf-paper-4-dataset.md
 #, no-wrap
 msgid "Chapter 4: Dataset: Iranian Twittersphere"
-msgstr ""
+msgstr "فصل چهارم، داده‌های فضای توییتر ایران"
 
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper-4-dataset.md

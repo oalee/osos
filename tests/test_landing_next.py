@@ -4,14 +4,17 @@ import os
 from pathlib import Path
 import re
 import sys
+import tempfile
 import unittest
-from unittest.mock import Mock, patch
+from unittest.mock import patch
 from urllib.parse import urlsplit
 
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+import a11y_check
+import health
 import landing_next as landing
 import site_search
 import topbar_nav
@@ -49,31 +52,67 @@ class LandingNext(unittest.TestCase):
         cls.css = (ROOT / "shell/landing-next.css").read_text()
         cls.js = (ROOT / "shell/landing-next.js").read_text()
 
-    def test_preview_only(self):
-        files = {}
-        root = Path("build")
-        inputs = {root / route.strip("/") / "index.html": text
-                  for route, text in zip((landing.PAPER, landing.LESSON), fixture())}
-        read = Path.read_text
-        with patch.object(landing, "problem_counts", return_value=self.counts), \
-             patch.object(Path, "mkdir"), \
-             patch.object(Path, "read_text", lambda p: inputs[p] if p in inputs else read(p)), \
-             patch.object(Path, "write_text", lambda p, s: files.update({p: s})), \
-             patch.object(Path, "write_bytes", lambda p, b: files.update({p: b.decode()})):
-            landing.build(root)
-        self.assertEqual(files, {root / "en/landing-next/index.html": self.html,
-                                 root / "en/_app/landing-next.css": self.css,
-                                 root / "en/_app/landing-next.js": self.js})
-        self.assertEqual(self.words["brand"], landing.brand.EN)
+    def setup_build(self, root, inputs):
+        for route, text in zip((landing.PAPER, landing.LESSON), inputs, strict=True):
+            path = root / route.strip("/") / "index.html"
+            path.parent.mkdir(parents=True)
+            path.write_text(text)
+        (root / "fa").mkdir()
+        (root / "fa/index.html").write_text("original reader")
+
+    def test_live_and_incremental_build(self):
+        with tempfile.TemporaryDirectory() as dist, patch.object(landing, "problem_counts", return_value=self.counts):
+            root = Path(dist)
+            self.setup_build(root, fixture())
+            old = root / "en/landing-next/index.html"
+            old.parent.mkdir()
+            old.write_text("stale preview")
+            for _ in range(2):
+                landing.build(root)
+                self.assertEqual((root / "fa/about-osos/index.html").read_text(), "original reader")
+                self.assertEqual((root / "en/_app/landing-next.css").read_text(), self.css)
+                self.assertEqual((root / "en/_app/landing-next.js").read_text(), self.js)
+                self.assertEqual((root / "en/index.html").read_text(), self.html)
+                for lang in ("en", "fa"):
+                    url = f"/{lang}/"
+                    path = root / lang / "index.html"
+                    self.assertTrue(health.matches(url, path.read_bytes()))
+                    self.assertIsNotNone(site_search.page(path, url, lang))
+                    doc = BeautifulSoup(path.read_text(), "html.parser")
+                    self.assertFalse(doc.select("meta[name=robots], [data-pagefind-ignore], video, [autoplay]"))
+                    self.assertEqual(doc.select_one(".hero .label").text, landing.brand.name(lang))
+                    self.assertEqual(doc.select_one(".levels #video")["href"], url + "video/osos-pilot-layman/")
+                    self.assertEqual({a["hreflang"]: a["href"] for a in doc.select("link[hreflang]")},
+                                     {"en": "/en/", "fa": "/fa/"})
+                    self.assertEqual(list(a11y_check.check_html(path.read_text())), [])
+                    self.assertNotRegex(str(doc), r'(/home/|/tmp/|\b[IQD]-\d{3}|/edit/|BrandName)')
+                for lang, slug in (("en", "landing-next"), ("en", "landing-draft"), ("fa", "landing-draft")):
+                    path = root / lang / slug / "index.html"
+                    redirect = BeautifulSoup(path.read_text(), "html.parser")
+                    self.assertEqual(redirect.select_one("meta[http-equiv=refresh]")["content"], f"0;url=/{lang}/")
+                    self.assertEqual(redirect.a["href"], f"/{lang}/")
+                    self.assertIsNone(site_search.page(path, f"/{lang}/{slug}/", lang))
         self.assertIn(self.words["brand"], self.doc.title.text)
-        self.assertEqual(self.doc.select_one(".hero .label").text, self.words["brand"])
         self.assertEqual(self.doc.h1.text, "Science you can check.")
-        self.assertTrue(self.doc.select_one('meta[name=robots][content=noindex]'))
-        source = Mock()
-        source.read_text.return_value = self.html
-        self.assertIsNone(site_search.page(source, "/en/landing-next/", "en"))
         self.assertNotIn("/landing-next/", topbar_nav.nav("en"))
-        self.assertNotRegex(self.html, r'(/home/|/tmp/|\b[IQD]-\d{3}|/edit/)')
+
+    def test_localized_screens_and_access(self):
+        fa = landing.copy("fa")
+        doc = BeautifulSoup(landing.page(fa, landing.PAPER + "#p-3-42", self.counts, "fa"), "html.parser")
+        self.assertEqual((doc.html["lang"], doc.html["dir"]), ("fa", "rtl"))
+        self.assertTrue(doc.select_one('link[href="/assets/vazirmatn.css"]'))
+        self.assertEqual(len(doc.select("main > section")), 6)
+        self.assertEqual(len(doc.select(".steps li")), 5)
+        self.assertEqual(len(doc.select(".trio li")), 6)
+        self.assertEqual([a.h3.text for a in doc.select(".tiles a")], fa["problem_titles"])
+        self.assertIn("۱۲ ایده · ۰ پروژه", doc.select_one(".tiles").text)
+        self.assertNotRegex(doc.main.get_text().replace("PDF", "").replace("AI", ""), "[A-Za-z0-9]")
+        self.assertEqual({a["href"] for a in doc.select('main a[href^="/en/"]')}, {landing.PAPER + "#p-3-42"})
+        self.assertIn("←", doc.select_one(".hero .try").text)
+        for text in ("signed-in members", "one paper", "report errors in English", "propose changes privately"):
+            self.assertIn(text, self.doc.select_one(".today").text)
+        for text in ("یک مقاله", "اعضا", "پس از ورود", "به انگلیسی خطا", "خصوصی"):
+            self.assertIn(text, doc.select_one(".today").text)
 
     def test_explicit_public_links_only(self):
         root = "problem/" + landing.problems.ROOTS[0]
@@ -116,13 +155,14 @@ class LandingNext(unittest.TestCase):
         self.assertEqual(section.select_one(".team b:last-child").text, "AI")
         self.assertIn("People check", section.select_one(".team p").text)
 
-    def test_retire_when_new_version_replaces_demo(self):
-        reader = self.reader.replace("v2.pdf", "v3.pdf")
-        with patch.object(landing, "copy", return_value=self.words), \
-             patch.object(Path, "read_text", side_effect=[reader, self.lesson]), \
-             patch.object(Path, "unlink", autospec=True) as retire, patch("sys.stderr"):
-            landing.build(Path("build"))
-        retire.assert_called_once_with(Path("build/en/landing-next/index.html"), missing_ok=True)
+    def test_stale_evidence_stops_the_build_before_writing(self):
+        with tempfile.TemporaryDirectory() as dist:
+            root = Path(dist)
+            self.setup_build(root, (self.reader.replace("v2.pdf", "v3.pdf"), self.lesson))
+            with self.assertRaises(ValueError):
+                landing.build(root)
+            self.assertFalse((root / "en/index.html").exists())
+            self.assertEqual((root / "fa/index.html").read_text(), "original reader")
 
     def test_evidence(self):
         self.assertEqual(self.doc.figure.a["href"], landing.PAPER + "#p-3-42")
@@ -153,8 +193,8 @@ class LandingNext(unittest.TestCase):
         self.assertEqual([a["href"] for a in self.doc.select("main a")], [
             "#check", landing.PAPER + "#p-3-42", landing.PAPER + "#p-3-42",
             landing.DOI, landing.PAPER + "versions/", landing.LESSON + "#the-short-answer",
-            "/en/learn/", *(f"/en/problems/{slug}/" for slug in landing.problems.ROOTS),
-            "/en/problems/", "#check", "/git/osos/osos/projects/1", "/en/how-it-works/"])
+            "/en/video/osos-pilot-layman/", "/en/learn/", *(f"/en/problems/{slug}/" for slug in landing.problems.ROOTS),
+            "/en/problems/", "#check", "/git/osos/osos/projects/1", "/en/contribute/", "/en/how-it-works/"])
         steps = self.doc.select("#check .steps li")
         self.assertEqual(len(steps), 5)
         self.assertIn(self.words["claim"], steps[0].text)
@@ -185,7 +225,7 @@ class LandingNext(unittest.TestCase):
     def assets(self):
         tags = topbar_nav.fallback("en") + topbar_nav.nav("en") + topbar_nav.TAG
         shell = ROOT / "shell"
-        return {"/en/landing-next/": self.html.replace("<body>", "<body>" + tags),
+        return {"/en/": self.html.replace("<body>", "<body>" + tags),
                 "/en/_app/landing-next.css": self.css,
                 "/en/_app/landing-next.js": self.js,
                 "/assets/osos-topbar.js": (shell / "topbar.js").read_text() + (shell / "reader-help.js").read_text(),
@@ -247,7 +287,7 @@ class LandingNext(unittest.TestCase):
             page.add_init_script("""new PerformanceObserver(list => {
                 window.lcp = list.getEntries().pop().startTime;
             }).observe({type:'largest-contentful-paint', buffered:true})""")
-            page.goto("https://preview.invalid/en/landing-next/")
+            page.goto("https://preview.invalid/en/")
             page.wait_for_timeout(1800)
             lcp = page.evaluate("window.lcp")
             print("Offline 4x CPU mobile LCP (ms)", lcp)

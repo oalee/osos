@@ -36,11 +36,12 @@ msgstr ""
 msgid "text-to-speech"
 msgstr ""
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. type: Title #
 #: projects/video-explanations-farsi/video-explanations-farsi.md
 #, no-wrap
 msgid "Farsi video explanations"
-msgstr ""
+msgstr "ویدیوهای آموزشی به زبان فارسی"
 
 #. type: Plain text
 #: projects/video-explanations-farsi/video-explanations-farsi.md

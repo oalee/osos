@@ -8,7 +8,6 @@ from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
 from bs4 import BeautifulSoup
-import yaml
 
 import test_fp0102 as copies
 import test_fp0304 as rounds
@@ -19,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import contribute_page
 import contribution_door as door
-import landing_home
+import landing_fixture
 import paper_results
 import papers
 from say import paper_reports
@@ -31,11 +30,10 @@ def doc(html):
 
 class Entry(unittest.TestCase):
     def test_from_hero_to_paper_without_scripts(self):
-        cfg = yaml.safe_load((ROOT / "site/landing.yml").read_text())
-        home = dict(cfg["home"], provenance=cfg["home_provenance"], _langs=["en", "fa"])
-        landing = doc(landing_home.page(home, "en", "<video></video>", None, None))
-        link = landing.select_one('.ld-hero a[href="/en/contribute/"]')
-        self.assertIn("Contribute", link.text)
+        landing = doc(landing_fixture.home())
+        self.assertTrue(landing.select_one('.hero a[href^="/en/papers/open-science-civic-tech/#p-"]'))
+        link = landing.select_one('.today a[href="/en/contribute/"]')
+        self.assertIn("contribute", link.text)
         self.assertEqual(len(landing.select('a[href="/en/contribute/"]')), 1)
         cfg = contribute_page.read("contribute.yml")
         page = doc(contribute_page.page(cfg, "en", 7, True, True))

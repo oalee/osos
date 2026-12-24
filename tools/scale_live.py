@@ -36,11 +36,13 @@ def facet(field, value):
 
 def person_keys(row):
     # Keep seek keys stable across insertions. Reserve a separate prefix for people.
-    name = row['title'].casefold().encode().hex()[:80].ljust(80, '0')
+    name = row['title'].casefold().encode().hex()[:79].ljust(79, '0')
+    # Keep both paging orders within the active and historical sections.
+    group = '1' if row['facets']['when'] == ['history'] else '0'
     tail = name + fingerprint(row['url'])
     day = row['recent']
     recent = 99999999 if day is None else 90000000 - day
-    return 'f' + tail, f'f{recent:08d}' + tail
+    return 'f' + group + tail, f'f{group}{recent:08d}' + tail
 
 
 def page(db, order, match, signature, cursor='', limit=LIMIT):

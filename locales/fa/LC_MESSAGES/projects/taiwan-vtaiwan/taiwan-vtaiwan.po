@@ -36,11 +36,12 @@ msgstr ""
 msgid "taiwan"
 msgstr ""
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. type: Title #
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md
 #, no-wrap
 msgid "vTaiwan and its four stages"
-msgstr ""
+msgstr "چهار مرحلهٔ گفت‌وگو در وی‌تایوان"
 
 #. type: Plain text
 #: projects/taiwan-vtaiwan/taiwan-vtaiwan.md

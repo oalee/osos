@@ -84,7 +84,7 @@ for (const slug of ['learn','wiki']) {
   assert.equal(focused(),list.querySelectorAll('a')[8])
   if (body) {
     assert.equal(find('Einstein')[0].href,'/en/people/einstein/')
-    assert.ok(find('vision of ' + process.env.TEST_BRAND).some(a=>a.href==='/en/video/osos-pilot-layman/'))
+    assert.ok(find('The vision').some(a=>a.href.split('?')[0]==='/en/video/osos-pilot-layman/'))
     assert.ok(find('propaganda').some(a=>a.textContent.endsWith('Subject')))
     assert.ok(find('propaganda').some(a=>a.textContent.endsWith('Course')))
   }

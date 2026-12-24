@@ -80,6 +80,7 @@ def facts(person, lang, names):
 
 def directory_rows(people, lang, names):
     month = str(date.today())[:7]
+    translations = items.read("site/project-cards.fa.yml") if lang == "fa" else {}
     for person in people:
         name = person["display_name"]
         tabs = ["all"]
@@ -91,9 +92,12 @@ def directory_rows(people, lang, names):
         if not person.get("ai") and {"reviewer", "maintainer"}.intersection(marks):
             tabs.append("reviewers")
         languages = person.get("languages", [])
-        projects = {p["slug"]: items.local(p, "title", lang) for p in person.get("projects", [])}
+        projects = {p["slug"]: translations.get(p["slug"], {}).get("title") or items.local(p, "title", lang)
+                    for p in person.get("projects", [])}
         icon, initial, mark = identity(person, names)
         summary, language = about(person, lang)
+        if language == "fa":
+            summary = re.sub(r"\bOSOS\b", lambda _: brand.FA, summary)
         total = person.get("contributions", {}).get("accepted", 0)
         count = items.number(total, lang)+" "+names["accepted"].lower()
         if total == 1 and lang == "en":
@@ -290,10 +294,9 @@ def directory(emit, lang, members, science, timeline):
     regular = [p for p in visible if not credit_labels.is_test(p)]
     people = [p for p in regular if not p.get("ai")]
     agents = [p for p in regular if p.get("ai")]
-    w = science["words"][lang]
-    kinds = [(base+"#members", t(f"{brand.EN} members", f"افراد در {brand.FA}"), len(people)),
+    kinds = [(base+"#members", t("People active here", "افراد فعال اینجا"), len(people)),
              (agent_url, t("AI agents", "عامل‌های هوش مصنوعی"), len(agents)),
-             (base+"#science", w["title"], len(science["people"]))]
+             (base+"#science", t("People of science (history)", "دانشمندان در تاریخ"), len(science["people"]))]
     def switch(selected):
         links = []
         for i, (url, title, count) in enumerate(kinds):
@@ -315,7 +318,7 @@ def directory(emit, lang, members, science, timeline):
         active = len(rows) >= 13 and any("active" in r["tabs"] for r in rows)
         lists(emit, lang, url, title, heading, rows, keys,
               "active" if active else "all", choices, page_head=page_head,
-              timeline="" if selected else switch(2)+timeline)
+              timeline="" if selected else timeline)
 
 
 def lists(emit, lang, base, title, heading, rows, keys, default, choices, *,

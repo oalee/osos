@@ -1,8 +1,8 @@
 /* The Projects page (/en/projects/, /fa/projects/; tools/project_pages.py index). Phone first. Card, chip and track come from pcards.css.
    Logical properties throughout, so dir="rtl" mirrors it. */
 body.pjfind{padding-bottom:24px}
-.pj{max-width:1180px;margin:0 auto;padding:10px 16px 28px;background:transparent;color:var(--text)}
-.pj h2{font-size:1.15rem;margin:0 0 10px;font-weight:650}
+.pj{max-width:1180px;margin:0 auto;background:transparent;color:var(--text)}
+.pj h2{font-size:var(--ds-read);margin:0 0 var(--ds-space-1);font-weight:700}
 .pj ul{list-style:none;margin:0;padding:0}
 .pj-head{display:flex;flex-direction:column;gap:6px}
 .pj-note{margin:4px 0 0}
@@ -14,7 +14,7 @@ body.pjfind{padding-bottom:24px}
 
 /* the lead card */
 .plead{display:grid;gap:8px;margin:14px 0 18px;padding:16px;background:var(--pc-surface);border:1px solid var(--pc-border);border-radius:16px;box-shadow:var(--pc-shadow);min-width:0}
-.plead h2{margin:0;font-size:clamp(1.3rem,5.4vw,1.8rem);line-height:1.2}
+.plead h2{margin:0;font-size:var(--ds-subtitle);line-height:1.2}
 .plead h2 a{color:var(--pc-text);text-decoration:none}
 .plead h2 a:hover{text-decoration:underline}
 .plead p{margin:0}

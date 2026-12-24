@@ -12,17 +12,19 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. type: Yaml Front Matter Hash Value: title
 #: projects/dev-dashboard/dev-dashboard.md
 #, no-wrap
 msgid "AI dev workbench: keep an AI agent building, with a person in charge"
-msgstr ""
+msgstr "میز کار توسعه با هوش مصنوعی زیر نظر انسان"
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. type: Title #
 #: projects/dev-dashboard/dev-dashboard.md
 #, no-wrap
 msgid "AI dev workbench"
-msgstr ""
+msgstr "میز کار توسعه با هوش مصنوعی"
 
 #. type: Plain text
 #: projects/dev-dashboard/dev-dashboard.md

@@ -17,13 +17,14 @@ msgstr ""
 msgid "(chap:computional_propaganda)="
 msgstr ""
 
+# AI draft: model=GPT-6, date=2026-12-24, not reviewed by a person
 #. type: Title #
 #: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
 #, no-wrap
 msgid ""
 "Chapter 2: Computational Propaganda: Technologies, Challenges, and "
 "Countermeasures"
-msgstr ""
+msgstr "فصل دوم، پروپاگاندای رایانشی، فناوری‌ها، چالش‌ها و راه‌های مقابله"
 
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
