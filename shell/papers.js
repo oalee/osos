@@ -130,6 +130,7 @@ async function showActivity(nav) {
     const control = total === 0 && !showNumber && emptyActivity[key] ? emptyButton(nav, tab, key, fa, data.propose_url) : tab
     control.append(' ', badge)
   }
+  return data
 }
 
 async function showVersions(slug, slot, tab) {
@@ -148,12 +149,16 @@ async function showVersions(slug, slot, tab) {
 }
 
 for (const nav of document.querySelectorAll('.rp-work')) {
-  showActivity(nav)
+  const activity = showActivity(nav)
   // The English manuscript and its numbered links come from one build. A
   // separately cached versions feed must never change that edition.
   const pdf = !nav.closest('.rp-paper') && nav.closest('.rp-hub').querySelector('span[data-pdf]')
-  if (nav.dataset.slug && pdf) showVersions(nav.dataset.slug, pdf,
-    nav.querySelector('[data-tab="versions"]'))
+  // A paper with no fixed version has no versions feed. When the activity
+  // feed says so, do not ask for one (it would only answer 404).
+  if (nav.dataset.slug && pdf) activity.then(data => {
+    if (data?.counts?.versions?.total !== 0) showVersions(nav.dataset.slug, pdf,
+      nav.querySelector('[data-tab="versions"]'))
+  })
 }
 // Keep reader actions outside the text used to quote or match a paragraph.
 for (const [index, note] of document.querySelectorAll('#reading[data-link] .rp-note').entries()) {

@@ -37,6 +37,16 @@ class Routes(unittest.TestCase):
         self.assertIn("redir /inbox /edit/inbox/", CADDY)
         self.assertIn("redir /inbox/ /edit/inbox/", CADDY)
         self.assertRegex(CADDY, r"handle_path /edit/\*[^}]*\{[^}]*\}?[\s\S]*?reverse_proxy 127\.0\.0\.1:8130 \{\s*header_up X-Forwarded-Prefix /edit")
+    def test_closed_message_box_probe_gets_a_closed_answer_not_a_404(self):
+        # shell/say.js probes GET /say on every page with a box. On the live site that logged a 404.
+        m = re.search(r"@sayClosed expression `([^`]+)`\n\s*handle @sayClosed \{(.*?)\n\t\}", CADDY, re.S)
+        self.assertTrue(m, "closed /say answer missing")
+        self.assertIn('"{$SAY_PREVIEW:0}" != "1"', m[1])
+        self.assertIn("method('GET', 'HEAD')", m[1])
+        self.assertIn('respond `{"ok": false, "open": false}` 200', m[2])
+        self.assertIn("no-store", m[2])
+        # shell/say.js must treat this body as closed.
+        self.assertIn("j.ok !== true", (ROOT / "shell/say.js").read_text())
 
 
 class LiveUnitStart(unittest.TestCase):

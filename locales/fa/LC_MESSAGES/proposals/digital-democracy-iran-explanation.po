@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:23+0000\n"
+"POT-Creation-Date: 2026-12-24 12:59+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -24,7 +24,7 @@ msgstr "دموکراسی دیجیتال زیر دیکتاتوری: ایران: �
 # date=2026-12-10
 #. type: Title #
 #: proposals/digital-democracy-iran-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "Digital democracy under dictatorship: Iran: the problem, the idea and how it"
 " would work"
@@ -34,7 +34,7 @@ msgstr "دموکراسی دیجیتال زیر دیکتاتوری: ایران: �
 # date=2026-12-10
 #. type: Plain text
 #: proposals/digital-democracy-iran-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**This page explains in plain language why the proposal exists and how it "
 "would work.** Numbers in brackets like (C1) point to the claims in the "
@@ -48,7 +48,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: proposals/digital-democracy-iran-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Summary"
 msgstr "خلاصه"
 
@@ -56,7 +56,6 @@ msgstr "خلاصه"
 # date=2026-12-10
 #. type: Plain text
 #: proposals/digital-democracy-iran-explanation.md
-#, markdown-text
 msgid ""
 "Deliberative democracy asks that decisions come from reasoned discussion "
 "among the people affected [@bachtiger2018oxford]. Online tools such as "
@@ -86,7 +85,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: proposals/digital-democracy-iran-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Why Iran"
 msgstr "چرا ایران"
 
@@ -94,12 +93,17 @@ msgstr "چرا ایران"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran-explanation.md
-#, markdown-text
+#, fuzzy
+#| msgid ""
+#| "**The author's case.** The OSOS project on [propaganda around Woman Life "
+#| "Freedom](../projects/wlf-propaganda/wlf-overview.md) already studies Iranian"
+#| " online discourse, so the project has language skills, context and data on "
+#| "propaganda in this setting."
 msgid ""
-"**The author's case.** The OSOS project on [propaganda around Woman Life "
-"Freedom](../projects/wlf-propaganda/wlf-overview.md) already studies Iranian"
-" online discourse, so the project has language skills, context and data on "
-"propaganda in this setting."
+"**The author's case.** The Open Source Science project on [propaganda around"
+" Woman Life Freedom](../projects/wlf-propaganda/wlf-overview.md) already "
+"studies Iranian online discourse, so the project has language skills, "
+"context and data on propaganda in this setting."
 msgstr ""
 "**مورد نویسنده.** پروژه‌ی اوسوس درباره‌ی [تبلیغات پیرامون زن زندگی "
 "آزادی](../projects/wlf-propaganda/wlf-overview.md) از پیش گفتمان آنلاین "
@@ -110,7 +114,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran-explanation.md
-#, markdown-text
 msgid ""
 "**A contested online space.** Research describes Iranian Twitter activism as"
 " taking place \"in times of computational propaganda\" "
@@ -130,7 +133,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran-explanation.md
-#, markdown-text
 msgid ""
 "**A large diaspora** that discusses Iran's future in public, often under "
 "pseudonyms. Its size and composition are not estimated here."
@@ -142,7 +144,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: proposals/digital-democracy-iran-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Research questions"
 msgstr "پرسش‌های پژوهش"
 
@@ -150,7 +152,6 @@ msgstr "پرسش‌های پژوهش"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran-explanation.md
-#, markdown-text
 msgid ""
 "**RQ1 Literature.** What is known about online deliberation and "
 "participation under authoritarian rule: what has been tried, what harmed "
@@ -164,7 +165,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran-explanation.md
-#, markdown-text
 msgid ""
 "**RQ2 Safety.** What threat model and safeguards make online deliberation "
 "safe enough for participants and their families? What must never be "
@@ -178,7 +178,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran-explanation.md
-#, markdown-text
 msgid ""
 "**RQ3 Feasibility.** In a pilot with diaspora participants, do people take "
 "part, does the opinion map show groups and statements that bridge them, and "
@@ -192,7 +191,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: proposals/digital-democracy-iran-explanation.md
-#, markdown-text
 msgid ""
 "**RQ4 Comparison.** What carries over from deliberation in democracies (for "
 "example vTaiwan) to authoritarian settings, and what does not? Cases are "
@@ -206,7 +204,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: proposals/digital-democracy-iran-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Method options"
 msgstr "گزینه‌های روش"
 
@@ -214,12 +212,17 @@ msgstr "گزینه‌های روش"
 # date=2026-12-10
 #. type: Bullet: '1. '
 #: proposals/digital-democracy-iran-explanation.md
-#, markdown-text
+#, fuzzy
+#| msgid ""
+#| "**Literature review** (RQ1, RQ4). A structured review of research on digital"
+#| " repression, online deliberation and participation in authoritarian "
+#| "contexts, starting from the cited works. Output: a report and an annotated "
+#| "bibliography in the OSOS citation tree."
 msgid ""
 "**Literature review** (RQ1, RQ4). A structured review of research on digital"
 " repression, online deliberation and participation in authoritarian "
 "contexts, starting from the cited works. Output: a report and an annotated "
-"bibliography in the OSOS citation tree."
+"bibliography in the Open Source Science citation tree."
 msgstr ""
 "**مرور پیشینه** (RQ1، RQ4). مروری ساختارمند بر پژوهش‌های سرکوب دیجیتال، "
 "مشورت آنلاین و مشارکت در زمینه‌های اقتدارگرا، با شروع از آثار ذکرشده. خروجی:"
@@ -229,7 +232,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '2. '
 #: proposals/digital-democracy-iran-explanation.md
-#, markdown-text
 msgid ""
 "**Threat model and safety case** (RQ2). Written with security practitioners "
 "and people from the diaspora; published."
@@ -241,7 +243,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '3. '
 #: proposals/digital-democracy-iran-explanation.md
-#, markdown-text
 msgid ""
 "**Diaspora deliberation pilot** (RQ3). One Pol.is-style conversation on a "
 "question chosen with diaspora groups (for example, which principles should "
@@ -259,7 +260,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '4. '
 #: proposals/digital-democracy-iran-explanation.md
-#, markdown-text
 msgid "**Comparative case study** (RQ4), if the review finds suitable cases."
 msgstr ""
 "**مطالعه‌ی موردی مقایسه‌ای** (RQ4)، اگر مرور پیشینه موردهای مناسبی بیابد."
@@ -268,7 +268,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: proposals/digital-democracy-iran-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Next:** the [details](digital-democracy-iran-details.md): deliverables "
 "with measures, cost, risks, open questions and claims. Or go back to the "

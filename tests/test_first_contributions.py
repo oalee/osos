@@ -202,6 +202,17 @@ class Availability(unittest.TestCase):
             f.f.db.execute("UPDATE intake SET state=? WHERE ticket=?", (state, ticket))
             self.assertEqual(self.remaining(), before)
 
+    def test_store_without_intake_table_lists_every_row(self):
+        # The live account store predates member intake. That meant no
+        # admitted proposals, not a server error.
+        f = self.member.f
+        f.db.execute("PRAGMA foreign_keys=OFF")
+        for table in [r[0] for r in f.db.execute(
+                "SELECT name FROM sqlite_master WHERE type='table' AND sql LIKE '%REFERENCES intake%'")]:
+            f.db.execute(f"DROP TABLE {table}")
+        f.db.execute("DROP TABLE intake")
+        self.assertEqual(self.remaining(), list(self.rows))
+
     def test_no_probing_other_papers_or_private_data(self):
         f = self.member.f
         before = [self.member.store.plain(text) for text, _ in self.rows.values()]

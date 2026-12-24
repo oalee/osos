@@ -2,6 +2,7 @@
 from collections import Counter
 from functools import lru_cache
 from pathlib import Path
+import sqlite3
 
 import yaml
 
@@ -68,6 +69,9 @@ def available(store, error):
         # proposal, sender, status, queue size or even the replacement words.
         placeholders = ",".join("?" for _ in words)
         with accounts.connect() as db:
+            if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='intake'").fetchone():
+                # A store from before member intake has no admitted proposals yet.
+                return list(words)
             touched = {r[0] for r in db.execute(f"""
                 SELECT DISTINCT json_extract(part.value, '$.before')
                 FROM intake AS i JOIN accounts AS a ON a.id=i.uid,
@@ -79,5 +83,5 @@ def available(store, error):
                   AND json_extract(part.value, '$.before') IN ({placeholders})
                 """, (label, SLUG, paper["doc"], *words.values()))}
         return [anchor for anchor, text in words.items() if text not in touched]
-    except (OSError, ValueError, yaml.YAMLError, proposals.Refused):
+    except (OSError, ValueError, sqlite3.Error, yaml.YAMLError, proposals.Refused):
         raise error(503, "Paper unavailable") from None

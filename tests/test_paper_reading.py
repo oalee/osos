@@ -212,6 +212,10 @@ class Reading(unittest.TestCase):
     def test_history_and_personal_actions(self):
         subprocess.run([os.environ.get('NODE') or 'node', 'tests/paper_reading.mjs'], cwd=ROOT, check=True)
 
+    @unittest.skipUnless(os.environ.get('NODE') or shutil.which('node'), 'requires local Node')
+    def test_no_versions_feed_request_without_a_fixed_version(self):
+        subprocess.run([os.environ.get('NODE') or 'node', 'tests/paper_versions_feed.mjs'], cwd=ROOT, check=True)
+
 
 if __name__ == '__main__':
     unittest.main()

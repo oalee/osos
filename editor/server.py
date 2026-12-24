@@ -81,6 +81,16 @@ def load_config(path):
     return cfg
 
 
+def pin_public_tree(cfg, env=os.environ):
+    """Released-paper readers (error fixes, reports, credits) resolve the public
+    build through OSOS_NOTE_PUBLIC. The service unit does not set it, so take it
+    from config. An explicit environment value always wins."""
+    tree = cfg.get("note_public")
+    if tree and not env.get("OSOS_NOTE_PUBLIC"):
+        env["OSOS_NOTE_PUBLIC"] = str(tree)
+    return env.get("OSOS_NOTE_PUBLIC")
+
+
 def _balanced(text, i):
     """text[i] is '{': return the index after the matching '}'."""
     depth = 0
@@ -3920,6 +3930,7 @@ def main():
     if not accounts.DB and not os.getenv("OSOS_EDITOR_USERS") and os.getenv("OSOS_EDITOR_STRICT") == "1":
         ap.error("Set OSOS_EDITOR_DB. JSON requires an explicit test fixture.")
     cfg = load_config(a.config)
+    pin_public_tree(cfg)
     join_requests.upgrade_stored(accounts.DB)
     port = a.port or cfg["port"]
     store = Store(cfg)

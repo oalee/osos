@@ -168,5 +168,6 @@
       "wlf-data.md"
     ]
   },
-  "follow_release_api": "/home/al/claude/osos/site/_build/live/html/api"
+  "follow_release_api": "/home/al/claude/osos/site/_build/live/html/api",
+  "note_public": "/home/al/claude/osos/site/_build/live/html"
 }

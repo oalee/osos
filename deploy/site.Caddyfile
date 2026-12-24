@@ -73,6 +73,14 @@ http://:{$SITE_PORT:8091} {
 			header_up -Cookie
 		}
 	}
+	# Live site: shell/say.js asks GET /say whether the message box is open (and GET /say?invite=...). Answer "closed"
+	# here instead of a 404 page, so pages that show the box do not log a failed request. POST still finds nothing.
+	@sayClosed expression `"{$SAY_PREVIEW:0}" != "1" && path('/say', '/say/') && method('GET', 'HEAD')`
+	handle @sayClosed {
+		header Content-Type "application/json"
+		header Cache-Control "no-store"
+		respond `{"ok": false, "open": false}` 200
+	}
 
 	# read-only MCP server (osos-mcp, 127.0.0.1:8093); it applies its own rate limit per client address
 	handle @mcp {
