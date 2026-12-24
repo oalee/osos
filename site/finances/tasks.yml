@@ -1,5 +1,5 @@
 # Written by tools/finances.py tasks. Do not edit by hand (edit task-map.yml). Only numbers and public ticket titles. Every split is an estimate.
-generated: '2026-12-24'
+generated: '2026-12-25'
 method: 'Author time: only the timestamps of the author''s own typed messages in the coordinator sessions are used (no text). Messages less than
   20 minutes apart belong to one session and the whole gap counts as active time; a message that starts a session counts 3 minutes of reading
   and writing before it. AI tokens: every API request of a subagent is counted for the ticket its task label maps to (site/finances/task-map.yml,
@@ -12,39 +12,39 @@ estimate: true
 rate_eur_per_hour: 32.31
 fx_usd_per_eur: 1.0855
 author:
-  typed_messages: 397
-  sessions: 52
-  active_minutes: 1151.3
+  typed_messages: 398
+  sessions: 53
+  active_minutes: 1154.3
   active_hours: 19.2
-  cost_eur: 619.98
+  cost_eur: 621.59
 total:
-  author_eur: 619.98
+  author_eur: 621.59
   subscription_eur: 140
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 1104.77
-  ai_covered_eur: 1017.75
-  money_spent_eur_excl_server: 759.98
-  tokens: 2810855795
-  requests: 21236
+  ai_covered_usd: 1107.24
+  ai_covered_eur: 1020.03
+  money_spent_eur_excl_server: 761.59
+  tokens: 2819331084
+  requests: 21279
   server_eur: null
 reconciliation:
   ai_usage_yml:
-    requests: 21236
-    tokens: 2810855796
-    cost_usd: 1104.77
+    requests: 21279
+    tokens: 2819331085
+    cost_usd: 1107.24
     api_usd: 0
-    covered_usd: 1104.77
+    covered_usd: 1107.24
   tasks_yml:
-    requests: 21236
-    tokens: 2810855795
-    cost_usd: 1104.77
+    requests: 21279
+    tokens: 2819331084
+    cost_usd: 1107.24
     api_usd: 0.0
-    covered_usd: 1104.77
+    covered_usd: 1107.24
   match: true
   note: ai-usage.yml is written by `tokens`; a difference means the transcripts grew between the two runs. Run `tokens` then `tasks` together.
-  author_minutes_total: 1151.3
-  author_minutes_from_timestamps: 1151.6
+  author_minutes_total: 1154.3
+  author_minutes_from_timestamps: 1154.6
   project_sums_match_total: true
   unmapped_task_labels:
   - Add guest sandbox to the editor
@@ -346,24 +346,24 @@ reconciliation:
   - Writing editor with comments
 projects:
 - tickets: 76
-  author_minutes: 1074.2
-  author_eur: 578.54
-  tokens_total: 2687466062
-  requests: 20475.0
+  author_minutes: 1077.2
+  author_eur: 580.16
+  tokens_total: 2695941351
+  requests: 20518.0
   subscription_eur: 140
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 1065.88
-  ai_covered_eur: 981.93
+  ai_covered_usd: 1068.35
+  ai_covered_eur: 984.2
   server_eur: null
-  total_eur_excl_server: 718.54
+  total_eur_excl_server: 720.16
   paid_by:
   - payer: the author (Claude subscription, 140 EUR/month)
     time_eur: 0.0
     ai_eur: 0.0
     server_eur: null
   - payer: the author (own time, unpaid)
-    time_eur: 578.62
+    time_eur: 580.24
     ai_eur: 0.0
     server_eur: null
   project: osos
@@ -466,35 +466,35 @@ tasks:
   title: 'Coordination (general): hours with no specific task'
   project: osos
   proposal: null
-  author_minutes: 711.6
-  author_eur: 383.21
+  author_minutes: 714.6
+  author_eur: 384.83
   tokens:
-    input: 7996
+    input: 8086
     cache_write_5m: 0
-    cache_write_1h: 5918862
-    cache_read: 590150904
-    output: 1767822
-  tokens_total: 597845584
-  requests: 3266.0
+    cache_write_1h: 5962371
+    cache_read: 598560478
+    output: 1789938
+  tokens_total: 606320873
+  requests: 3309.0
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 200.7695
-  ai_covered_eur: 184.9558
+  ai_covered_usd: 203.2422
+  ai_covered_eur: 187.2337
   list_usd_direct: 0.0
-  list_usd_coordinator_estimate: 200.7695
+  list_usd_coordinator_estimate: 203.2422
   server_eur: null
   agents: 0
   models:
   - claude-opus-5-5
   first: '2026-12-06'
-  last: '2026-12-24'
+  last: '2026-12-25'
   paid_by:
   - payer: the author (Claude subscription, 140 EUR/month)
     time_eur: 0.0
     ai_eur: 0.0
     server_eur: null
   - payer: the author (own time, unpaid)
-    time_eur: 383.2099
+    time_eur: 384.8254
     ai_eur: 0.0
     server_eur: null
   estimate: true

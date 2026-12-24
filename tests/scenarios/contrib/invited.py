@@ -14,11 +14,11 @@ def submit(ctx, *, reference=False, assistant=False):
         toggle.click()
     para.locator('.pb-suggest a').click()
     expect(reviewer.locator('#rich .reading-target')).to_contain_text('Water flows')
-    reviewer.wait_for_selector('#cp-send')
+    reviewer.wait_for_selector('#btn-propose')
     position(reviewer, 'Water flows')
     change = 'River observations (p. 4). ' if reference else 'Firstly, '
     reviewer.keyboard.type(change)
-    reviewer.click('#cp-send')
+    reviewer.click('#btn-propose')
     reviewer.fill('#fr-summary', 'Cite the observation' if reference else 'Clarify the sequence')
     if reference:
         reviewer.locator('.cl-stmt').fill('Water flows through the channel.')

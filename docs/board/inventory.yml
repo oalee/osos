@@ -5297,3 +5297,19 @@
   type: task
   iteration: 2026-W52
   priority: p1
+- id: EDITOR-COPY-UX
+  title: Make editing a private paper copy simpler
+  goal: Give contributors one way to propose their edits and one way back to the paper.
+  why: Readers need to know their changes stay private until they send them for review.
+  owner: codex
+  area: contribute
+  kind: build
+  milestone: Researcher pull requests
+  status: in-review
+  links:
+  - I-069
+  - docs/design/researcher-pull-request.md
+  done-when: Verify the change count, comparison, proposal button and save credit on a phone and desktop.
+  type: task
+  iteration: 2026-W52
+  priority: p1

@@ -283,11 +283,13 @@ async function saveAndView() {
   const {syncRole} = handlers(section('function syncRole()', 'function updateProposeUi()'),
     'syncRole',{S:state,isCopy:()=>state.copy});
   state.me = {role:'reviewer'};
+  state.files = [{id:'River'}];
   syncRole();
   assert.ok(state.reviewer && $('#btn-version').hidden);
   state.copy = true;
   syncRole();
   assert.ok(!state.reviewer && !$('#btn-version').hidden);
+  assert.ok($('#btn-guest').hidden && $('#btn-files').hidden);
   $('#pane-history').className = 'pane';
 }
 async function unavailable() {

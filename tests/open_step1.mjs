@@ -75,7 +75,7 @@ for (const [paragraphs, expected] of [
   await vm.runInNewContext(src.slice(src.indexOf('async function refreshCopyState('),
     src.indexOf('function updateError(')) + 'refreshCopyState()', {
     $, el, api, ui, decision, S:{copy:{label:'Mine'}}, words:{status:'Status'}, showResume(){},
-    proposeLabel:()=>'', isPaper:()=>true, isCopy:()=>true, statusUrl:()=>'/private/',
+    lang:'en', proposeLabel:()=>'', isPaper:()=>true, isCopy:()=>true, statusUrl:()=>'/private/',
   });
   const summary = box.querySelector('details').querySelector('summary').textContent;
   assert.ok(summary.includes(expected) && summary.includes(reason), summary);

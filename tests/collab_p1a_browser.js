@@ -44,7 +44,7 @@ async function checkTasks() {
   const dialog = () => document.querySelector('.paper-panel[open]');
   const button = (root, label) => [...root.querySelectorAll('button')].find(b=>b.textContent.includes(label));
   if (!owner) {
-    document.querySelector('#cp-send').click();
+    document.querySelector('#btn-propose').click();
     await tick();
     const summary = document.querySelector('#fr-summary');
     summary.value = 'Correct the count';
@@ -54,7 +54,12 @@ async function checkTasks() {
     await tick();
     if (!linked) return;
   }
-  document.querySelector('#paper-tools button').click();
+  if (owner) document.querySelector('#paper-tools button').click();
+  else {
+    document.querySelector('#btn-more').click();
+    button(document.querySelector('.modal.more'), fa ? 'باز در این مقاله' : 'Open on this paper').click();
+    await new Promise(resolve => setTimeout(resolve, 0));
+  }
   await tick();
   dialog().querySelector('details').open = true;
   if (owner) dialog().querySelector('select').value = 'lake';

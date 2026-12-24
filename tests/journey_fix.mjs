@@ -79,7 +79,7 @@ const S = {id:'paper',threads,highlight:[],me:{},since:{ids:Object.keys(threads)
 const revbar = el('div');
 const ui = (strings,...args)=>typeof strings==='string'?strings:String.raw({raw:strings}, ...args);
 vm.runInNewContext(main.slice(main.indexOf('function renderRevbar()'), main.indexOf('function showSince()')) +
-  'renderRevbar()', {S,document,ui,el,th:id=>threads[id],$:()=>revbar,PHONE:()=>true,renderTip(){},renderPanel(){}});
+  'renderRevbar()', {S,document,ui,el,isCopy:()=>false,th:id=>threads[id],$:()=>revbar,PHONE:()=>true,renderTip(){},renderPanel(){}});
 assert.match(JSON.stringify(revbar), /1 suggestion/);
 assert.match(JSON.stringify(revbar), /Review suggestions \(1\)/);
 assert.doesNotMatch(JSON.stringify(revbar), /Accept all|Reject all/);
@@ -99,8 +99,8 @@ for (const allowed of [true, false]) {
 }
 
 const copy = {id:'copy', copy:{label:'Mine',of:'River'}, me:{account:true, proposals:{kind:'paper'}}};
-const nodes = Object.fromEntries(['#copybar','#btn-propose','#btn-changes','#cp-send','#cpstate'].map(id=>[id,el('div')]));
-const held = {request:{held:true,paragraphs:[]}};
+const nodes = Object.fromEntries(['#copybar','#btn-propose','#btn-changes','#copy-nav','#cp-count','#cpstate'].map(id=>[id,el('div')]));
+const held = {changes:[],outstanding:[],request:{held:true,paragraphs:[]}};
 let feedback;
 const ctx = vm.createContext({decision:spec,el,ui,lang:'en',S:{...copy,threads:{}},words:{status:'Proposal status'},
   $:id=>nodes[id], isCopy:()=>true, proposable:()=>true, PHONE:()=>true, throwCopy(){}, showResume(){},
@@ -115,14 +115,24 @@ vm.runInContext(fragment('const isPlain =','function syncRole()') +
 vm.runInContext('updateProposeUi()',ctx);
 await new Promise(setImmediate);
 assert.doesNotMatch(JSON.stringify(nodes['#copybar']), /fork/);
-assert.equal(nodes['#cp-send'].textContent,'Check status');
+assert.equal(nodes['#btn-propose'].textContent,'Check status');
 assert.equal(nodes['#cpstate'].children.at(-1).href,'/account/?lang=en#submissions');
 await vm.runInContext('openSendForm()',ctx);
 assert.match(feedback,/Already sent/);
-await vm.runInContext("refreshCopyState({request:{status:'returned',sent:1,paragraphs:[]}})",ctx);
-assert.equal(nodes['#cp-send'].textContent,'Send round 2');
+await vm.runInContext("refreshCopyState({changes:[],outstanding:[],request:{status:'returned',sent:1,paragraphs:[]}})",ctx);
+assert.equal(nodes['#btn-propose'].textContent,'Send round 2');
 assert.equal(nodes['#cpstate'].children.length,2);
 
+for (const [changes, outstanding, label, progress] of [
+  [[], [], 'Propose these changes', '0 changes so far'],
+  [['a'], ['a'], 'Propose 1 change', '1 change so far'],
+  [['a','b'], ['a','b'], 'Propose 2 changes', '2 changes so far'],
+  [['a','b'], ['b'], 'Propose 1 change', '2 changes so far'],
+]) {
+  await ctx.refreshCopyState({changes, outstanding});
+  assert.equal(nodes['#btn-propose'].textContent, label);
+  assert.equal(nodes['#cp-count'].textContent, progress);
+}
 ctx.S.me.features = {proposal_pages:true};
 ctx.api = async()=>({changes:[{n:1,key:'a',after:'River'}],outstanding:['a']});
 ctx.el = (...args)=>Object.assign(el(...args), {

@@ -57,7 +57,7 @@ const fetch = async (path, {body}) => {
 def shell(state):
     return ('<!doctype html><html lang="en" dir="ltr"><meta name="viewport" content="width=device-width">'
             '<style>' + (SRC / "style.css").read_text() + '</style><body><div id="app">'
-            '<header id="top"><button id="btn-propose"></button><button id="btn-changes"></button></header>'
+            '<span id="copy-nav"></span><header id="top"><button id="btn-propose"></button><button id="btn-changes"></button></header>'
             '<div id="copybar"></div></div><div id="modal-root"></div><div id="toast"></div>'
             '<script>window.fixture=' + json.dumps(state).replace("<", "\\u003c") + '</script></body></html>')
 
@@ -124,8 +124,8 @@ def run(browser, code):
                     text = page.inner_text("#cpstate summary")
                     assert "Accepted 0 · Not accepted 1 · Sent, waiting 1" in text and DECLINE in text
                     return
-                page.wait_for_function("document.querySelector('#cp-send')?.textContent === 'Send round 2'")
-                page.tap("#cp-send")
+                page.wait_for_function("document.querySelector('#btn-propose')?.textContent === 'Send round 2'")
+                page.tap("#btn-propose")
                 page.fill("#fr-summary", "Correct the colour")
                 page.tap("#fr-wording")
                 page.tap("#fr-send")

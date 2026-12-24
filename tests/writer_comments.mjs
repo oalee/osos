@@ -88,15 +88,16 @@ assert.doesNotMatch(main, /Paragraph comments/);
 const toolbar = main.slice(main.indexOf('function buildToolbar()'), main.indexOf('function setSuggesting('));
 const start = main.slice(main.indexOf('function startComment('), main.indexOf('function cancelDraft('));
 const words = JSON.parse(read('editor/writer.yml')).en;
-for (const reviewer of [false, true]) for (const allowed of [false, true]) {
+for (const [reviewer, copy] of [[false,false], [true,false], [false,true]]) for (const allowed of [false, true]) {
   const tb = el();
   const S = { id, reviewer, view: 'source', me: allowed ? me : {} };
   const source = { get: () => 'Water flows.', selection: () => ({ from: 0, to: 5 }) };
   let panels = 0;
   runInNewContext(toolbar + start + '\nbuildToolbar()', { S, commentPaper, words, el, ui: s => s,
-    isPaper: () => false, btn: (label, title, onclick) => el('button', {label, onclick}),
+    isPaper: () => false, isCopy: () => copy, btn: (label, title, onclick) => el('button', {label, onclick}),
     paperPanel: () => panels++, source, newId: () => 'c12345', WIDE: () => true,
     renderMargin() {}, $: selector => selector === '#toolbar' ? tb : {classList: {remove() {}}} });
+  assert.equal(tb.children.some(x => x.label === 'Review'), !copy);
   const commands = tb.children.filter(x => x.label === words.comment);
   assert.equal(commands.length, 1);
   commands[0].onclick({type: 'click'});

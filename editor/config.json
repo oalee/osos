@@ -18,7 +18,7 @@
     "reviewers": false,
     "ai_review": false,
     "latex_import": false,
-    "latex_write": false,
+    "latex_write": true,
     "farsi_texts": false,
     "git_guide": false,
     "owner_invites": false,
@@ -101,6 +101,11 @@
     {
       "label": "Open science paper",
       "path": "/home/al/claude/osos/site/projects/open-science-civic-tech"
+    },
+    {
+      "label": "LaTeX sample",
+      "path": "/home/al/claude/osos-projects/latex-sample",
+      "latex_main": "main.tex"
     }
   ],
   "private_roots": [

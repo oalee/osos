@@ -960,7 +960,7 @@ function openReview({ suggestions = false, paragraph, section, opener } = {}) {
   }
   $('.pane.on .margin')?.replaceChildren();
   S.sheet = panel;
-  S.sheetOpener = opener || '.review-list-open';
+  S.sheetOpener = opener || (isCopy() ? '#btn-more' : '.review-list-open');
   document.body.append(panel);
   // Reason prompts and undo must stay inside the native dialog's focus scope.
   panel.append($('#modal-root'), $('#toast'));
@@ -1121,9 +1121,9 @@ function renderRevbar() {
   bar.append(left, el('span', { class: 'grow' }));
   if (openSuggestions.length) bar.append(el('button', { class: 'btn small review-open',
     onclick: () => reviewCards(true) }, ui`Review suggestions (${openSuggestions.length})`));
-  if (!S.reviewer && all.some(t => t.change && t.status === 'open'))
+  if (!isCopy() && !S.reviewer && all.some(t => t.change && t.status === 'open'))
     bar.append(el('button', { class: 'btn small', onclick: openChanges }, ui('Proposed changes')));
-  else if (!S.reviewer && sugg > 1 && !PHONE()) bar.append(el('button', { class: 'btn small primary', onclick: () => decideAll('accepted', ids) }, ui`Accept all (${sugg})`), el('button', { class: 'btn small', onclick: () => decideAll('rejected', ids) }, ui('Reject all')));
+  else if (!isCopy() && !S.reviewer && sugg > 1 && !PHONE()) bar.append(el('button', { class: 'btn small primary', onclick: () => decideAll('accepted', ids) }, ui`Accept all (${sugg})`), el('button', { class: 'btn small', onclick: () => decideAll('rejected', ids) }, ui('Reject all')));
   const resolved = all.filter((t) => t.status === 'resolved' || (t.kind === 'suggestion' && (t.status === 'accepted' || t.status === 'rejected' || t.status === 'partial'))), lost = all.filter((t) => t.status === 'open' && !t.anchored && t.kind === 'comment');
   if (resolved.length || S.panel) bar.append(el('button', { class: 'btn small', id: 'btn-resolved', onclick: () => { S.panel = !S.panel; renderPanel(); } }, ui`Decided (${resolved.length})`));   // K10: not shown at zero
   if (!left.childNodes.length && !openSuggestions.length && (PHONE() || !(resolved.length || S.panel))) bar.className = '';   // nothing to show: the Resolved list is under More
@@ -1171,54 +1171,64 @@ const loadIdentity = (slug = S.me?.proposals?.slug || selectedPaper) =>
   api(slug ? 'api/me?paper=' + encodeURIComponent(slug) : 'api/me');
 const isPlain = () => S.me?.proposals?.kind === 'plain';
 const isPaper = () => isPlain() || S.me?.proposals?.kind === 'paper';
-const proposeLabel = request => request?.held ? ui('Check status') : request?.status === 'returned'
-  ? ui`Send round ${request.sent + 1}` : ui('Propose these changes');
+function proposeLabel(request, count) {
+  if (request?.held) return ui('Check status');
+  if (request?.status === 'returned') return ui`Send round ${request.sent + 1}`;
+  if (!count) return ui('Propose these changes');
+  if (lang === 'fa') return `پیشنهاد ${count} تغییر`;
+  return count === 1 ? 'Propose 1 change' : `Propose ${count} changes`;
+}
 const WHERE = () => isPlain() ? ui('the original') : (isPaper() ? ui('the paper') : ui('the practice text'));
 /** An invited reviewer is held to comments and suggestions on the paper itself, but in her own copy she writes like an author: nothing becomes the paper until the author accepts. */
 function syncRole() {
   const rev = !!S.me && ['reviewer', 'co_writer'].includes(S.me.role) && !isCopy();
+  $('#btn-files').hidden = isCopy() && S.files.length <= 1;
+  $('#btn-guest').hidden = rev || isCopy() || !!S.me.guest;
   if (rev === S.reviewer) return;
   S.reviewer = rev; document.body.classList.toggle('reviewer', rev);
   $('#btn-version').hidden = rev;
-  $('#btn-guest').hidden = rev || !!S.me.guest;
   if (!rev) { S.suggesting = false; rich.setSuggesting(false); $('#pane-rich').classList.remove('suggesting'); }
 }
 function updateProposeUi() {
   const b = $('#btn-propose'), bar = $('#copybar');
+  const status = S.copyStatus;
   b.hidden = !proposable();
-  b.textContent = isCopy() ? proposeLabel(S.copyStatus?.request) : S.me && S.me.proposals && S.me.proposals.copy ? ui('Go to my copy') : ui('Make your copy');
+  b.className = isCopy() ? 'btn primary' : 'btn';
+  b.textContent = isCopy() ? proposeLabel(status?.request, status?.outstanding?.length) :
+    S.me?.proposals?.copy ? ui('Go to my copy') : ui('Make your copy');
   b.title = isCopy() ? ui('Tell the author what you changed and why') : ui('Edit your own copy. Only changes the author accepts reach the paper.');
   const ch = Object.values(S.threads).filter((t) => t.kind === 'change'), nopen = ch.filter((t) => t.status === 'open').length;
   const bc = $('#btn-changes'); bc.hidden = isCopy() || !ch.length; bc.textContent = ui('Changes') + (nopen ? ` (${nopen})` : '');
+  const nav = $('#copy-nav');
+  nav.replaceChildren();
   if (!isCopy()) { bar.className = ''; bar.replaceChildren(); return; }
-  const memberPaper = isPaper() && !isPlain() && S.me.account;
-  const heading = memberPaper ? ui`Your copy of ${S.copy.of}` + ' · ' : ui('This is your copy. ');
-  bar.replaceChildren(el('div', { class: 'cptext' }, el('b', {}, heading), memberPaper ? null : el('small', {}, words.software, ' ', el('bdi', { dir: 'ltr' }, 'fork'), ' · '), PHONE() && isPaper() ? ui('Only accepted edits reach the paper.') : ui('Edit freely. Only changes the author accepts reach the paper.'), el('span', { id: 'cpstate', class: 'cpstate' })),
-    el('div', { class: 'cpbtns' }, el('button', { class: 'btn small primary', id: 'cp-send', onclick: () => openSendForm() }, proposeLabel(S.copyStatus?.request)),
-      S.reading?.id === S.id ? el('a', { class: 'btn small', id: 'reading-back', href: S.reading.href,
-        onclick: async e => {
-          e.preventDefault();
-          const href = e.currentTarget.href;
-          if (await flushSave()) location.assign(href);
-        } }, words.back) : null,
-      S.me.proposals?.copy_only && S.reading?.id === S.id ? null :
-      el('button', { class: 'btn small', id: 'cp-back', onclick: async () => {
-        if (S.me.proposals?.copy_only) {
-          if (await flushSave()) location.assign('/' + lang + '/papers/' + S.me.proposals.slug + '/');
-          return;
-        }
-        openFile(`${S.copy.of}/${S.id.split('/').slice(1).join('/')}`);
-      } }, S.me.proposals?.copy_only ? words.back : PHONE() ? ui('Back') : ui('Back to ') + WHERE()),
-      el('button', { class: 'btn small ghost', id: 'cp-throw', onclick: throwCopy }, PHONE() ? ui('Delete copy') : ui('Throw my copy away'))));
-  if (memberPaper && (S.me.features?.public_copies || S.me.features?.open_copies)) {
+
+  const paper = isPaper() && !isPlain();
+  const back = paper ? (lang === 'fa' ? 'بازگشت به مقاله' : 'Back to the paper') : ui('Back to ') + WHERE();
+  const href = S.reading?.id === S.id ? S.reading.href :
+    S.me.proposals?.copy_only ? `/${lang}/papers/${S.me.proposals.slug}/` : null;
+  const leave = async e => {
+    e.preventDefault();
+    const target = e.currentTarget.href;
+    if (await flushSave()) location.assign(target);
+  };
+  nav.append(href ? el('a', { id: 'reading-back', href, onclick: leave }, back) :
+    el('button', { id: 'cp-back', class: 'linkish', onclick: () =>
+      openFile(S.copy.of + '/' + S.id.split('/').slice(1).join('/')) }, back));
+
+  const heading = paper ? (lang === 'fa' ? `نسخهٔ شما از ${S.copy.of}. ` : `Your copy of ${S.copy.of}. `) : ui('This is your copy. ');
+  const hint = paper && lang === 'en' ? 'Change anything; only what the author accepts reaches the paper.' :
+    ui('Edit freely. Only changes the author accepts reach the paper.');
+  const progress = el('div', { class: 'cp-progress' }, el('span', { id: 'cp-count', 'aria-live': 'polite' }));
+  if (paper && S.me.account && (S.me.features?.public_copies || S.me.features?.open_copies)) {
     const url = '/edit/' + lang + '/papers/' + S.me.proposals.slug + '/copies/make/';
-    for (const [path, title] of [['', lang === 'fa' ? 'چه کسی می‌بیند؟' : 'Who can see it?'],
-      ['compare/', lang === 'fa' ? 'مقایسه با متن اصلی' : 'Compare with the original']]) {
-      if (!path && !S.me.features.public_copies) continue;
-      bar.querySelector('.cpbtns').append(el('a', { class: 'btn small', href: url + path,
-        onclick: async e => { e.preventDefault(); if (await flushSave()) location.assign(url + path); } }, title));
-    }
+    progress.append(' · ', el('a', { href: url + 'compare/', onclick: leave },
+      lang === 'fa' ? 'مقایسه با متن اصلی' : 'Compare with the original'));
+    if (S.me.features.public_copies) progress.append(' · ', el('a', { href: url, onclick: leave },
+      lang === 'fa' ? 'چه کسی می‌بیند؟' : 'Who can see it?'));
   }
+  bar.replaceChildren(el('div', { class: 'cptext' }, el('b', {}, heading), hint), progress,
+    el('div', { id: 'cpstate', class: 'cpstate' }));
   bar.className = 'on'; refreshCopyState();
 }
 function refreshOpenCopy() {
@@ -1231,11 +1241,17 @@ setInterval(() => {
 async function refreshCopyState(snapshot) {
   if (!isCopy()) return;
   try {
-    const id = S.id, c = snapshot || await api('api/copy?label=' + encodeURIComponent(S.copy.label)), box = $('#cpstate');
-    if (!box || id !== S.id) return;
+    // Older responses must not replace the count from a later save.
+    const id = S.id, refresh = Symbol();
+    S.copyRefresh = refresh;
+    const c = snapshot || await api('api/copy?label=' + encodeURIComponent(S.copy.label)), box = $('#cpstate');
+    if (!box || id !== S.id || refresh !== S.copyRefresh) return;
     S.copyStatus = c;
-    const label = proposeLabel(c.request);
-    $('#cp-send').textContent = $('#btn-propose').textContent = label;
+    const count = c.changes.length;
+    $('#cp-count').textContent = lang === 'fa' ? `تاکنون ${count} تغییر` :
+      count === 1 ? '1 change so far' : `${count} changes so far`;
+    const label = proposeLabel(c.request, c.outstanding?.length);
+    $('#btn-propose').textContent = label;
     $('#btn-propose').title = c.request?.held ? label : ui('Tell the author what you changed and why');
     showResume(c);
     const panel = $('#copybar .git-sync');
@@ -1261,7 +1277,7 @@ async function refreshCopyState(snapshot) {
     if (c.update || c.undoUpdate) {
       $('#copybar').append(updateNotice(el, words, c, () => updateMyCopy(), save => updateMyCopy(save)));
     }
-    if (!c.request) { box.textContent = c.changes.length ? ui` ${c.changes.length} paragraph${c.changes.length > 1 ? 's' : ''} changed so far.` : ui(' Nothing changed yet.'); return; }
+    if (!c.request) { box.replaceChildren(); return; }
     if (!isPaper()) {
       const paras = c.request.paragraphs, count = k => paras.filter(x => x.state === k).length;
       const reasons = paras.filter(x => x.reason).map(x => x.reason);
@@ -1336,7 +1352,6 @@ async function startCopy() {
   try {
     const r = await api('api/copy', { action: 'start', paper: S.me.proposals?.slug, doc: S.id.split('/').slice(1).join('/') });
     S.me = await loadIdentity(); await loadFiles(); await openFile(r.start);
-    if (r.created) toast(ui('This is your copy. Edit it freely. Only changes the author accepts reach the paper.'), 'ok');
   } catch (e) { toast(e.message, 'err'); }
 }
 async function throwCopy() {
@@ -1660,7 +1675,7 @@ function renderPeople() {
         here.push({ id: client === S.live.awareness.clientID ? S.me.handle : null, name: user.name, color: user.color, age: 0 });
     }
   }
-  box.hidden = !here.length;
+  box.hidden = !here.length || (isCopy() && here.every(p => p.id === S.me.handle));
   for (const p of here.slice(0, 3)) {
     box.append(el('span', { class: 'av' + (p.id === S.me.handle ? ' me' : ''),
       style: `background:${p.color}`, title: p.name, 'aria-hidden': 'true' }, initials(p.name)));
@@ -1814,17 +1829,18 @@ function buildToolbar() {
   const paper = commentPaper(S);
   const reviewBtn = btn(ui('Review'), ui('Open review'), () => openReview(), 'review-list-open');
   reviewBtn.setAttribute('aria-haspopup', 'dialog');
-  const raiseBtn = btn(isPaper() && proposable() && !PHONE() ? ui('Ask or report ▾') : ui('Raise \u25be'), ui('Ask a question, report an error, say that something needs evidence, or propose an idea'), (e) => raiseMenu(e.currentTarget), 'accent raise');
+  const raiseBtn = btn(isPaper() && proposable() && (isCopy() || !PHONE()) ? ui('Ask or report ▾') : ui('Raise \u25be'), ui('Ask a question, report an error, say that something needs evidence, or propose an idea'), (e) => raiseMenu(e.currentTarget), 'accent raise');
   const commentBtn = btn(paper ? words.comment : ui('Comment'), ui('Select some text, then click here (Ctrl+Alt+M). No selection: comments on this paragraph.'), startComment, paper ? 'accent paper-comment' : 'accent');
   commentBtn.setAttribute('aria-keyshortcuts', 'Control+Alt+M Meta+Alt+M');
   if (S.reviewer && isPaper() && proposable()) {
     tb.append(btn(ui('Report an error'), ui('Report an error in this paragraph'), () => startComment('error'), 'accent phone-report'));
   }
   if (S.reviewer) { tb.append(el('strong', { class: 'fixed-mode' }, ui('Suggesting')), commentBtn, reviewBtn, raiseBtn, el('span', { class: 'grow' }), el('span', { class: 'hint' }, ui('Your typing is recorded as suggestions for the author.'))); return; }
+  const actions = isCopy() ? [commentBtn, raiseBtn] : [commentBtn, reviewBtn, raiseBtn];
   if (S.view === 'rich') {
     const ed = rich.editor, c = () => ed.chain().focus();
     tb.append(
-      modeSwitch(), commentBtn, reviewBtn, raiseBtn, el('span', { class: 'sep' }),
+      modeSwitch(), ...actions, el('span', { class: 'sep' }),
       btn(ui('B'), ui('Bold'), () => c().toggleBold().run(), 'b'), btn(ui('I'), ui('Italic'), () => c().toggleItalic().run(), 'i'),
       el('span', { class: 'sep' }),
       btn(ui('Heading 1'), ui('Heading 1'), () => c().toggleHeading({ level: 1 }).run()), btn(ui('Heading 2'), ui('Heading 2'), () => c().toggleHeading({ level: 2 }).run()),
@@ -1842,7 +1858,7 @@ function buildToolbar() {
       if (kind !== 'insert' && !sel) return toast(ui('Select the text to replace first.'));
       composer({ title: ask.title, placeholder: ask.ph, submit: (t) => apply(t) });
     };
-    tb.append(commentBtn, reviewBtn, raiseBtn,
+    tb.append(...actions,
       btn(ui('Suggest deletion'), ui('Mark the selected text for deletion'), () => { const { from, to } = cmSel(); if (from === to) return toast(ui('Select the text to delete first.')); act2('delete'); }, 'sg'),
       btn(ui('Suggest replacement'), ui('Propose new wording for the selected text'), () => act2('replace', { title: ui('Suggest replacement'), ph: ui('The new wording') }), 'sg'),
       btn(ui('Suggest insertion'), ui('Propose text to add at the cursor'), () => act2('insert', { title: ui('Suggest an addition'), ph: ui('The text to add') }), 'sg'),
@@ -1937,6 +1953,10 @@ function setName() {
 }
 /** J6: the first thing an invited reviewer sees, on every width: who she is here, the author's question, where to start, how to comment. The name chip shows it again. */
 function writingGuide() {
+  if (isCopy()) return el('details', { class: 'writing-guide' },
+    el('summary', {}, ui('How to contribute · راهنمای همکاری')),
+    el('p', {}, lang === 'fa' ? 'نسخهٔ خودتان را ویرایش کنید. برای فرستادن تغییرها به نویسنده، دکمهٔ پیشنهاد را بزنید و دلیل تغییر را بنویسید.' :
+      'Edit your copy. When you’re ready, choose Propose and explain why your changes would help.'));
   return el('details', { class: 'writing-guide' }, el('summary', {}, ui('How to contribute · راهنمای همکاری')),
     el('p', {}, ui('Select words and use Ask or report to flag an error or share an idea without editing. Use Review to talk about the paper or a section. Typing on the paper suggests wording for approval. Make your copy opens your copy, where Editing changes your draft and Suggesting tracks suggestions.')),
     lang === 'fa' ? null : el('p', { lang: 'fa', dir: 'rtl' }, 'متن را انتخاب کنید و از «Ask or report» خطا را گزارش کنید یا ایده‌ای مطرح کنید. «Discussion» برای گفت‌وگو دربارهٔ مقاله یا یک بخش آن است. تایپ در مقاله پیشنهاد تغییر است. «Make your copy» نسخهٔ شما را باز می‌کند. در آن، «Editing» پیش‌نویس شما را تغییر می‌دهد و «Suggesting» پیشنهادها را ثبت می‌کند.'));
@@ -2095,7 +2115,8 @@ async function openFile(id, opts = {}) {
     $('#title-name').textContent = (ent && ent.title) || parts[parts.length - 1].replace(/\.md$/, '');
     $('#title-path').textContent = plain && !isCopy() ? ui('Farsi plain texts') : isCopy() && isPaper() ? ui('Your copy') : parts.slice(0, -1).join(' / ');
     $('#btn-version').disabled = $('#btn-history').disabled = !f.git;
-    status.last = f.last ? (f.last.author === 'Earlier author' ? ui`Last saved as it was brought in, ${fmtDate(f.last.date)}` : ui`Last saved by ${f.last.author}, ${fmtDate(f.last.date)}`) : ui('Opened');
+    const savedBy = f.last?.author === 'the platform' && lang === 'fa' ? 'سامانه' : f.last?.author;
+    status.last = f.last ? (f.last.author === 'Earlier author' ? ui`Last saved as it was brought in, ${fmtDate(f.last.date)}` : ui`Last saved by ${savedBy}, ${fmtDate(f.last.date)}`) : ui('Opened');
     enterView(S.view, f.text);
     S.dirty = S.offline = false; status(status.last);
     // Live typing is available in both views. Keep the chosen view on connect.
@@ -2479,8 +2500,10 @@ async function requestAIReview(proposal) {
 function openMore() {
   const row = (label, fn, { sub, disabled } = {}) => el('button', { class: 'more-row', disabled: disabled || null, onclick: () => { closeModal(); setTimeout(fn, 0); } }, el('span', {}, label), sub ? el('span', { class: 'sub' }, sub) : null);
   const n = S.openCount || 0, dark = document.documentElement.dataset.theme === 'dark';
-  const rows = [row(ui('Review') + (n ? ` (${n})` : ''), () => reviewCards(false), { sub: ui('Read comments and review suggestions'), disabled: !S.id })];
-  if (S.id && S.aiReview === S.id) {
+  const rows = isCopy() ? [] : [row(ui('Review') + (n ? ` (${n})` : ''), () => reviewCards(false), { sub: ui('Read comments and review suggestions'), disabled: !S.id })];
+  if (isCopy() && n) rows.push(row(ui('Comments') + ` (${n})`, () => reviewCards(false)));
+  if (isCopy() && workSlug()) rows.push(row(words.lists, () => paperPanel({ list: true })));
+  if (!isCopy() && S.id && S.aiReview === S.id) {
     rows.push(row(ui('Ask AI to review this paper'), () => requestAIReview(),
       {sub:ui('Post feedback in Threads and suggestions in Changes.')}));
     for (const c of changeThreads().filter(c => c.status === 'open' && c.made_by === 'person' && c.submissions?.length)) {
@@ -2493,7 +2516,7 @@ function openMore() {
     const richView = S.view === 'rich';
     rows.push(row(richView ? ui('Source') : ui('Rich text'), () => switchView(richView ? 'source' : 'rich'),
       { sub: richView ? ui('Edit Markdown directly') : ui('Format text or suggest changes') }));
-    rows.push(row(ui('Files'), () => $('#btn-files').click()));
+    if (!$('#btn-files').hidden) rows.push(row(ui('Files'), () => $('#btn-files').click()));
   }
   if (S.me.account && S.me.inbox_available) rows.push(row(ui('For you') + (S.waiting ? ' ' + S.waiting : ''), () => $('#for-you-open').click()));
   if (S.accountMenu?.profile_ready) rows.push(row(ui('Your profile'), () => { location.href = '/' + lang + '/people/' + S.me.account + '/'; }));
@@ -2501,7 +2524,7 @@ function openMore() {
   if (S.accountMenu?.invitations) rows.push(row(ui('Paper invitations'), () => { location.href = '/account/invitations/?lang=' + lang; }));
   if (S.me.account) rows.push(row(S.me.test_account ? ui('Test account · Settings') : ui('Account settings'), () => { location.href = '/account/'; }));
   if (S.resolvedLabel && !/\(0\)$/.test(S.resolvedLabel)) rows.push(row(S.resolvedLabel, () => { S.panel = true; renderPanel(); }, { disabled: !S.id }));
-  rows.push(row(ui('History'), () => $('#btn-history').click(), { sub: ui('Earlier versions of this file'), disabled: $('#btn-history').disabled }));
+  if (!isCopy() || PHONE()) rows.push(row(ui('History'), () => $('#btn-history').click(), { sub: ui('Earlier versions of this file'), disabled: $('#btn-history').disabled }));
   if (isPaper() && proposable()) rows.push(row(ui('Pen name · ') + myByline(), () => {
     const guide = writingGuide(); guide.open = true;
     showModal(el('div', { class: 'modal', role: 'dialog' }, el('h3', {}, myByline()), guide,
@@ -2512,11 +2535,12 @@ function openMore() {
     disabled: !S.id || $('#btn-version').disabled,
   }));
   if (!$('#btn-publish').hidden) rows.push(row(ui('Publish this version'), () => $('#btn-publish').click(), { sub: ui('Make the text public, without comments') }));
-  if (!$('#btn-propose').hidden) rows.push(row($('#btn-propose').textContent, () => $('#btn-propose').click(), { sub: isCopy() ? ui('Tell the author what you changed') : ui('Your own copy of this text') }));
+  if (isCopy()) rows.push(row(ui('Delete copy'), throwCopy));
+  else if (!$('#btn-propose').hidden) rows.push(row($('#btn-propose').textContent, () => $('#btn-propose').click(), { sub: ui('Your own copy of this text') }));
   if (!$('#btn-changes').hidden) rows.push(row($('#btn-changes').textContent, () => $('#btn-changes').click(), { sub: ui('What others propose') }));
   if (!$('#btn-ask').hidden) rows.push(row(ui('Ask the data'), () => $('#btn-ask').click(), { sub: ui('Ask the author to run a table') }));
-  if (S.me.join_requests) rows.push(row(ui('Join requests'), joinInbox));
-  if (S.me.reader_reports) rows.push(row(ui('Reader reports'), readerInbox));
+  if (!isCopy() && S.me.join_requests) rows.push(row(ui('Join requests'), joinInbox));
+  if (!isCopy() && S.me.reader_reports) rows.push(row(ui('Reader reports'), readerInbox));
   if (!$('#btn-guest').hidden) rows.push(row(ui('Invite a guest'), () => $('#btn-guest').click(), { sub: ui('A link for one more person') }));
   if (!S.me.local) rows.push(row(ui('Sign out'), signOut));
   async function signOut() {
@@ -2541,10 +2565,11 @@ $('#title').addEventListener('click', () => { if (PHONE() && !(S.reviewer && S.f
 /** One line of help under the bar, until the first comment is sent or the person closes it. */
 function renderTip() {
   const t = $('#tip'); let gone = false; try { gone = localStorage.getItem('osos-editor-tip') === '1'; } catch {}
+  if (isCopy()) { t.hidden = true; return; }
   if (PHONE() && S.id && S.me?.role === 'reviewer' && isPaper() && proposable()) {
     t.hidden = !!S.draft;
     t.replaceChildren(el('span', {}, ui('You are '), el('bdi', {}, myByline()),
-      isCopy() ? ui(' · Edit your copy and send it for review.') : ui(' · Tap a paragraph to comment or report an error.')));
+      ui(' · Tap a paragraph to comment or report an error.')));
     return;
   }
   const show = PHONE() && S.id && !$('#pane-history').classList.contains('on') && !gone && !S.draft && !Object.values(S.threads).some((x) => S.me && x.uid === S.me.handle);
@@ -2615,7 +2640,7 @@ function focusThread(tid) {
 }
 
 // ---- G5: the author names a version and it goes to the paper's public repository ----------------------------------------
-function updatePublishBtn() { const b = $('#btn-publish'); b.hidden = !(S.id && S.me && (S.me.publish || []).includes(S.id.split('/')[0])); }
+function updatePublishBtn() { const b = $('#btn-publish'); b.hidden = isCopy() || !(S.id && S.me && (S.me.publish || []).includes(S.id.split('/')[0])); }
 $('#btn-publish').addEventListener('click', async () => {
   if (!S.id) return;
   if (!await flushSave()) return toast(ui('Your last changes are not saved yet. Try again in a moment.'), 'warn');
@@ -2822,9 +2847,9 @@ async function visitParagraph(anchor, quote, selected) {
 }
 function showPaperTools() {
   paperTools.replaceChildren();
-  if (!workSlug()) return;
+  if (!workSlug() || isCopy()) return;
   paperTools.append(el('button', { class: 'btn', onclick: () => paperPanel({ list: true }) }, words.lists));
-  if (!isCopy() && isPaper()) {
+  if (isPaper()) {
     const mine = changeThreads().filter(c => c.uid === S.me.handle)[0];
     if (mine) api('api/proposal?id=' + encodeURIComponent(mine.id)).then(request => {
       if (S.id === sharedPaper(S) && S.threads[mine.id]) showResume({ request, changes: [] });
@@ -2836,9 +2861,8 @@ function showResume(status) {
   if (!slug) return;
   const state = resumeState(status, words);
   const old = paperTools.querySelector('.resume');
-  if (!state) return old?.remove();
+  if (!state || state.action === 'send') return old?.remove();
   const run = () => {
-    if (state.action === 'send') return openSendForm();
     if (state.action === 'paragraph') return visitParagraph('p-intro-1', (isCopy() ? state.row.after : state.row.before) || state.row.before || state.row.after);
     window.open(statusUrl(status.request), '_blank', 'noopener');
   };
@@ -2977,7 +3001,7 @@ async function start() {
     $('#revbar').before(el('div', { id: 'sandbox-note', role: 'note' }, ui('Practice space: what you write here, comments and Raise included, is deleted within a day and never published.')));
   }
   if (S.reviewer) { $('#btn-version').hidden = true; }
-  if (S.me.join_requests) $('#btn-guest').before(el('button', { class: 'btn', onclick: joinInbox }, ui('Join requests')));
+  if (S.me.join_requests) $('#btn-guest').before(el('button', { id: 'btn-join', class: 'btn', onclick: joinInbox }, ui('Join requests')));
   if (S.me.reader_reports) $('#btn-guest').before(el('button', { id: 'btn-reports', class: 'btn', onclick: readerInbox }, ui('Reader reports')));
   $('#btn-guest').hidden = S.reviewer || !!S.me.guest;
   if (!S.me.local) $('#top').classList.add('has-more');

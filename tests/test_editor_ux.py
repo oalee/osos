@@ -53,6 +53,15 @@ const result = buildSync({entryPoints:['tests/suggest.mjs'], bundle:true, write:
 new Function("require", result.outputFiles[0].text)(require);
 """], cwd=ROOT, env=dict(os.environ, NODE_PATH=modules), check=True, timeout=20)
 
+    def test_save_authors(self):
+        from server import Store
+        store = object.__new__(Store)
+        store.blind = set()
+        for name in ("OSOS editor", "OSOS"):
+            self.assertEqual(store.hide_commit("Copy", dict(author=name, subject="Import"))["author"],
+                             "the platform")
+        self.assertEqual(store.hide_author("Copy", "Dana Reed"), "Dana Reed")
+
     def test_shell(self):
         from editor_brand import brand, shell as brand_shell
         shell = brand_shell((ROOT / "editor/static/index.html").read_text())
@@ -66,7 +75,7 @@ new Function("require", result.outputFiles[0].text)(require);
         self.assertEqual({key for key, enabled in features.items() if enabled}, {
             "open_copies", "proposal_pages", "proposal_rounds", "inbox", "inbox_invited",
             "mentions", "issue_lists", "assignments", "proposal_links", "review_requests",
-            "review_session", "following", "error_pilot", "proposal_checks",
+            "review_session", "following", "error_pilot", "proposal_checks", "latex_write",
         })
 
 

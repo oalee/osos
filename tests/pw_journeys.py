@@ -299,8 +299,7 @@ def report(p, base, phone):
         see(p, '.card.type-error:visible', message)
     visit(p, base, PAPER)
     press(p, '#paper-bar .pb-propose', 'Make your copy')
-    see(p, '#copybar.on', 'This is your copy',
-        'Only accepted edits reach the paper' if phone else 'until the author accepts')
+    see(p, '#copybar.on', 'Your copy of', 'only what the author accepts reaches the paper.')
     see(p, RICH, 'Carrying ideas further')
 
 
@@ -335,8 +334,8 @@ def collaborator(browser, fixture):
     first, second = 'Check the Budapest definition.', 'Check the journal fee figure.'
     append_text(p, 0, first)
     append_text(p, 1, second)
-    see(p, '#cpstate', '2 paragraphs changed')
-    press(p, '#cp-send', 'Propose these changes')
+    see(p, '#cp-count', '2 changes so far')
+    press(p, '#btn-propose', 'Propose 2 changes')
     see(p, '.modal.send', 'The author reads', first, second)
     summary = 'Clarify the definition and fees'
     claim = 'Open access includes free availability.'
@@ -392,7 +391,7 @@ def collaborator(browser, fixture):
     see(mobile, '#cpstate', 'Accepted 1 · Not accepted 1')
     assert mobile.locator('#copybar').bounding_box()['height'] < 160, 'Phone copy banner too tall'
     append_text(mobile, 1, 'See the fee table.')
-    press(mobile, '#cp-send', 'Send')
+    press(mobile, '#btn-propose', 'Propose')
     see(mobile, '.send .pchange', second, 'See the fee table.')
     expect(mobile.locator('.send .pchange')).to_have_count(1)
     for selector, value in [('#fr-summary', 'Source for fees'), ('#cl-stmt-1', 'Fees vary.'),

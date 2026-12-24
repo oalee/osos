@@ -63,7 +63,11 @@ class Paper(unittest.TestCase):
         return self.tex.request(self.s, self.user, dict(action=action, id=FID, **data), self.api)
 
     def test_isolation(self):
-        self.assertFalse(json.loads((ROOT / "editor/config.json").read_text())["features"]["latex_write"])
+        # Live: LaTeX writing is on only for the synthetic sample project; the private study is never a LaTeX root.
+        live = json.loads((ROOT / "editor/config.json").read_text())
+        tex_roots = [r["label"] for r in live["roots"] if r.get("latex_main")]
+        self.assertEqual(tex_roots, ["LaTeX sample"] if live["features"].get("latex_write") else tex_roots)
+        self.assertFalse(any("WLF" in label for label in tex_roots))
         for change in (dict(roots=[]), dict(role="reviewer"), dict(ai=True), dict(guest=True)):
             with self.assertRaises(self.api):
                 self.s.read(FID, user=dict(self.user, **change))

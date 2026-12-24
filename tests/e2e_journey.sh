@@ -44,7 +44,7 @@ work=$(mktemp -d "$scratch/fixture.XXXXXXXX")
 trap 'rm -rf -- "$work"' EXIT
 mkdir "$work/src"
 # Never mount a checkout, .git, editor user files or any service directories.
-git archive "$revision" editor tools say site/people site/{people-of-science,code-guide}.yml \
+git archive "$revision" editor tools say site/people site/{brand,people-of-science,code-guide}.yml \
     site/{contribute,chipin}.yml shell/topbar.js shell/{topbar,look,papers,paper-print,paper-bar,paper-versions}.css shell/{paper-bar,papers}.js \
     docs/design/opening-plan.md tests/{pw_collab_journey,e2e_journey,e2e_step2,e2e_step5,journey_input}.py |
     tar -xf - -C "$work/src"

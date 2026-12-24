@@ -382,6 +382,9 @@ class Store:
         return text
 
     def hide_author(self, label, name):
+        # Display historical system saves without changing Git credit or pen names.
+        if name in ("OSOS", COMMITTER["GIT_COMMITTER_NAME"]):
+            return "the platform"
         if not self.is_blind(label):
             return name
         n = self.hide_names(label, name)

@@ -139,13 +139,13 @@ def propose(ctx, outcome="accept", phone=False, fa=False):
             expect(link).to_have_attribute("href", re.compile(r"&lang=fa$"))
         link.click()
         expect(b.locator("#rich .reading-target")).to_contain_text("Water flows")
-    b.wait_for_selector("#cp-send")
+    b.wait_for_selector("#btn-propose.primary")
     if fa:
         expect(b.locator("html")).to_have_attribute("lang", "fa")
         expect(b.locator("html")).to_have_attribute("dir", "rtl")
         expect(b.locator(RICH)).to_have_css("direction", "ltr")
-        expect(b.locator("#cp-send")).to_have_text("این تغییرها را پیشنهاد کنید")
-        expect(b.locator("#reading-back")).to_have_text("بازگشت به مطالعه")
+        expect(b.locator("#btn-propose")).to_have_text("این تغییرها را پیشنهاد کنید")
+        expect(b.locator("#reading-back")).to_have_text("بازگشت به مقاله")
         expect(b.locator("#btn-more")).to_have_text("بیشتر")
         expect(b.locator("#mode-switch [data-mode=suggest]")).to_have_text("پیشنهاد")
     position(b, "Water flows")
@@ -153,7 +153,7 @@ def propose(ctx, outcome="accept", phone=False, fa=False):
     if outcome == "split":
         position(b, "Several observers")
         b.keyboard.type("Secondly, ")
-    b.click("#cp-send")
+    b.click("#btn-propose")
     if fa:
         expect(b.locator("#fr-send")).to_have_text("این تغییرها را پیشنهاد کنید")
         expect(b.locator(".cl-ev option:checked")).to_have_text("منبع یا پیوند")

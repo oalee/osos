@@ -520,9 +520,20 @@ label.about { display: flex; align-items: center; gap: 6px; } label.about select
   #welcome .row { margin-top: 4px; }
 }
 
-/* W1-W4: propose a change (the practice room) */
+/* The copy has a single route back and a single primary action. */
+#copy-nav:empty, #osos-bar:has(#copy-nav:not(:empty)) #bar-project { display: none; }
+#osos-bar #copy-nav :is(a, button) { display: inline-flex; align-items: center; color: var(--accent); text-decoration: underline; }
+#top:has(#btn-propose.primary) :is(#title-path, #btn-version, #btn-join, #btn-reports, #btn-theme) { display: none; }
+#top:has(#btn-propose.primary) #btn-more { display: inline-block; }
+#top #btn-propose.primary:not([hidden]) { display: inline-block; margin-inline-start: auto; }
+#copybar .cptext { flex: 1 1 auto; }
+#copybar .cp-progress { margin-inline-start: auto; }
+#copybar .cpstate { flex-basis: 100%; }
+#copybar .cpstate:empty { display: none; }
+#copybar .cpstate:not(:empty) { display: flex; flex-wrap: wrap; align-items: baseline; gap: .75em; }
+#copybar .outcomes { flex: 1 1 15em; }
 #copybar { display: none; align-items: center; gap: 10px; padding: 6px 14px; background: var(--accent-soft); border-bottom: 1px solid var(--line); font-size: 13px; flex-wrap: wrap; }
-#copybar.on { display: flex; } #copybar .cptext { flex: 1; min-width: 14em; } #copybar .cpbtns { display: flex; gap: 6px; flex-wrap: wrap; } .cpstate { display: block; color: var(--muted); }
+#copybar.on { display: flex; }
 .modal.send { width: min(620px, 94vw); } .modal.send h4, .modal.changes h4 { margin: 14px 0 4px; font-size: 14px; }
 .modal.send label { display: block; margin: 8px 0 3px; font-weight: 600; font-size: 14px; } .modal.send label.chk { display: inline-flex; align-items: center; gap: 4px; margin: 3px 10px 3px 0; font-weight: 400; }
 .modal.send input[type=text], .modal.send select { width: 100%; padding: 7px 8px; margin: 3px 0; font: inherit; box-sizing: border-box; }
@@ -551,8 +562,14 @@ label.about { display: flex; align-items: center; gap: 6px; } label.about select
   #toolbar .tb, #btn-more, #view-switch button, #tip .x, #banner button, #revbar button,
   .modal button, .modal select, .modal input[type=text], #welcome button, .writing-guide summary, .outcomes summary, #copybar button, .draft button, .send button, .send .chk, .ritem { min-height: 44px; min-width: 44px; }
   #copybar.on { gap: 2px; padding: 3px 8px; font-size: 12px; }
-  #copybar .cpbtns { gap: 4px; }
-  #copybar .cpbtns .btn { padding: 4px 7px; min-height: 44px; }
+  #osos-bar:has(#copy-nav:not(:empty)) { gap: 4px; padding-inline: 8px; }
+  #osos-bar:has(#copy-nav:not(:empty)) .bar-osos { letter-spacing: normal; }
+  #top:has(#btn-propose.primary) { flex-wrap: wrap; }
+  #top:has(#btn-propose.primary) #title { display: none; }
+  #top #btn-propose.primary { order: 5; font-size: 14px; }
+  #copybar .cp-progress { margin-inline-start: 0; }
+  #copybar a { display: inline-flex; align-items: center; min-height: 44px; }
+  #copybar .cpstate:not(:empty) { gap: 0 .75em; }
 }
 .reader-card { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: 1rem; overflow-wrap: anywhere; }
 .reader-card textarea { width: 100%; }
@@ -685,7 +702,7 @@ dialog.copy-update { color: var(--ink); width: min(760px, 94vw); overflow-wrap: 
 .git-sync code { display: block; user-select: all; margin-block: .4em; }
 .git-sync blockquote { margin-inline: 1em; white-space: pre-wrap; }
 .git-sync button { margin-inline-end: .5em; }
-#copybar .cptext, #copybar .cpbtns, .git-sync { min-inline-size: 0; }
+#copybar .cptext, #copybar .cp-progress, .git-sync { min-inline-size: 0; }
 #copybar .cpstate { color: var(--ink); }
 .git-sync { padding: 4px; }
 .git-sync summary { min-block-size: 44px; padding-block: 10px; }
@@ -766,6 +783,9 @@ dialog.review-list {
 .compare-saves label { min-inline-size: 0; }
 @media (max-width: 699px) {
   #toolbar { scroll-padding-inline: .5rem; }
+  #app:has(#copybar.on) #mode-switch { order: -2; }
+  #app:has(#copybar.on) #toolbar { gap: 2px; padding-inline: 5px; }
+  #app:has(#copybar.on) #toolbar :is(.accent, #mode-switch button) { padding-inline: clamp(4px, 10vw - 27px, 12px); }
   #toolbar .review-list-open { min-inline-size: 4.25rem; }
   #toolbar .tb.accent:not(.raise), #toolbar .review-list-open { order: -1; }
   #pane-history .hbar { padding: .3rem .4rem; gap: .25rem; }

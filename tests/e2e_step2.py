@@ -66,7 +66,7 @@ def journey(participant, capture, store, manuscript, width):
     expect(writer.locator("#copybar")).to_contain_text("Your copy of " + walk.LABEL)
     walk.edit(writer, "Water flows", "Today water flows")
     walk.edit(writer, "Several observers", "Local observers")
-    writer.click("#cp-send")
+    writer.click("#btn-propose")
     writer.fill("#fr-title", SUMMARY)
     writer.fill("#fr-summary", SUMMARY)
     writer.check("#fr-wording")

@@ -316,15 +316,15 @@ REASONS = {
 
 
 def propose(controls, page, summary, capture):
-    controls.activate(page.locator("#cp-send"))
+    controls.activate(page.locator("#btn-propose"))
     if controls.keys:
         title = page.locator("#fr-title")
         from playwright.sync_api import expect
         expect(title).to_be_focused()
         page.keyboard.press("Escape")
         title.wait_for(state="hidden")
-        expect(page.locator("#cp-send")).to_be_focused()
-        controls.activate(page.locator("#cp-send"))
+        expect(page.locator("#btn-propose")).to_be_focused()
+        controls.activate(page.locator("#btn-propose"))
     controls.write(page.locator("#fr-title"), summary)
     controls.write(page.get_by_label("What changed and why does it help?", exact=True), REASONS[summary])
     controls.check(page.locator("#fr-wording"))
@@ -724,17 +724,24 @@ def journey(browser, width, theme, manuscript, *, step2_store=None, step4_releas
     expect(writer.locator("#rich .ProseMirror")).to_contain_text("Water flows")
     copy = writer.request.get(ORIGIN + "/edit/api/me?paper=" + SLUG).json()["proposals"]["copy"]
     assert copy
+    from editor_brand import brand
+    expect(writer).to_have_title("Your copy · " + brand.EN + " Writing")
+    expect(writer.locator("#status-text")).to_contain_text("Last saved by the platform")
+    expect(writer.locator("#top #btn-propose.primary")).to_have_text("Propose these changes")
+    expect(writer.locator("#copy-nav a")).to_have_text("Back to the paper")
+    expect(writer.locator("#copybar .cp-progress")).to_have_text("0 changes so far · Compare with the original")
     capture(writer, "private-copy")
 
     edit(writer, "Water flows", "Today water flows", controls)
     edit(writer, "Several observers", "Local observers", controls)
+    expect(writer.locator("#btn-propose")).to_have_text("Propose 2 changes")
     capture(writer, "two-edits")
     summary = "Clarify the observations"
     held = propose(controls, writer, summary, capture)
     assert held["held"] and held["paragraphs"] == 2
     expect(writer.locator("#cpstate summary")).to_contain_text("Held for a first look")
-    expect(writer.locator("#cp-send")).to_have_text("Check status")
-    controls.activate(writer.locator("#cp-send"))
+    expect(writer.locator("#btn-propose")).to_have_text("Check status")
+    controls.activate(writer.locator("#btn-propose"))
     expect(writer.locator("#fr-send")).to_have_count(0)
     capture(writer, "sent")
     with writer.context.expect_page() as popup:
@@ -794,7 +801,7 @@ def journey(browser, width, theme, manuscript, *, step2_store=None, step4_releas
         assert manuscript.read_text() == PAPER
     else:
         controls.activate(writer.get_by_role("link", name="Go to my copy"))
-    expect(writer.locator("#cp-send")).to_have_text("Send round 2")
+    expect(writer.locator("#btn-propose")).to_have_text("Send round 2")
     if not fp14_release:
         edit(writer, "Today water", "At noon water", controls)
     capture(writer, "revise")

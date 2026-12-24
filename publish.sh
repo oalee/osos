@@ -131,3 +131,6 @@ python3 tools/mirror_projects.py --run || echo "project mirrors: some failed (se
 # build into staging (stops here, set -e, when the build or a build hook fails), then the one step that changes the live site
 /home/al/claude/osos/build-sites.sh
 OSOS_PUBLISH=1 /home/al/claude/osos/tools/promote_staging.sh
+# The editor's browser bundle (editor/static/app.js, git-ignored) is served from this checkout: rebuild it from the
+# committed sources so editor screen changes go live with the release. Needs Node and the cached editor dependencies.
+( export NODE_PATH="${NODE_PATH:-$PWD/editor/node_modules}"; command -v node >/dev/null || export NODE="$PWD/tools/node-docker.sh"; sh editor/build.sh --offline ) || echo "editor bundle: rebuild failed; the previous bundle is still served" >&2

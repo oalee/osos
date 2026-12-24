@@ -368,6 +368,10 @@ def drive(pw, f, origin, width=1440, shots=None):
     insert(rev, "Water flows", "Firstly, ")
     insert(rev, "Several observers", "Secondly, ")
     expect(rev.locator("#rich .sg-add").first).to_contain_text("Firstly")
+    expect(rev.locator("#top #btn-propose.primary")).to_have_text("Propose 2 changes")
+    expect(rev.locator("#cp-count")).to_have_text("2 changes so far")
+    expect(rev.locator("#toolbar .review-list-open, #copybar button, #paper-tools .resume")).to_have_count(0)
+    expect(rev.locator("#copy-nav")).to_have_text("Back to the paper")
     shot(rev, "03-copy")
     if not f.live:
         # Quote saved words even though this paragraph now has a suggested prefix.
@@ -401,7 +405,7 @@ def drive(pw, f, origin, width=1440, shots=None):
         expect(card).to_contain_text("Resolved")
         shot(owner, "04-thread")
         panel.get_by_text("Close", exact=True).click()
-    rev.click("#cp-send")
+    rev.click("#btn-propose")
     rev.fill("#fr-summary", "Clarify order")
     rev.check("#fr-wording")
     if f.live:

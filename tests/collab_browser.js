@@ -32,7 +32,7 @@ async function checkComment() {
   if (root.lang !== (fa ? 'fa' : 'en') || root.dir !== (fa ? 'rtl' : 'ltr') ||
       getComputedStyle(paper).direction !== 'ltr' || !paper.textContent.includes('Alpha and beta.') ||
       document.querySelector('#btn-more').textContent !== (fa ? 'بیشتر' : 'More')) return;
-  if (!owner && document.querySelector('#cp-send').textContent !== (fa ? 'این تغییرها را پیشنهاد کنید' : 'Propose these changes')) return;
+  if (!owner && document.querySelector('#btn-propose').textContent !== (fa ? 'این تغییرها را پیشنهاد کنید' : 'Propose these changes')) return;
   const buttons = document.querySelectorAll('.paper-comment');
   if (buttons.length !== 1 || !calls.includes('api/file?id='+encodeURIComponent(current))) return;
   buttons[0].click();
