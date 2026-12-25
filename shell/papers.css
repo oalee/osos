@@ -199,6 +199,17 @@
 @media (any-pointer:coarse) {
   #reading .rp-feedback,#reading .rp-feedback + details:not([open]) {opacity:1}
 }
+/* Wide screens with a mouse: the paragraph actions sit in the margin beside the paragraph's last line and take no
+   height, so the text reads as one continuous column (2026-12-25: hidden actions left 44px gaps under every paragraph). */
+@media (hover:hover) and (pointer:fine) and (min-width:1240px) {
+  .rp-paper #reading .rp-note[data-feedback]:not(:has(> p, details[open])) {position:relative;height:0;margin:0;overflow:visible}
+  .rp-paper #reading .rp-note[data-feedback]:not(:has(> p, details[open])) > .rp-feedback {
+    position:absolute;inset-inline-start:calc(100% + 1.5rem);bottom:.2rem;width:11rem;flex-direction:column;align-items:start}
+  .rp-paper #reading .rp-note[data-feedback]:not(:has(> p, details[open])) > .rp-feedback a {min-height:32px}
+  .rp-paper #reading .rp-note[data-feedback]:not(:has(> p, details[open])) > .rp-feedback a+a::before {content:none}
+  .rp-paper #reading .rp-note[data-feedback]:not(:has(> p, details[open])) > details {
+    position:absolute;inset-inline-start:calc(100% + 1.5rem);bottom:-2rem}
+}
 
 /* Project tabs share a single scroll port in both reading directions. */
 .pw-tabs[data-repo] {

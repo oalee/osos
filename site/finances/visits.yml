@@ -1,12 +1,30 @@
 - day: '2026-12-25'
   page: /en/
+  count: 6
+- day: '2026-12-25'
+  page: /en/about/
+  count: 1
+- day: '2026-12-25'
+  page: /en/contribute/
   count: 2
 - day: '2026-12-25'
   page: /en/learn/
+  count: 4
+- day: '2026-12-25'
+  page: /en/osos-paper/
+  count: 1
+- day: '2026-12-25'
+  page: /en/osos-paper/changes/1/
+  count: 1
+- day: '2026-12-25'
+  page: /en/people/
+  count: 1
+- day: '2026-12-25'
+  page: /en/problems/
   count: 2
 - day: '2026-12-25'
   page: /en/projects/
-  count: 2
+  count: 4
 - day: '2026-12-25'
   page: /en/projects/taiwan-mask-map/
   count: 1
@@ -15,4 +33,10 @@
   count: 1
 - day: '2026-12-25'
   page: /fa/
+  count: 1
+- day: '2026-12-25'
+  page: /fa/papers/open-science-civic-tech/
+  count: 1
+- day: '2026-12-25'
+  page: /fa/projects/
   count: 1
