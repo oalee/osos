@@ -51,7 +51,9 @@
     pager.replaceChildren()
     status.textContent = ''
     if (home) return
+    // parts of a study are listed inside it; they show on their own only when searched for
     const matches = cards.filter(c => (!scope || c.dataset.kind === scope)
+      && (c.dataset.part === undefined || q.value.trim())
       && (!state.value || c.dataset.state === state.value)
       && terms.every(term => text.get(c).includes(term)))
     if (!matches.length) {

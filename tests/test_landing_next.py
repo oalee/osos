@@ -93,7 +93,8 @@ class LandingNext(unittest.TestCase):
                     self.assertEqual(redirect.a["href"], f"/{lang}/")
                     self.assertIsNone(site_search.page(path, f"/{lang}/{slug}/", lang))
         self.assertIn(self.words["brand"], self.doc.title.text)
-        self.assertEqual(self.doc.h1.text, "Science you can check.")
+        self.assertEqual(self.doc.h1.text, "Science that stays open.")
+        self.assertEqual(len(self.doc.select(".walls li")), 4)
         self.assertNotIn("/landing-next/", topbar_nav.nav("en"))
 
     def test_localized_screens_and_access(self):
@@ -188,7 +189,7 @@ class LandingNext(unittest.TestCase):
     def test_no_script_story_and_focus_order(self):
         self.assertEqual(len(self.doc.select("main > section")), 6)
         self.assertEqual([h.name for h in self.doc.select("h1,h2,h3")],
-                         ["h1", "h2", "h2"] + ["h3"] * 5 + ["h2"] + ["h3"] * 3 + ["h2"] + ["h3"] * 4 + ["h2"] + ["h3"] * 3)
+                         ["h1", "h2"] + ["h3"] * 4 + ["h2"] + ["h3"] * 5 + ["h2"] + ["h3"] * 3 + ["h2"] + ["h3"] * 4 + ["h2"] + ["h3"] * 3)
         self.assertFalse(self.doc.select('main [hidden], [tabindex]:not([tabindex="-1"])'))
         self.assertEqual([a["href"] for a in self.doc.select("main a")], [
             "#check", landing.PAPER + "#p-3-42", landing.PAPER + "#p-3-42",

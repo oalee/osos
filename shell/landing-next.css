@@ -92,7 +92,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.5 syste
 .next mark { background: var(--wash); color: var(--ink); box-shadow: .1em 0 var(--wash), -.1em 0 var(--wash) }
 .next .hero mark { font-size: 1.18em }
 .next .problem { background: #101933; color: #fff }
-.next .problem .lead { color: #c9d4ef; margin-inline-start: 0 }
+.next .problem .lead { color: #c9d4ef; margin-inline: auto }
 .next .split { text-align: start; max-width: 1080px }
 .next .split > div { width: 48% }
 .next .pdf {
@@ -256,3 +256,12 @@ html[lang=fa] body { font-family: Vazirmatn, sans-serif; line-height: 1.75 }
 @media (prefers-reduced-motion: reduce), print {
   .next * { animation: none !important; transition: none !important }
 }
+/* What keeps science closed: four walls, each with what this platform does about it (2026-12-25) */
+.next .walls { list-style: none; padding: 0; margin: 3rem auto 0; max-width: 1080px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; text-align: start }
+.next .walls li { border-top: 1px solid #3a4a75; padding-top: 1.2rem }
+.next .walls h3 { font-size: 1.25rem; margin: 0 0 .6rem; color: #fff }
+.next .walls p { margin: 0 0 .8rem; color: #c9d4ef; font-size: 1rem; line-height: 1.5 }
+.next .walls .here { color: #fff }
+.next .walls .here b { color: #9fb6ff }
+@media (max-width: 900px) { .next .walls { grid-template-columns: repeat(2, 1fr) } }
+@media (max-width: 560px) { .next .walls { grid-template-columns: 1fr; gap: 1rem } }

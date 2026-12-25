@@ -118,6 +118,8 @@ def page(words, paragraph, counts, lang="en"):
     levels = "".join(f'''<li><h3>{escape(level)}</h3><blockquote>{left}{escape(quote)}{right}</blockquote>
         {f'<small>{t["attribution"]}</small>' if i == 2 else ""}</li>'''
         for i, (level, quote) in enumerate(words["levels"]))
+    walls = "".join(f'''<li><h3>{escape(name)}</h3><p>{escape(today)}</p>
+        <p class="here"><b>{t["here"]}:</b> {escape(here)}</p></li>''' for name, today, here in words["walls"])
     events = "".join(f'''<li><strong>{escape(when)}</strong><h3>{escape(who)}</h3>
         <p>{escape(what)}</p></li>''' for when, who, what in words["events"])
     return f'''<!doctype html>
@@ -144,9 +146,9 @@ def page(words, paragraph, counts, lang="en"):
 </figure></div>
 </section>
 <section class="problem scene">
-<div class="wrap split">
-<div><h2>{t["problem"]}</h2><p class="lead">{t["gap"]}</p></div>
-<div class="pdf" aria-hidden="true"><b dir="ltr">PDF</b><p>{claim}</p><strong>{t["stamp"]}</strong></div>
+<div class="wrap">
+<h2>{t["problem"]}</h2><p class="lead">{t["gap"]}</p>
+<ul class="walls">{walls}</ul>
 </div></section>
 <section id="check" tabindex="-1" aria-labelledby="change">
 <div class="wrap">

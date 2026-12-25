@@ -56,3 +56,14 @@ main.listings { max-width:none; padding:0; margin:0; }
   .listing-grid .root svg { width:24px; height:24px; margin-bottom:0; align-self:start; }
   .listing-grid p { margin-bottom:var(--ds-space-1); }
 }
+/* Research: papers first, then studies; parts of a study inside its card (2026-12-25) */
+.listings .paper-strip { margin: 1.5rem 0 2rem }
+.listings .paper-strip h2, .listings .studies-h { font-size: 1.35rem; margin: 0 0 .8rem }
+.listings .paper-strip ul { list-style: none; padding: 0; margin: 0 0 .6rem; display: grid; gap: .6rem }
+.listings .paper-strip li a { display: block; padding: 1rem 1.2rem; border: 1px solid var(--ds-rule, #d5dbe8); border-radius: 12px; background: var(--ds-panel, #fff); font-weight: 600; font-size: 1.1rem; text-decoration: none }
+.listings .paper-strip li a:hover, .listings .paper-strip li a:focus-visible { border-color: currentColor }
+.listings .parts { margin: .6rem 0 }
+.listings .parts summary { cursor: pointer; min-height: 44px; display: flex; align-items: center }
+.listings .parts ul { margin: .3rem 0 0; padding-inline-start: 1.2rem; display: grid; gap: .35rem }
+.listings .paper-strip li a b { display: block }
+.listings .paper-strip li a span { display: block; font-weight: 400; font-size: .9rem; color: var(--ds-muted, #5b6478); margin-top: .2rem }

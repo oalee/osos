@@ -1,4 +1,4 @@
-# The author named the landing redesign on 24 December 2026.
+# The author named the landing redesign on 24 December 2026, and its opening (what open means, what keeps science closed) on 25 December.
 # AI draft by GPT-6. The Farsi translation awaits native review.
 # The plain names of the five schools of open science (Fecher and Friesike, 2014), read by tools/vision_page.py for the vision page.
 schools:
@@ -42,9 +42,9 @@ home:
     lesson: Read the lesson
     video: Watch the introduction
     contribute: How to contribute
-    headline: Science you can
-    accent: check.
-    lead: Read the evidence behind a claim. Spot a mistake? Help fix it.
+    headline: Science that stays
+    accent: open.
+    lead: Free to read, explained at your level, and corrected in public long after it is published.
     action: Try checking a claim
     paper: Open science as civic technology
     draft: AI draft
@@ -52,8 +52,14 @@ home:
     claim: A rejected paper leaves no public trace of why.
     source: Peer review without gatekeeping
     excerpt: discarded once a decision is made
-    problem: What if the PDF is wrong?
-    gap: You can circle a sentence in your copy. How will the next reader see what you found?
+    problem: What keeps science closed?
+    gap: Most problems with a paper are found after it is published, and they are recorded somewhere else.
+    here: Here
+    walls:
+      - [Behind a paywall, Many papers cost money to read., Every paper is free to read.]
+      - [Behind a degree, Even a free paper is written for specialists., Each idea is explained at your level.]
+      - [Problems stay in papers, "To know whether a claim still holds, you have to read the papers that came after it.", "An error is reported on the paragraph itself, so the next reader sees it."]
+      - [Failures leave no trace, Rejected papers and failed experiments rarely leave a public record., A closed issue keeps its reason in public. A record of failed experiments is planned.]
     demo: Correction demo
     change: Follow one sentence.
     explain: Compare the draft with its source. The edit, decision and release below are examples.
@@ -107,9 +113,9 @@ home:
     lesson: درس را بخوانید
     video: ویدیوی معرفی را ببینید
     contribute: راهنمای مشارکت
-    headline: علمی که می‌توانید
-    accent: بررسی کنید.
-    lead: شواهد یک ادعا را بخوانید. اشتباهی پیدا کردید؟ در اصلاحش کمک کنید.
+    headline: علمی که
+    accent: باز می‌ماند.
+    lead: خواندنش رایگان است، در سطح شما توضیح داده می‌شود و سال‌ها پس از انتشار هم پیش چشم همه اصلاح می‌شود.
     action: یک ادعا را بررسی کنید
     paper: علم باز به‌عنوان فناوری مدنی (متن انگلیسی)
     draft: ترجمهٔ پیش‌نویس هوش مصنوعی
@@ -117,8 +123,14 @@ home:
     claim: وقتی مقاله‌ای رد می‌شود، هیچ ردّی از دلیل آن در دسترس عموم نمی‌ماند.
     source: داوری علمی بدون دروازه‌بانی
     excerpt: به‌محض اینکه تصمیم گرفته می‌شود، کنار گذاشته می‌شوند
-    problem: اگر در مقاله اشتباهی باشد چه؟
-    gap: می‌توانید در نسخهٔ خودتان دور جمله‌ای خط بکشید. خوانندهٔ بعدی چطور از آنچه پیدا کردید باخبر می‌شود؟
+    problem: چه چیزی علم را بسته نگه می‌دارد؟
+    gap: بیشتر ایرادهای یک مقاله پس از انتشارش پیدا می‌شوند و جای دیگری ثبت می‌شوند.
+    here: اینجا
+    walls:
+      - [پشت دیوار پرداخت, خواندن بسیاری از مقاله‌ها پول می‌خواهد., خواندن همهٔ مقاله‌ها رایگان است.]
+      - [پشت دیوار مدرک, حتی مقالهٔ رایگان هم برای متخصصان نوشته شده است., هر ایده در سطح شما توضیح داده می‌شود.]
+      - [ایرادها در مقاله‌ها می‌مانند, برای اینکه بدانید ادعایی هنوز درست است، باید مقاله‌های بعدی را هم بخوانید., خطا روی همان بند گزارش می‌شود تا خوانندهٔ بعدی آن را ببیند.]
+      - [شکست‌ها ردّی نمی‌گذارند, مقاله‌های ردشده و آزمایش‌های ناموفق کمتر سابقهٔ عمومی دارند., دلیل بسته شدن هر گزارش خطا علنی می‌ماند. ثبت آزمایش‌های ناموفق در برنامه است.]
     demo: نمونه‌ای از اصلاح متن
     change: سرگذشت یک جمله را دنبال کنید.
     explain: پیش‌نویس را با منبعش مقایسه کنید. تغییر متن، تصمیم نویسنده و انتشار نسخهٔ تازه در اینجا فرضی‌اند.
