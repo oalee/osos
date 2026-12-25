@@ -387,7 +387,7 @@ def hub(dist, slug, p, lang, videos, allowed, article="", back=""):
     text_label = tr('Academic text', 'متن مقاله (به انگلیسی)')
     from paper_repo import tabs
     navigation = tabs(slug, p, lang, 'read', {})
-    bar = '' if slug == 'wlf-propaganda' else f'<div id="paper-bar" data-paper="{esc(slug)}"></div>'
+    bar = f'<div id="paper-bar" data-paper="{esc(slug)}"></div>'
     related = (f'<a data-tab="questions" href="/{lang}/papers/{esc(slug)}/questions/">'
                f'{tr("Questions and answers", "پرسش و پاسخ")}</a>')
     if slug != 'wlf-propaganda':
@@ -453,7 +453,7 @@ def hub(dist, slug, p, lang, videos, allowed, article="", back=""):
             later.append((name, level))
     for name, level in later:
         rows.append(((level != 'new', True), later_item(name, level, fa)))
-    pdf_item = later_item(pdf, 'expert', fa, slug if 'source' in p else None)
+    pdf_item = later_item(pdf, 'expert', fa, slug if 'source' in p and slug != 'wlf-propaganda' else None)
     pending[(slug, lang)] = [pdf_item] + [later_item(n, l, fa) for n, l in later]
     note = tr('Some links and raw data are omitted for privacy.',
               'برای حفظ حریم خصوصی برخی پیوندها و داده‌های خام نمایش داده نمی‌شوند.') if slug == 'wlf-propaganda' else ''
@@ -595,7 +595,11 @@ def build(dist):
         project = projects[slug]
         if slug == 'wlf-propaganda' and (
                 paper['status'] != 'Paper under revision' or
-                {'history', 'git', 'date', 'pdf', 'source'} & paper.keys()):
+                paper.get('url') != '/en/wlf-paper/' or paper.get('source') != 'wlf-paper.md' or
+                paper.get('git') != '/git/osos/wlf-propaganda/src/branch/main/paper' or
+                paper.get('history') != '/git/osos/wlf-propaganda/commits/branch/main/paper' or
+                paper.get('code_url') != '/en/wlf-data/' or
+                {'date', 'pdf', 'code', 'dataset', 'data', 'data_url'} & paper.keys()):
             raise ValueError('Withhold protected paper details')
         if project.get('blind'):
             raise ValueError('Withhold identity and history for blind projects')
@@ -618,7 +622,7 @@ def build(dist):
         related = [questions[item['slug']] for item in p['questions']]
         qlinks = ''.join('<li>'+link(q['url'], q['title'])+'</li>' for q in related)
         info = f'<p class="rp-meta">{esc(p["type"])} · {esc(p["status"])}</p>'
-        if 'source' in p:
+        if 'source' in p and slug != 'wlf-propaganda':
             directory = ROOT/'site/projects'/slug
             source = directory/p['source']
             base = '/git/osos/osos'
@@ -645,7 +649,7 @@ def build(dist):
         fa_prefix = ''
         back = ''
         article = history_assets = fa_reading = review = ''
-        if 'source' in p:
+        if 'source' in p and slug != 'wlf-propaganda':
             text = strip_marks(source.read_text())
             article = manuscript(text, displayed_draft=label_for(p, False))
             if url == notes.PAPER:
@@ -681,7 +685,7 @@ def build(dist):
                         f'<ul>{qlinks}</ul></details>')
         fa_related = related_html.replace('Research questions','پرسش‌های پژوهش (به انگلیسی)').replace(
             '<ul>', '<ul lang="en" dir="ltr">')
-        if 'source' in p:
+        if 'source' in p and slug != 'wlf-propaganda':
             for item in p['questions']:
                 if f'id="s-{item["section"]}"' not in article:
                     raise ValueError(f'Missing section for {item["slug"]}')
@@ -727,7 +731,7 @@ def build(dist):
         home = path(dist, project)
         if 'class="project-summary"' in home.read_text():
             extras = [('Data and code' if slug == 'wlf-propaganda' else 'Code', p['code_url'])]
-            if 'source' in p:
+            if 'source' in p and slug != 'wlf-propaganda':
                 extras.append(('Revisions', url+'#revisions'))
             intro = nav(extras, project, 'Study')
         insert(home, intro)

@@ -124,6 +124,7 @@ def allowed(store, user, fid):
             and person.role(label) in ("author", "reviewer")
             and space.get("kind") == "paper" and doc == space["doc"]
             and label not in store.private | store.blind and not space.get("wlf_text")
+            and label not in proposals.wlf.SECTIONS
             and not proposals.forbidden(fid, space["main"], space["slug"], store.projects.get(label))
             and store.can_open(user, label) and not store.hidden_for(user, label, doc))
 

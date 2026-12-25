@@ -12,8 +12,7 @@ Run by tools/build_hooks/zzzzzzzzzzzzz-paper-workspace.sh after the papers hook 
        versions    paper/<slug>/vN tags, from /api/papers/<slug>/versions.json when the versions hook made it
        errors, discussion   0 until something is published for the paper
        life        brought 1 (the paper), evidence = public findings and claims, doubted = open questions and proof checks, carried = accepted change requests
-     propose_url and report_url exist only for papers on the editor's allow-list (editor/config.json "proposals"); the WLF study is
-     refused by proposals.forbidden() whatever the config says. Everything else gets null.
+     propose_url and report_url exist only for papers on the editor's allow-list (editor/config.json "proposals").
   2. shell/paper-bar.js and paper-bar.css are copied to /en/_app/ and linked from every built page that holds <div id="paper-bar">.
 """
 import json, re, subprocess, sys
@@ -23,6 +22,7 @@ from urllib.parse import quote, urlencode
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "editor"))
+import wlf
 import proposals  # noqa: E402  (stdlib only)
 
 EDIT = "/edit/"
@@ -42,6 +42,11 @@ def allowed_papers(*, copies=False, cfg=None):
     for label in p.get("allow") or []:
         meta = (p.get("papers") or {}).get(label) or {}
         r = roots.get(label) or {}
+        if label == wlf.LABEL:
+            if (p.get("wlf_text") is True and wlf.configured(label, r, meta)
+                    and label not in cfg.get("private_roots", []) + cfg.get("blind_roots", [])):
+                out.update({slug: (key, name) for key, (slug, name) in wlf.SECTIONS.items()})
+            continue
         if copies:
             version = meta.get("released_version")
             if (not r or type(version) is not int or version <= 0 or meta.get("wlf_text")
@@ -76,7 +81,7 @@ def activity(slug, rec, dist, allow):
     versions = ver.get("versions") or []
     qs = [item for q in (json.loads((dist / "api/papers.json").read_text())["questions"]).values() for s, item in q["papers"] if s == slug]
     nq, oq = len(qs), len([i for i in qs if i.get("open")])
-    nc = 0 if proposals.forbidden(slug) else accepted_changes(rec)   # nothing of the WLF study's history is read here
+    nc = 0 if proposals.forbidden(slug) else accepted_changes(rec)
     url = rec.get("url") or f"/en/papers/{slug}/"
     pid = None
     if slug in allow:
@@ -122,7 +127,7 @@ def copy_links(html, slug, lang):
         return f'<a class="{style}" data-copy="{anchor}" href="{escape(href)}">{words}</a>'
 
     marker = f'<div id="paper-bar" data-paper="{slug}">'
-    if (marker not in html or 'data-copy=""' in html or proposals.forbidden(slug)
+    if (marker not in html or 'data-copy=""' in html or (slug not in wlf.SLUGS and proposals.forbidden(slug))
             or not re.fullmatch(r"[a-z0-9][a-z0-9-]*", slug)):
         return html
     html = html.replace(marker, marker + button() + " ", 1)
@@ -164,7 +169,7 @@ def main(dist):
     (dist / "en/_app/paper-repo.js").write_bytes((ROOT / "shell/paper-repo.js").read_bytes())
     for slug, rec in api["papers"].items():
         a = activity(slug, rec, dist, allow)
-        if not proposals.forbidden(slug):
+        if slug == wlf.SLUG or not proposals.forbidden(slug):
             if slug in allow:
                 a.update(propose_url=EDIT + "#paper=" + slug, report_url=None)
             paper_repo.build(dist, slug, rec, a, copies=slug in copies,

@@ -448,6 +448,34 @@ def mirror(slug, spec, graph, head, dry, pw, repos):
     return ("created+pushed" if created else "pushed") + " (%d files)" % len(files)
 
 
+def mirror_paper(graph, dry, pw):
+    """Fast-forward only the audited commit, even if main moves during the scan."""
+    if __package__:
+        from . import paper_wlf
+    else:
+        import paper_wlf
+    paper = paper_wlf.wlf
+    tip, commits, files = paper_wlf.audit(paper.ROOT)
+    slug = paper.SLUG
+    data = metadata(slug, info(slug, graph))
+    if dry:
+        print(f"== {slug}: {commits} commits, {files} file versions, privacy: 0 hits")
+        return
+    code, _ = api("GET", f"/api/v1/repos/{ORG}/{slug}")
+    if code == 404:
+        code, _ = api("POST", f"/api/v1/orgs/{ORG}/repos",
+                      dict(name=slug, private=False, default_branch="main", auto_init=False), pw)
+    if code not in (200, 201):
+        raise RuntimeError(f"Paper mirror unavailable (HTTP {code})")
+    result = subprocess.run(["git", "--no-replace-objects", "-c", "credential.helper=", "-c", HELPER,
+                             "push", "--no-follow-tags", f"{FORGE}/{ORG}/{slug}.git", tip + ":refs/heads/main"],
+                            cwd=paper.ROOT, env=gitenv(pw), capture_output=True)
+    if result.returncode:
+        raise RuntimeError("Paper mirror push failed")
+    set_metadata(slug, data, pw)
+    set_topics(slug, pw)
+
+
 def main():
     args = sys.argv[1:]
     bad = [a for a in args if a.startswith("-") and a not in ("--dry-run", "--run")]
@@ -468,7 +496,16 @@ def main():
         print("mirror: no admin credential found", file=sys.stderr)
         return 1
     failed = 0
+    paper = "wlf-propaganda"
+    if not only or paper in only:
+        try:
+            mirror_paper(graph, dry, pw)
+        except (ValueError, RuntimeError) as error:
+            print("Paper mirror refused:", error, file=sys.stderr)
+            return 1
     for slug, spec in repos.items():
+        if slug == paper:
+            continue
         if only and slug not in only:
             continue
         try:
@@ -478,8 +515,8 @@ def main():
             res = "FAILED: %s" % " ".join(str(e).replace(pw or "\0", "***").split())[:160]
         if not dry or res.startswith("FAILED"):
             print("mirror %-26s %s  %s/git/%s/%s" % (slug, res, PUBLIC, ORG, slug))
-    # repositories that are not mirrored (osos, wlf-propaganda) still get their topics
-    for slug in sorted({s for g in (load_yaml("projects/topics.yml").get("groups") or {}).values() for s in g} - set(repos)):
+    # repositories that are not mirrored (osos) still get their topics
+    for slug in sorted({s for g in (load_yaml("projects/topics.yml").get("groups") or {}).values() for s in g} - set(repos) - {paper}):
         if only and slug not in only:
             continue
         try:

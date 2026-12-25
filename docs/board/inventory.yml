@@ -5330,3 +5330,20 @@
   type: task
   iteration: 2026-W52
   priority: p1
+- id: STUDY-PAPER-REPO
+  title: Open a study manuscript for reader proposals
+  goal: Give readers a bilingual paper repository with issues, proposals, history, source files and people.
+  why: Readers can propose corrections while the author controls acceptance and research data stays private.
+  owner: codex
+  area: contribute
+  kind: build
+  milestone: Researcher pull requests
+  status: in-review
+  links:
+  - I-069
+  - docs/design/product.md
+  done-when: Check the member journey through author acceptance, deny access to data and requests, and verify the
+    full history passes privacy checks before mirroring.
+  type: task
+  iteration: 2026-W52
+  priority: p1

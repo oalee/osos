@@ -90,7 +90,7 @@ class Paper(unittest.TestCase):
         self.assertEqual(len(self.s.list(self.user)), 4)
         (self.root / "escape").symlink_to(self.root.parent)
         for name in ("../secrets.tex", ".git/a.tex", "escape/test.tex", "main.tex", "WLF.tex",
-                     "02_ptc.tex", "/a.tex", "a.py", "-x.tex", "a//b.tex", "a\\b.tex"):
+                     "02_ptc.tex", "wlf-data.tex", "/a.tex", "a.py", "-x.tex", "a//b.tex", "a\\b.tex"):
             with self.assertRaises(self.api, msg=name):
                 self.request("add", name=name)
         self.request("add", name="sections/draft.tex")

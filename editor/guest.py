@@ -17,7 +17,7 @@ def create(args):
     if len(matches) != 1 or args.root == "*" or not args.root.strip():
         raise ValueError("Choose one configured root")
     path = matches[0]["path"]
-    if proposals.forbidden(args.root, path, Path(path).resolve()):
+    if args.root in proposals.wlf.SECTIONS or proposals.forbidden(args.root, path, Path(path).resolve()):
         raise ValueError("WLF guest access is forbidden")
     if args.days <= 0 or not args.note.strip():
         raise ValueError("Provide positive days and a nonempty note")

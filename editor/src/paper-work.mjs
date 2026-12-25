@@ -1,7 +1,19 @@
 import { matchParagraph } from './anchor.mjs';
 
+const study = /^wlf-propaganda(-[1-9])?$/;
+const chapters = ['', 'introduction', 'computational-propaganda', 'digital-dissidence', 'dataset',
+  'propaganda-analysis', 'explaining-persuasion', 'discussion', 'appendices'];
+
+export function readerURL(slug, lang = 'en') {
+  if (!study.test(slug)) return '/' + lang + '/papers/' + encodeURIComponent(slug) + '/';
+  const chapter = Number(slug.split('-')[2] || 0);
+  const base = '/' + lang + '/wlf-paper';
+  if (chapter === 9) return base + '/source/';
+  return chapter ? base + '-' + chapter + '-' + chapters[chapter] + '/' : base + '/';
+}
+
 export function destination(me, slug, mode) {
-  if (me.features?.issue_lists !== true || !/^[a-z0-9-]+$/.test(slug) || /wlf/i.test(slug)) return null;
+  if (me.features?.issue_lists !== true || !/^[a-z0-9-]+$/.test(slug) || (/wlf/i.test(slug) && !study.test(slug))) return null;
   const matches = Object.keys(me.paper_work || {}).filter(id => me.paper_work[id] === slug);
   if (matches.length !== 1) return null;
   const shared = matches[0], grant = me.proposals;
@@ -26,7 +38,7 @@ export function resumeState(status, w) {
 export async function publishedParagraph(slug, anchor) {
   if (!/^p-[a-z0-9-]+-[1-9]\d*$/.test(anchor)) return '';
   try {
-    const response = await fetch('/en/papers/' + slug + '/', { credentials: 'omit' });
+    const response = await fetch(readerURL(slug), { credentials: 'omit' });
     if (!response.ok) return '';
     const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
     const paragraphs = doc.querySelectorAll('#reading p#' + anchor);

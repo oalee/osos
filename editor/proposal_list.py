@@ -11,6 +11,7 @@ import features
 import plain_texts
 import proposal_page as page
 import proposals
+import wlf
 import release_status
 import review
 
@@ -195,7 +196,7 @@ def render(slug, rows, copy, query):
                 body += f' <a href="?{escape(url)}">{text}</a>'
     return f"""<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>Proposals · {escape(brand.EN)}</title>
-<style>{page.STYLE}{STYLE}</style><main><a href="/en/papers/{slug}/">Paper</a>
+<style>{page.STYLE}{STYLE}</style><main><a href="{wlf.reader(slug)}">Paper</a>
 <header><h1>Proposals</h1>{copy}</header>{controls}{body}</main></html>"""
 
 
@@ -234,6 +235,23 @@ def handle(handler, store, match, user, error, require_decider):
         raise error(400, "Check the filters.")
     with store.lock:
         result = listing(store, user, slug, count_only, error)
+        if slug == wlf.SLUG:
+            # One private list across sections. Each section rechecks its own grants.
+            for key in wlf.SLUGS:
+                if key == slug:
+                    continue
+                try:
+                    other = listing(store, user, key, count_only, error)
+                except error as exc:
+                    if exc.code == 404:
+                        continue
+                    raise
+                if count_only:
+                    result["open"] += other["open"]
+                else:
+                    for entry in other[0]:
+                        entry["html"] = entry["html"].replace('href="', f'href="../../{key}/changes/', 1)
+                        result[0].append(entry)
     if count_only:
         return handler.send(200, result)
     rows, copy = result

@@ -98,7 +98,7 @@ class Inbox(unittest.TestCase):
         self.assertFalse(cfg["features"]["inbox_decisions"])
         # Exercise the closed rollout explicitly, independent of the live pilot.
         cfg["features"].update(inbox=False, inbox_invited=False)
-        self.assertFalse(cfg["proposals"]["wlf_text"])
+        self.assertTrue(cfg["proposals"]["wlf_text"])
         self.assertFalse(json.loads((ROOT / "say/join.json").read_text())["enabled"])
         chip = yaml.safe_load((ROOT / "site/chipin.yml").read_text())
         self.assertFalse(chip["live"] or chip["open_writing"]["live"] or chip["wlf_text"] or chip["ask_to_join"]["live"])

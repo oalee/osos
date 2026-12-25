@@ -13,6 +13,7 @@ import identity
 import proposals
 import plain_texts
 import review
+import wlf
 
 DAY = 86400
 NEW_DAILY = 5
@@ -79,7 +80,8 @@ def copy_spaces(store, user):
     """Opening copies does not change comment access, grants or moderation."""
     for label, sp in papers(store, user):
         role = features.identity(user).role(label)
-        if role == "reviewer" or (role != "author" and features.enabled(store.cfg, "open_copies")):
+        owner = wlf.author(user) if label in wlf.SECTIONS else role == "author"
+        if role == "reviewer" or (not owner and features.enabled(store.cfg, "open_copies")):
             yield label, sp
 
 
@@ -128,7 +130,8 @@ def moderators(store, user):
     if not member(user) or not isinstance(user, auth.PersonSession):
         return set()
     person = features.identity(user)
-    projects = {label for label, _ in papers(store, user) if person.role(label) == "author"}
+    projects = {label for label, _ in papers(store, user) if person.role(label) == "author"
+                and (label not in wlf.SECTIONS or wlf.author(user))}
     if person.role("*") == "author":
         projects.add("*")
     return projects

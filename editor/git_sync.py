@@ -16,6 +16,7 @@ import review
 
 def binding(store, user, copy):
     if (not features.enabled(store.cfg, "git_sync") or copy.get("kind") != "paper"
+            or copy.get("root") in proposals.wlf.SECTIONS
             or copy.get("uid") != user["id"] or not contributions.member(user)):
         return
     row = store.cfg.get("git_copies", {}).get(copy.get("id"))

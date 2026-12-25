@@ -16,7 +16,7 @@ import { sentenceReview, sentenceResults } from './sentence-review.mjs';
 import { reviewSession } from './review-session.mjs';
 import { forYou } from './inbox.mjs';
 import { paperTasks } from './paper-tasks.mjs';
-import { destination, resumeState, publishedParagraph, focusParagraph } from './paper-work.mjs';
+import { destination, readerURL, resumeState, publishedParagraph, focusParagraph } from './paper-work.mjs';
 import { mentionPicker, commentPaper, sharedPaper, selection, openComments } from './comments.js';
 import { drawCarets } from './rich-carets.js';
 import { createRich, collectItems, resolveSuggestion, removeComment, removeThread, ensureSuggestionIds, findQuote, commentTarget, markComment, textAround } from './rich.js';
@@ -1206,7 +1206,7 @@ function updateProposeUi() {
   const paper = isPaper() && !isPlain();
   const back = paper ? (lang === 'fa' ? 'بازگشت به مقاله' : 'Back to the paper') : ui('Back to ') + WHERE();
   const href = S.reading?.id === S.id ? S.reading.href :
-    S.me.proposals?.copy_only ? `/${lang}/papers/${S.me.proposals.slug}/` : null;
+    S.me.proposals?.copy_only ? readerURL(S.me.proposals.slug, lang) : null;
   const leave = async e => {
     e.preventDefault();
     const target = e.currentTarget.href;
@@ -2776,7 +2776,7 @@ async function proposalPage(id) {
   if (!isPaper()) return page.append(words.unavailable);
   const request = await api('api/proposal?id=' + encodeURIComponent(id) + '&lang=' + lang + '&paper=' + encodeURIComponent(grant.slug)).catch(() => null);
   if (!request || request.id !== id) return page.append(words.unavailable);
-  page.append(el('a', { href: isPlain() ? '?lang=fa&paper=farsi-texts' : '/' + lang + '/papers/' + encodeURIComponent(grant.slug) + '/' }, isPlain() ? ui('Farsi plain texts') : words.back),
+  page.append(el('a', { href: isPlain() ? '?lang=fa&paper=farsi-texts' : readerURL(grant.slug, lang) }, isPlain() ? ui('Farsi plain texts') : words.back),
     el('h2', { dir: 'auto' }, request.summary));
   if (request.credit) page.append(el('p', { dir: 'auto' }, request.credit));
   if (request.checks) page.append(el('ul', {}, ...request.checks.map(line =>
@@ -2867,7 +2867,7 @@ function showResume(status) {
     window.open(statusUrl(status.request), '_blank', 'noopener');
   };
   const strip = el('div', { class: 'resume' }, state.text, ' · ', el('button', { class: 'btn', onclick: run }, state.label));
-  if (state.action === 'reason') strip.append(' · ', el('a', { href: '/' + lang + '/papers/' + slug + '/#revisions', target: '_blank', rel: 'noopener' }, words.version));
+  if (state.action === 'reason') strip.append(' · ', el('a', { href: readerURL(slug, lang) + '#revisions', target: '_blank', rel: 'noopener' }, words.version));
   if (old) old.replaceWith(strip); else paperTools.append(strip);
 }
 
@@ -2904,7 +2904,7 @@ async function jump(params) {
         await loadFiles();
       }
     }
-    const href = '/' + lang + '/papers/' + slug + '/' + (anchor ? '#' + encodeURIComponent(anchor) : '');
+    const href = readerURL(slug, lang) + (anchor ? '#' + encodeURIComponent(anchor) : '');
     S.reading = { id: target.id, href };
     S.view = 'rich';
     await openFile(target.id);
@@ -2931,7 +2931,7 @@ async function fromReading(params) {
   const grant = S.me.proposals;
   if (!isPaper() || params.get('suggest') !== grant.slug) return toast(words.unavailable, 'warn');
   const anchor = params.get('anchor');
-  const reading = '/' + lang + '/papers/' + encodeURIComponent(grant.slug) + '/#' + encodeURIComponent(anchor);
+  const reading = readerURL(grant.slug, lang) + '#' + encodeURIComponent(anchor);
   let id = grant.copy && grant.copy + '/' + grant.doc;
   if (!id) {
     const result = await api('api/copy', { action: 'start', paper: S.me.proposals?.slug, doc: grant.doc });
@@ -3028,7 +3028,7 @@ async function start() {
         await loadFiles();
       }
       const id = S.me.proposals.copy + '/' + grant.doc;
-      const href = '/' + lang + '/papers/' + grant.slug + '/' + (anchor ? '#' + encodeURIComponent(anchor) : '');
+      const href = readerURL(grant.slug, lang) + (anchor ? '#' + encodeURIComponent(anchor) : '');
       S.reading = { id, href };
       S.view = 'rich';
       await openFile(id);

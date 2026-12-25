@@ -259,7 +259,12 @@ def person(db, uid):
     if u.get('id') != uid or not active(u) or ai or features.identity(u).ai:
         return
     roles = dict(db.execute("SELECT project,role FROM roles WHERE uid=?", (uid,)))
+    import wlf
+    if roles.get(wlf.LABEL) == "author":
+        roles.update(dict.fromkeys(wlf.SECTIONS, "author"))
     blocked = [r[0] for r in db.execute("SELECT project FROM paper_blocks WHERE uid=?", (uid,))]
+    if wlf.LABEL in blocked:
+        blocked.extend(wlf.SECTIONS)
     # For unscoped calls never infer site authority from a paper role.
     # Maintaining a standalone project grants no platform or manuscript authority.
     editor_roles = {k: v for k, v in roles.items() if not k.startswith("project:")}

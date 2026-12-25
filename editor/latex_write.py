@@ -22,9 +22,16 @@ MAX_FILES = 400
 MAX_PROJECT = 40_000_000
 
 
+LEGACY_STUDY_SOURCES = frozenset({
+    "01_intro.tex", "02_computional_propaganda.tex", "02_preliminaries.tex",
+    "02_ptc.tex", "03_iran.tex", "03_methodology.tex", "03_twitter.tex",
+    "04_dataset.tex", "05_deadend.tex", "06_analysis.tex", "07_discussion.tex",
+})
+
+
 def valid(name, kinds=SOURCE):
     return (isinstance(name, str) and len(name) <= 240 and name.endswith(tuple(kinds))
-            and not proposals.forbidden(name) and Path(name).name.lower() not in proposals.WLF_SECTIONS
+            and not proposals.forbidden(name) and Path(name).name.lower() not in LEGACY_STUDY_SOURCES
             and re.fullmatch(r"[\w][\w. -]{0,99}(?:/[\w][\w. -]{0,99}){0,7}", name))
 
 

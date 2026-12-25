@@ -4,11 +4,11 @@
 
 **A second member and a reviewer whose grant was removed could read none of the first member’s private work in these tests.** An invited reviewer could read the admitted proposal and the paper discussion. They could not read the working copy, an unsent edit, the sender’s error report or the sender’s personal lists. A private page can return 200 with an empty list. The tests check the contents as well as the status.
 
-These are offline observations from the editor HTTP handlers. They establish neither deployment settings nor staffing. We used the [checked-in switches](../../editor/config.json), actual session and grant lookups, synthetic SQLite accounts, in-memory review files, synthetic releases and substitutes for Git and the privacy scanner. No live requests. The paper fixture uses short aliases and a newer release to exercise version warnings. The configured collaborative paper is the English Open science paper, version 2. Practice is separate. WLF remains excluded.
+These are offline observations from the editor HTTP handlers. They establish neither deployment settings nor staffing. We used the [checked-in switches](../../editor/config.json), actual session and grant lookups, synthetic SQLite accounts, in-memory review files, synthetic releases and substitutes for Git and the privacy scanner. No live requests. The paper fixture uses short aliases and a newer release to exercise version warnings. The audit fixture uses the English Open science paper, version 2. Practice is separate. A second study manuscript now accepts member issues and proposals. Only the author accepts changes. Data and access requests stay private. See the [separate manuscript walk](../../tests/test_wlf_open.py).
 
 ## Reader guidance and configuration
 
-All fourteen feature rows below are **on**. Signup is separately **open**. The first two columns of guidance describe the corrected [How it works](../../site/how-it-works.yml) and [Contribute](../../site/contribute.yml) pages. A dash means the page makes no specific promise. The [opening plan](opening-plan.md#editor-inventory) names each switch. The last column points to the measured requests below.
+All fifteen feature rows below are **on**. Signup is separately **open**. The first two columns of guidance describe the corrected [How it works](../../site/how-it-works.yml) and [Contribute](../../site/contribute.yml) pages. A dash means the page makes no specific promise. The [opening plan](opening-plan.md#editor-inventory) names each switch. The last column points to the measured requests below.
 
 | Switch | How it works | Contribute | Opening plan and effective scope | Requests |
 |---|---|---|---|---|
@@ -25,6 +25,7 @@ All fourteen feature rows below are **on**. Signup is separately **open**. The f
 | `proposal_links` | Author links proposals to issues | — | Step 3. Requires issue access. Author can link this member’s proposal | P3, T2–T3 |
 | `mentions` | Mention a colleague in a private reply | — | Step 3. Eligible, unambiguous paper pens. A mention grants no access | I3–I4, T1–T2 |
 | `error_pilot` | Signed-in paragraph error and receipt | Report an error from the English paper | Step 4. Author or maintainer reviews pending reports on the account page. Anonymous forms stay closed | E1–E4 |
+| `latex_write` | — | — | Configured LaTeX projects only. The study manuscript uses Markdown | [Separate tests](../../tests/test_latex_write.py) |
 | `following` | Private updates in Following | — | Step 5. Personal subscriptions to released people, papers, projects, ideas and problems. No email | F1–F4 |
 
 ## Observed access

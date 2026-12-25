@@ -389,7 +389,7 @@ class Step3(unittest.TestCase):
         self.assertEqual(self.issue(self.first)["state"], "resolved")
         self.link(close, 409)
 
-    def test_wlf_excluded(self):
+    def test_forged_wlf_project_alias_excluded(self):
         self.enable(*SWITCHES)
         self.store.projects["First"] = "wlf-propaganda"
         self.api(self.first, LIST, code=404)

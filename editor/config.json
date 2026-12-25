@@ -81,10 +81,7 @@
   "roots": [
     {
       "label": "Site",
-      "path": "/home/al/claude/osos/site",
-      "bib": [
-        "/home/al/claude/osos-projects/wlf-propaganda/paper/references.bib"
-      ]
+      "path": "/home/al/claude/osos/site"
     },
     {
       "label": "WLF paper",
@@ -109,7 +106,6 @@
     }
   ],
   "private_roots": [
-    "WLF paper",
     "WLF data requests"
   ],
   "review_dir": "/home/al/claude/osos-review",
@@ -117,29 +113,27 @@
   "projects": {
     "WLF paper": "wlf-propaganda"
   },
-  "blind_roots": [
-    "WLF paper"
-  ],
-  "checks": {
-    "WLF paper": "/home/al/claude/osos-projects/wlf-propaganda/study/checks.yml"
-  },
-  "requests": {
-    "WLF paper": "WLF data requests"
-  },
+  "blind_roots": [],
   "proposals": {
-    "wlf_text": false,
+    "wlf_text": true,
     "claim_assessments": false,
     "dir": "/home/al/claude/osos-copies",
     "allow": [
       "Sandbox",
       "Open science paper",
-      "Farsi plain texts"
+      "Farsi plain texts",
+      "WLF paper"
     ],
     "papers": {
       "Open science paper": {
         "slug": "open-science-civic-tech",
         "doc": "open-science-civic-tech-paper.md",
         "released_version": 2
+      },
+      "WLF paper": {
+        "slug": "wlf-propaganda",
+        "doc": "wlf-paper.md",
+        "sections": true
       }
     }
   },
@@ -149,31 +143,7 @@
     "hours": 24,
     "per_minute": 6
   },
-  "publish_roots": [
-    "WLF paper"
-  ],
-  "reviewer_hide": {
-    "WLF paper": [
-      "wlf-process-log.md",
-      "research/*"
-    ]
-  },
-  "reviewer_files": {
-    "WLF paper": [
-      "wlf-paper-1-*.md",
-      "wlf-paper-2-*.md",
-      "wlf-paper-3-*.md",
-      "wlf-paper-4-*.md",
-      "wlf-paper-5-*.md",
-      "wlf-paper-6-*.md",
-      "wlf-paper-7-*.md",
-      "wlf-paper-8-*.md",
-      "wlf-overview.md",
-      "wlf-method.md",
-      "wlf-explainer.md",
-      "wlf-data.md"
-    ]
-  },
+  "publish_roots": [],
   "follow_release_api": "/home/al/claude/osos/site/_build/live/html/api",
   "note_public": "/home/al/claude/osos/site/_build/live/html"
 }

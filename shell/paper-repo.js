@@ -3,7 +3,8 @@
   const tabs = document.querySelector('.pw-tabs[data-repo]')
   if (!tabs) return
   const {repo: slug, feed, edition, review, issues, accepted} = tabs.dataset
-  if (!/^[a-z0-9-]+$/.test(slug) || /wlf|propaganda/i.test(slug)) return
+  const study = slug === 'wlf-propaganda'
+  if (!/^[a-z0-9-]+$/.test(slug) || (!study && /wlf|propaganda/i.test(slug))) return
   const fa = document.documentElement.lang === 'fa'
   const lang = fa ? 'fa' : 'en'
   const tr = (en, ir) => fa ? ir : en
@@ -50,12 +51,12 @@
   async function corrections() {
     if (!feed) return []
     const fixed = feed === 'fixes'
-    if (fixed) tabs.fixes = get('/edit/api/error-fixes')
+    if (fixed) tabs.fixes = get('/edit/api/error-fixes' + (study ? '?paper=wlf-propaganda' : ''))
     const result = await (fixed ? tabs.fixes : get('/edit/api/reader-reports'))
     if (fixed && result.version !== Number(edition)) return []
     // Pick only the approved summary or cleared answer and opt-in byline.
     return (fixed ? result.fixes : result.errors).map(row => ({
-      closed:fixed || row.state === 'resolved', anchor:row.anchor,
+      url:row.url, closed:fixed || row.state === 'resolved', anchor:row.anchor,
       summary:fixed ? row.answer : row.summary, pen:fixed ? row.credit : row.pen,
       version:fixed ? row.reported : row.version, corrected:fixed ? row.version : null
     })).filter(r => /^p-[a-z0-9-]+-\d+$/.test(r.anchor) && r.summary && Number.isSafeInteger(r.version))
@@ -88,16 +89,22 @@
       }
     }
     if (items.length) {
-      const response = await fetch(paper)
+      const response = await fetch(study ? '/en/wlf-paper/' : paper)
       if (!response.ok) return
       const reader = new DOMParser().parseFromString(await response.text(), 'text/html')
       for (const item of items) {
-        const passage = reader.getElementById(item.anchor)
+        const route = study ? item.url : paper
+        let doc = reader
+        if (study && route !== '/en/wlf-paper/') {
+          if (!/^\/en\/wlf-paper-[1-8]-[a-z-]+\/$/.test(route)) continue
+          doc = new DOMParser().parseFromString(await (await fetch(route)).text(), 'text/html')
+        }
+        const passage = doc.getElementById(item.anchor)
         if (!passage || passage.tagName !== 'P') continue
         const card = node('article')
         card.className = 'repo-entry'
         const link = node('a', tr('Current paragraph · reported on version ', 'بند کنونی · گزارش برای نسخهٔ ') + num(item.version))
-        link.href = paper + '#' + item.anchor
+        link.href = route + '#' + item.anchor
         const quote = node('blockquote', passage.textContent)
         quote.lang = 'en'
         quote.dir = 'ltr'

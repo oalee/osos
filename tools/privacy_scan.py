@@ -14,6 +14,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LISTS = [Path(x) for x in os.environ["OSOS_PRIVACY_LISTS"].split(":")] if os.environ.get("OSOS_PRIVACY_LISTS") else [ROOT / ".privacy-words.txt", Path("/home/al/claude/osos-projects/wlf-propaganda/privacy-words.txt")]
+# Linked worktrees share the primary scanner configuration, never the file contents.
+if not os.environ.get("OSOS_PRIVACY_LISTS") and (ROOT / ".git").is_file() and not LISTS[0].exists():
+    LISTS[0] = ROOT.parent / "osos" / ".privacy-words.txt"
 REVIEW = Path("/home/al/claude/osos-review")
 
 

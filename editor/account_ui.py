@@ -26,6 +26,7 @@ import for_you
 import record_watch
 import proposal_checks
 import proposals
+import wlf
 import plain_texts
 import identity as ids
 import owner_invites
@@ -319,7 +320,8 @@ def copy_reader(shell, rows, fa, info):
     t = translator(fa)
     if not fa:
         title = t("Your copy of %s") % esc(info["of"])
-    back = f'<a href="/{lang}/papers/{esc(info["slug"])}/">{t("Back to the paper")}</a>'
+    route = wlf.reader(info["slug"]).replace("/en/", f"/{lang}/")
+    back = f'<a href="{esc(route)}">{t("Back to the paper")}</a>'
     text = "".join(f'<p id="{esc(row["anchor"])}">{esc(row["text"])}</p>' for row in rows)
     reader = ('<noscript><style>body > :not(noscript){display:none!important}'
               'main{max-width:42rem;margin:auto;padding:1rem;overflow-wrap:anywhere}'
@@ -394,7 +396,9 @@ def page(request, route, store, api_error):
         if not features.enabled(store.cfg, "project_start") or route.path != project_start.ROUTE:
             return request.send(404, {})
     if action == "errors":
-        error_pilot.space(store, api_error)
+        if not any(sp["slug"] in (error_pilot.SLUG, wlf.SLUG)
+                   for _, sp in contributions.spaces(store)) or not features.enabled(store.cfg, "error_pilot"):
+            return request.send(404, {})
         if route.path != error_pilot.ROUTE:
             return request.send(404, {})
     if action == "links":
@@ -1159,6 +1163,8 @@ def page(request, route, store, api_error):
         if not fa:
             if features.enabled(store.cfg, "error_pilot"):
                 body += "<p>" + link("errors", t("Paper error reports")) + "</p>"
+                if any(sp["slug"] == wlf.SLUG for _, sp in contributions.papers(store, user)):
+                    body += '<p><a href="/account/errors/?paper=wlf-propaganda">' + t("Propaganda paper issues", "مسئله‌های مقالهٔ تبلیغات") + "</a></p>"
             body += '<p><a href="/en/contribute/">' + t("Find ways to contribute") + '</a></p>'
         body += '<p>' + t("Profile address") + ' · ' + marked(user["account"], user["test"], False, t) + '</p>'
         body += (f'<nav class="sections" aria-label="{settings}"><a href="#profile">' + t("Profile") +
@@ -1350,7 +1356,7 @@ def page(request, route, store, api_error):
             step = t("Sign in to open your private copy.")
         else:
             step = t("Your private copy of this paper")
-        href = f"/{intent[2]}/papers/{intent[1]}/"
+        href = wlf.reader(intent[1]).replace("/en/", f"/{intent[2]}/")
         if intent[3]:
             href += "#" + intent[3]
         body = (f'<div class="copy-context"><p>{step}</p>'

@@ -78,6 +78,9 @@ class Repository(unittest.TestCase):
         self.assertIn('Addresses issue 1', self.dist.html(PAPER+'proposals/3/').text)
 
     def test_excluded_before_any_read(self):
+        record = dict(url='/en/wlf-paper/', source='wlf-paper.md')
+        self.assertIn('href="/fa/wlf-paper/issues/"', repo.tabs('wlf-propaganda', record, 'fa', 'read', {}))
+        self.assertFalse(repo.tabs('wlf-propaganda', dict(record, source='wlf-data.md'), 'fa', 'read', {}))
         for slug, record in [('wlf-propaganda',{}),('private',dict(blind=True)), ('hidden',dict(private=True))]:
             self.assertFalse(repo.tabs(slug, record, 'en', 'read', {}))
             repo.build(None, slug, record, {}, copies=True, reports=True)

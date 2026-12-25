@@ -73,6 +73,14 @@ class Repositories(unittest.TestCase):
                 for topic in topics:
                     self.assertRegex(topic, "^[a-z0-9-]+$")
 
+    def test_release_uses_only_the_audited_manuscript_mirror(self):
+        script = (ROOT / "publish.sh").read_text()
+        preflight = "tools/mirror_projects.py --dry-run wlf-propaganda || exit 1"
+        self.assertTrue(preflight in script)
+        self.assertLess(script.index(preflight), script.index("tools/mirror_projects.py --run"))
+        self.assertFalse(any("push" in line and ("$PAPER" in line or "wlf-propaganda.git" in line)
+                             for line in script.splitlines()))
+
     def test_main_metadata_without_mirroring(self):
         with patch.object(sys, "argv", ["mirror_projects.py", "--run", "osos"]), \
                 patch.object(mirrors, "admin_secret", return_value="fixture"), \

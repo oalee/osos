@@ -11,6 +11,9 @@ wlf-propaganda:
     - {kind: method, id: wlf-method, languages: [en, fa], levels: [expert]}
     - {kind: data, id: wlf-data, languages: [en, fa], levels: [expert]}
   url: /en/wlf-paper/
+  source: wlf-paper.md
+  git: /git/osos/wlf-propaganda/src/branch/main/paper
+  history: /git/osos/wlf-propaganda/commits/branch/main/paper
   type: Empirical paper
   status: Paper under revision
   summary: A study of political groups and changes in public conversation on Persian Twitter. The analysis describes patterns without establishing causal effects.

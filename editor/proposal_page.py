@@ -19,6 +19,7 @@ import identity
 import marks
 import paper_tasks
 import proposals
+import wlf
 import proposal_checks
 import plain_texts
 import review
@@ -507,7 +508,7 @@ def heading(lang, slug, change, state, accepted, count, tabs, tab, *, code=False
         status += f' · {num(accepted)} {t("of", "از")} {num(count)}'
     number = change["number"]
     label = t("Proposal ", "پیشنهاد ") + num(number)
-    back = f"/{lang}/contribute/tasks/" if code else f"/{lang}/papers/{slug}/"
+    back = f"/{lang}/contribute/tasks/" if code else wlf.reader(slug).replace("/en/", f"/{lang}/")
     if back_url:
         back = escape(back_url)
     kind = t("Platform", "سکو") if code else t("Paper", "مقاله")

@@ -27,6 +27,7 @@ import contributions
 import copy_update
 import proposal_checks
 import mentions
+import wlf
 import paper_work, paper_tasks, paragraph_restore
 import public_copies
 import plain_texts as fa_room
@@ -237,6 +238,8 @@ HOOK_RE = r"\{>>[cs][a-z0-9]{4,8}<<\}"
 
 def require_decider(user, fid=None):
     person = features.identity(user)
+    if fid and fid.partition("/")[0] in wlf.SECTIONS and not wlf.author(user):
+        raise Api(403, "Only the author of this paper can decide")
     if fid and "roles" in user and person.role(fid.partition("/")[0]) != "author":
         raise Api(403, "Only the author of this paper can decide")
     if os.getenv("OSOS_MADE_BY", "person") != "person":
@@ -248,15 +251,16 @@ def require_decider(user, fid=None):
 EMPTY_ROUND = "No wording changed. Revise a paragraph or reply to the author’s request."
 
 
+class _Admission(dict):
+    """Server-created reviewer for placing moderated suggestions, never a session."""
+
+
 class Store:
     latex = {}  # Some read-only adapters construct a Store without loading configuration.
     require_decider = staticmethod(require_decider)
     IMG = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp"}
 
     def __init__(self, cfg):
-        # The offline WLF prose experiment is never an editor capability.
-        if isinstance(cfg.get("proposals"), dict):
-            cfg["proposals"] = dict(cfg["proposals"], wlf_text=False)
         self.roots = {r["label"]: Path(r["path"]).resolve() for r in cfg["roots"]}
         self.latex = {r["label"]: r["latex_main"] for r in cfg["roots"] if "latex_main" in r}
         self.tex_writers = {}
@@ -302,7 +306,11 @@ class Store:
             if not (self.roots[sl] / sandbox.START).exists():
                 sandbox.seed(self.roots[sl])
         self.paragraph_comments = features.enabled(cfg, "paragraph_comments")
-        self.proposals = proposals.cfg_of(cfg, self.sandbox, self.review_dir)   # W1 to W4: "Make your copy", on the allow-list only (proposals.py; never the WLF study)
+        self.proposals = proposals.cfg_of(cfg, self.sandbox, self.review_dir)
+        for label, sp in (self.proposals or {}).get("spaces", {}).items():
+            if label in wlf.SECTIONS:
+                self.roots[label] = sp["main"]
+                self.projects[label] = wlf.SLUG
         self.reports = None
         if features.enabled(cfg, "reader_reports") and self.proposals:
             for label, space in self.proposals["spaces"].items():
@@ -315,7 +323,7 @@ class Store:
                     break
 
         for l in (self.proposals or {}).get("denied", []):
-            sys.stderr.write(f"proposals: {l!r} is not allowed (private, blind, WLF, or not set up) and is left out\n")
+            sys.stderr.write(f"proposals: {l!r} is not allowed (private, blind, or not set up) and is left out\n")
         self.review_papers = marks.papers(cfg, self.review_dir)
         paper_release.restore(self)
         self.paper_labels = {label for label, sp in (self.proposals or {}).get("spaces", {}).items()
@@ -496,6 +504,12 @@ class Store:
     # ---- files -----------------------------------------------------------------------------------------
     def bib(self, fid):
         label, root, p = self.resolve(fid)
+        if label in wlf.SECTIONS or self.copies.get(label, {}).get("root") in wlf.SECTIONS:
+            try:
+                bib = proposals.wlf_text(wlf.ROOT / "paper", "references.bib")
+            except proposals.Refused:
+                raise Api(404, "Bibliography unavailable") from None
+            return {"entries": parse_bib(bib), "files": ["references.bib"]}
         files = sorted(p.parent.glob("*.bib")) + sorted(root.glob("*.bib")) + self.extra_bib.get(label, [])
         out, seen = {}, set()
         for f in files:
@@ -632,6 +646,14 @@ class Store:
         rel = (rel or "").split("#")[0].split("?")[0]
         if not rel or "\\" in rel or "\0" in rel or proposals.forbidden(rel):
             raise Api(404, "No such image")
+        if label in wlf.SECTIONS or self.copies.get(label, {}).get("root") in wlf.SECTIONS:
+            root = wlf.ROOT / "paper"
+            image = root / rel
+            if (not wlf.figure(rel) or not proposals.canonical(image) or not image.is_file()
+                    or image.stat().st_nlink != 1 or not self.privacy_ready()
+                    or privacy_scan.scan(image.read_bytes().decode("utf-8", "replace"))):
+                raise Api(404, "No such image")
+            return image
         for base in (p.parent, root):
             candidate = base / rel.lstrip("/")
             f = candidate.resolve()
@@ -645,13 +667,16 @@ class Store:
             raise Api(400, "Invalid document")
         label, _, rel = fid.partition("/")
         root = self.roots.get(label)
+        section = self.copies.get(label, {}).get("root", label)
+        if section in wlf.SECTIONS and (section not in self.review_papers or rel != wlf.SECTIONS[section][1]):
+            raise Api(404, "Unknown manuscript")
         if self.plain_root(label) and (not root or rel != fa_room.DOC or not fa_room.canonical(root)):
             raise Api(404, "Unknown file")
         if label in self.latex:
             if (not latex_write.enabled(self, label, user) or not latex_write.valid(rel)
                     or not latex_write.safe(root, rel)):
                 raise Api(404, "Unknown source file")
-        elif (not root or not rel or not rel.endswith(".md") or "\\" in rel or "\0" in rel
+        elif (not root or not rel or not (rel.endswith(".md") or section in wlf.SECTIONS and rel == "references.bib") or "\\" in rel or "\0" in rel
                 or any(not part or part.startswith(".") for part in rel.split("/"))):
             raise Api(404, "Unknown file")
         if user is not None and (not self.can_open(user, label) or self.hidden_for(user, label, rel)):
@@ -659,11 +684,21 @@ class Store:
         p = (root / rel).resolve()
         if root not in p.parents or p != root / rel:
             raise Api(404, "Unknown file")
-        if self.isolated(user) and proposals.forbidden(label, p, self.projects.get(label)):
+        if (section not in wlf.SECTIONS and rel in wlf.DOCS
+                or self.isolated(user) and proposals.forbidden(section, label, p, self.projects.get(label))):
             raise Api(403, "Paper unavailable")
         if not p.is_file():
             raise Api(404, "File not found")
+        if section in wlf.SECTIONS and label == section:
+            try:
+                proposals.wlf_text(root, rel)
+            except proposals.Refused as exc:
+                raise Api(exc.code, exc.msg) from None
+        if section in wlf.SECTIONS and p.stat().st_nlink != 1:
+            raise Api(404, "Unknown manuscript")
         for paper in self.review_papers:
+            if label in wlf.SECTIONS and paper in wlf.SECTIONS:
+                continue
             if self.roots[paper] in p.parents and fid != paper + "/" + p.relative_to(self.roots[paper]).as_posix():
                 raise Api(403, "Open this document through its paper workspace.")
         return label, root, p
@@ -683,7 +718,7 @@ class Store:
         return identity.scope(user, project)
 
     def isolated(self, user):
-        """WLF isolation applies to platform grants and whenever any collaboration switch is on; with everything off the old invite sessions behave as before."""
+        """Apply path restrictions to platform grants and all collaborative sessions."""
         return bool(user and (user.get("account") or "roles" in user)) or any(features.enabled(getattr(self, "cfg", None) or {}, n) for n in features.NAMES)
 
     def plain_root(self, label):
@@ -717,7 +752,12 @@ class Store:
                     and Path(copy["root_path"]) == space["path"]
                     and self.roots.get(label) == Path(copy["dir"]) == self.proposals["dir"] / copy["id"]
                     and fa_room.canonical(self.roots[label]))
-        if self.isolated(user) and proposals.forbidden(label, self.roots.get(label), self.projects.get(label)):
+        if label in wlf.SECTIONS:
+            return bool(label in self.review_papers and (wlf.author(user) or isinstance(user, _Admission) and user["roots"] == [label])
+                        and self.roots.get(label) == wlf.ROOT / "paper"
+                        and not {label, wlf.LABEL}.intersection(user.get("blocked_papers", ())))
+        if (self.isolated(user) or label == "WLF data requests") and proposals.forbidden(
+                label, self.roots.get(label), self.projects.get(label)):
             return False
         if label in user.get("blocked_papers", ()):
             return False
@@ -746,6 +786,8 @@ class Store:
         """J3: files a reviewer is not invited to read, by config: "reviewer_files" {root label: [globs]} lists the ONLY files she may open,
         "reviewer_hide" {root label: [globs]} lists the ones she may not. Globs match the path inside the root. Refused on the server (403), not only left out of the list."""
         copy = self.copies.get(label)
+        if label in wlf.SECTIONS:
+            return rel != wlf.SECTIONS[label][1]
         if copy and copy.get("kind") == "paper":
             return rel != copy.get("doc")
         if self.plain_root(label):
@@ -794,7 +836,7 @@ class Store:
                             out.append(dict(id=label + "/" + rel, root=label, path=rel, title=rel, latex=main,
                                             paperTitle=self.tex_owners.get(label, {}).get("title", label)))
                 continue
-            r = git(root, "ls-files", "-co", "--exclude-standard", "--", "*.md", check=False)
+            r = git(root, "ls-files", "-co", "--exclude-standard", "--", "*.md", "references.bib", check=False)
             if r.returncode == 0:
                 rels = sorted(set(r.stdout.splitlines()))
             else:
@@ -806,6 +848,8 @@ class Store:
                 pos = lambda r: next((i for i, g in enumerate(allow) if fnmatch.fnmatch(r, g)), len(allow))
                 rels = sorted(rels, key=lambda r: (pos(r), r))
             for rel in rels:
+                if rel == "references.bib" and self.copies.get(label, {}).get("root", label) not in wlf.SECTIONS:
+                    continue
                 if self.isolated(user) and proposals.forbidden(rel):
                     continue
                 if ((root / rel).is_file() and (root / rel).resolve() == root / rel and not Path(rel).is_absolute()
@@ -879,6 +923,14 @@ class Store:
         if fid.partition("/")[0] not in self.review_papers:
             return marks.atomic(path, text.encode(), path.stat().st_mode & 0o777)
         try:
+            if fid.partition("/")[0] in wlf.SECTIONS:
+                if proposal_checks.manuscript_warning(self, fid, marks.clean(text)):
+                    raise Api(403, "Manuscript failed privacy review")
+                try:
+                    proposals.checked(text)
+                    proposals.checked(marks.clean(text))
+                except proposals.Refused as exc:
+                    raise Api(exc.code, exc.msg) from None
             marks.Draft(self.review_dir, fid, path).write(old, text)
         except marks.Conflict as exc:
             raise Api(409, str(exc))
@@ -967,7 +1019,7 @@ class Store:
 
     def save(self, fid, text, base_version, base_text, user, message=None, force=False, named=False, *, accepted_part=False):
         label, root, p = self.resolve(fid, user)
-        if proposals.forbidden(label, root, p, self.projects.get(label)):
+        if proposals.forbidden(self.copies.get(label, {}).get("root"), label, root, p, self.projects.get(label)):
             raise Api(403, "Paper unavailable")
         if label in self.latex and not latex_write.writer(self, label, user):
             raise Api(403, "Use your copy to suggest a change.")
@@ -1062,7 +1114,7 @@ class Store:
         if writing.is_room(fid):
             return writing.draft(self, fid, Api, text=text, base=base_version)
         label, root, p = self.resolve(fid)
-        if label in self.copies or proposals.forbidden(label, root, p, self.projects.get(label)):
+        if label in self.copies or label in wlf.SECTIONS or proposals.forbidden(label, root, p, self.projects.get(label)):
             raise Api(403, "Unavailable draft")
         users = auth.load()["users"]
         with SAVE_LOCK:
@@ -1256,6 +1308,11 @@ class Store:
         msg += "\n\n" + "\n".join(extra)
         slug = slugify(main["name"])
         ident = {"GIT_AUTHOR_NAME": main["name"], "GIT_AUTHOR_EMAIL": f"{slug}@editor.osos.local", **COMMITTER}
+        if label in wlf.SECTIONS:
+            # The public repo never receives account handles, private thread IDs or version notes.
+            msg = "Update paper text" + ("\n\nChange: accept" if change == "accept" else "")
+            ident = {f"GIT_{role}_{field}": value for role in ("AUTHOR", "COMMITTER")
+                     for field, value in (("NAME", "OSOS maintainer"), ("EMAIL", "maintainer@osos.local"))}
         if label in self.private:
             self.sync_outside(label, self.pending_paths(label))   # G1: other people's changes first, as their own commit
         git(v[0], *v[1], "add", "--", v[2])
@@ -1972,7 +2029,7 @@ class Store:
 
     def space_for(self, user, paper=None):
         """The place where this person may propose a change, or None: a practice guest has the practice room; an invited reviewer has the open papers she can open.
-        Never a guest on a paper, never the owner (who edits the paper itself), never anything of the WLF study (proposals.forbidden)."""
+        Never a guest on a paper, never the owner (who edits the paper itself), WLF requires a member account."""
         if not self.proposals:
             return None
         sp = self.proposals["spaces"]
@@ -1995,7 +2052,7 @@ class Store:
         if user.get("guest") or user.get("id") == "local" or user.get("role") != "reviewer":
             return None
         for l, s in sp.items():
-            if s["kind"] == "paper" and paper in (None, s["slug"]) and not proposals.forbidden(l, s["main"], s["slug"], *s["docs"]) and self.can_open(user, l) and self.scoped_user(user.copy(), l)["role"] == "reviewer":
+            if l not in wlf.SECTIONS and s["kind"] == "paper" and paper in (None, s["slug"]) and not proposals.forbidden(l, s["main"], s["slug"], *s["docs"]) and self.can_open(user, l) and self.scoped_user(user.copy(), l)["role"] == "reviewer":
                 return s
         return None
 
@@ -2259,7 +2316,7 @@ class Store:
         """the changed paragraphs of a copy (its working folder, or the pinned head) against its base, in paper words: (units, per-file data)"""
         wdir = Path(c["dir"])
         files, out, n0 = [], [], 0
-        names = sorted(set(proposals.md_changed(wdir, c["base"], "HEAD")) | {f for f in proposals._git(wdir, "ls-files", "-m", "*.md").stdout.splitlines()})
+        names = sorted(set(proposals.md_changed(wdir, c["base"], "HEAD")) | {f for f in proposals._git(wdir, "ls-files", "-m", "*.md", "references.bib").stdout.splitlines()})
         for rel in names:
             if (not proposals.canonical(wdir / rel) or wdir not in (wdir / rel).parents
                     or any(part.startswith(".") for part in Path(rel).parts)
@@ -2608,7 +2665,7 @@ class Store:
                 raise Api(409, "Your copy changed. Check which paragraphs each claim belongs to.", changed=True)
             rel, base_clean, head_clean, n0 = files[0]
             if moderated:
-                if self.privacy_warn(head_clean):
+                if proposal_checks.manuscript_warning(self, fid, head_clean):
                     raise Api(422, "Remove private details before sending.")
                 payload = dict(title=title if numbered else None, form=form, slug=c["slug"], doc=rel, base=c["base"], head=head,
                                base_version=c.get("base_version"),
@@ -2674,7 +2731,7 @@ class Store:
             raise Api(409, "Paper unavailable")
         fid = root + "/" + sp["doc"]
         checks = proposal_checks.intake(self, root, payload, "en")
-        if (not self.privacy_ready() or self.privacy_warn(payload["after"])
+        if (not self.privacy_ready() or proposal_checks.manuscript_warning(self, fid, payload["after"])
                 or any(self.privacy_warn(v) for v in payload["form"].get("paragraph_reasons", {}).values())
                 or any(not line["passed"] for line in checks if line["check"] == "privacy")):
             raise Api(422, "Privacy review unavailable")
@@ -2683,7 +2740,7 @@ class Store:
             return  # retry after a completed private write
         # A local reviewer can only add suggestion marks to this one paper.
         # No grant, session or client-supplied role is created.
-        writer = dict(contributor, role="reviewer", roles={root: "reviewer"}, roots=[root])
+        writer = _Admission(contributor, role="reviewer", roles={root: "reviewer"}, roots=[root])
         snapshot = (sp["doc"], payload["before"], payload["after"], 0)
         result = self._share_proposal(writer, fid, payload["copy"], payload, payload["form"],
                                       prev["id"] if prev else ticket, payload["head"], snapshot,
@@ -2788,7 +2845,7 @@ class Store:
         status = d.get("status")
         session = "review_revision" in d
         returning = status == "returned" and session
-        delegated = not session and user.get("role") == "reviewer" and status == "accepted"
+        delegated = fid.partition("/")[0] not in wlf.SECTIONS and not session and user.get("role") == "reviewer" and status == "accepted"
         if not delegated or not part_maintainers.sections(self, user, fid):
             require_decider(user, fid)
         if returning and set(d) != {"id", "proposal", "review_revision", "status", "reason"}:
@@ -3316,9 +3373,13 @@ def make_handler(store, port, public_host):
                     if (key == "id" and label in getattr(store, "latex", {})
                             and path not in latex_write.ROUTES):
                         raise Api(404, "Unknown call")
+                    if key in ("paper", "slug") and target in wlf.SLUGS and any(
+                            sp["slug"] == target for sp in getattr(store, "review_papers", {}).values()):
+                        continue
                     if (self.command == "POST" or path == "/api/collab/auth"
                             or store.isolated(auth.user_for_cookie(self.session_cookie()))) and proposals.forbidden(
-                            target, getattr(store, "projects", {}).get(label), getattr(store, "roots", {}).get(label)):
+                            target, getattr(store, "copies", {}).get(label, {}).get("root"),
+                            getattr(store, "projects", {}).get(label), getattr(store, "roots", {}).get(label)):
                         raise Api(403, "Paper unavailable")
             if path in paper_tasks.ROUTES and not (features.enabled(store.cfg, "issue_lists")
                     and features.enabled(store.cfg, paper_tasks.ROUTES[path])):
@@ -3527,7 +3588,8 @@ def make_handler(store, port, public_host):
                     if not limits.ok(("error-fixes", self.client()), 30):
                         raise Api(429, "Slow down")
                     import error_pilot
-                    return self.send(200, error_pilot.public(store, Api))
+                    slug = wlf.SLUG if u.query == "paper=" + wlf.SLUG else error_pilot.SLUG
+                    return self.send(200, error_pilot.public(store, Api, slug=slug))
                 if u.path == "/account/projects/" and not limits.ok(("projects", self.client()), 60):
                     raise Api(429, "Slow down")
                 if u.path == "/account/errors/" and not limits.ok(("error-read", self.client()), 60):
@@ -3664,6 +3726,7 @@ def make_handler(store, port, public_host):
                 if u.path == "/api/me":
                     return self.send(200, {"account": usr.get("account"), "test_account": auth.test_account(usr),
                                            "paper_owner": any(sp["slug"] == q.get("paper") and features.identity(usr).role(label) == "author"
+                                                              and (label not in wlf.SECTIONS or wlf.author(usr))
                                                               for label, sp in contributions.papers(store, usr)),
                                            "contributor_inbox": bool(contributions.moderators(store, usr))} |
                                      {k: usr.get(k) for k in ("id", "role", "color", "roots", "start")} | {"handle": store.handle(usr["id"]), "guest": bool(usr.get("guest")), "name": store.nm_any(usr), "local": bool(usr.get("local")),
@@ -3690,7 +3753,8 @@ def make_handler(store, port, public_host):
                                                    role=room["role"], color=usr["color"], port=store.collab_port,
                                                    room=room["id"]))
                     label, root, p = store.resolve(q.get("id"), usr)
-                    if (usr["role"] != "author" or label in store.copies or proposals.forbidden(label, root, p, store.projects.get(label))
+                    if (usr["role"] != "author" or label in store.copies or label in wlf.SECTIONS
+                            or proposals.forbidden(label, root, p, store.projects.get(label))
                             or label in store.latex and not latex_write.writer(store, label, usr)):
                         raise Api(403, "Live typing is for authors")
                     if label in store.latex:
@@ -3831,7 +3895,7 @@ def make_handler(store, port, public_host):
                     key = self.headers["Authorization"]
                     d = self.json_body(MAX_BYTES)
                     project, text = d.get("project"), d.get("text")
-                    if (not isinstance(project, str) or project not in store.roots
+                    if (not isinstance(project, str) or project not in store.roots or project in wlf.SECTIONS
                             or proposals.forbidden(project, store.roots[project], store.projects.get(project))
                             or not isinstance(text, str) or not text.strip()
                             or not accounts.draft(auth.h(key[7:]), project, text)):

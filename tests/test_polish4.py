@@ -52,7 +52,8 @@ class Polish(unittest.TestCase):
         self.assertEqual(page.select_one("#paper-bar a").text, "Suggest a change")
         self.assertEqual(paper_workspace.copy_links(output, SLUG, "en"), output)
         wlf = "wlf-propaganda"
-        self.assertEqual(paper_workspace.copy_links(html % wlf, wlf, "en"), html % wlf)
+        self.assertIn("Suggest a change", paper_workspace.copy_links(html % wlf, wlf, "en"))
+        self.assertEqual(paper_workspace.copy_links(html % "wlf-data", "wlf-data", "en"), html % "wlf-data")
 
     def test_history(self):
         panel = parse(history_fixture())

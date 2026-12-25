@@ -65,7 +65,7 @@ class LiveSaves(unittest.TestCase):
         self.assertIn("Ari Writer", self.git("log", "-1", "--format=%B"))
         self.assertEqual(self.git("show", "HEAD:site/projects/study/sample.md"), current["text"])
 
-    def test_wlf_live_write_refused(self):
+    def test_unrelated_paper_with_wlf_alias_refused(self):
         self.store.projects["Paper"] = "wlf-propaganda"
         with self.assertRaises(server.Api) as denied:
             self.store.collab_write(FID, "changed", "", "", [self.ari["id"]])

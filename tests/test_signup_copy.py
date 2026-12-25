@@ -30,8 +30,8 @@ class SignupCopy(unittest.TestCase):
         self.assertEqual(config['signup'], 'open')
         for key in ('open_copies', 'proposal_pages', 'proposal_rounds', 'error_pilot', 'following'):
             self.assertIs(config['features'][key], True)
-        self.assertEqual(list(config['proposals']['papers']), ['Open science paper'])
-        self.assertFalse(config['proposals']['wlf_text'])
+        self.assertEqual(list(config['proposals']['papers']), ['Open science paper', 'WLF paper'])
+        self.assertTrue(config['proposals']['wlf_text'])
         settings = yaml.safe_load((ROOT / 'site/chipin.yml').read_text())
         for key in ('note_kinds', 'open_writing'):
             self.assertEqual(settings[key]['live'], [])

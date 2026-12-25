@@ -85,9 +85,9 @@ class Audit(unittest.TestCase):
 
     def test_documented_switches_and_public_entry(self):
         self.assertEqual(CONFIG["signup"], "open")
-        self.assertFalse(CONFIG["proposals"]["wlf_text"])
+        self.assertTrue(CONFIG["proposals"]["wlf_text"])
         self.assertEqual([p["slug"] for p in CONFIG["proposals"]["papers"].values()],
-                         ["open-science-civic-tech"])
+                         ["open-science-civic-tech", "wlf-propaganda"])
         self.assertTrue(CONFIG["follow_release_api"])
         doc = (ROOT / "docs/design/access-audit.md").read_text()
         names = re.findall(r"^\| `([a-z_]+)` \|", doc, re.M)

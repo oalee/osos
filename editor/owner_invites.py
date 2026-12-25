@@ -9,6 +9,7 @@ import time
 import accounts
 import auth
 import contributions
+import wlf
 import features
 import identity
 import writing
@@ -18,6 +19,8 @@ def papers(store, user):
     if (features.enabled(store.cfg, "owner_invites") and contributions.member(user)
             and isinstance(user, auth.PersonSession) and os.getenv("OSOS_MADE_BY") == "person"):
         for label, space in contributions.spaces(store, released=False):
+            if label in wlf.SECTIONS:
+                continue
             if label not in user.get("blocked_papers", ()) and features.identity(user).role(label) == "author":
                 yield label, space
 

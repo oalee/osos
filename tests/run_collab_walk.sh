@@ -20,11 +20,11 @@ test -x "$modules/.bin/esbuild"
 yaml=$(python3 -B -c 'from pathlib import Path; import yaml; print(Path(yaml.__file__).parent)')
 # Copy only tracked inputs. Never mount a checkout or editor state.
 git ls-files -z -- editor tools say site/people site/{brand,people-of-science,code-guide,contribute,chipin}.yml \
-    shell/{ds,look,papers,paper,paper-bar}.css shell/paper-bar.js tests/pw_collab_journey.py |
+    shell/{ds,look,papers,paper,paper-bar}.css shell/paper-bar.js tests/{pw_collab_journey,test_wlf_open,test_platform}.py |
     tar --null -T - -cf - | tar -xf - -C "$work/src"
 mkdir -p "$work/src/editor/node_modules"
 docker run --pull=never --rm --network none --user "$(id -u):$(id -g)" \
     -e HOME=/work -e TMPDIR=/work -e PYTHONPATH=/deps:/src \
     -v "$yaml:/deps/yaml:ro" -v "$modules:/src/editor/node_modules:ro" \
     -v "$work/src:/src:ro" -v "$work/state:/work" -v "$shots:/shots" -w /src \
-    osos-pw python3 -B tests/pw_collab_journey.py --shots /shots
+    osos-pw sh -ec "OSOS_WLF_BROWSER=1 python3 -B tests/test_wlf_open.py && python3 -B tests/pw_collab_journey.py --shots /shots"

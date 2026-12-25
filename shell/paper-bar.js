@@ -8,7 +8,8 @@
   var slug = bar.getAttribute('data-paper'), fa = (document.documentElement.lang || 'en') === 'fa';
   var W = fa ? { edit: 'ویرایش', propose: 'پیشنهاد تغییر', report: 'گزارش خطا', note: 'نوشتن فعلاً فقط با دعوت ممکن است.', label: 'نوشتن روی این مقاله', reportTitle: 'گزارش خطا در این بند' }
     : { copies: 'Copies of this paper', based: 'Papers based on this', by: 'by', version: 'version', startPaper: 'Start a new paper from this', saved: 'My copies and proposals', help: 'Spot a way to improve this paper? Join free, edit a private copy and send your changes to the author.', edit: 'Edit', propose: 'Suggest a change', report: 'Report an error', note: 'Sign-up is free. Sign in to make a private copy of an open paper and send a proposal. Co-writing requires an invitation.', label: 'Write on this paper', reportTitle: 'Report an error in this paragraph' };
-  if (/wlf/i.test(slug)) return;
+  const study = /^wlf-propaganda(-[1-9])?$/.test(slug);
+  if (!study && /wlf/i.test(slug)) return;
   var get = function (u, cred) { var c = window.AbortController ? new AbortController() : null; if (c) setTimeout(function () { c.abort(); }, 4000); return fetch(u, cred ? { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' }, signal: c && c.signal } : { signal: c && c.signal }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
   const endpoint = '/edit/api/reader-reports';
   function reporting(activity, errors, lists = false, buttons = true, testAccount = false) {
@@ -232,7 +233,7 @@
         box.append(strip);
       }
     } else if (!feed) box.append(W.note);
-    if (fa || (feed && !invited) || (work?.mode === 'copy' && bar.querySelector('[data-copy]'))) return;
+    if (study || fa || (feed && !invited) || (work?.mode === 'copy' && bar.querySelector('[data-copy]'))) return;
     for (const p of document.querySelectorAll('#reading p[id^="p-"]')) {
       const menu = choices(p);
       if (civic && !menu) continue;
@@ -244,7 +245,7 @@
     }
   }
   function suggestions(allowed) {
-    if (!copy || bar.dataset.suggestions || /wlf/i.test(slug)) return;
+    if (!copy || bar.dataset.suggestions || study) return;
     bar.dataset.suggestions = 'done';
     const lang = fa ? 'fa' : 'en', words = copy[lang];
     document.querySelectorAll('#reading p[id^="p-"]').forEach(p => {
@@ -281,7 +282,7 @@
       p.append(group);
     });
   }
-  get('/api/papers/' + encodeURIComponent(slug) + '/activity.json').then(function (a) {
+  get('/api/papers/' + encodeURIComponent(study ? 'wlf-propaganda' : slug) + '/activity.json').then(function (a) {
     const pilot = civic && document.querySelector('.rp-note[data-fix]');
     if (pilot) {
       const cleared = document.querySelector?.('[data-repo]')?.fixes || get('/edit/api/error-fixes');
@@ -303,7 +304,7 @@
         if (reviewed.length && !document.querySelector?.('[data-repo]')) reporting(a, reviewed, !!document.getElementById('paper-errors'), false);
       }).catch(() => {}); // The paper stays readable without the correction service.
     }
-    if (!a || !a.propose_url || /wlf/i.test(slug)) return suggestions(false);
+    if (!a || !a.propose_url ) return suggestions(false);
     bar.setAttribute('data-bar', 'done');
     var box = document.createElement('div'); box.className = 'pb-actions'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', W.label);
     bar.appendChild(box);

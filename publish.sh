@@ -80,6 +80,7 @@ gg git grep --cached -I -l -E '\{>>[cs][a-z0-9]{4,8}<<\}' -- '*.md' ':!publish.s
 PAPER=/home/al/claude/osos-projects/wlf-propaganda
 PAPER_HITS=0
 if [ -d "$PAPER/.git" ]; then
+  python3 -B tools/mirror_projects.py --dry-run wlf-propaganda || exit 1
   for i in "${!WORDS[@]}"; do
     gg git -C "$PAPER" grep -I -i -F -l -- "${WORDS[$i]}" HEAD; PAPER_HITS=$((PAPER_HITS+GG_N))
   done
@@ -118,14 +119,7 @@ PW=$(grep '^Password: ' test-accounts.txt | tail -1 | cut -d' ' -f2)
 git -c credential.helper= push "http://osos-admin:${PW}@127.0.0.1:3001/osos/osos.git" main
 # Off-machine copy on GitHub (public, the author's choice 2026-12-11): same branch, never fatal.
 git remote get-url github >/dev/null 2>&1 && { tools/github_sync.sh || echo "github: sync failed (not fatal)" >&2; }
-# The WLF paper (same word check already done above, before the commit): push only when it had no hit; failure is not fatal.
-if [ -d "$PAPER/.git" ]; then
-  if [ "$PAPER_HITS" -eq 0 ]; then
-    git -C "$PAPER" -c credential.helper= push -q "http://osos-admin:${PW}@127.0.0.1:3001/osos/wlf-propaganda.git" main || echo "paper repository: push failed (not fatal)" >&2
-  else
-    echo "paper repository: $PAPER_HITS privacy hit(s), not pushed" >&2
-  fi
-fi
+# The project mirror below pushes only the exact manuscript commit that passed the history scan.
 # One public repository per project (projects/repos.yml); same privacy check; failure is not fatal.
 python3 tools/mirror_projects.py --run || echo "project mirrors: some failed (see above); main push succeeded" >&2
 # build into staging (stops here, set -e, when the build or a build hook fails), then the one step that changes the live site

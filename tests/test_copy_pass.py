@@ -55,11 +55,12 @@ class ReaderWords(unittest.TestCase):
         cfg = contribute_page.read("contribute.yml")
         with patch.dict("os.environ", OSOS_SIGNUP="open"):
             page = BeautifulSoup(contribute_page.page(cfg, "en", 7, True, True), "html.parser")
-        self.assertRegex(page.header.get_text(" ", strip=True),
-                         r"private copy.*send a proposal.*moderator takes a first look.*"
-                         r"author can ask for another round or accept individual edits")
+        header = " ".join(page.header.stripped_strings)
+        self.assertRegex(" ".join(header.split()), r"private copy.*A person reviews it.*published")
+        self.assertRegex(read("site/how-it-works.yml"),
+                         r"send a proposal.*moderator takes a first look.*before the author reviews")
         study = page.select_one("[data-paper=wlf-propaganda]")
-        self.assertIn("not open for contributions", study.text)
+        self.assertIn("Only the author can accept changes", study.text)
         self.assertNotRegex(study.text, r"(?i)thesis|\b(?:19|20)\d\d\b")
         self.assertFalse(study.select("form, [data-copy], [href*='/edit/']"))
 

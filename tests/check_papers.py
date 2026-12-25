@@ -52,13 +52,10 @@ for slug, paper in papers.items():
     assert 'dir="rtl"' in fa.source and paper['summary_fa'] in fa.source
     for route, edition in ((url, view), (fa_url, fa)):
         nav = re.findall(r'<nav class="pw-tabs" data-repo="[^"]+"[^>]*>(.*?)</nav>', edition.source)
-        if slug == 'wlf-propaganda':
-            assert not nav and 'paper-bar' not in edition.ids
-        else:
-            assert len(nav) == 1
-            assert re.findall(r'data-tab="([^"]+)"', nav[0]) == [
-                'read', 'issues', 'proposals', 'history', 'source', 'people']
-            assert 'aria-current="page"' in nav[0] and nav[0].count('<bdi>') == 3
+        assert len(nav) == 1
+        assert re.findall(r'data-tab="([^"]+)"', nav[0]) == [
+            'read', 'issues', 'proposals', 'history', 'source', 'people']
+        assert 'aria-current="page"' in nav[0] and nav[0].count('<bdi>') == 3
         assert 'research-questions' in edition.ids
         assert '/en/_app/papers.js' in edition.source
         block = edition.source.split('class="rp-hub"', 1)[1].split('</section>', 1)[0]
@@ -82,17 +79,23 @@ for slug, paper in papers.items():
         for href in re.findall('href="([^"]+)"', block):
             target = urlsplit(urljoin(route, href))
             if target.path.startswith(('/git/', '/account/', '/edit/')):
-                assert slug != 'wlf-propaganda'
+                if slug == 'wlf-propaganda':
+                    assert not re.search('wlf-data|/dataset|/raw-data', href)
                 continue
             assert (dist/target.path.strip('/')).exists(), href
             if target.fragment:
                 assert target.fragment in Page(target.path).ids, href
     if slug == 'wlf-propaganda':
-        assert not {'date','history','git','pdf'} & paper.keys()
+        assert not {'date','pdf','dataset','data'} & paper.keys()
+        assert paper['source'] == 'wlf-paper.md' and paper['history'] in view.links
+        assert 'paper-bar' in view.ids and 'paper-bar' in fa.ids
+        for route in (url, fa_url):
+            for name in ('issues', 'proposals', 'history', 'source', 'people', 'issues/new'):
+                assert 'data-repo="wlf-propaganda"' in Page(route + name + '/').source
         assert paper['status'] == 'Paper under revision'
         for page in (view, fa, Page(paper['project'])):
             injected = page.source.split('<!-- research:start -->')[1].split('<!-- research:end -->')[0]
-            assert not re.search(r'/git/|\.pdf|thesis|20[0-9]{2}', injected, re.I)
+            assert not re.search(r'/dataset|wlf-data-requests|\.pdf|thesis|20[0-9]{2}', injected, re.I)
         assert {'/en/video/wlf-propaganda/', '/en/case/wlf-propaganda/', '/en/wlf-data/'} <= view.links
         assert '/fa/case/wlf-propaganda/' in fa.links
         assert '/en/video/wlf-propaganda/' in fa.links and 'ویدیو: در دست تهیه' in fa.source
@@ -112,7 +115,7 @@ for slug, paper in papers.items():
         answer = Page(question)
         target = url + (f'#s-{item["section"]}' if 'section' in item else '')
         assert target in answer.links and paper['project'] in answer.links
-    if 'source' not in paper:
+    if 'source' not in paper or slug == 'wlf-propaganda':
         continue
     for href in view.links:
         link = urlsplit(urljoin(url,href))

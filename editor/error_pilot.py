@@ -11,6 +11,9 @@ import os
 import re
 import sqlite3
 import time
+import json
+from pathlib import Path
+import wlf
 from urllib.parse import parse_qs
 
 import accounts
@@ -23,12 +26,17 @@ from say import join_requests, note_form, notes, reader_reports, receipts, repor
 SLUG = reader_reports.PAPER
 ROUTE = "/account/errors/"
 ANCHOR = r"p-[a-z0-9-]{1,140}-[1-9][0-9]{0,5}"
-DESTINATION = re.compile(ROUTE + r"(?:\?paragraph=" + ANCHOR + r")?")
+DESTINATION = re.compile(ROUTE + r"(?:\?paragraph=" + ANCHOR + r"|\?paper=wlf-propaganda)?")
 
 
-def space(store, error):
+def paper_url(anchor):
+    section = re.fullmatch(r"p-section-([0-8])-[1-9][0-9]*", anchor)
+    return "/en/" + Path(wlf.DOCS[int(section[1])]).stem + "/" if section else notes.PAPER
+
+
+def space(store, error, slug=SLUG):
     if features.enabled(store.cfg, "error_pilot"):
-        eligible = [(label, sp) for label, sp in contributions.spaces(store) if sp["slug"] == SLUG]
+        eligible = [(label, sp) for label, sp in contributions.spaces(store) if sp["slug"] == slug and slug in (SLUG, wlf.SLUG)]
         if len(eligible) == 1:
             return eligible[0]
     raise error(404, "Reports are closed.")
@@ -52,6 +60,26 @@ class Release:
 def release(sp, error):
     """Read both artifacts from one resolved public release, never an editor buffer."""
     try:
+        if sp["slug"] == wlf.SLUG:
+            root = Path(os.environ["OSOS_NOTE_PUBLIC"]).resolve(strict=True)
+            meta = root / "api/papers" / wlf.SLUG / "activity.json"
+            if meta.resolve() != meta or meta.stat().st_size > 100_000:
+                raise ValueError
+            data = json.loads(meta.read_text(), object_pairs_hook=join_requests.unique)
+            version = data["version"]["number"]
+            if (data["slug"] != wlf.SLUG or data["tab_urls"]["read"] != wlf.URL
+                    or type(version) is not int or version < 1):
+                raise ValueError
+            parts = {}
+            for n in range(9):
+                url = paper_url(f"p-section-{n}-1")
+                if not (root / url.strip("/") / "index.html").is_file():
+                    continue
+                page = note_form.Reading(url, root=root)
+                parts.update({k: v.strip() for k, v in page.parts.items()
+                              if k not in page.duplicates and k.startswith(f"p-section-{n}-") and re.fullmatch(ANCHOR, k)
+                              and 0 < len(v.strip()) <= 12000})
+            return Release(version, parts, Counter(parts.values()))
         version, reading = report_form.release(sp)
     except (OSError, KeyError, TypeError, ValueError):
         raise error(503, "The released paper is unavailable.") from None
@@ -86,7 +114,9 @@ def submit(db, user, label, form, publication, error, *, profiles=False):
     values = notes.validate(fields)
     if form.get("byline"):
         values["credit"] = cleared(user["name"])
-    place = notes.PAPER + "#" + anchor
+    if (label == wlf.LABEL) != (paper_url(anchor) != notes.PAPER):
+        raise ValueError
+    place = paper_url(anchor) + "#" + anchor
     notes.scan(dict(values, target=place))
     if form.get("byline") == "profile":
         values["profile_credit"] = True
@@ -97,10 +127,11 @@ def submit(db, user, label, form, publication, error, *, profiles=False):
     return notes.append_private(join_requests.DEFAULT_PENDING, "en", "error", place, values)
 
 
-def reports(rows):
+def reports(rows, slug=SLUG):
     return [r for r in rows if r.get("member_error") is True and r.get("project") == "note"
             and r.get("kind") == "error" and r.get("private") is True and r["lang"] == "en"
-            and re.fullmatch(ANCHOR, r["anchor"]) and r["target"] == notes.PAPER + "#" + r["anchor"]]
+            and re.fullmatch(ANCHOR, r["anchor"]) and r["target"] == paper_url(r["anchor"]) + "#" + r["anchor"]
+            and (slug == wlf.SLUG) == (paper_url(r["anchor"]) != notes.PAPER)]
 
 
 def transition(user, author, form, sp, error):
@@ -111,7 +142,7 @@ def transition(user, author, form, sp, error):
         raise ValueError
     path = join_requests.DEFAULT_PENDING
     with notes.locked(path, write=True) as rows:
-        prior = next((r for r in reports(rows) if r["id"] == form["ticket"]), None)
+        prior = next((r for r in reports(rows, sp["slug"]) if r["id"] == form["ticket"]), None)
         if not prior or (prior["submitted_by"] != user["id"] if op == "withdraw"
                          else not author or prior["submitted_by"] == user["id"]):
             raise error(404, "Report unavailable.")
@@ -145,15 +176,15 @@ def transition(user, author, form, sp, error):
         notes.persist(path, rows, row, prior)
 
 
-def public(store, error, *, contributor=None):
+def public(store, error, *, contributor=None, slug=SLUG):
     """Only cleared answers whose corrected paragraph is still in the release."""
-    _, sp = space(store, error)
+    _, sp = space(store, error, slug)
     try:
         with notes.locked(join_requests.DEFAULT_PENDING) as rows:
             publication = release(sp, error)
             version = publication.version
             fixes = []
-            for row in reports(rows):
+            for row in reports(rows, sp["slug"]):
                 if (row["status"] != "accepted" or row["test_account"] or row["fixed_version"] > version
                         or fingerprint(publication.correction(row) or "") != row["fixed_passage"]):
                     continue
@@ -166,13 +197,23 @@ def public(store, error, *, contributor=None):
                     continue
                 fixes.append(dict(anchor=row["anchor"], reported=row["version"], version=row["fixed_version"],
                                   answer=answer, credit=credit))
+                if slug == wlf.SLUG:
+                    fixes[-1]["url"] = paper_url(row["anchor"])
             return dict(version=version, fixes=fixes)
     except (OSError, KeyError, TypeError, ValueError):
         raise error(503, "Corrections unavailable.") from None
 
 
 def screen(store, user, session, query, form, t, wrap, error):
-    label, sp = space(store, error)
+    study = (query.startswith("paragraph=p-section-") or query == "paper=" + wlf.SLUG
+             or form is not None and form.pop("paper", "") == wlf.SLUG)
+    label, sp = space(store, error, wlf.SLUG if study else SLUG)
+    if study:
+        original = wrap
+        def wrap(path, content, button):
+            return original(path, note_form.hidden(paper=wlf.SLUG) + content, button)
+        if query == "paper=" + wlf.SLUG:
+            query = ""
     if not isinstance(user, auth.PersonSession) or label not in dict(contributions.papers(store, user)):
         raise error(403, "Sign in with an eligible member account.")
     author = label in contributions.moderators(store, user)
@@ -211,7 +252,7 @@ def screen(store, user, session, query, form, t, wrap, error):
                 raise error(404, "Paragraph unavailable.")
             return compose(user, anchor, publication.parts[anchor], publication.version, days, t, wrap, profiles=profiles)
         with notes.locked(join_requests.DEFAULT_PENDING) as rows:
-            items = [r for r in reports(rows) if r["submitted_by"] == user["id"] or author and r["status"] == "sent"]
+            items = [r for r in reports(rows, sp["slug"]) if r["submitted_by"] == user["id"] or author and r["status"] == "sent"]
         if key:
             items = [r for r in items if r["receipt_hash"] == key and r["submitted_by"] == user["id"]]
             if not items:
@@ -222,7 +263,7 @@ def screen(store, user, session, query, form, t, wrap, error):
                 publication = release(sp, error)
             except (OSError, KeyError, TypeError, ValueError, error):
                 pass  # Keep private triage available even if a release is missing.
-        return dashboard(user, items, publication, code, t, wrap)
+        return dashboard(user, items, publication, code, t, wrap, study=study)
     except OverflowError:
         raise error(429, "The note queue is full. Please try later.") from None
     except (OSError, sqlite3.Error):
@@ -248,7 +289,7 @@ def compose(user, anchor, quote, version, days, t, wrap, *, profiles=False):
     else:
         fields += ('<label><input type="checkbox" name="byline" value="yes">' +
                    t("If accepted, credit me publicly as") + name + '</label>')
-    return (f'<p><a href="{notes.PAPER}#{anchor}">' + t("Back to the paragraph") + '</a> · ' +
+    return (f'<p><a href="{paper_url(anchor)}#{anchor}">' + t("Back to the paragraph") + '</a> · ' +
             t("Version") + f' {version}</p><blockquote dir="auto">{escape(quote)}</blockquote><p>' +
             t("Only you and the paper’s authors or maintainers can read a pending report. Leave out personal details. "
               "You can withdraw until a decision. We aim to reply within {days} days.").format(days=days) +
@@ -256,13 +297,15 @@ def compose(user, anchor, quote, version, days, t, wrap, *, profiles=False):
             '</p>' + wrap("errors", fields, t("Send privately")))
 
 
-def dashboard(user, items, publication, code, t, wrap):
+def dashboard(user, items, publication, code, t, wrap, *, study=False):
+    route = ROUTE + ("?paper=" + wlf.SLUG if study else "")
+    home = wlf.URL if study else notes.PAPER
     hidden = note_form.hidden
     result = ('<p role="status">' + t("Report sent. Keep your receipt.") +
               f' <strong dir="ltr">{code}</strong></p>') if code else ""
     if not items:
         result += ('<p>' + t("No reports here yet.") + ' ' +
-                   f'<a href="{notes.PAPER}#reading">' + t("Open the paper") + '</a> ' +
+                   f'<a href="{home}#reading">' + t("Open the paper") + '</a> ' +
                    t("and choose Contribute beside a paragraph, then Report an error.") + '</p>')
     result += ('<p>' + t("Return to All my reports to see decisions or withdraw a waiting report. "
                          "Use a receipt to find one report.") + '</p>' +
@@ -305,4 +348,4 @@ def dashboard(user, items, publication, code, t, wrap):
                            '<textarea name="answer" required maxlength="1000"></textarea></label>', t("Decline"))
             result += wrap("errors", ticket + hidden(op="spam"), t("Dismiss as spam"))
         result += '</article>'
-    return result + f'<p><a href="{ROUTE}">' + t("All my reports") + '</a> · <a href="/account/">' + t("Your account") + '</a></p>'
+    return result + f'<p><a href="{route}">' + t("All my reports") + '</a> · <a href="/account/">' + t("Your account") + '</a></p>'

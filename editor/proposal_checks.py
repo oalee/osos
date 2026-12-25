@@ -1,5 +1,7 @@
 """Offline advisory checks for one private submission. Only privacy gates sending."""
 import re
+from collections import Counter
+import wlf
 from typing import NamedTuple
 from urllib.parse import unquote
 
@@ -52,15 +54,34 @@ def evidence(c):
                 and (value or "").strip())
 
 
+def manuscript_warning(store, fid, text):
+    label = fid.partition("/")[0]
+    if label not in wlf.SECTIONS:
+        return store.privacy_warn(text)
+    # Always scan the entire candidate. Apply additional handle heuristics
+    # to new lines only, so existing citation keys cannot block other edits.
+    try:
+        proposals.checked(text)
+        base = proposals.released_text(store.review_papers[label])
+    except proposals.Refused:
+        return True
+    added = Counter(text.splitlines()) - Counter(base.splitlines())
+    delta = "\n".join(added)
+    if fid.endswith("/references.bib"):
+        delta = re.sub(r"(?im)^@[a-z]+(?=\s*[{(])", "", delta)
+    return store.privacy_warn(delta)
+
+
 def evaluate(store, fid, text, form, base_version, *, extra_fields=()):
     """Render the restricted paper format in memory. Never follow a supplied URL."""
     paper = store.review_papers[fid.partition("/")[0]]
     claims = form.get("claims") or []
-    fields = [text, form.get("summary"), form.get("title"), form.get("ai_model"), *extra_fields]
+    fields = [form.get("summary"), form.get("title"), form.get("ai_model"), *extra_fields]
     fields.extend(form.get("paragraph_reasons", {}).values())
     fields.extend(c.get(k) for c in claims for k in ("statement", "source", "source_url", "settle"))
     try:
-        private_ok = not any(store.privacy_warn(v) for v in fields if v) if store.privacy_ready() else None
+        private_ok = (not manuscript_warning(store, fid, text)
+                      and not any(store.privacy_warn(v) for v in fields if v)) if store.privacy_ready() else None
     except Exception:
         private_ok = None
     try:

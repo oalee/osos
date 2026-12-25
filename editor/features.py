@@ -18,7 +18,7 @@ def enabled(config, name):
         from say import join_requests
         return join_requests.enabled()
     if name == "proposals.wlf_text":
-        return False  # isolated manuscript policy is never a collaboration grant
+        return isinstance(config.get("proposals"), dict) and config["proposals"].get("wlf_text") is True
     block = config.get("features", {})
     if "features" not in config and name in ("reader_reports", "paragraph_comments"):
         block = config  # pre-block scratch configurations

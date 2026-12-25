@@ -50,12 +50,9 @@ if len(sys.argv) > 1:
         assert doors[slug]['title_fa'] == paper['title_fa']
         reader = page('fa/' + paper['url'][4:])
         hub = reader.split('class="rp-hub"', 1)[1].split('</section>', 1)[0]
-        if slug == 'wlf-propaganda':
-            assert 'data-repo=' not in reader
-        else:
-            tabs = reader.split('class="pw-tabs" data-repo=', 1)[1].split('</nav>', 1)[0]
-            assert '(به انگلیسی)' not in tabs
-            assert 'href="#paper-summary"' in tabs
+        tabs = reader.split('class="pw-tabs" data-repo=', 1)[1].split('</nav>', 1)[0]
+        assert '(به انگلیسی)' not in tabs
+        assert 'href="#paper-summary"' in tabs
         assert '(به انگلیسی)' not in hub.replace('متن مقاله (به انگلیسی)', '').replace('پی‌دی‌اف (به انگلیسی)', '')
     for lang in ('en', 'fa'):
         learn = page(lang + '/learn')

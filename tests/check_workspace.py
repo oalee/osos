@@ -1,5 +1,5 @@
 """Workspace slice 2 checks on a build.   python3 tests/check_workspace.py DIST
- - activity.json (C1) has exactly the agreed fields, counts and links only, for every paper; propose/report links only for the allow-list; none for WLF
+ - activity.json (C1) has exactly the agreed fields, counts and links only, for every paper; propose/report links only for the allow-list; WLF paper only
  - no review marks (CriticMarkup) and no thread text of the editor's review folder in the built paper pages, the copied manuscript or the activity files
  - the paper bar is linked on the reading pages and carries no Git words
 """
@@ -22,10 +22,11 @@ for slug in papers:
     check(f"{slug}: exactly the agreed fields", set(a) == KEYS and set(a["version"]) == {"number", "day", "tag", "pdf_url"} and set(a["counts"]) == TABS and all(set(v) == {"open", "total"} and all(isinstance(x, int) for x in v.values()) for v in a["counts"].values()) and set(a["life"]) == {"brought", "evidence", "doubted", "carried"}, list(a))
     strings = re.findall(r'"([^"]{0,400})"', f.read_text())
     check(f"{slug}: no names, quotes or thread text (only keys, urls, tags, days)", all(re.fullmatch(r"[A-Za-z_]+|/[\w/%.#&=\-]*|paper/[\w\-]+/v\d+|\d{4}-\d\d-\d\d|[\w\-]+", s) for s in strings), [s for s in strings if not re.fullmatch(r"[A-Za-z_]+|/[\w/%.#&=\-]*|paper/[\w\-]+/v\d+|\d{4}-\d\d-\d\d|[\w\-]+", s)][:3])
-    if proposals.forbidden(slug):
-        check(f"{slug}: WLF has no write links", a["propose_url"] is None and a["report_url"] is None)
-    elif slug == "open-science-civic-tech":
-        check(f"{slug}: write links point into the editor at the paper", a["propose_url"].startswith("/edit/#Open%20science%20paper%2F") and "go=propose" in a["propose_url"] and "raise=error" in a["report_url"])
+    if slug in ("wlf-propaganda", "open-science-civic-tech"):
+        check(f"{slug}: editor links use only the public slug", a["propose_url"] == "/edit/#paper=" + slug and not a["report_url"])
+        check(f"{slug}: public issues", a["tab_urls"]["errors"] == papers[slug]["url"] + "issues/")
+    elif proposals.forbidden(slug):
+        check(f"{slug}: private materials have no write links", not a["propose_url"] and not a["report_url"])
 # marks and thread text
 MARK = re.compile(r"\{(\+\+|--|~~|==|>>)")
 hits = []

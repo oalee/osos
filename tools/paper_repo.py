@@ -4,9 +4,12 @@ from html import escape, unescape
 import json
 import re
 
+import brand
 import credit_labels
 import papers
 import paper_versions
+import paper_wlf
+from paper_wlf import wlf
 from say import paper_reports
 
 LABELS = {
@@ -19,15 +22,26 @@ KINDS = {'error': ('Error', 'خطا'), 'question': ('Question', 'پرسش'),
 LIMIT = 10
 
 
+
+def maintainer(fa):
+    """the neutral name the manuscript's commits carry, shown with the brand (the commits themselves are not rewritten)"""
+    return "نگهدارندهٔ " + brand.name("fa") if fa else brand.name("en") + " maintainer"
+
 def number(n, fa):
     return str(n).translate(str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')) if fa else str(n)
 
 
+def eligible(slug, rec):
+    if slug == wlf.SLUG:
+        return rec.get('url') == wlf.URL and rec.get('source') == wlf.DOCS[0]
+    return paper_reports.public_paper(slug)
+
+
 def tabs(slug, rec, lang, active, counts):
-    if not paper_reports.public_paper(slug) or rec.get('blind') or rec.get('private'):
+    if not eligible(slug, rec) or rec.get('blind') or rec.get('private'):
         return ''
     fa = lang == 'fa'
-    base = f'/{lang}/papers/{slug}/'
+    base = f'/{lang}/wlf-paper/' if slug == wlf.SLUG else f'/{lang}/papers/{slug}/'
     read = rec['url'].replace('/en/', f'/{lang}/')
     if active == 'read':
         read = '#paper-summary' if fa else '#reading'
@@ -132,30 +146,39 @@ def issue_card(issue, i, base, fa):
 
 
 def build(dist, slug, rec, activity, *, copies=False, reports=False, summaries=False, reviews=False):
-    if not paper_reports.public_paper(slug) or rec.get('blind') or rec.get('private'):
+    if not eligible(slug, rec) or rec.get('blind') or rec.get('private'):
         return
+    study = slug == wlf.SLUG
+    commits = paper_wlf.timeline(wlf.ROOT) if study else []
     reader = papers.path(dist, rec['url'])
     history = reader.parent/'history.json'
-    events = json.loads(history.read_text())['events'] if history.is_file() else []
+    events = json.loads(history.read_text())['events'] if not study and history.is_file() else []
     versions_file = dist/'api/papers'/slug/'versions.json'
-    versions = json.loads(versions_file.read_text())['versions'] if versions_file.is_file() else []
+    versions = json.loads(versions_file.read_text())['versions'] if not study and versions_file.is_file() else []
     issues, reviewers = public_reviews(slug, versions, events) if versions else ([], [])
     accepted = defaultdict(list)
     for index, event in enumerate(events, 1):
         for proposal in event['proposals']:
             accepted[proposal].append((index, event))
-    counts = dict(issues=len(issues), proposals=len(accepted), history=len(versions)+len(accepted))
-    activity['counts']['changes']['total'] = activity['life']['carried'] = len(accepted)
+    carried = len(accepted) + sum(row[-1] for row in commits)
+    counts = dict(issues=len(issues), proposals=carried, history=len(commits)+len(versions)+len(accepted))
+    activity['counts']['changes']['total'] = activity['life']['carried'] = carried
     activity['counts'].setdefault('errors', {})['total'] = len(issues)
-    activity['tab_urls']['changes'] = f'/en/papers/{slug}/proposals/'
-    activity['tab_urls']['errors'] = f'/en/papers/{slug}/issues/'
+    home = wlf.URL if study else f'/en/papers/{slug}/'
+    activity['tab_urls']['changes'] = home + 'proposals/'
+    activity['tab_urls']['errors'] = home + 'issues/'
     # The report form only accepts the passages with a live member action.
     article = reader.read_text()
     reportable = dict(re.findall(r'id="report-(p-[a-z0-9-]+)" data-feedback="(\d+)"', article))
     choices = [(a, q) for a, q in passages(article) if a in reportable] if reports else []
+    if study:
+        choices = paper_wlf.readers(dist, copies, reports)
+        activity['version']['number'] = len(commits)
+        activity['tab_urls']['versions'] = home + 'history/'
+        reportable = {anchor: anchor.split('-')[-1] for anchor, _ in choices}
     for lang in ('en', 'fa'):
         fa = lang == 'fa'
-        base = f'/{lang}/papers/{slug}/'
+        base = f'/{lang}/wlf-paper/' if slug == wlf.SLUG else f'/{lang}/papers/{slug}/'
         read = rec['url'].replace('/en/', f'/{lang}/')
         title = rec['title_fa' if fa else 'title']
 
@@ -167,9 +190,11 @@ def build(dist, slug, rec, activity, *, copies=False, reports=False, summaries=F
 
         def navigation(active):
             nav = tabs(slug, rec, lang, active, counts)
-            flags = f' data-accepted="{len(accepted)}" data-issues="{len(issues)}"'
+            flags = f' data-accepted="{carried}" data-issues="{len(issues)}"'
             if slug == 'open-science-civic-tech' and versions and (reports or summaries):
                 flags += f' data-edition="{versions[-1]["number"]}" data-feed="{"fixes" if reports else "summaries"}"'
+            if study and reports:
+                flags += f' data-edition="{len(commits)}" data-feed="fixes"'
             if reviews:
                 flags += ' data-review="yes"'
             nav = nav.replace(' aria-label=', flags + ' aria-label=')
@@ -194,6 +219,8 @@ def build(dist, slug, rec, activity, *, copies=False, reports=False, summaries=F
 
         file = papers.path(dist, read)
         html = file.read_text()
+        if study:
+            html = re.sub(r'(<h1\b[^>]*>).*?</h1>', lambda m: m[1] + escape(title) + '</h1>', html, count=1)
         nav = navigation('read')
         if not fa and 'id="s-abstract"' in html:
             nav = nav.replace('#reading', '#s-abstract')
@@ -208,6 +235,8 @@ def build(dist, slug, rec, activity, *, copies=False, reports=False, summaries=F
             for anchor, quote in choices:
                 ordinal = num(reportable[anchor])
                 label = t(f'Paragraph {ordinal}', f'بند {ordinal}')
+                if study:
+                    label = paper_wlf.section_name(int(anchor.split('-')[2]), fa) + ' · ' + label
                 snippet = quote if len(quote) <= 155 else quote[:155].rsplit(' ', 1)[0] + '…'
                 options.append(f'<a class="repo-pick" href="/account/errors/?paragraph={anchor}">'
                                f'<strong>{label}</strong><bdi lang="en">{escape(snippet)}</bdi></a>')
@@ -236,6 +265,20 @@ def build(dist, slug, rec, activity, *, copies=False, reports=False, summaries=F
 
         people = defaultdict(list)
         timeline = []
+        proposals = []
+        if study:
+            people[maintainer(fa)].append(t("Maintains the manuscript", "نگهداری متن مقاله"))
+            for order, (oid, stamp, sections, figures, other, decision) in enumerate(commits):
+                changes = [paper_wlf.section_name(n, fa) for n in sections]
+                if figures:
+                    changes.append(t("Figures", "شکل‌ها"))
+                changes.extend(t(*names) for names in other)
+                label = t(", ", "، ").join(changes) or t("Project update", "به‌روزرسانی پروژه")
+                entry = papers.link(wlf.FORGE + '/commit/' + oid, label) + ' · <bdi>' + maintainer(fa) + '</bdi>'
+                if decision:
+                    entry = t('Accepted change', 'تغییر پذیرفته‌شده') + ' · ' + entry
+                    proposals.append(f'<div class="repo-entry">{entry}</div>')
+                timeline.append((stamp, -order, entry))
         for v in versions:
             n = v['number']
             version = t(f'Version {n}', f'نسخهٔ {num(n)}')
@@ -261,7 +304,6 @@ def build(dist, slug, rec, activity, *, copies=False, reports=False, summaries=F
         for (pen, label), links in contributions.items():
             people[pen].append(label + ' · ' + t(', ', '، ').join(papers.link(url, num(i)) for i, url in enumerate(links, 1)))
 
-        proposals = []
         for n, edits in sorted(accepted.items(), reverse=True):
             url = f'{base}proposals/{n}/'
             name = t(f'Proposal {n}', f'پیشنهاد {num(n)}')
@@ -285,7 +327,7 @@ def build(dist, slug, rec, activity, *, copies=False, reports=False, summaries=F
         for url, body in pages(proposals, base + 'proposals/', fa):
             empty = t('No published proposals yet.', 'هنوز پیشنهادی منتشر نشده است.')
             show('proposals', '<div id="repo-review"></div>' + (body or f'<p>{empty}</p>'), url)
-        rows = [f'<div class="repo-entry"><time dir="ltr">{day}</time> · {label}</div>'
+        rows = [f'<div class="repo-entry"><time dir="ltr">{day[5:] if study else day}</time> · {label}</div>'
                 for day, _, label in sorted(timeline, reverse=True)]
         more = papers.link(read+'changes/', t('All manuscript edits', 'همهٔ ویرایش‌ها')) if events else ''
         for url, body in pages(rows, base+'history/', fa):
@@ -303,6 +345,17 @@ def build(dist, slug, rec, activity, *, copies=False, reports=False, summaries=F
                     files.replace('/src/branch/', '/raw/branch/') + '/' + source)
         body = (f'<div class="repo-entry">{papers.link(files+"/"+source, source)} · {kind} · '
                 f'<a download href="{escape(download)}">{t("Download", "دریافت")}</a></div>')
+        if study:
+            body = ''
+            for n, (key, name) in enumerate(wlf.SLUGS.items()):
+                raw = files.replace('/src/branch/', '/raw/branch/') + '/' + name
+                edit = ''
+                if copies:
+                    from paper_workspace import copy_url
+                    edit = ' · ' + papers.link(copy_url(key, lang), t('Suggest a change', 'پیشنهاد تغییر'))
+                body += (f'<div class="repo-entry">{papers.link(files+"/"+name, paper_wlf.section_name(n, fa))} · '
+                         f'<a download href="{raw}">{t("Download", "دریافت")}</a>{edit}</div>')
+            body += '<div class="repo-entry">' + papers.link(files + '/figures', t('Figures', 'شکل‌ها')) + '</div>'
         if rec.get('code'):
             body += f'<div class="repo-entry">{papers.link(rec["code_url"], rec["code"])}</div>'
         body += papers.link(files, t('Source files', 'همهٔ فایل‌ها'))

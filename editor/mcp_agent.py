@@ -77,7 +77,7 @@ def manage(db, store, user, form):
     if op == "issue":
         sp = next((s for _, s in contributions.papers(store, user) if s["slug"] == form["paper"]), None)
         model = form.get("model", "").strip()
-        if not sp or not re.fullmatch(r"[a-zA-Z0-9 ._+:/-]{0,60}", model):
+        if not sp or sp["label"] in proposals.wlf.SECTIONS or not re.fullmatch(r"[a-zA-Z0-9 ._+:/-]{0,60}", model):
             raise ValueError
         now = time.time()
         db.execute("DELETE FROM mcp_keys WHERE expires<=?", (now,))
@@ -180,7 +180,7 @@ def rpc(db, store, token, data):
     if not eligible(user) or not db.execute("SELECT 1 FROM accounts WHERE id=? AND NOT pending", (uid,)).fetchone():
         return 403, {}
     sp = dict(contributions.papers(store, user)).get(project)
-    if not sp or sp["slug"] != slug:
+    if not sp or project in proposals.wlf.SECTIONS or sp["slug"] != slug:
         return 403, {}
     if db.execute("SELECT count(*) FROM mcp_events WHERE ref=? AND at>?", (ref, now-60)).fetchone()[0] >= 30:
         return 429, {}
@@ -264,7 +264,7 @@ def panel(store, user, t, form, host):
 
     page = '<section id="agents" lang="en" dir="ltr"><h2>' + t("Your MCP agents") + '</h2>'
     options = "".join(f'<option value="{escape(sp["slug"])}">{escape(label)}</option>'
-                      for label, sp in contributions.papers(store, user))
+                      for label, sp in contributions.papers(store, user) if label not in proposals.wlf.SECTIONS)
     if options:
         fields = ('<input type="hidden" name="op" value="issue"><label>' + t("Read released paper") +
                   '<select name="paper">' + options + '</select></label><label>' + t("Model (optional)") +

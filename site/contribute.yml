@@ -502,10 +502,10 @@ en:
     none: "No paper is open for contributions yet."
   wlf:
     h: "The propaganda paper (Woman, Life, Freedom)"
-    "off": "This paper is not open for contributions. It is a study of real accounts on Persian Twitter, and protecting the people in it comes first. You can read it and its method."
-    on_intro: "Part of this paper's text is open to invited contributors. The rest stays closed to protect the people in the study."
+    "off": "You can open an issue or suggest a change to the paper. Only the author can accept changes. Raw data and access requests stay private."
+    on_intro: "Suggest changes to the paper in a private copy."
     open_h: "Open for changes"
-    open: ["The introduction, the background chapters and the discussion: the prose only", "Figure captions"]
+    open: ["The paper and its chapters", "References and figure captions"]
     closed_h: "Never open"
     closed: ["Tweets and their text", "Handles and account names", "Any table or figure with data about single accounts", "The data set itself"]
     rule: "A proposed change that names an account, a handle or quotes a tweet is refused before it is stored."
