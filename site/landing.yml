@@ -55,11 +55,12 @@ home:
     problem: What keeps science closed?
     gap: Most problems with a paper are found after it is published, and they are recorded somewhere else.
     here: Here
+    records_link: Search the records
     walls:
       - [Behind a paywall, Many papers cost money to read., Every paper is free to read.]
       - [Behind a degree, Even a free paper is written for specialists., Each idea is explained at your level.]
       - [Problems stay in papers, "To know whether a claim still holds, you have to read the papers that came after it.", "An error is reported on the paragraph itself, so the next reader sees it."]
-      - [Failures leave no trace, Rejected papers and failed experiments rarely leave a public record., A closed issue keeps its reason in public. A record of failed experiments is planned.]
+      - [Failures leave no trace, Rejected papers and failed experiments rarely leave a public record., Projects keep a searchable record of what they tried and why it didn’t work., dead-ends]
     demo: Correction demo
     change: Follow one sentence.
     explain: Compare the draft with its source. The edit, decision and release below are examples.
@@ -126,11 +127,12 @@ home:
     problem: چه چیزی علم را بسته نگه می‌دارد؟
     gap: بیشتر ایرادهای یک مقاله پس از انتشارش پیدا می‌شوند و جای دیگری ثبت می‌شوند.
     here: اینجا
+    records_link: جست‌وجو در گزارش‌ها
     walls:
       - [پشت دیوار پرداخت, خواندن بسیاری از مقاله‌ها پول می‌خواهد., خواندن همهٔ مقاله‌ها رایگان است.]
       - [پشت دیوار مدرک, حتی مقالهٔ رایگان هم برای متخصصان نوشته شده است., هر ایده در سطح شما توضیح داده می‌شود.]
       - [ایرادها در مقاله‌ها می‌مانند, برای اینکه بدانید ادعایی هنوز درست است، باید مقاله‌های بعدی را هم بخوانید., خطا روی همان بند گزارش می‌شود تا خوانندهٔ بعدی آن را ببیند.]
-      - [شکست‌ها ردّی نمی‌گذارند, مقاله‌های ردشده و آزمایش‌های ناموفق کمتر سابقهٔ عمومی دارند., دلیل بسته شدن هر گزارش خطا علنی می‌ماند. ثبت آزمایش‌های ناموفق در برنامه است.]
+      - [شکست‌ها ردّی نمی‌گذارند, مقاله‌های ردشده و آزمایش‌های ناموفق کمتر سابقهٔ عمومی دارند., پروژه‌ها راه‌هایی را که آزموده‌اند و دلیل بی‌نتیجه ماندن آن‌ها را ثبت می‌کنند. این گزارش‌ها قابل جست‌وجو هستند., dead-ends]
     demo: نمونه‌ای از اصلاح متن
     change: سرگذشت یک جمله را دنبال کنید.
     explain: پیش‌نویس را با منبعش مقایسه کنید. تغییر متن، تصمیم نویسنده و انتشار نسخهٔ تازه در اینجا فرضی‌اند.

@@ -1,0 +1,127 @@
+# AI draft, not reviewed by a person. Summaries of the dropped explorations.
+- tried: Numbering projects in order
+  why: A short number would make each project easy to name.
+  happened: The author found that a number would mean little in a collection of a million ideas.
+  rules_out: Using a sequence number as the name readers have to remember.
+  who: Project author
+  date: '2026-12-09'
+  evidence: [/en/explorations/#e-003]
+  ai_draft: true
+  fa:
+    tried: شماره‌گذاری پروژه‌ها به‌ترتیب
+    why: قرار بود با یک شمارهٔ کوتاه بتوان به هر پروژه اشاره کرد.
+    happened: به نظر نویسنده در میان یک میلیون ایده، شماره به‌تنهایی معنای چندانی ندارد.
+    rules_out: اینکه خواننده برای به خاطر سپردن نام پروژه باید شماره‌اش را حفظ کند.
+    who: نویسندهٔ پروژه
+- tried: Six layers of detail and then a grid
+  why: A common layout would help people find the right level of detail in any project.
+  happened: The layout put the structure of the project ahead of the idea readers came to understand.
+  rules_out: Making readers choose a level before they see the main idea.
+  who: Project author and AI planner
+  date: '2026-12-09'
+  evidence: [/en/explorations/#e-002]
+  ai_draft: true
+  fa:
+    tried: شش لایهٔ جزئیات و سپس یک جدول
+    why: با قالبی مشترک هر کس می‌توانست سطح مناسب خود را در هر پروژه پیدا کند.
+    happened: ساختار پروژه پیش از ایده‌ای می‌آمد که خواننده می‌خواست بفهمد.
+    rules_out: واداشتن خواننده به انتخاب سطح پیش از دیدن ایدهٔ اصلی.
+    who: نویسندهٔ پروژه و برنامه‌ریز هوش مصنوعی
+- tried: A tab for each reading level
+  why: People could switch between explanations written for different audiences.
+  happened: The author found that clicking through the short versions was tedious.
+  rules_out: Relying on a series of tabs as the only introduction.
+  who: Project author
+  date: '2026-12-09'
+  evidence: [/en/explorations/#e-004]
+  ai_draft: true
+  fa:
+    tried: یک زبانه برای هر سطح مطالعه
+    why: خواننده می‌توانست میان توضیح‌های مناسب مخاطبان مختلف جابه‌جا شود.
+    happened: نویسنده ورق زدن نسخه‌های کوتاه را خسته‌کننده یافت.
+    rules_out: تکیه بر چند زبانه به‌عنوان تنها راه آشنایی با موضوع.
+    who: نویسندهٔ پروژه
+- tried: Copying the site by hand for Persian readers
+  why: A second set of pages would make the site available in Persian.
+  happened: The copy left parts of the site poorly localized. The team moved to translation files.
+  rules_out: Maintaining this translation by hand as a separate copy of the site.
+  who: Project author
+  date: '2026-12-09'
+  evidence: [/en/explorations/#e-005]
+  ai_draft: true
+  fa:
+    tried: رونویسی دستی سایت برای خوانندگان فارسی‌زبان
+    why: با مجموعهٔ دومی از صفحه‌ها سایت به فارسی هم در دسترس قرار می‌گرفت.
+    happened: بخش‌هایی از نسخهٔ فارسی خوب بومی‌سازی نشد و گروه به پرونده‌های ترجمه روی آورد.
+    rules_out: نگهداری دستی ترجمه در نسخه‌ای جدا از سایت.
+    who: نویسندهٔ پروژه
+- tried: Decorative pictures and a silent slideshow
+  why: The aim was to make the project easier to explain and share.
+  happened: The author found the pictures added little and wanted narration for the slides.
+  rules_out: Counting silent slides as a narrated explanation.
+  who: Project author
+  date: '2026-12-09'
+  evidence: [/en/explorations/#e-006]
+  ai_draft: true
+  fa:
+    tried: تصویرهای تزئینی و نمایش اسلاید بی‌صدا
+    why: هدف این بود که توضیح و به اشتراک گذاشتن پروژه آسان‌تر شود.
+    happened: نویسنده تصویرها را کم‌فایده دید و برای اسلایدها روایت صوتی خواست.
+    rules_out: به حساب آوردن اسلاید بی‌صدا به‌عنوان توضیح همراه با روایت.
+    who: نویسندهٔ پروژه
+- tried: A separate reading view for learning
+  why: A simpler page could help people who read on a phone.
+  happened: The author judged that maintaining two ways to read the same material made the design harder to follow.
+  rules_out: Sending phone readers to a separate version of the same pages.
+  who: Project author
+  date: '2026-12-09'
+  evidence: [/en/explorations/#e-007]
+  ai_draft: true
+  fa:
+    tried: نمای جداگانه برای یادگیری
+    why: صفحه‌ای ساده‌تر می‌توانست به کسانی که با تلفن می‌خوانند کمک کند.
+    happened: به نظر نویسنده وجود دو راه برای خواندن یک مطلب، طراحی را پیچیده‌تر کرد.
+    rules_out: فرستادن خوانندگان تلفن همراه به نسخهٔ جداگانه‌ای از همان صفحه‌ها.
+    who: نویسندهٔ پروژه
+- tried: A single grid of project cards
+  why: Readers could see the projects at a glance and open one.
+  happened: The author pointed out that browsing one grid would become impractical with ten thousand projects.
+  rules_out: Showing every project at once as the collection grows.
+  who: Project author
+  date: '2026-12-09'
+  evidence: [/en/explorations/#e-008]
+  ai_draft: true
+  fa:
+    tried: چیدن کارت همهٔ پروژه‌ها کنار هم
+    why: خواننده می‌توانست پروژه‌ها را یکجا ببیند و یکی را باز کند.
+    happened: نویسنده اشاره کرد که مرور چنین صفحه‌ای با ده هزار پروژه عملی نیست.
+    rules_out: نمایش هم‌زمان همهٔ پروژه‌ها با بزرگ شدن مجموعه.
+    who: نویسندهٔ پروژه
+- tried: Listing projects in the wiki sidebar
+  why: Readers could move between projects from any article.
+  happened: The author found that a project list did not belong in the article menu.
+  rules_out: Using the wiki menu as the project directory.
+  who: Project author
+  date: '2026-12-09'
+  evidence: [/en/explorations/#e-009]
+  ai_draft: true
+  fa:
+    tried: فهرست پروژه‌ها در نوار کناری ویکی
+    why: خواننده می‌توانست از هر مقاله به پروژه‌های دیگر برود.
+    happened: به نظر نویسنده فهرست پروژه‌ها در منوی مقاله جایی نداشت.
+    rules_out: استفاده از منوی ویکی به‌عنوان فهرست پروژه‌ها.
+    who: نویسندهٔ پروژه
+- tried: A static map of ideas
+  why: A diagram could show the links between ideas and projects.
+  happened: Readers could not search the map or zoom in to follow a connection.
+  rules_out: A static picture as the only way to explore those links.
+  who: Project author
+  date: '2026-12-09'
+  evidence: [/en/explorations/#e-013]
+  ai_draft: true
+  fa:
+    tried: نقشهٔ ثابت ایده‌ها
+    why: یک نمودار می‌توانست پیوند میان ایده‌ها و پروژه‌ها را نشان دهد.
+    happened: خواننده نمی‌توانست در نقشه جست‌وجو کند یا برای دنبال کردن پیوندی بزرگ‌نمایی کند.
+    rules_out: استفاده از تصویر ثابت به‌عنوان تنها راه بررسی پیوندها.
+    who: نویسندهٔ پروژه

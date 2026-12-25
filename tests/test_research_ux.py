@@ -118,7 +118,7 @@ class Research(unittest.TestCase):
                 direct, _ = subjects(graph, graph, slug)
                 expected = {'/en/problems/'+ref.split('/')[1]+'/':graph[ref]['title']
                             for ref in direct if ref.startswith('problem/')}
-                nav = pp.tabs(slug, None)
+                nav = pp.tabs(slug, '/git/osos/' + slug, '/git/osos/' + slug + '/commits/branch/main')
                 header = soup(pp.home_body(slug, self.entries[slug], self.entries,
                                            '/fixture', row, nav)).select_one('.project-summary')
                 card = soup(pp.card_html(row, pp.STR['en']))

@@ -1,0 +1,27 @@
+#dead-ends{max-width:54rem;padding:1.75rem 1rem;overflow-wrap:anywhere}
+#dead-ends [hidden]{display:none}
+#dead-ends header,.meta,#dead-ends footer,.barline{color:var(--muted);font-size:.92rem}
+#dead-ends h1{font-size:clamp(2rem,5vw,2.8rem);line-height:1.2;color:var(--text);margin:.55rem 0}
+#dead-ends header p{font-size:1.13rem;color:var(--text);margin:0 0 1.4rem}
+#dead-ends form{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:.8rem}
+#dead-ends label{min-width:0;font-size:.95rem;font-weight:600}
+#dead-ends :is(input,select,button){border:1px solid var(--muted);border-radius:.5rem;
+  color:var(--text);background:var(--panel);font:inherit;min-height:46px;padding:.5rem .75rem}
+#dead-ends :is(input,select){display:block;width:100%;margin-top:.25rem;font:inherit;font-weight:400;text-overflow:ellipsis}
+#dead-ends button:hover{background:var(--accent-bg)}
+#dead-ends button:disabled{opacity:.55;cursor:default}
+#dead-ends .barline,.pager{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;margin:1rem 0}
+#dead-ends article{border:1px solid var(--line);border-inline-start:4px solid var(--accent);
+  background:var(--panel);border-radius:.7rem;padding:clamp(1rem,3vw,1.5rem);margin-bottom:1rem}
+#dead-ends h2{font-size:1.35rem;line-height:1.35;margin:.5rem 0 1rem}
+#dead-ends dl{display:grid;grid-template-columns:11rem 1fr;gap:.7rem 1rem}
+#dead-ends dt{font-weight:620}
+#dead-ends dd{margin:0}
+#dead-ends footer{border-top:1px solid var(--line);padding-top:.75rem}
+@media(max-width:640px){
+  #dead-ends{padding-top:1rem}
+  #dead-ends form{grid-template-columns:1fr auto;gap:.55rem}
+  #dead-ends label:first-child{grid-column:span 2}
+  #dead-ends dl{display:block}
+  #dead-ends dt{margin-top:.65rem}
+}

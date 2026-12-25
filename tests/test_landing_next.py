@@ -192,7 +192,7 @@ class LandingNext(unittest.TestCase):
                          ["h1", "h2"] + ["h3"] * 4 + ["h2"] + ["h3"] * 5 + ["h2"] + ["h3"] * 3 + ["h2"] + ["h3"] * 4 + ["h2"] + ["h3"] * 3)
         self.assertFalse(self.doc.select('main [hidden], [tabindex]:not([tabindex="-1"])'))
         self.assertEqual([a["href"] for a in self.doc.select("main a")], [
-            "#check", landing.PAPER + "#p-3-42", landing.PAPER + "#p-3-42",
+            "#check", landing.PAPER + "#p-3-42", "/en/dead-ends/", landing.PAPER + "#p-3-42",
             landing.DOI, landing.PAPER + "versions/", landing.LESSON + "#the-short-answer",
             "/en/video/osos-pilot-layman/", "/en/learn/", *(f"/en/problems/{slug}/" for slug in landing.problems.ROOTS),
             "/en/problems/", "#check", "/git/osos/osos/projects/1", "/en/contribute/", "/en/how-it-works/"])

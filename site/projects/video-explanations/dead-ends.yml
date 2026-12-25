@@ -1,0 +1,29 @@
+# AI draft, not reviewed by a person. Both rejected first versions in videos.yml.
+- tried: Opening the introduction with one study
+  why: The first video used a concrete example to introduce the project in 59 seconds.
+  happened: The author rejected the cut and asked for a longer introduction that starts with open science and the platform.
+  rules_out: Using those four scenes on their own as the introduction.
+  who: Project author
+  date: '2026-12-11'
+  evidence: [/en/video/osos-pilot-layman/#vp-ver-h]
+  ai_draft: true
+  fa:
+    tried: آغاز ویدیوی معرفی با یک پژوهش
+    why: در ویدیوی اول با یک مثال واقعی پروژه در ۵۹ ثانیه معرفی می‌شد.
+    happened: نویسنده این نسخه را رد کرد و معرفی طولانی‌تری خواست که با علم باز و خود سایت شروع شود.
+    rules_out: استفاده از همان چهار صحنه به‌تنهایی برای معرفی پروژه.
+    who: نویسندهٔ پروژه
+- tried: An eleven-scene introduction to unconscious thinking
+  why: The video explored how mental shortcuts can make people susceptible to persuasion.
+  happened: After hearing the preview, the author found the language too hesitant. The team rewrote the script in seven scenes.
+  rules_out: Releasing the first script as the introduction to this topic.
+  who: Project author
+  date: '2026-12-13'
+  evidence: [/en/video/propaganda-a-unconscious/#vp-ver-h]
+  ai_draft: true
+  fa:
+    tried: معرفی تفکر ناخودآگاه در یازده صحنه
+    why: ویدیو بررسی می‌کرد که میان‌برهای ذهنی چگونه می‌توانند افراد را در برابر اقناع آسیب‌پذیر کنند.
+    happened: نویسنده پس از شنیدن پیش‌نمایش، لحن را بیش از حد مردد دانست. گروه متن را در هفت صحنه بازنویسی کرد.
+    rules_out: انتشار متن اول برای معرفی این موضوع.
+    who: نویسندهٔ پروژه

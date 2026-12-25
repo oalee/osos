@@ -22,25 +22,25 @@ total:
   subscription_eur: 140
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 1116.0
-  ai_covered_eur: 1028.1
+  ai_covered_usd: 1116.71
+  ai_covered_eur: 1028.75
   money_spent_eur_excl_server: 766.44
-  tokens: 2839959507
-  requests: 21417
+  tokens: 2842666514
+  requests: 21432
   server_eur: null
 reconciliation:
   ai_usage_yml:
-    requests: 21417
-    tokens: 2839959508
-    cost_usd: 1116.0
+    requests: 21432
+    tokens: 2842666515
+    cost_usd: 1116.71
     api_usd: 0
-    covered_usd: 1116.0
+    covered_usd: 1116.71
   tasks_yml:
-    requests: 21417
-    tokens: 2839959507
-    cost_usd: 1116.0
+    requests: 21432
+    tokens: 2842666514
+    cost_usd: 1116.71
     api_usd: 0.0
-    covered_usd: 1116.0
+    covered_usd: 1116.71
   match: true
   note: ai-usage.yml is written by `tokens`; a difference means the transcripts grew between the two runs. Run `tokens` then `tasks` together.
   author_minutes_total: 1163.3
@@ -348,13 +348,13 @@ projects:
 - tickets: 76
   author_minutes: 1086.2
   author_eur: 585.0
-  tokens_total: 2716569774
-  requests: 20656.0
+  tokens_total: 2719276781
+  requests: 20671.0
   subscription_eur: 140
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 1077.11
-  ai_covered_eur: 992.27
+  ai_covered_usd: 1077.82
+  ai_covered_eur: 992.92
   server_eur: null
   total_eur_excl_server: 725.0
   paid_by:
@@ -469,19 +469,19 @@ tasks:
   author_minutes: 723.6
   author_eur: 389.67
   tokens:
-    input: 8390
+    input: 8424
     cache_write_5m: 0
-    cache_write_1h: 6399784
-    cache_read: 618689887
-    output: 1851235
-  tokens_total: 626949296
-  requests: 3447.0
+    cache_write_1h: 6410355
+    cache_read: 621381879
+    output: 1855645
+  tokens_total: 629656303
+  requests: 3462.0
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 211.9945
-  ai_covered_eur: 195.2966
+  ai_covered_usd: 212.7058
+  ai_covered_eur: 195.9519
   list_usd_direct: 0.0
-  list_usd_coordinator_estimate: 211.9945
+  list_usd_coordinator_estimate: 212.7058
   server_eur: null
   agents: 0
   models:

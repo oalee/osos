@@ -14,6 +14,7 @@
   "record_owners": {},
   "project_join_projects": [],
   "features": {
+    "dead_end_proposals": false,
     "record_proposals": false,
     "reviewers": false,
     "ai_review": false,

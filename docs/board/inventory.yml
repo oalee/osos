@@ -5313,6 +5313,23 @@
   type: task
   iteration: 2026-W52
   priority: p1
+- id: DEAD-ENDS
+  title: Keep a record of what did not work
+  goal: Let people search failed experiments, rejected approaches and public reasons for declining proposals.
+  why: A team can check earlier evidence before repeating an unsuccessful approach.
+  owner: codex
+  area: contribute
+  kind: build
+  milestone: Researcher pull requests
+  status: in-review
+  links:
+  - I-066
+  - docs/design/product.md
+  done-when: Check project counts, search in both languages, evidence links, private review, owner acceptance and
+    removal of public reasons when a proposal becomes private.
+  type: task
+  iteration: 2026-W52
+  priority: p1
 - id: PAPER-REPO
   title: Read a paper, raise an issue and propose a change
   goal: Connect each paper to public issues, proposals, history, source files and credited people.
@@ -5345,5 +5362,22 @@
   done-when: Check the member journey through author acceptance, deny access to data and requests, and verify the
     full history passes privacy checks before mirroring.
   type: task
+  iteration: 2026-W52
+  priority: p1
+- id: EVERY-REPO
+  title: Connect every paper and project to its source and history
+  goal: Give readers the same route to issues, proposals, edits, files and people on every public paper.
+  why: Researchers need to see what changed and where to contribute.
+  owner: codex
+  area: infra
+  kind: build
+  milestone: Researcher pull requests
+  status: in-review
+  links:
+  - I-069
+  - docs/design/product.md
+  done-when: Reject missing repositories, unknown mirrors and broken paper tabs. Verify source and history on projects
+    and both languages of the design paper.
+  type: feature
   iteration: 2026-W52
   priority: p1

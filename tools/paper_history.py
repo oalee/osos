@@ -154,7 +154,7 @@ def history(root, source, draft=None, parse=snapshot):
     for sha, day, author, message in reversed(commits):
         raw = git('show', sha.strip() + ':' + filename)
         # Withhold the old label before computing diffs, preserving paragraph credit.
-        if filename == 'site/projects/osos/osos-paper.md':
+        if parse is myst_snapshot:
             raw = OLD_LABEL.sub('…', raw)
         current = parse(raw, draft, secrets)
         if [b[2] for b in current] == [b[2] for b in previous]:

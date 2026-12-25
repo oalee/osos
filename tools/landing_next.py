@@ -118,8 +118,10 @@ def page(words, paragraph, counts, lang="en"):
     levels = "".join(f'''<li><h3>{escape(level)}</h3><blockquote>{left}{escape(quote)}{right}</blockquote>
         {f'<small>{t["attribution"]}</small>' if i == 2 else ""}</li>'''
         for i, (level, quote) in enumerate(words["levels"]))
+    records_link = f'<a href="/{lang}/dead-ends/">{t["records_link"]}</a>'
     walls = "".join(f'''<li><h3>{escape(name)}</h3><p>{escape(today)}</p>
-        <p class="here"><b>{t["here"]}:</b> {escape(here)}</p></li>''' for name, today, here in words["walls"])
+        <p class="here"><b>{t["here"]}:</b> {escape(here)}{(" " + records_link) if link == ["dead-ends"] else ""}</p></li>'''
+        for name, today, here, *link in words["walls"])
     events = "".join(f'''<li><strong>{escape(when)}</strong><h3>{escape(who)}</h3>
         <p>{escape(what)}</p></li>''' for when, who, what in words["events"])
     return f'''<!doctype html>

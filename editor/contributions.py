@@ -178,7 +178,7 @@ def admit(db, user, label, kind, payload, error, *, parent=None, record_cfg=None
     first = not approved
     # Admission is per proposal. Only the server can attach a revision to
     # an already admitted proposal on the same private branch.
-    held = first or kind.startswith("discussion") or kind in ("error", "project-start") or (kind == "proposal" and parent is None)
+    held = first or kind.startswith("discussion") or kind in ("error", "project-start", "dead-end") or (kind == "proposal" and parent is None)
     if record_cfg is not None:
         first = held = hold_record
     elif kind == "record":

@@ -184,6 +184,90 @@ def stamp(store, user, fid, change, parts):
     return hmac.digest(store.secret.encode(), json.dumps(data).encode(), "sha256").hex()
 
 
+def decline_stamp(store, fid, change, rows):
+    # A previous explanation must disappear if a decision is undone and made again.
+    data = [fid, change["id"], change.get("head"), [(r["id"], r.get("closed")) for r in rows]]
+    return hmac.digest(store.secret.encode(), json.dumps(data).encode(), "sha256").hex()
+
+
+def public_reason(store, paper, change, threads):
+    """An author writes a public explanation separately. Never fall back to reviewer notes."""
+    note = change.get("public_decline") or {}
+    text = note.get("reason", "")
+    fid = paper["label"] + "/" + paper["doc"]
+    if (not text or not change.get("head") or proposals.outcome(threads, change)[0] != "declined"
+            or note.get("revision") != decline_stamp(store, fid, change, proposals.parts(threads, change))
+            or not published(store, paper, change, threads)
+            or not store.privacy_ready() or store.privacy_warn(text)):
+        return ""
+    from say import record_pages
+    return text if record_pages.safe(text) and len(text) <= 300 else ""
+
+
+def public_declines(store, lang, error):
+    """Render only currently readable proposals. No private data enters a static release."""
+    if not all(features.enabled(store.cfg, key) for key in ("public_copies", "proposal_pages")):
+        return []
+    from collections import Counter
+    import dead_end_proposals as dead
+    result = []
+    with store.lock:
+        for label, paper in store.review_papers.items():
+            slug = paper["slug"]
+            project = store.projects.get(label, slug)
+            if (project not in dead.projects() or not dead.project_join.allowed_project(store, project)
+                    or paper.get("kind") != "paper"):
+                continue
+            try:
+                reader = paper_reader(store, None, slug, error)
+            except error:
+                continue
+            threads = store.threads.load(reader.fid)
+            numbers = Counter(t.get("number") for t in threads.values() if t.get("kind") == "change")
+            for item in threads.values():
+                if item.get("kind") != "change" or not item.get("public_decline"):
+                    continue
+                number = item.get("number")
+                if type(number) is not int or not 1 <= number <= 9999999999 or numbers[number] != 1:
+                    continue
+                if reason := public_reason(store, paper, item, threads):
+                    day = max(r["closed"] for r in proposals.parts(threads, item))[:10]
+                    row = dict(tried=item["title"], reason=reason, who=item["author"], date=day,
+                               evidence=[f"/edit/{lang}/papers/{slug}/changes/{number}/"],
+                               ai_draft=item.get("made_by") == "ai")
+                    title = dead.records.title(project, dead.projects()[project], lang)
+                    result.append(dict(project=project, html=dead.records.article(project, title, row, lang, decline=True)))
+    return result
+
+
+def explain_decline(store, user, fid, threads, change, role, data, error, require_decider):
+    require_decider(user, fid)
+    paper = store.review_papers[fid.partition("/")[0]]
+    if (role != "author" or user["id"] == change["uid"] or features.identity(user).test
+            or proposals.outcome(threads, change)[0] != "declined"
+            or not published(store, paper, change, threads)):
+        raise error(403, "Unavailable")
+    rows = proposals.parts(threads, change)
+    revision = decline_stamp(store, fid, change, rows)
+    expected = stamp(store, user, fid, change, rows) + revision
+    if not hmac.compare_digest(expected.encode(), data.get("revision", "").encode()):
+        raise error(409, "Reload the proposal.")
+    from say import record_pages
+    text = data.get("reason", "").strip()
+    if (not 1 <= len(text) <= 300 or not record_pages.safe(text) or not any(c.isalnum() for c in text)
+            or not store.privacy_ready() or store.privacy_warn(text)):
+        raise error(422, "Check the public reason.")
+
+    def update(th):
+        current = th[change["id"]]
+        if (current.get("public_decline", {}).get("revision") == revision or
+                decline_stamp(store, fid, current, proposals.parts(th, current)) != revision):
+            raise error(409, "Reload the proposal.")
+        current["public_decline"] = dict(reason=text, revision=revision)
+
+    store.threads.update(fid, update, store.nm(user, fid), "Explain a public decline")
+
+
 def scheduled_decision(store, fid, change, rows):
     # The inbox imports the proposal routes during server startup.
     import decisions
@@ -191,6 +275,8 @@ def scheduled_decision(store, fid, change, rows):
 
 
 def act(store, user, fid, threads, change, role, data, error, require_decider, *, english=True):
+    if data.get("action") == "explain-decline":
+        return explain_decline(store, user, fid, threads, change, role, data, error, require_decider)
     if data.get("action") == "comment":
         return comment(store, user, fid, threads, change, data, error)
     if note := advice.NOTE_ACTION.fullmatch(data.get("action", "")):
@@ -779,6 +865,18 @@ def render(store, user, lang, slug, fid, threads, change, role, tab, *, linked=N
         linked_threads = threads if private and features.enabled(store.cfg, "proposal_links") else None
         events.extend(discussion_events(change, rows, words, lang == "en",
                                         private=private, threads=linked_threads))
+    if state == "declined" and features.enabled(store.cfg, "public_copies"):
+        paper = store.review_papers[fid.partition("/")[0]]
+        if reason := public_reason(store, paper, change, threads):
+            page += '<p>' + t("Public reason", "دلیل عمومی") + ' · <bdi>' + escape(reason) + '</bdi></p>'
+        elif (role == "author" and lang == "en" and not features.identity(user).test
+              and change.get("public_decline", {}).get("revision") != decline_stamp(store, fid, change, rows)
+              and published(store, paper, change, threads)):
+            revision = stamp(store, user, fid, change, rows) + decline_stamp(store, fid, change, rows)
+            page += (f'<form method="post"><input type="hidden" name="revision" value="{revision}">'
+                     '<label>Explain the decision in the public record. Review notes stay private.'
+                     '<textarea name="reason" required maxlength="300" dir="auto"></textarea></label>'
+                     '<button name="action" value="explain-decline">Publish reason</button></form>')
     if state in ("declined", "accepted", "partial"):
         step(max(r["closed"] for r in rows), status)
     edition = None

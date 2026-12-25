@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from contribution_door import context, error_pilot, live_kinds, notes
 from say import paper_reports
+import paper_catalog
 from strip_critic import strip as strip_marks   # the editor's comments and pending suggestions never reach a built page (workspace slice 2)
 CSS = '<link rel="stylesheet" href="/en/_app/papers.css">'
 START, END = '<!-- research:start -->', '<!-- research:end -->'
@@ -131,10 +132,10 @@ def inline(text):
     return re.sub('\x00(\\d+)\x00', lambda m: keep[int(m.group(1))], text)
 
 
-def evidence_guide(article, guide, lang):
+def evidence_guide(article, guide, lang, url):
     """Resolve the guide against this edition, including the citation in each passage."""
     fa = lang == 'fa'
-    base = notes.PAPER if fa else ''
+    base = url if fa else ''
     paragraphs = re.findall(r'<p id="(p-[a-z0-9-]+)">(.*?)</p>', article, re.S)
     refs = dict(re.findall(r'<p class="rp-ref" id="(ref-\d+)">(.*?)</p>', article, re.S))
 
@@ -301,7 +302,10 @@ def manuscript(text, displayed_draft=None, collect=None):
     return '\n'.join(result)
 
 
-def revision_list(source):
+def revision_list(source, history):
+    # Mirror commits have different hashes from the integration repository.
+    if not history.startswith("/git/osos/osos/"):
+        return link(history, "View revision history")
     filename = source.relative_to(ROOT).as_posix()
     log = subprocess.check_output(['git', 'log', '--extended-regexp', '--invert-grep', '--grep=^Change: (request|comment|suggest|marks|raise|discuss|withdraw|copy)', '--format=%H %as', '--', filename],
                                   cwd=ROOT, text=True)
@@ -415,7 +419,7 @@ def hub(dist, slug, p, lang, videos, allowed, article="", back=""):
                     continue
                 title = record['title']
                 if fa and edition == 'fa':
-                    title = f'{brand.FA} چیست و چرا؟' if key == 'osos-pilot-layman' else title
+                    title = brand.expand(artifact.get('title_fa', title))
                 label += ' · ' + title
             levels = artifact['levels']
             if not levels or not set(levels) <= {'new', 'background', 'expert'}:
@@ -468,51 +472,50 @@ def hub(dist, slug, p, lang, videos, allowed, article="", back=""):
 <option value="background">{tr('Some background','آشنا با موضوع')}</option>
 <option value="expert">{tr('Expert','متخصص')}</option></select></label>
 <ul>{''.join(row for _, row in rows)}</ul>'''
-    if not fa and p['url'] == notes.PAPER:
-        # The versions hook fills the static slot only once the numbered files exist.
+    # MyST supplies its own table of contents. Standalone manuscripts get
+    # chapter controls here. Both use the same summary and repository header.
+    short = strip = ''
+    summary = esc(p[tr('summary', 'summary_fa')])
+    if article:
         headings = re.findall(r'<h2 id="(s-[a-z0-9-]+)">(.*?)</h2>', article)
         contents = ''.join(f'<li><a href="#{key}">{text}</a></li>' for key, text in headings)
         lay = link('#s-lay-summary', READING['lay_summary']) if 's-lay-summary' in dict(headings) else ''
         short = '<a class="rp-shortcut" href="#s-lay-summary">In short</a>' if lay else ''
         navigation = navigation.replace('#reading', '#s-abstract') if 'id="s-abstract"' in article else navigation
-        return f'''{navigation}<section class="rp-hub" lang="en" dir="ltr">
-<link rel="stylesheet" href="/en/_app/paper-versions.css">
-<div id="paper-summary"><p class="rp-abstract" id="p-summary-1"><strong>{esc(READING['claims'])}</strong> {esc(READING['claim'])}</p>{short}</div>
-{bar}
-<details class="rp-about"><summary>{esc(READING['about'])}</summary>
-{back}
-<div class="rp-explore">{lay}{related}</div>
-<div id="paper-versions"><span data-pdf="{pdf}">{esc(READING['untagged'])}</span></div>
-<p class="rp-editions">{esc(READING['citation_help'])}</p>
+        strip = f'''<nav class="read-strip" aria-label="{esc(READING['contents'])}">
+<details class="rp-contents"><summary>{esc(READING['contents'])}</summary><ol>{contents}</ol></details>
+<progress hidden max="100" aria-label="{esc(READING['progress'])}"></progress></nav>'''
+        reading = ''
+        versions = f'<span data-pdf="{pdf}">{esc(READING["untagged"])}</span>'
+        context_html = f'''<p class="rp-editions">{esc(READING['citation_help'])}</p>
 <div class="rp-explore">
 <details class="rp-more"><summary>{esc(READING['formats'])}</summary>
 {chooser}</details>
 {follow}{twin_link}</div>
 {participation_note(p['url'])}
-<p>{esc(p['summary'])}</p>
-<!--paper-context-->
-</details>
-</section>{reader}
-<nav class="read-strip" aria-label="{esc(READING['contents'])}">
-<details class="rp-contents"><summary>{esc(READING['contents'])}</summary><ol>{contents}</ol></details>
-<progress hidden max="100" aria-label="{esc(READING['progress'])}"></progress></nav>
-<script defer src="/en/_app/papers.js"></script>'''
-    return f'''{navigation}{bar}
+<!--paper-context-->'''
+        more = ''
+        related = f'<div class="rp-explore">{lay}{related}</div>'
+    else:
+        reading = link(text_url, text_label) + draft
+        versions = f'<span data-pdf="{pdf}">{pdf}{tr(": coming later","، در دست تهیه")}</span>'
+        related += ' · ' + twin_link
+        context_html = '<!-- citation -->' + follow + notice
+        more = f'''<details class="rp-more"><summary>{tr('More ways to explore this paper','راه‌های دیگر برای آشنایی با مقاله')}</summary>
+{chooser}
+<p class="rp-meta">{note}</p></details>'''
+    return f'''{navigation}
 <section class="rp-hub" lang="{lang}" dir="{tr('ltr','rtl')}">
 <link rel="stylesheet" href="/en/_app/paper-versions.css">
-<div id="paper-summary"><p class="rp-links" id="p-summary-1"><strong>{tr(READING['claims'],'خلاصه')}</strong><br>{esc(p[tr('summary','summary_fa')])}</p></div>
-{link(text_url, text_label)}{draft}
-<details class="rp-about"><summary>{tr('About this paper','دربارهٔ مقاله')}</summary>
-{related} · {twin_link}
-<div id="paper-versions">
-<span data-pdf="{pdf}">{pdf}{tr(': coming later','، در دست تهیه')}</span></div>
-<!-- citation -->
-{follow}
-{notice}
+<div id="paper-summary"><p class="{'rp-abstract' if article else 'rp-links'}" id="p-summary-1"><strong>{tr(esc(READING['claims']),'خلاصه')}</strong>{' ' if article else '<br>'}{summary}</p>{short}</div>
+{bar}{reading}
+<details class="rp-about"><summary>{tr(esc(READING['about']),'دربارهٔ مقاله')}</summary>
+{back}{related}
+<div id="paper-versions">{versions}</div>
+{context_html}
 </details>
-<details class="rp-more"><summary>{tr('More ways to explore this paper','راه‌های دیگر برای آشنایی با مقاله')}</summary>
-{chooser}
-<p class="rp-meta">{note}</p></details></section>{reader}
+{more}</section>{reader}
+{strip}
 <script defer src="/en/_app/papers.js"></script>'''
 
 
@@ -578,11 +581,7 @@ def build(dist):
     (dist/'en/_app/papers.js').write_bytes((ROOT/'shell/papers.js').read_bytes() + b'\n;\n'
                                            + (ROOT/'shell/paper-repo.js').read_bytes())
     projects = {p['slug']: p for p in read(ROOT/'site/map/graph.yml')['projects']}
-    records = {p.parent.name: read(p) for p in sorted((ROOT/'site/projects').glob('*/paper.yml'))}
-    existing = read(ROOT/'site/map/papers.yml')
-    if records.keys() & existing.keys():
-        raise ValueError('Each project must have one canonical paper view')
-    records.update(existing)
+    records = paper_catalog.records(ROOT)
     questions = {}
     doors_file = dist/'api/doors.json'
     doors = json.loads(doors_file.read_text())
@@ -601,10 +600,12 @@ def build(dist):
                 paper.get('code_url') != '/en/wlf-data/' or
                 {'date', 'pdf', 'code', 'dataset', 'data', 'data_url'} & paper.keys()):
             raise ValueError('Withhold protected paper details')
-        if project.get('blind'):
+        if project.get('blind') or project.get('private') or paper.get('blind') or paper.get('private'):
             raise ValueError('Withhold identity and history for blind projects')
         paper.setdefault('title', project['title'])
-        paper.setdefault('url', f'/en/papers/{slug}/')
+        paper.setdefault('questions', [])
+        if slug != 'wlf-propaganda':
+            paper_catalog.bind(slug, paper, project['repo'])
         paper['project'] = f'/en/projects/{slug}/'
         for item in paper['questions']:
             key = item['slug']
@@ -621,15 +622,8 @@ def build(dist):
         url, title, project = p['url'], p['title'], p['project']
         related = [questions[item['slug']] for item in p['questions']]
         qlinks = ''.join('<li>'+link(q['url'], q['title'])+'</li>' for q in related)
-        info = f'<p class="rp-meta">{esc(p["type"])} · {esc(p["status"])}</p>'
-        if 'source' in p and slug != 'wlf-propaganda':
-            directory = ROOT/'site/projects'/slug
-            source = directory/p['source']
-            base = '/git/osos/osos'
-            folder = directory.relative_to(ROOT).as_posix()
-            p['history'] = f'{base}/commits/branch/main/{folder}'
-            p['code_url'] = url+p['code']
-            p['git'] = f'{base}/src/branch/main/{folder}'
+        directory = ROOT/'site/projects'/slug
+        source = directory/paper_catalog.manuscript(p)
         fa_url = url.replace('/en/', '/fa/')
         fa_title = p['title_fa']
         doors['projects'][slug]['title_fa'] = fa_title
@@ -645,21 +639,17 @@ def build(dist):
         if p.get('history'):
             study.append(('History', p['history']))
         intro = nav(study, project, 'Study')
-        prefix = ''
-        fa_prefix = ''
         back = ''
         article = history_assets = fa_reading = review = ''
         if 'source' in p and slug != 'wlf-propaganda':
             text = strip_marks(source.read_text())
             article = manuscript(text, displayed_draft=label_for(p, False))
-            if url == notes.PAPER:
-                from paper_versions import split_front
-                head, _ = split_front(text)
-                review = review_line(p, head.get('options', {}).get('provenance', {}))
-                back = (f'<div class="rp-back">{link("/en/papers/", READING["papers"])}'
-                        f'{link("/en/projects/", READING["projects"])}{link("/en/questions/", READING["questions"])}'
-                        f'<p class="rp-type">{esc(p["type"])}</p></div>')
-                prefix = info = ''
+            from paper_versions import split_front
+            head, _ = split_front(text)
+            review = review_line(p, head.get('options', {}).get('provenance', {}))
+            back = (f'<div class="rp-back">{link("/en/papers/", READING["papers"])}'
+                    f'{link("/en/projects/", READING["projects"])}{link("/en/questions/", READING["questions"])}'
+                    f'<p class="rp-type">{esc(p["type"])}</p></div>')
             if source.suffix.lower() in ('.md', '.markdown'):
                 import paper_history
                 history_assets = paper_history.build(ROOT, dist, source, p, url)
@@ -668,17 +658,16 @@ def build(dist):
                                   f'<article class="ph-reading" lang="en" dir="ltr">{article}</article></details>')
         elif slug != 'wlf-propaganda' and p.get('history'):
             # Existing MyST pages keep their own reader and translation.
-            source = ROOT/'site/projects'/slug/(url.strip('/').split('/')[-1]+'.md')
             if source.is_file():
                 import paper_history
                 history_assets = paper_history.build(ROOT, dist, source, p, url, paper_history.myst_snapshot)
         en_hub = hub(dist, slug, p, 'en', videos, allowed, article, back)
         fa_hub = hub(dist, slug, p, 'fa', videos, allowed)
-        if url == notes.PAPER and 'id="s-lay-summary"' in article:
+        if 'id="s-lay-summary"' in article and (directory/'in-short.yml').is_file():
             guide = read(directory / 'in-short.yml')
-            fa_hub += evidence_guide(article, guide, 'fa')
+            fa_hub += evidence_guide(article, guide, 'fa', url)
             heading = '<h2 id="s-lay-summary">Lay summary</h2>'
-            article = article.replace(heading, heading + evidence_guide(article, guide, 'en'), 1)
+            article = article.replace(heading, heading + evidence_guide(article, guide, 'en', url), 1)
         cards.append(paper_card(slug, p, 'en', review=review))
         fa_cards.append(paper_card(slug, p, 'fa', summary_link))
         related_html = (f'<details class="rp-links" id="research-questions"><summary>Research questions</summary>'
@@ -687,22 +676,21 @@ def build(dist):
             '<ul>', '<ul lang="en" dir="ltr">')
         if 'source' in p and slug != 'wlf-propaganda':
             for item in p['questions']:
-                if f'id="s-{item["section"]}"' not in article:
+                if 'section' in item and f'id="s-{item["section"]}"' not in article:
                     raise ValueError(f'Missing section for {item["slug"]}')
             article = paragraph_actions(article, url)
-            if url == notes.PAPER:
-                preface, heading, body = article.partition('<h2 id="s-abstract">')
-                if heading and preface.strip():
-                    article = (f'<details class="rp-preface"><summary>{esc(READING["notes"])}</summary>'
-                               f'{preface}</details>{heading}{body}')
+            preface, heading, body = article.partition('<h2 id="s-abstract">')
+            if heading and preface.strip():
+                article = (f'<details class="rp-preface"><summary>{esc(READING["notes"])}</summary>'
+                           f'{preface}</details>{heading}{body}')
             assets = (link(url+p['source'], 'Manuscript')+' · '+link(p['git'],'Source files')+
                       ' · '+link('#revisions','Revisions'))
-            page(dist, url, title, prefix+history_assets+f'<article class="rp-paper">{info}<h1>{esc(title)}</h1>'+
+            page(dist, url, title, history_assets+f'<article class="rp-paper"><h1>{esc(title)}</h1>'+
                  en_hub.replace('</nav>', '</nav>'+review, 1)+f'<div id="reading" data-link="{esc(READING["link"])}" data-label="{esc(READING["permalink"])}">{article}</div>'+
                  related_html+f'<p class="rp-actions">{assets}</p></article>'
-                 f'<section id="revisions"><h2>Revision history</h2>{revision_list(source)}</section>')
-            page(dist, fa_url, fa_title, fa_prefix+f'<h1>{esc(fa_title)}</h1>'+fa_hub+fa_related+history_assets+fa_reading)
-            for name in (p['source'], p['code']):
+                 f'<section id="revisions"><h2>Revision history</h2>{revision_list(source, p["history"])}</section>')
+            page(dist, fa_url, fa_title, f'<h1>{esc(fa_title)}</h1>'+fa_hub+fa_related+history_assets+fa_reading)
+            for name in filter(None, (p['source'], p.get('code'))):
                 target = path(dist, url).parent/name
                 if name.endswith('.md'):
                     target.write_text(public_references(strip_marks((directory/name).read_text())), encoding='utf-8')
@@ -716,16 +704,19 @@ def build(dist):
                     door.pop('reason', None)
             doors['index'][url] = slug
             flat = '/en/'+source.stem+'/'
-            if path(dist,flat).exists():
+            if flat != url and path(dist,flat).exists():
                 path(dist,flat).write_text(f'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url={esc(url)}"><title>{esc(title)}</title>'+link(url,title))
         else:
-            insert(path(dist,url), prefix+history_assets+en_hub+related_html)
-            insert(path(dist,fa_url), fa_prefix+history_assets+fa_hub+fa_related)
+            insert(path(dist,url), history_assets+en_hub+related_html)
+            insert(path(dist,fa_url), history_assets+fa_hub+fa_related)
             if history_assets:
                 paper_history.annotate_myst(dist, url, source)
-            if url == '/en/osos-paper/':
-                target = path(dist, url)
-                target.write_text(reading_anchors(target.read_text()))
+            if slug != 'wlf-propaganda':
+                for route, heading in ((url, title), (fa_url, fa_title)):
+                    target = path(dist, route)
+                    html = re.sub(r'(<h1\b[^>]*>).*?</h1>', lambda m: m[1] + esc(heading) + '</h1>',
+                                  target.read_text(), count=1, flags=re.S)
+                    target.write_text(reading_anchors(html))
         # Current project homes already link the reader, questions and repository.
         # Keep the older navigation for archived shells and standalone reader builds.
         home = path(dist, project)
@@ -756,7 +747,7 @@ def build(dist):
         for slug, item in q['papers']:
             p = records[slug]
             target = p['url'] + (f'#s-{item["section"]}' if 'section' in item else '')
-            if item['slug'] == 'testing-revisions' and item.get('open'):
+            if item.get('open'):
                 experiment = '<p class="rp-experiment">'+link(target, READING['experiment'])+'</p>'
             label = 'Open question' if item.get('open') else p['type']
             summary_url = p['url'].replace('/en/', '/fa/') + '#paper-summary'

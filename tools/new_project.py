@@ -4,10 +4,11 @@
 Usage: python3 tools/new_project.py --title "Plain title" --summary "What and why" [--topics a,b] [--status idea] [--slug x] [--by "name"]
 
 Creates site/projects/<slug>/<slug>.md (the project page, with project.yml-style front matter),
-registers it in site/map/graph.yml, site/myst.yml (hidden page) and site/projects.md.
+adds a short README and registers the project, hidden page and forge mirror.
 Prints the slug. Nothing is published until ./publish.sh runs (the coordinator or the dashboard does that).
 """
 import argparse, datetime, json, re, sys
+import yaml
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -44,14 +45,22 @@ def main():
     topics_block = "".join("\n    - " + t for t in topics) if topics else " []"
     d = SITE / "projects" / slug
     graph = (SITE / "map" / "graph.yml").read_text()
-    if d.exists() or re.search(rf"\{{slug: {re.escape(slug)},", graph):
+    mirrors = ROOT / "projects/repos.yml"
+    catalog = mirrors.read_text()
+    projects = yaml.safe_load(graph)["projects"]
+    if d.exists() or slug in (yaml.safe_load(catalog) or {}) or any(p["slug"] == slug for p in projects):
         sys.exit(f"a project with slug '{slug}' already exists")
+    myst = (SITE / "myst.yml").read_text()
+    anchor = '        - title: "Proposals"\n'
+    if anchor not in myst or "project_links:\n" not in graph:
+        sys.exit("could not find the project insertion points")
     today = datetime.date.today().isoformat()
     d.mkdir(parents=True)
+    (d / "README.md").write_text(f"# {title}\n\n{summary}\n")
     (d / f"{slug}.md").write_text(f"""---
 title: {q(title)}
 project:
-  slug: {slug}
+  slug: {q(slug)}
   status: {o.status}
   topics:{topics_block}
   opened: {today}
@@ -81,19 +90,13 @@ This project was just opened. Everything on this page can change; every change i
     for f in sorted(tpl.iterdir()):
         body = f.read_text().replace("{title}", title.replace(chr(34), chr(92) + chr(34))).replace("{by}", o.by)
         (d / f.name.replace("SLUG", slug)).write_text(body)
-    entry = (f"  - {{slug: {slug}, page: {q(f'projects/{slug}/{slug}.md')}, title: {q(title)}, "
-             f"status: {o.status}, repo: null, goal: {q(summary[:300])}, topics: {json.dumps(topics)}}}\n")
+    entry = (f"  - {{slug: {q(slug)}, page: {q(f'projects/{slug}/{slug}.md')}, title: {q(title)}, "
+             f"status: {o.status}, repo: osos/{slug}, goal: {q(summary[:300])}, topics: {json.dumps(topics)}}}\n")
     graph = graph.replace("project_links:\n", entry + "project_links:\n", 1)
     (SITE / "map" / "graph.yml").write_text(graph)
-    myst = (SITE / "myst.yml").read_text()
-    anchor = '        - title: "Proposals"\n'
-    if anchor not in myst:
-        sys.exit("could not find the Proposals entry in site/myst.yml")
+    mirrors.write_text(catalog.rstrip() + f"\n{q(slug)}:\n  paths: [site/projects/{slug}/]\n")
     myst = myst.replace(anchor, f'        - title: {q(title)}\n          hidden: true\n          file: projects/{slug}/{slug}.md\n' + anchor, 1)
     (SITE / "myst.yml").write_text(myst)
-    pm = (SITE / "projects.md").read_text()
-    pm = pm.replace("## Proposals and ideas\n\n", f"## Proposals and ideas\n\n- [{title}](projects/{slug}/{slug}.md)\n", 1)
-    (SITE / "projects.md").write_text(pm)
     print(slug)
 
 

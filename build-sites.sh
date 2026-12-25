@@ -196,6 +196,7 @@ if [ -n "$HOOK_FAILS" ]; then
   echo "staging is incomplete and will not be promoted; fix the hook and build again." >&2
   exit 1
 fi
+python3 -B "$ROOT/tools/repo_check.py" "$DIST"
 python3 -B "$ROOT/tests/test_public_words.py" "$DIST"
 python3 -B "$ROOT/tests/test_navigation.py" "$DIST"
 "$ROOT/tests/run_collab_walk.sh"

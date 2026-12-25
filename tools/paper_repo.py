@@ -6,6 +6,8 @@ import re
 
 import brand
 import credit_labels
+import paper_catalog
+import paper_tabs
 import papers
 import paper_versions
 import paper_wlf
@@ -45,15 +47,10 @@ def tabs(slug, rec, lang, active, counts):
     read = rec['url'].replace('/en/', f'/{lang}/')
     if active == 'read':
         read = '#paper-summary' if fa else '#reading'
-    rows = []
-    for key, names in LABELS.items():
-        current = ' aria-current="page"' if key == active else ''
-        url = read if key == 'read' else base + key + '/'
-        badge = f' <bdi>{number(counts[key], fa)}</bdi>' if key in counts else ''
-        rows.append(f'<a data-tab="{key}" href="{escape(url)}"{current}>{names[fa]}{badge}</a>')
-    label = 'مقاله' if fa else 'Paper'
-    return (f'<nav class="pw-tabs" data-repo="{slug}" aria-label="{label}">'
-            + ''.join(rows) + '</nav>')
+    items = [(key, names[fa], read if key == 'read' else base + key + '/')
+             for key, names in LABELS.items()]
+    return paper_tabs.render('مقاله' if fa else 'Paper', items, active,
+                             paper=slug, counts=counts, fa=fa)
 
 
 def passages(html):
@@ -163,6 +160,9 @@ def build(dist, slug, rec, activity, *, copies=False, reports=False, summaries=F
     carried = len(accepted) + sum(row[-1] for row in commits)
     counts = dict(issues=len(issues), proposals=carried, history=len(commits)+len(versions)+len(accepted))
     activity['counts']['changes']['total'] = activity['life']['carried'] = carried
+    # A manuscript can have edits before its first tag or accepted proposal.
+    activity['life']['brought'] = 1
+    counts['history'] += sum(not event['proposals'] for event in events)
     activity['counts'].setdefault('errors', {})['total'] = len(issues)
     home = wlf.URL if study else f'/en/papers/{slug}/'
     activity['tab_urls']['changes'] = home + 'proposals/'
@@ -191,7 +191,8 @@ def build(dist, slug, rec, activity, *, copies=False, reports=False, summaries=F
         def navigation(active):
             nav = tabs(slug, rec, lang, active, counts)
             flags = f' data-accepted="{carried}" data-issues="{len(issues)}"'
-            if slug == 'open-science-civic-tech' and versions and (reports or summaries):
+            # The live endpoints are unscoped. Never attach one paper's reports to another.
+            if versions and rec['url'] == papers.notes.PAPER and (reports or summaries):
                 flags += f' data-edition="{versions[-1]["number"]}" data-feed="{"fixes" if reports else "summaries"}"'
             if study and reports:
                 flags += f' data-edition="{len(commits)}" data-feed="fixes"'
@@ -297,6 +298,9 @@ def build(dist, slug, rec, activity, *, copies=False, reports=False, summaries=F
             if event['proposals']:
                 label = t('Proposed a change', 'پیشنهاد تغییر')
             detail = read + f'changes/{index}/'
+            if not event['proposals']:
+                edit = t(f'Manuscript edit {index}', f'ویرایش {num(index)} متن مقاله')
+                timeline.append((event['day'], index, papers.link(detail, edit)))
             for pen in event['people']:
                 contributions[pen, label].append(detail)
             if event.get('ai'):
@@ -330,6 +334,9 @@ def build(dist, slug, rec, activity, *, copies=False, reports=False, summaries=F
         rows = [f'<div class="repo-entry"><time dir="ltr">{day[5:] if study else day}</time> · {label}</div>'
                 for day, _, label in sorted(timeline, reverse=True)]
         more = papers.link(read+'changes/', t('All manuscript edits', 'همهٔ ویرایش‌ها')) if events else ''
+        if rec.get('history'):
+            git = papers.link(rec['history'], t('Git history', 'تاریخچهٔ گیت'))
+            more = ' · '.join(filter(None, (more, git)))
         for url, body in pages(rows, base+'history/', fa):
             show('history', body + more or t('No releases yet.', 'هنوز نسخه‌ای منتشر نشده است.'), url)
         rows = [f'<article class="repo-entry"><strong><bdi>{escape(pen)}</bdi></strong>'
@@ -338,9 +345,9 @@ def build(dist, slug, rec, activity, *, copies=False, reports=False, summaries=F
         for url, body in pages(rows, base+'people/', fa):
             show('people', '<div id="repo-credits"></div>' + (body or t('No public credits yet.', 'هنوز نامی منتشر نشده است.')), url)
 
-        source = rec.get('source') or read.rstrip('/').split('/')[-1] + '.md'
+        source = paper_catalog.manuscript(rec)
         kind = 'LaTeX' if source.endswith('.tex') else 'Markdown'
-        files = rec.get('git', f'/git/osos/osos/src/branch/main/site/projects/{slug}')
+        files = rec['git']
         download = (rec['url'] + source if rec.get('source') else
                     files.replace('/src/branch/', '/raw/branch/') + '/' + source)
         body = (f'<div class="repo-entry">{papers.link(files+"/"+source, source)} · {kind} · '

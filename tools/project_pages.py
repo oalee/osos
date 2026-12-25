@@ -20,12 +20,14 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import credit_labels
 import ladder
 import deliverables
+import paper_tabs
 import project_story
 import study
 import study_html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+from tools import dead_ends
 SPECIAL = {"qa": "questions"}   # project slugs whose page is not a project page file
 E = html.escape
 
@@ -173,8 +175,8 @@ def overview(row, e, ctx=None, nav=""):
     credits = E(t["blind"]) if blind else " · ".join(people)
     repo = []
     if not blind and row["src"]:
-        repo.append(anchor(row["src"], t["files"]))
-        if doors.get("history"):
+        repo.append(anchor(row["src"], t["source"]))
+        if row.get("history") or doors.get("history"):
             repo.append(anchor(row.get("history") or doors["history"], t["history"]))
     paper = row.get("paper") if not blind else None
     papers = anchor(paper["url"], t["read_paper"]) if paper else ""
@@ -274,33 +276,30 @@ def farsi_fallback(dist, slug, title):
         page.write_text(redirect_page("fa", f"/en/projects/{slug}/", title), encoding="utf-8")
 
 
-def tabs(slug, history, active="", lang="en"):
+def tabs(slug, source, history, active="", lang="en", dead_count=None, live=False):
     base = f"/en/projects/{slug}/"
-    links = []
     fa = lang == "fa"
-    labels = {"": "نمای کلی", "work": "کارها", "plan": "برنامه", "issues": "مسئله‌ها", "history": "تاریخچه"}
-    for key in ("", "work", "plan", "issues", "history"):
-        name = labels[key] if fa else key.title() or "Overview"
-        href = history if key == "history" else base + (key + "/" if key else "")
-        if fa and not key:
-            href = f"/fa/projects/{slug}/"
-        current = ' aria-current="page"' if key == active else ""
-        if href:
-            links.append(f'<a href="{E(href)}"{current}>{name}</a>')
-        else:
-            missing = "تاریخچهٔ عمومی هنوز در دسترس نیست" if fa else "No public history yet"
-            links.append(f'<span title="{missing}">{name}</span>')
-    label = "پروژه" if fa else "Project"
-    return f'<nav class="pw-tabs" aria-label="{label}">' + "".join(links) + "</nav>"
+    items = [
+        ("overview", "نمای کلی" if fa else "Overview", f"/{lang}/projects/{slug}/"),
+        ("work", "کارها" if fa else "Work", base + "work/"),
+        ("plan", "برنامه" if fa else "Plan", base + "plan/"),
+        ("issues", "مسئله‌ها" if fa else "Issues", base + "issues/"),
+        ("source", "فایل‌ها" if fa else "Source", source),
+        ("history", "تاریخچه" if fa else "History", history),
+    ]
+    nav = paper_tabs.render("پروژه" if fa else "Project", items, active or "overview")
+    if dead_count is not None:
+        nav = nav[:-len("</nav>")] + dead_ends.tab(slug, dead_count, lang, live) + "</nav>"
+    return nav
 
 
-def platform_farsi(dist, tpl, history, status):
+def platform_farsi(dist, tpl, source, history, status, dead_count=None, live=False):
     """Keep the project shell and link to the existing English work views."""
     title = E(brand.name("fa"))
     body = f"""<p class="crumb"><a href="/fa/projects/">پروژه‌ها</a></p>
 <header class="project-summary">
 <p class="project-type">پیش‌نویس هوش مصنوعی · بخش‌های دیگر پروژه به انگلیسی است.</p>
-<h1>{title}</h1>{tabs("osos", history, lang="fa")}{status}</header>
+<h1>{title}</h1>{tabs("osos", source, history, lang="fa", dead_count=dead_count, live=live)}{status}</header>
 <a href="/en/projects/osos/" hreflang="en">شرح کامل پروژه به انگلیسی</a>"""
     page = (tpl.split("<footer", 1)[0].replace('lang="en" dir="ltr"', 'lang="fa" dir="rtl"')
             .replace('/en/projects/{{SLUG}}/', '/fa/projects/osos/')
@@ -437,17 +436,21 @@ def work_views(slug, row, catalog):
     return {"work": "".join(work), "plan": "".join(plan), "issues": "".join(issues)}
 
 
-def project_work(dist, tpl, slug, entry, row, catalog):
+def project_work(dist, tpl, slug, entry, row, catalog, dead_count=None, live=False):
     from tools import board_sync
     if slug not in catalog or not board_sync.visible(entry):
         return ""
-    history = next((d["url"] for d in entry["doors"] if d["id"] == "history" and d["state"] == "ok"), None)
-    if history:
-        history = row.get("history") or history
+    source = row.get("src") or "/git/" + catalog[slug]["repo"]
+    history = row.get("history") or source.replace("/src/branch/", "/commits/branch/")
+    if history == source:
+        history += "/commits/branch/main"
+    row.update(src=source, history=history)
     title = E(entry["title"])
+    if dead_count is None:
+        dead_count = len(dead_ends.load(slug))
     for key, content in work_views(slug, row, catalog).items():
         body = (f'<p>{anchor("/en/projects/", "Projects")}</p><h1>{title}</h1>'
-                + tabs(slug, history, key) + content)
+                + tabs(slug, source, history, key, dead_count=dead_count, live=live) + content)
         scripts = '<script src="/en/_app/project-issues.js"></script>' if key == "issues" and row.get("paper") else ""
         page = (tpl.replace('class="ph"', 'class="rm pw"')
                 .replace('/projects/{{SLUG}}/', '/projects/{{SLUG}}/' + key + '/')
@@ -459,11 +462,11 @@ def project_work(dist, tpl, slug, entry, row, catalog):
         folder = dist / "en/projects" / slug / key
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "index.html").write_text(page, encoding="utf-8")
-    nav = tabs(slug, history)
+    nav = tabs(slug, source, history, dead_count=dead_count, live=live)
     if slug == "osos":
         from tools import status_page
         status = status_page.render()
-        platform_farsi(dist, tpl, history, status["fa"])
+        platform_farsi(dist, tpl, source, history, status["fa"], dead_count, live)
         nav += status["en"]
     return nav
 
@@ -479,6 +482,9 @@ def homes(dist):
     rows = {r["s"]: r for r in build_rows(dist, doors["projects"])[0] if r["k"] == "project"}
     from say import record_pages, record_structure
     moved = record_structure.redirects("project")
+    counts, live = dead_ends.build(Path(dist), doors["projects"], catalog, moved)
+    if live:
+        tpl = tpl.replace("</head>", '<script defer src="/en/_app/dead-ends.js"></script></head>')
     # A shell-only rebuild can reuse a previous staging tree. Drop obsolete
     # generated work pages if a project has moved or lost public access.
     for key in ("work", "plan", "issues"):
@@ -505,7 +511,7 @@ def homes(dist):
         template = tpl
         if slug in catalog and board_sync.visible(e):
             template = tpl.replace("</head>", '<link rel="stylesheet" href="/en/_app/roadmap.css"></head>')
-        nav = project_work(Path(dist), template, slug, e, rows[slug], catalog)
+        nav = project_work(Path(dist), template, slug, e, rows[slug], catalog, counts.get(slug), live)
         template = template.replace("</head>", '<link rel="stylesheet" href="/en/_app/ds.css"></head>')
         body = home_body(slug, e, doors["projects"], dist, rows[slug], nav)
         body = re.sub(r'<p class="crumb">.*?</p>', lambda m: m[0] + part_of_html(slug, doors["projects"]),

@@ -466,9 +466,9 @@ def build(dist, scan=True):
             heading = 'نسخه‌ها' if fa else 'versions'
             papers.page(dist, url, f'{title}: {heading}', versions_page(slug, title, versions, notice, fa))
             with_css(papers.path(dist, url))
-            reader = papers.path(dist, base)
+            reader = papers.path(dist, rec.get('url', base).replace('/en/', f'/{lang}/'))
             html = reader.read_text()
-            if base == papers.notes.PAPER:
+            if not fa:
                 # Compare the copy already used by the reader with the last tag above.
                 fixed = papers.public_references(papers.strip_marks(tagged_text))
                 working = (reader.parent / rec['source']).read_text() != fixed

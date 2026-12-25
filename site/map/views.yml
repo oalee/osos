@@ -13,6 +13,7 @@ kinds:
   - {id: request, label: "Asked for", plural: "Asked of the platform", hue: 300, mark: "A", from: [author_requirements], title: "{requirement}", sentence: "", fields: {features: {type: meets, reverse: true}, records: {type: meets, reverse: true}}, subject: platform, label_fa: "درخواست از پلتفرم", plural_fa: "درخواست‌ها از پلتفرم"}
   - {id: principle, label: Principle, plural: Principles, hue: 120, mark: "P", from: [principles], fields: {decisions: {type: serves, reverse: true}}, subject: platform, label_fa: "اصل", plural_fa: "اصل‌ها"}
   - {id: decision, label: Decision, plural: Decisions, hue: 160, mark: "✓", from: [decision, decisions], subject: platform, label_fa: "تصمیم", plural_fa: "تصمیم‌ها"}
+  - {id: dead-end, label: "Dead end", plural: "Dead ends", hue: 24, mark: "×", from: [dead-end, dead-ends], subject: by-scope, label_fa: "راه بی‌نتیجه", plural_fa: "راه‌های بی‌نتیجه"}
   - {id: exploration, label: "Something tried", plural: "Things tried", hue: 50, mark: "~", from: [exploration, explorations], subject: platform, label_fa: "آزمون", plural_fa: "آزمون‌ها"}
   - {id: proposal, label: Proposal, plural: Proposals, hue: 265, mark: "P", from: [proposals], subject: by-scope, label_fa: "پیشنهاد", plural_fa: "پیشنهاد‌ها"}
   - {id: project, label: Project, plural: Projects, hue: 180, mark: "▣", from: [projects], subject: by-scope, label_fa: "پروژه", plural_fa: "پروژه‌ها"}

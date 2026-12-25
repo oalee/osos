@@ -43,14 +43,21 @@ class Work(unittest.TestCase):
         return BeautifulSoup(path.read_text(), "html.parser")
 
     def test_public_layout_and_empty_default(self):
+        for lang in ("en", "fa"):
+            (self.root / lang / "dead-ends/index.html").write_text("")
         for slug in self.catalog:
             nav = self.render(slug)
             self.assertIn('aria-current="page">Overview', nav)
+            page = BeautifulSoup(nav, "html.parser")
+            repo = "/git/" + self.catalog[slug]["repo"]
+            self.assertEqual(page.select_one("[data-tab=source]")["href"], repo)
+            self.assertEqual(page.select_one("[data-tab=history]")["href"], repo + "/commits/branch/main")
             for tab in ("work", "plan", "issues"):
                 doc = self.page(slug, tab)
                 self.assertEqual(doc.h1.text, "A <project>")
-                self.assertEqual([a.text for a in doc.select(".pw-tabs a")],
-                                 ["Overview", "Work", "Plan", "Issues", "History"])
+                self.assertEqual([a.text for a in doc.select(".pw-tabs a")][:-1],
+                                 ["Overview", "Work", "Plan", "Issues", "Source", "History"])
+                self.assertEqual(doc.select(".pw-tabs a")[-1]["href"], f"/en/dead-ends/?project={slug}")
                 self.assertEqual(doc.select_one(".pw-tabs [aria-current]").text.lower(), tab)
                 self.assertTrue(doc.select_one('link[rel=canonical]')["href"].endswith(
                     f"/en/projects/{slug}/{tab}/"))

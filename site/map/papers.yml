@@ -28,15 +28,13 @@ osos:
   type: Design paper
   status: Working draft
   summary: The original platform design and its proposals for writing, reviewing and reproducing research in public.
-  code_url: /git/osos/osos
-  history: /git/osos/osos/commits/branch/main/site/projects/osos/osos-paper.md
   questions:
     - slug: civic-technology
       answer: The design document proposes a shared workspace where people can inspect the research process. The civic technology paper examines who can change its rules.
   title_fa: طراحی بستر اوسوس
   summary_fa: طرح اولیهٔ اوسوس توضیح می‌دهد که چگونه می‌توان پژوهش را در برابر دید همگان نوشت، بررسی و بازتولید کرد.
   artifacts:
-    - {kind: background-video, id: osos-pilot-layman, languages: [en, fa], levels: [new]}
+    - {kind: background-video, id: osos-pilot-layman, title_fa: "علم متن‌باز چیست و چرا؟", languages: [en, fa], levels: [new]}
     - {kind: background-video, id: osos-0-idea, languages: [en], levels: [new]}
     - {kind: learn, id: what-open-science-is, languages: [en, fa], levels: [background]}
     - {kind: topic, id: open-science, languages: [en, fa], levels: [background]}

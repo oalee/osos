@@ -263,7 +263,7 @@
 .pw-private div,.pw-private li,.pw #pw-reports li{padding-top:10px}
 .pw-stages{padding-left:22px}
 @media(max-width:500px){
- .pw-tabs{-webkit-justify-content:space-between;justify-content:space-between}
+ .pw-tabs{-webkit-justify-content:space-between;justify-content:space-between;column-gap:12px}
  .pw-tabs>*{font-size:14px;margin:0}
  .pw h1{font-size:26px}
  .pw .rm-axis span{font-size:12px;padding-left:3px}

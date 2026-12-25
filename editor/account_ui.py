@@ -36,7 +36,7 @@ import writing
 SESSION = "__Host-osos_session"
 CSRF = "__Host-osos_form"
 SETUP = "__Host-osos_setup"
-ACTIONS = {"code-task", "links", "discuss", "record-merge", "records", "project-join", "maintain", "reviewers", "notifications", "latex", "projects", "errors", "for-you", "data", "confirm", "login", "signup", "recover", "profile", "password", "delete", "logout", "everywhere",
+ACTIONS = {"dead-ends", "code-task", "links", "discuss", "record-merge", "records", "project-join", "maintain", "reviewers", "notifications", "latex", "projects", "errors", "for-you", "data", "confirm", "login", "signup", "recover", "profile", "password", "delete", "logout", "everywhere",
            "report", "safety", "moderation", "inbox", "copy", "patch-code", "invitations", "contributions", "reports", "assistant", "agents", "following"}
 COPY = re.compile(r"/edit/\?do=copy&paper=([a-z0-9-]+)&lang=(en|fa)(?:#(p-[a-z0-9-]+-[1-9][0-9]*))?")
 
@@ -195,6 +195,10 @@ def invitation_info(setup, t):
 
 def destination(value, fallback, store=None):
     import error_pilot
+    if store and value.startswith("/account/dead-ends/?"):
+        import dead_end_proposals
+        if dead_end_proposals.destination(store, value):
+            return value
     if store and value.startswith("/account/code-task/?"):
         import code_tasks
         if code_tasks.destination(store, value):
@@ -362,6 +366,15 @@ def page(request, route, store, api_error):
         return request.send(404, {})
     if safety_page and action == "moderation" and request.command != "GET":
         return request.send(405, {})
+    if action == "dead-ends":
+        import dead_end_proposals
+        if route.path != dead_end_proposals.ROUTE:
+            return request.send(404, {})
+        if request.command == "GET" and route.query in ("public=en", "public=fa"):
+            request.member_budget(action, None)
+            return request.send(200, {"records": proposal_page.public_declines(store, route.query[-2:], api_error)})
+        if not features.enabled(store.cfg, "dead_end_proposals"):
+            return request.send(404, {})
     if action == "code-task":
         import code_tasks
         if (route.path != code_tasks.ROUTE or not code_tasks.enabled(store.cfg)
@@ -492,7 +505,7 @@ def page(request, route, store, api_error):
         size = request.headers.get("Content-Length", "")
         multipart = action == "latex" and request.headers.get_content_type() == "multipart/form-data"
         limit = (8 << 20) + 4096 if multipart else 1600000 if action == "latex" else (
-            98304 if action in ("records", "record-merge") else 49152 if action in ("assistant", "projects", "reviewers") else 16384)
+            98304 if action in ("dead-ends", "records", "record-merge") else 49152 if action in ("assistant", "projects", "reviewers") else 16384)
         if action == "latex":
             actor = auth.user_for_cookie(session)
             request.member_budget(action, actor)
@@ -554,6 +567,18 @@ def page(request, route, store, api_error):
         if action in ("code-task", "links", "record-merge", "records", "project-join", "projects", "following", "assistant", "agents", "safety", "report", "inbox", "reports", "contributions"):
             actor = auth.user_for_cookie(session)
             request.member_budget(action, actor)
+        if action == "dead-ends":
+            actor = auth.user_for_cookie(session)
+            request.member_budget(action, actor)
+            try:
+                result = dead_end_proposals.screen(store, actor, session, route.query, form, t, None, api_error)
+            except api_error as exc:
+                retry = destination("/account/dead-ends/?project=" + form.get("project", ""), "/en/dead-ends/", store)
+                return problem(request, exc.code, exc.msg, headers, retry=retry)
+            if isinstance(result, bytes):
+                return request.send(200, result, "application/octet-stream",
+                                    headers + [("Content-Disposition", 'attachment; filename="dead-ends.patch"')])
+            return redirect(request, result, headers)
         if action == "links":
             try:
                 url = record_links.write(store, actor, session, form, api_error)
@@ -775,7 +800,7 @@ def page(request, route, store, api_error):
     if request.command == "GET" and action in ("code-task", "links", "discuss", "record-merge", "records", "project-join", "projects", "following", "safety", "moderation", "report", "inbox"):
         request.member_budget(action, user)
     if not safety_page and not codes and not user and action not in ("signup", "recover", "login", "links", "maintain", "reviewers", "discuss"):
-        if action in ("code-task", "records", "record-merge", "project-join"):
+        if action in ("dead-ends", "code-task", "records", "record-merge", "project-join"):
             if request.command != "GET" or not destination(request.path, "", store):
                 return request.send(404, {})
             return redirect(request, "/account/login/?" + urlencode({"next": request.path}), headers)
@@ -893,6 +918,10 @@ def page(request, route, store, api_error):
             title, body = record_intake.screen(store, user, session, route.query, record_preview, form_html, api_error)
         else:
             title, body = record_edit.screen(store, user, session, route.query, None, t, form_html, api_error)
+    elif action == "dead-ends":
+        request.member_budget(action, user)
+        target = ""
+        title, body = dead_end_proposals.screen(store, user, session, route.query, None, t, form_html, api_error)
     elif action == "code-task":
         target = ""
         if not route.query.startswith("task="):
@@ -1363,6 +1392,8 @@ def page(request, route, store, api_error):
                 f'<a href="{href}"><bdi>{esc(paper)}</bdi></a></div>' + body)
     message = f'<p role="alert">{error}</p>' if error else ""
     switch = "?lang=" + t("fa", "en")
+    if action == "dead-ends":
+        switch = "?project=" + route.query.split("&")[0].split("=")[1] + t("&amp;lang=fa", "")
     if target:
         switch += "&amp;" + urlencode({"next": target})
     navigation = "".join(f'<a href="/{lang}/{path}/">{label}</a>' for path, label in [

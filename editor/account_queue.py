@@ -49,6 +49,10 @@ def member_rows(store, user):
         import record_maintain
         for waiting, url, title, state in record_maintain.inbox(store, user):
             yield Row("Adoption request", url, title, state, waiting)
+    if features.enabled(store.cfg, "dead_end_proposals"):
+        import dead_end_proposals
+        for url, title, count in dead_end_proposals.inbox(store, user):
+            yield Row("Tried, didn’t work", url, title, "review", count)
     if features.enabled(store.cfg, "project_join"):
         import project_join
         for count, title, url, state in project_join.inbox(store, user):

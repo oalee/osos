@@ -36,6 +36,23 @@ NEVER = [".env*", "*.local.json", ".privacy-*", ".bake-secrets/*", "share/*", "b
 MARK = "<!-- mirror-line -->"
 
 
+def on_forge(slug, repo, mirrors):
+    """The main repository and the separately maintained study are native.
+    All other destinations must be declared in projects/repos.yml.
+    """
+    if slug == "wlf-propaganda":
+        return repo == f"{ORG}/{slug}"
+    if repo == f"{ORG}/osos":
+        return True
+    if not isinstance(repo, str) or not re.fullmatch(rf"{ORG}/[a-z0-9-]+", repo):
+        return False
+    name = repo.split("/")[1]
+    spec = mirrors.get(name)
+    return (name != "wlf-propaganda" and isinstance(spec, dict)
+            and isinstance(spec.get("paths"), list) and bool(spec["paths"])
+            and not any(spec.get(k) for k in ("private", "blind", "hidden")))
+
+
 def sh(*a, cwd=ROOT, env=None, check=True):
     r = subprocess.run(a, cwd=cwd, capture_output=True, text=True, env=env)
     if check and r.returncode:

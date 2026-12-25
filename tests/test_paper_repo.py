@@ -40,7 +40,7 @@ class Repository(unittest.TestCase):
                 nav, = page.select('.pw-tabs')
                 self.assertEqual(list(repo.LABELS), [a['data-tab'] for a in nav.select('a')])
                 self.assertEqual(nav.select_one('[aria-current]')['data-tab'], key)
-                self.assertEqual([int(b.text) for b in nav.select('bdi')], [0,1,3])
+                self.assertEqual([int(b.text) for b in nav.select('bdi')], [0,1,4])
                 self.assertFalse(page.select('.rp-contribute,.read-strip [data-copy],#paper-lists'))
                 self.assertEqual(len(page.select('.pb-issue')), 1)
                 self.assertEqual(len(page.select('[data-copy=""]')), int(key != 'issues'))

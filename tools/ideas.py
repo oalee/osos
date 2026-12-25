@@ -28,6 +28,7 @@ import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(1, ROOT)
 import field  # noqa: E402  (its record reader and plain-sentence helpers)
 import idea_links  # noqa: E402
 import idea_map  # noqa: E402
@@ -416,6 +417,22 @@ class Graph:
             self.add("case/" + x["id"], K.get("case_studies", "case"), x["title"], self.clean(x.get("summary"), 1))
             for t in x.get("case_of") or []:
                 self.link("case/" + x["id"], "about", "topic/" + t)
+
+        # Only released project files. Revocable paper decisions stay out of the graph.
+        from urllib.parse import urlencode
+        from tools import board_sync, dead_ends
+        from say import record_structure
+        moved = record_structure.redirects("project")
+        for proj in board_sync.public_projects():
+            if proj not in self.nodes or f"/en/projects/{proj}/" in moved:
+                continue
+            for i, row in enumerate(dead_ends.load(proj), 1):
+                key = f"{proj}/dead-end/{i}"
+                query = urlencode(dict(project=proj, q=row["tried"]))
+                self.add(key, K["dead-ends"], row["tried"], row["happened"], date=row["date"],
+                         ai_draft=row["ai_draft"], url="/en/dead-ends/?" + query,
+                         file=f"site/projects/{proj}/dead-ends.yml")
+                self.link(key, "part-of", proj)
 
         # deliverables of every project
         for f in sorted(glob.glob(os.path.join(ROOT, "site", "projects", "*", "deliverables.yml"))):
