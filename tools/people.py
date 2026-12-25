@@ -14,6 +14,7 @@ import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import brand
 import credit_labels
 import finances as fin  # noqa: E402
 from paper_history import PRIVATE  # noqa: E402
@@ -49,7 +50,7 @@ def catalogue(site):
 
     graph = read(site/"map/graph.yml")
     projects = {p["slug"]: p for p in graph.get("projects", [])}
-    papers = read(site/"map/papers.yml")
+    papers = brand.expand(read(site/"map/papers.yml"))
     for path in (site/"projects").glob("*/paper.yml"):
         papers[path.parent.name] = read(path)
     blocked = {slug for slug, row in projects.items() if withheld(row)}

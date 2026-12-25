@@ -7,6 +7,8 @@ import sys
 import tempfile
 import unittest
 
+from bs4 import BeautifulSoup
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import site_search
@@ -54,10 +56,27 @@ class Search(unittest.TestCase):
             data = (self.root / lang / 'search.json').read_text()
             for word in ('canary', '/home/', 'I-123', 'site/notes.md'):
                 self.assertNotIn(word, data)
+            directory = (self.root / lang / 'search/index.html').read_text()
+            start = BeautifulSoup(directory, 'html.parser').select_one('#search-start')
+            self.assertEqual([link['href'] for link in start.select('a')], [f'/{lang}/papers/test/'])
             rows = json.loads(data)
             self.assertEqual(len(rows), 8)
             self.assertTrue(all(x['label'] for x in rows))
             self.assertIn('GPT-6', rows[0]['label'])
+
+    def test_start_links_and_recency(self):
+        for lang in ('en', 'fa'):
+            recent = {f'/{lang}/ideas/{day}/': {'updated': f'2026-12-0{day}'} for day in (3, 5, 1, 4)}
+            starts = site_search.Suggestions(lang, recent)
+            paper = f'/{lang}/papers/test/'
+            problem = f'/{lang}/problems/ideas-get-lost/'
+            for url in (paper, paper + '#p-first-1', problem, *recent):
+                starts.add({'url': url, 'title': 'A & B <test>'})
+            doc = BeautifulSoup(starts.html([]), 'html.parser')
+            self.assertEqual(len(doc.select('section')), 3)
+            self.assertEqual([a['href'] for a in doc.select('a')],
+                             [paper, problem] + [f'/{lang}/ideas/{i}/' for i in (5, 4, 3)])
+            self.assertEqual(doc.a.get_text(), 'A & B <test>')
 
     def test_reader(self):
         self.write('en/wiki-test/index.html', '<meta name=robots content="noindex, nofollow">'

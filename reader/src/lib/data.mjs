@@ -28,6 +28,26 @@ const qaJson = readJson('api/qa.json', { questions: [] });
 const faqJson = readJson('api/faq.json', { faqs: [] });
 // K9 fix 4: the problem page (site/problems/<id>.yml, tools/problems.py) that lists a proposal, the strip of a page (api/doors.json), the repo of a proposal (projects/repos.yml)
 const ROOTDIR = path.resolve(process.cwd(), '..');   // the repository (the reader runs in reader/)
+// Keep gettext keys stable. Resolve only product labels, never a work title
+// or a reference to open science as a field.
+const {name: brandName, previous} = yaml.load(fs.readFileSync(path.join(ROOTDIR, 'site/brand.yml'), 'utf8'));
+export { brandName };
+function readerLabel(text, lang) {
+  if (!text) return text;
+  if (lang === 'fa') {
+    if (text.startsWith('مقاله‌ی کامل: سند طراحی ' + previous.fa)) return 'طراحی بستر ' + brandName.fa;
+    return text.replaceAll('اوسوس', brandName.fa)
+      .replace('سند طراحی ' + previous.fa, 'سند طراحی ' + brandName.fa)
+      .replace(previous.fa + ' چگونه انجام می‌دهد', brandName.fa + ' چگونه انجام می‌دهد');
+  }
+  return text.replace('The vision of ' + previous.en, 'The vision of ' + brandName.en)
+    .replace('Why both: ' + previous.en, 'Why both: ' + brandName.en)
+    .replace('About ' + previous.en, 'About ' + brandName.en);
+}
+function localizeText(node, lang) {
+  if (node.type === 'text') node.value = readerLabel(node.value, lang);
+  else node.children?.forEach(child => localizeText(child, lang));
+}
 // Only approved public contributions. Never read the pending queue.
 const contributions = path.join(ROOTDIR, 'site/map/contributions.yml');
 export const publicComments = fs.existsSync(contributions)
@@ -78,6 +98,11 @@ for (const lang of LANGS) {
     let d; try { d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch { continue; }
     if (!d.mdast) continue;
     const slug = f.replace(/\.json$/, '');
+    if (d.frontmatter?.title) d.frontmatter.title = readerLabel(d.frontmatter.title, lang);
+    for (const link of Object.values(d.footer?.navigation || {})) {
+      if (link?.title) link.title = readerLabel(link.title, lang);
+    }
+    localizeText(d.mdast, lang);
     pages[lang].set(slug, { lang, slug, fm: d.frontmatter || {}, mdast: d.mdast, refs: d.references || {}, footer: d.footer || {}, loc: d.location || '' });
   }
 }

@@ -61,7 +61,7 @@ class Element {
   }
   querySelector(tag) { return this.querySelectorAll(tag)[0] }
 }
-const fields = Object.fromEntries(['#all-query','#all-results','.item-tabs','.item-pages','#search-total']
+const fields = Object.fromEntries(['#all-query','#search-start','#all-results','.item-tabs','.item-pages','#search-total']
   .map(k => [k,new Element(k)]))
 globalThis.document = {head,createElement:tag=>new Element(tag),createDocumentFragment:()=>new Element(),
   querySelector:s=>fields[s.split(' ').at(-1)]}

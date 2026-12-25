@@ -11,7 +11,7 @@ if (location.protocol === 'file:') {
 
 const get = selector => document.querySelector('main.items '+selector)
 const input = get('#all-query'), list = get('#all-results'), tabs = get('.item-tabs')
-const pager = get('.item-pages'), status = get('#search-total')
+const pager = get('.item-pages'), status = get('#search-total'), start = get('#search-start')
 const chooser = document.createElement('select')
 chooser.id = 'search-kind'
 chooser.hidden = true
@@ -44,6 +44,7 @@ function render() {
   pager.replaceChildren()
   status.textContent = input.dataset.hint
   list.removeAttribute('aria-busy')
+  if (start) start.hidden = !!q.trim()
   if (!q.trim()) return
   list.setAttribute('aria-busy','true')
   timer = setTimeout(async () => {
@@ -130,7 +131,7 @@ input.addEventListener('keydown', e => {
     e.preventDefault()
     // The debounce and the index reads can both outlast a quick Enter.
     if (list.hasAttribute('aria-busy')) focusRequest = generation
-    else list.querySelector('a')?.focus()
+    else (input.value.trim() ? list : start)?.querySelector('a')?.focus()
   }
 })
 list.addEventListener('keydown', e => {

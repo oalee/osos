@@ -28,7 +28,7 @@ Open all the way through: Everything is transparent: the history, the changes, t
 
 Open Source Science combines the methods of open science and open-source software. That means open access to papers, open data and methods, open review, and explanations everyone can understand.
 
-The technical name for this approach is Open Source Open Science (OSOS). We keep each paper in Git, like source code. Git records every version, what changed and why. Anyone with an account can propose a change to the Open science paper. The author decides what to accept and when to release a new version.
+At Open Source Science, we keep each paper in Git, like source code. Git records every version, what changed and why. Anyone with an account can propose a change to the Open science paper. The author decides what to accept and when to release a new version.
 
 In practice Open Source Science can do only some of this today. The rest is the vision we work towards together.
 

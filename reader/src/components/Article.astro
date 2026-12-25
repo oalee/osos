@@ -8,7 +8,7 @@ import QaBits from './QaBits.astro';
 import IdeaViews from './IdeaViews.astro';
 import { questionsAbout, KIND_LABEL, groups, argumentsOf, timelineOf, ideaViewsOf, breadcrumb, nextStep, mapUrl, historyUrl, hrefOf, navJson, versionsJson, placeOf, pageTitle, SITE, byId, hasStrip, problemPageOf, proposalRepo, projectOf, wikiLangs, wikiLangList, problemsCiting, isWorld, platformCount, faTitleOf } from '../lib/data.mjs';
 import { ui, isFallback, hasFa } from '../lib/ui.mjs';
-import { pages, out, inn, finances, people } from '../lib/data.mjs';
+import { pages, out, inn, finances, people, brandName } from '../lib/data.mjs';
 import Finances from './Finances.astro';
 import TaskCosts from './TaskCosts.astro';
 import faStrings from '../i18n/fa.json';
@@ -146,7 +146,7 @@ const pfMeta = `title:${title.replace(/[,:]/g, ' ')}${it ? `, id:${it.id}` : ''}
     {lang === 'fa' && wl && wfa && <section class="wpfa" lang="fa" dir="rtl" aria-label="ویکی‌پدیای فارسی">
       <p class="wphead"><b>از ویکی‌پدیای فارسی</b></p>
       <blockquote lang="fa" dir="rtl">{wfa.extract}</blockquote>
-      <p class="wpsrc">متن از <a href={wfa.url} lang="fa" dir="rtl">«{wfa.title}»</a> در ویکی‌پدیای فارسی، <a href={`https://fa.wikipedia.org/w/index.php?title=${encodeURIComponent(wfa.title.replace(/ /g, '_'))}&oldid=${wfa.revision}`}>نسخهٔ {wfa.revision}</a> (<span dir="ltr">{(wfa.timestamp || '').slice(0, 10)}</span>)، نوشتهٔ <a href={wfa.history}>مشارکت‌کنندگان ویکی‌پدیا</a>؛ بدون تغییر و نه نوشتهٔ OSOS. مجوز: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fa">CC BY-SA 4.0</a>.</p>
+      <p class="wpsrc">متن از <a href={wfa.url} lang="fa" dir="rtl">«{wfa.title}»</a> در ویکی‌پدیای فارسی، <a href={`https://fa.wikipedia.org/w/index.php?title=${encodeURIComponent(wfa.title.replace(/ /g, '_'))}&oldid=${wfa.revision}`}>نسخهٔ {wfa.revision}</a> (<span dir="ltr">{(wfa.timestamp || '').slice(0, 10)}</span>)، نوشتهٔ <a href={wfa.history}>مشارکت‌کنندگان ویکی‌پدیا</a>؛ بدون تغییر و نه نوشتهٔ {brandName.fa}. مجوز: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fa">CC BY-SA 4.0</a>.</p>
     </section>}
     {lang === 'fa' && wl && !wfa && <p class="notice wpnone" lang="fa" dir="rtl">برای این موضوع مقالهٔ فارسی در ویکی‌پدیا پیدا نشد.</p>}
     <article id="reading" lang={lang === 'fa' && wl ? 'en' : undefined} dir={lang === 'fa' && wl ? 'ltr' : undefined} data-have={DIFFS.join(',')} data-hasshort={hasShort ? '1' : '0'}>

@@ -119,8 +119,8 @@ class Work(unittest.TestCase):
         doc = self.page(slug, "issues")
         self.assertEqual(doc.select_one("[data-paper-issues]")["data-paper-issues"], slug)
         self.assertIn("unsupported claims?", doc.text)
-        self.assertIn("Errors", doc.text)
-        self.assertIn("pw-reports", str(doc))
+        self.assertIsNone(doc.find("h2", string="Errors"))
+        self.assertNotIn("pw-reports", str(doc))
         self.assertNotIn("threads", str(doc))
         with patch.object(Path, "is_file", return_value=True), patch.object(
                 Path, "read_text", return_value="steps: [{title: Collect examples, state: now}]"):

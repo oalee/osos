@@ -13,6 +13,7 @@ Every section may carry `text`, `quote` (the author's words), `expert` and `sour
 A section whose data is missing is not drawn. Stdlib + PyYAML."""
 import html, json, os, re, sys
 import yaml
+import brand
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = html.escape
@@ -23,7 +24,7 @@ def load(slug):
     p = os.path.join(ROOT, "site/projects", slug, "story.yml")
     if not os.path.exists(p):
         return None
-    d = yaml.safe_load(open(p, encoding="utf-8")) or {}
+    d = brand.expand(yaml.safe_load(open(p, encoding="utf-8"))) or {}
     return d if d.get("sections") else None
 
 

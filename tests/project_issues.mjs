@@ -27,6 +27,7 @@ let release;
 async function fetch(url, options) {
   requests.push(url);
   assert.equal(options.cache, 'no-store');
+  if (url === '/api/me?paper=example') return {ok:true, json:()=>({features:{reader_reports:true}})};
   if (url === '/edit/api/reader-reports') {
     assert.equal(options.credentials, 'omit');
     return {ok: true, json: () => ({errors: [
@@ -43,7 +44,7 @@ async function fetch(url, options) {
 runInNewContext(readFileSync(new URL('../shell/project-issues.js', import.meta.url), 'utf8'),
                 {document, window, fetch});
 await new Promise(resolve => setImmediate(resolve));
-assert.deepEqual(requests, ['/edit/api/reader-reports']);
+assert.deepEqual(requests, ['/api/me?paper=example', '/edit/api/reader-reports']);
 assert.equal(reports.children[0].children.length, 1);
 const [row] = reports.children[0].children;
 assert.equal(row.textContent, 'Reviewed');
@@ -61,3 +62,16 @@ document.hidden = true;
 document.visibilitychange();
 assert.equal(personal.children.length, 0);
 assert.equal(button['aria-expanded'], 'false');
+
+
+// A page cached while reports were open must recheck the switch.
+reports.closest = () => null;
+const disabled = [];
+runInNewContext(readFileSync(new URL('../shell/project-issues.js', import.meta.url), 'utf8'),
+  {document, window, fetch: async url => {
+    disabled.push(url);
+    return {ok:true, json:()=>({features:{reader_reports:false}})};
+  }});
+await new Promise(resolve => setImmediate(resolve));
+assert.deepEqual(disabled, ['/api/me?paper=example']);
+assert.equal(reports.hidden, true);

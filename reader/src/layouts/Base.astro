@@ -2,9 +2,9 @@
 import '../styles/global.css';
 import mathCSS from 'katex/dist/katex.min.css?url';
 import Search from '../components/Search.astro';
-import { PLACES, EXPLORE, SITE, stats, pageTitle } from '../lib/data.mjs';
+import { PLACES, EXPLORE, SITE, stats, pageTitle, brandName } from '../lib/data.mjs';
 import { ui, navLabel } from '../lib/ui.mjs';
-const { title, lang = 'en', desc = 'OSOS: knowledge that anyone can find, understand, check and add to.', place = null, slug = null, path = '', landing = false, nosub = false } = Astro.props;
+const { title, lang = 'en', desc = brandName[lang], place = null, slug = null, path = '', landing = false, nosub = false } = Astro.props;
 const content = await Astro.slots.render('default');
 const T = ui(lang);
 const rtl = lang === 'fa';
@@ -19,7 +19,7 @@ const cur = PLACES.find((p) => p.key === place);
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{landing ? title : `${title} · OSOS`}</title>
+  <title>{landing ? title : `${title} · ${brandName[lang]}`}</title>
   <meta name="description" content={desc} />
   <link rel="canonical" href={`${SITE}/${lang}${path}`} />
   <link rel="alternate" hreflang={lang} href={`${SITE}/${lang}${path}`} />
@@ -37,7 +37,7 @@ const cur = PLACES.find((p) => p.key === place);
 <body>
   <a class="skip" href="#main">{T.skip}</a>
   <header class="top">
-    <a class="brand" href={`/${lang}/`} aria-label={`OSOS, ${T.home}`}>OSOS</a>
+    <a class="brand" href={`/${lang}/`} aria-label={`${brandName[lang]}, ${T.home}`}>{brandName[lang]}</a>
     {!landing && <div class="hsearch"><Search lang={lang} placeholder={T.searchAll} /></div>}
     <button class="menubtn" id="menubtn" aria-expanded="false" aria-controls="sitenav">{T.menu}</button>
     <nav aria-label={lang === 'fa' ? 'منوی اصلی' : 'Main'} id="sitenav">

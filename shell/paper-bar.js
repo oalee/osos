@@ -308,15 +308,16 @@
     bar.setAttribute('data-bar', 'done');
     var box = document.createElement('div'); box.className = 'pb-actions'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', W.label);
     bar.appendChild(box);
-    const reports = !document.querySelector?.('[data-repo]') && !pilot && slug === 'open-science-civic-tech' && Number.isInteger(a.version?.number)
-      ? get(endpoint).catch(() => null) : null;
     const query = '?paper=' + encodeURIComponent(slug);
     const accountInfo = document.querySelector?.('[data-repo]')?.account;
     const editorUser = async () => (await accountInfo)?.signed_in === false ? null :
       get('/edit/api/me' + query, true).catch(() => null);
-    return Promise.all([editorUser(), reports]).then(async function ([me, feed]) {
+    return editorUser().then(async function (me) {
       const account = !me ? await (accountInfo || get('/api/me' + query, true).catch(() => null)) : null;
       const switches = me?.features || account?.features;
+      const feed = switches?.reader_reports === true && !document.querySelector?.('[data-repo]') &&
+        !pilot && slug === 'open-science-civic-tech' && Number.isInteger(a.version?.number)
+        ? await get(endpoint).catch(() => null) : null;
       if (!me && account?.signed_in === false) signInHint();
       if (!document.querySelector?.('[data-repo]') && !fa && (switches?.proposal_pages || (!me && (account?.may_copy || switches?.public_copies)))) {
         // Keep the editor list separate from the paper's static Changes history.

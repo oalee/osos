@@ -27,9 +27,11 @@
     if (!response.ok) throw Error('Unavailable')
     return response.json()
   }
+  if (review || feed === 'summaries') {
+    tabs.account = get('/api/me?paper=' + encodeURIComponent(slug)).catch(() => null)
+  }
   if (review) {
     const list = '/edit' + paper + 'changes/'
-    tabs.account = get('/api/me?paper=' + encodeURIComponent(slug)).catch(() => null)
     tabs.account.then(async account => {
       if (!account?.signed_in && !account?.features?.public_copies) return
       const {open} = await get(list + '?count=1')
@@ -49,7 +51,8 @@
     source:tr('Missing source','منبع ندارد'), unclear:tr('Unclear','نامفهوم')}
   const state = closed => closed ? tr('Closed','بسته') : tr('Open','باز')
   async function corrections() {
-    if (!feed) return []
+    if (feed !== 'fixes' && feed !== 'summaries') return []
+    if (feed === 'summaries' && (await tabs.account)?.features?.reader_reports !== true) return []
     const fixed = feed === 'fixes'
     if (fixed) tabs.fixes = get('/edit/api/error-fixes' + (study ? '?paper=wlf-propaganda' : ''))
     const result = await (fixed ? tabs.fixes : get('/edit/api/reader-reports'))

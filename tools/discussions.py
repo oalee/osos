@@ -130,12 +130,12 @@ def log_page():
         if seen[key] > 1:
             key += "-" + str(seen[key])
         rows.append('<article id="%s"%s><time>%s</time><p>%s</p></article>' % (key, ' class="omitted"' if said == OMITTED else "", m.group(1).replace("T", " "),
-                                                                             "Left out: private." if said == OMITTED else html.escape(said).replace("\n", "<br>")))
+                                                                             "Left out: private." if said == OMITTED else html.escape(brand.prose(said)).replace("\n", "<br>")))
     return LOG_PAGE.replace("ROWS", "\n".join(rows))
 
 
 LOG_PAGE = """<!doctype html>
-<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The author's instructions, word for word · """ + html.escape(brand.EN) + """</title>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The author's instructions · """ + html.escape(brand.EN) + """</title>
 <style>
 :root{color-scheme:light dark;--bg:#fafafb;--s:#fff;--t:#1c2230;--m:#596273;--b:#e1e4ea;--a:#0b6e6e;--as:#e3f3f2}
 [data-theme=dark]{--bg:#0f1218;--s:#171b23;--t:#e6e8ec;--m:#9aa3b2;--b:#272d38;--a:#5cc8c8;--as:#14302f}
@@ -146,8 +146,8 @@ article{background:var(--s);border:1px solid var(--b);border-radius:12px;padding
 article:target{border-color:var(--a);background:var(--as);box-shadow:0 0 0 2px var(--a)}
 time{display:block;font-size:.78rem;color:var(--m)}p{margin:.2rem 0 0;overflow-wrap:anywhere}.omitted p{color:var(--m);font-style:italic}
 </style></head><body><main>
-<h1>The author's instructions, word for word</h1>
-<p class="lead">The author’s instructions in order, with spelling preserved. Omitted messages are marked. <a href="direction.md">The same text as a file</a></p>
+<h1>The author's instructions</h1>
+<p class="lead">The author’s instructions in order, with the current project name. Omitted messages are marked. <a href="direction.md">Original wording</a></p>
 ROWS
 </main></body></html>
 """

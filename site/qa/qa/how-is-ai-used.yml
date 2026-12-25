@@ -7,7 +7,7 @@ status: drafted
 audience: general
 title: "How does BrandNameEn use AI?"
 asked: 2026-12-10
-asked_by: "seed question for the OSOS FAQ (no reader asked it yet)"
+asked_by: "seed question for the BrandNameEn FAQ (no reader asked it yet)"
 asks_about: [osos, osos/Q-011]
 answers:
   - id: A1
@@ -27,27 +27,27 @@ answers:
       - id: C1
         statement: "An AI planner (claude-opus-5-5) designs and reviews; AI workers (claude-sonnet-5-5) build."
         source_url: "https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md"
-        source_title: "OSOS design document, section 13, Process (public Git record)"
+        source_title: "BrandNameEn design document, section 13, Process (public Git record)"
         quote: "An AI planner (claude-opus-5-5) designs and reviews; AI workers (claude-sonnet-5-5) build"
       - id: C2
         statement: "Every AI-made item names the model and links the verbatim prompt."
         source_url: "https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md"
-        source_title: "OSOS design document, section 2, principle 2 (public Git record)"
+        source_title: "BrandNameEn design document, section 2, principle 2 (public Git record)"
         quote: "Every AI-made item names the model and links the verbatim prompt."
       - id: C3
         statement: "The AI provenance page lists every instruction given to an AI worker while building BrandNameEn, verbatim except for redactions."
         source_url: "https://ososcience.duckdns.org/en/provenance/"
-        source_title: "AI provenance, OSOS page"
-        quote: "Every instruction given to an AI worker while building OSOS, verbatim except for redactions"
+        source_title: "AI provenance, BrandNameEn page"
+        quote: "Every instruction given to an AI worker"
       - id: C4
         statement: "AI drafts are useful but unreliable, so a verification process must exist before BrandNameEn is used for real."
         source_url: "https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md"
-        source_title: "OSOS design document, section 2, principle 7 (public Git record)"
+        source_title: "BrandNameEn design document, section 2, principle 7 (public Git record)"
         quote: "AI drafts are useful but unreliable."
       - id: C5
         statement: "In moderation, AI assists and people decide; every removal or penalty needs a human."
         source_url: "https://ososcience.duckdns.org/en/about/"
-        source_title: "About, governance and transparency, OSOS page"
+        source_title: "About, governance and transparency, BrandNameEn page"
         quote: "AI assists, people decide. Every removal or penalty needs a human."
 history:
   - {date: 2026-12-10, event: drafted, by: "AI: claude-sonnet-5-5"}

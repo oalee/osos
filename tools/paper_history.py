@@ -11,6 +11,7 @@ import shutil
 import subprocess
 
 import papers
+import brand
 from study_words import OLD_LABEL, public_subject
 from paper_versions import compare_blocks, plain
 
@@ -120,7 +121,7 @@ def metadata(author, day, message, names, proposals, secrets, ai_source, trail=F
     title = public(title, secrets | ({author} if author.casefold() not in names else set()))
     if len(title) > 180:
         title = title[:180].rsplit(' ', 1)[0] + '…'
-    return dict(day=day, people=people, ai=ai, proposals=numbers, summary=public_subject(title))
+    return dict(day=day, people=people, ai=ai, proposals=numbers, summary=brand.prose(public_subject(title)))
 
 
 def history(root, source, draft=None, parse=snapshot):
@@ -298,7 +299,7 @@ def myst_snapshot(text, draft, secrets):
         kind = 'h2' if raw.startswith('#') else 'table' if raw.startswith('|') else 'p'
         raw = re.sub(r'^(?:[-*]|\d+\.|#+)\s+(?:\[[ x]\] )?', '', raw)
         raw = re.sub(r'\[([^]]+)\]\([^)]+\)', r'\1', raw)
-        value = plain(papers.inline(raw))
+        value = plain(papers.inline(brand.prose(raw)))
         blocks.append(((line, line), f'paragraph-{len(blocks)+1}' if kind == 'p' else None,
                        [kind, public(value, secrets)]))
     return blocks
@@ -309,7 +310,7 @@ MYST_P = re.compile(r'<p(?: lang="en" dir="ltr")?>(.*?)</p>', re.S)
 
 def myst_keys(blocks, html):
     def norm(text):
-        return re.sub(r'\W', '', text.casefold())
+        return re.sub(r'\W', '', brand.prose(text).casefold())
     available = {}
     for _, key, (_, value) in blocks:
         if key:

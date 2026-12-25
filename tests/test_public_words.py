@@ -135,7 +135,11 @@ if __name__ == "__main__":
         # Final build gate, after search, top bar and snapshot injection.
         from build_hooks import internal_links
         root = Path(sys.argv[1])
-        sys.exit(check_build(root) or internal_links.check_build(root))
+        from test_brand import scan as brand_scan
+        labels = brand_scan(root, labels_only=True)
+        for route, _ in labels:
+            print(route)
+        sys.exit(check_build(root) or bool(labels) or internal_links.check_build(root))
     dist = Path(os.environ.get("OSOS_DIST", ROOT / "site/_build/staging/html"))
     if os.environ.get("OSOS_DIST") or dist.exists():
         if check_build(dist):

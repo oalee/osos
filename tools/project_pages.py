@@ -329,10 +329,12 @@ def paper_issues(slug, paper):
     # The unscoped reader-reports endpoint serves exactly one paper.
     from say.reader_reports import PAPER
     from paper_workspace import allowed_papers
-    if slug == PAPER:
-        parts.append(f'<h2>Errors</h2><div id="pw-reports" data-paper="{E(paper["url"])}" aria-live="polite"></div><p>' +
-                     anchor(paper["url"] + "#paper-errors", "View reports on the paper") + '</p>')
-    if slug in allowed_papers():
+    config = json.loads((Path(ROOT) / "editor/config.json").read_text())
+    flags = config.get("features", {})
+    if slug == PAPER and flags.get("reader_reports") is True:
+        parts.append(f'<section class="pw-report-section"><h2>Errors</h2><div id="pw-reports" data-paper="{E(paper["url"])}" aria-live="polite"></div><p>' +
+                     anchor(paper["url"] + "#paper-errors", "View reports on the paper") + '</p></section>')
+    if flags.get("issue_lists") is True and slug in allowed_papers(cfg=config):
         parts.append('<section class="pw-private"><h2>Editor issues</h2>'
                      '<p>Only invited collaborators can see this list.</p>'
                      f'<button type="button" hidden data-paper-issues="{E(slug)}" aria-controls="pw-personal">Show my private list</button>'
@@ -725,7 +727,7 @@ def build_rows(dist=None, doors=None):
     for path in sorted((Path(ROOT) / "site/problems").glob("*.yml")):
         d = yaml.safe_load(path.read_text())
         problems["problem/" + d["id"]] = d
-    legacy = yaml.safe_load((Path(ROOT) / "site/map/papers.yml").read_text())
+    legacy = brand.expand(yaml.safe_load((Path(ROOT) / "site/map/papers.yml").read_text()))
     if doors is None and dist and os.path.exists(os.path.join(dist, "api/doors.json")):
         doors = json.load(open(os.path.join(dist, "api/doors.json"), encoding="utf-8"))["projects"]
     doors = doors or {}

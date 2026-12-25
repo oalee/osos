@@ -4505,6 +4505,23 @@
   - docs/design/site-ux-review.md
   done-when: Check shared decision labels.
   type: feature
+- id: WORDS-CLEAN
+  title: Find a starting point in both languages
+  goal: Use the current name across public pages and offer useful links before a search.
+  why: Readers should be able to start exploring without a query and avoid closed reporting tools.
+  owner: codex
+  area: organize
+  kind: fix
+  milestone: Organize at scale
+  status: in-review
+  links:
+  - I-070
+  - docs/design/product.md
+  type: task
+  iteration: 2026-W52
+  priority: p1
+  done-when: Scan built public text, check search at 390 and 1366 pixels in both languages and verify that closed
+    reports receive no requests.
 - id: OSF-ACCESS
   title: Credit and editing permissions
   goal: Verify credit separately from edit access.

@@ -57,6 +57,18 @@ class Reports(unittest.TestCase):
         self.assertEqual(int(headers.split()[1]), status, payload)
         return json.loads(payload)
 
+    def test_anonymous_paper_switch_tracks_available_queue(self):
+        from email.message import Message
+        from types import SimpleNamespace
+        def available(slug):
+            request = SimpleNamespace(headers=Message(), path="/api/me?paper=" + slug, send=lambda code, data: data)
+            with patch.object(server.auth, "user_for_cookie", return_value=None):
+                return server.account_ui.me(request, self.store)["features"].get("reader_reports", False)
+        self.assertIs(available(PAPER), True)
+        self.assertIs(available("other"), False)
+        self.store.reports = None
+        self.assertIs(available(PAPER), False)
+
     def test_closed(self):
         self.assertIs(json.loads((ROOT / 'editor/config.json').read_text())['features']['reader_reports'], False)
         for enabled in (False, 'true'):

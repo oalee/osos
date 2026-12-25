@@ -26,7 +26,7 @@
   if (!search) return
   const get=selector=>document.querySelector('main.items '+selector)
   const input=get('#all-query'), results=get('#all-results')
-  const tabs=get('.item-tabs'), pager=get('.item-pages')
+  const tabs=get('.item-tabs'), pager=get('.item-pages'), start=get('#search-start')
   const fa=document.documentElement.lang==='fa'
   const num=n=>n.toLocaleString(fa?'fa':'en',{useGrouping:false})
   const labels=new Map([['',fa?'همه':'All']]), kinds=new Map(), rows=new Map()
@@ -56,16 +56,23 @@
     if (!index) return // Keep the static directory.
     let previous, groups
     function render() {
-      const p=new URLSearchParams(location.hash.slice(1))
+      const p=new URLSearchParams(location.hash.startsWith('#q=') ? location.hash.slice(1) : location.search)
       const q=p.get('q')||''
+      input.value=q
+      tabs.replaceChildren()
+      pager.replaceChildren()
+      if (start) start.hidden=!!q.trim()
+      if (!q.trim()) {
+        results.replaceChildren()
+        get('#search-total').textContent=input.dataset.hint
+        return
+      }
       if (q!==previous) {
-        groups=groupHits(q.trim()?search.matches(index,q):index,kinds)
+        groups=groupHits(search.matches(index,q),kinds)
         previous=q
       }
       const kind=groups.has(p.get('kind'))?p.get('kind'):''
       const view=paginate(groups,kind,p.get('page'))
-      input.value=q
-      tabs.replaceChildren()
       for (const [key,label] of labels) {
         if (key && !groups.has(key)) continue
         const count=key?groups.get(key).length:[...groups.values()].reduce((n,g)=>n+g.length,0)
@@ -79,7 +86,6 @@
       list.start=view.start+1
       list.append(...view.urls.map(url=>rows.get(url)))
       results.replaceChildren(list)
-      pager.replaceChildren()
       const {page,pages}=view
       if (pages<2) return
       const add=(n,t)=>pager.append(link(t,address(q,kind,n),n===page))
@@ -101,6 +107,7 @@
     pager.onclick=e=>{
       if (e.target.closest('a') && !e.ctrlKey && !e.metaKey) input.focus()
     }
-    render()
+    if (!location.hash && !location.search && input.value) input.oninput()
+    else render()
   })
 })()

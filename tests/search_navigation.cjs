@@ -5,14 +5,14 @@ const vm=require('node:vm')
 const source=fs.readFileSync(__dirname+'/../shell/results.js','utf8')
 function element() {
   return {
-    children:[],
+    children:[],dataset:{},
     setAttribute(k,v) { this[k]=v },
     replaceChildren(...items) { this.children=items },
     append(...items) { this.children.push(...items) }
   }
 }
 async function run(lang) {
-  const elements=Object.fromEntries(['#all-query','#all-results','.item-tabs','.item-pages','#search-total']
+  const elements=Object.fromEntries(['#all-query','#search-start','#all-results','.item-tabs','.item-pages','#search-total']
     .map(selector=>[selector,element()]))
   const results=elements['#all-results']
   const rows=[]
@@ -49,6 +49,13 @@ async function run(lang) {
   assert.equal(results.children[0].children.length,50)
   assert.equal(results.children[0].children[0].url,'/'+lang+'/questions/50/')
   assert.equal(input.value,'كي می شود & #?')
+  assert.equal(elements['#search-start'].hidden,true)
+  input.value='  '
+  input.oninput()
+  assert.equal(elements['#search-start'].hidden,false)
+  assert.equal(results.children.length,0)
+  assert.equal(elements['.item-tabs'].children.length,0)
+  assert.equal(elements['.item-pages'].children.length,0)
   assert.equal(location.search,'')
   assert.equal(location.href.split('#')[0],'https://fixture.invalid/'+lang+'/search/')
 }

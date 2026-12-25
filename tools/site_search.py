@@ -12,6 +12,7 @@ from bs4 import BeautifulSoup
 
 import credit_labels
 import items_index as items
+import problems
 import search_shards
 import yaml
 from say.request_guard import PRIVATE_DETAIL, public_record
@@ -202,7 +203,8 @@ def records(root, lang, excluded=()):
         route = path.parent.relative_to(root / lang).as_posix()
         if re.fullmatch(r'(ideas|questions|problems)/(browse|raise)', route):
             continue
-        extra = lang == 'en' and (route in ('science-through-time', 'osos-paper') or DECISION.fullmatch(route))
+        extra = route == 'osos-paper' or (lang == 'en' and (
+            route == 'science-through-time' or DECISION.fullmatch(route)))
         if not extra and route not in PAGES and not ROUTE.fullmatch(route):
             continue
         if BLOCKED.search(route) or not public_file(root, path):
@@ -263,6 +265,8 @@ def kind_of(row):
         return row['kind']
     url = row['url']
     route = url.split('/')[2]
+    if route == 'osos-paper':
+        return 'papers'
     if route.startswith('wiki'):
         return 'wiki'
     if url.startswith('/en/') and route in LESSONS:
@@ -272,9 +276,61 @@ def kind_of(row):
     return route if route in KINDS else 'pages'
 
 
-def results_page(root, lang, rows, projection):
+class Suggestions:
+    """Keep only links that passed the same publication checks as a search hit."""
+
+    def __init__(self, lang, projection):
+        self.lang = lang
+        self.papers = []
+        self.problems = {}
+        self.recent = []
+        self.projection = projection
+
+    def add(self, row):
+        url = row['url']
+        route = url[4:-1]
+        if not url.startswith(f'/{self.lang}/') or '#' in url:
+            return
+        link = f'<li><a href="{escape(url)}" dir="auto">{escape(row["title"])}</a></li>'
+        if route == 'osos-paper' or re.fullmatch('papers/[a-z0-9-]+', route):
+            if len(self.papers) < 2:
+                self.papers.append(link)
+        elif route.startswith('problems/') and route.removeprefix('problems/') in problems.ROOTS:
+            self.problems[route.removeprefix('problems/')] = link
+        elif day := self.projection.get(url, {}).get('updated'):
+            self.recent.append((day, link))
+            self.recent.sort(key=lambda pair: pair[0], reverse=True)
+            del self.recent[3:]
+
+    def html(self, fallback):
+        fa = self.lang == 'fa'
+        roots = [self.problems[key] for key in problems.ROOTS if key in self.problems]
+        groups = [('مقاله‌ها' if fa else 'Papers', self.papers),
+                  ('مسئله‌های باز' if fa else 'Open problems', roots),
+                  ('تازه به‌روز شده' if fa else 'Recently updated', [link for _, link in self.recent])]
+        if not any(links for _, links in groups):
+            groups = [('برای شروع' if fa else 'Start here', [
+                f'<li><a href="{escape(r["url"])}" dir="auto">{escape(r["title"])}</a></li>'
+                for r in fallback[:3]])]
+        sections = ''.join(f'<section><h2>{title}</h2><ul>{"".join(links)}</ul></section>'
+                           for title, links in groups if links)
+        return f'<div id="search-start">{sections}</div>'
+
+
+START_STYLE = """<style>
+#search-total:empty,.item-tabs:empty{display:none}
+#search-start{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.5rem;margin-block:1.5rem}
+#search-start h2{margin:0;font-size:1.2rem}
+#search-start ul{list-style:none;padding:0;margin:.5rem 0}
+#search-start li{border-top:1px solid var(--line)}
+#search-start a{display:flex;padding-block:.65rem;line-height:1.45;text-decoration:none}
+#search-start a:hover{text-decoration:underline}
+</style>"""
+
+
+def results_page(root, lang, rows, projection, suggestions):
     fa = lang == 'fa'
-    title = 'نتایج جست‌وجو' if fa else 'Search results'
+    title = 'جست‌وجو' if fa else 'Search'
     hint = 'از جست‌وجوی مرورگر استفاده کنید.' if fa else 'Use Find in your browser to search this selection of titles.'
     groups = defaultdict(list)
     for row in rows:
@@ -294,7 +350,7 @@ def results_page(root, lang, rows, projection):
                       f'<p class="item-summary" dir="auto">{escape(row["text"][:150])}</p>'
                       f'<div class="item-meta">{escape(row["label"])}</div></div></li>')
         groups[kind].append(markup)
-    hints = 'placeholder="جست‌وجو در سایت"' if fa else (f'data-hint="{escape(items.label(lang,"Type a word or a name to search " + brand.EN + "."))}" '
+    hints = 'placeholder="جست‌وجو در سایت" data-hint="موضوع، عنوان یا نام را جست‌وجو کنید."' if fa else (f'data-hint="{escape(items.label(lang,"Search by topic, title or name."))}" '
                            f'data-error="{items.label(lang,"Search unavailable")}" '
                            f'placeholder="{escape(items.label(lang,"Search " + brand.EN))}"')
     # Search stays in the browser. Do not send the query to a static URL
@@ -304,7 +360,7 @@ def results_page(root, lang, rows, projection):
             f'aria-label="{items.label(lang,"Search")}" aria-describedby="search-total" autocomplete="off" dir="auto">'
             '<button hidden disabled type="submit"></button></form>'
             f'<nav class="item-tabs"></nav><p role="status" id="search-total"><noscript>{hint}</noscript></p>'
-            '<div id="all-results">')
+            f'{suggestions.html(rows)}<div id="all-results">')
     for kind, group in groups.items():
         body += (f'<section data-kind="{kind}"><h2>{kind_label(kind, lang)}</h2>'
                  f'<ol class="item-list">{"".join(group)}</ol></section>')
@@ -315,7 +371,7 @@ def results_page(root, lang, rows, projection):
         body += ('<script defer src="../_app/search.js"></script>'
                  '<script defer src="../_app/search-page.js"></script>')
     mirror = '/en/search/' if fa else '/fa/search/'
-    html = items.document(lang,title,body,mirror,styles=items.DS)
+    html = items.document(lang,title,body,mirror,styles=items.DS + START_STYLE)
     if not fa:
         html = html.replace('href="/en/_app/', 'href="../_app/')
     write_asset(root, f'{lang}/search/index.html', html)
@@ -329,7 +385,7 @@ def write_asset(root, name, text):
     path.write_text(text, encoding='utf8')
 
 
-def english(root, projection, excluded, budget):
+def english(root, projection, excluded, budget, suggestions):
     folder = root/'en/search/data'
     emitted = set()
 
@@ -346,6 +402,7 @@ def english(root, projection, excluded, budget):
 
     def documents():
         for row in records(root, 'en', excluded):
+            suggestions.add(row)
             row['kind'] = kind_of(row)
             row['text'] = row['text'].removeprefix(row['title']).lstrip()
             # Older item templates may put the public summary outside the reading area.
@@ -388,9 +445,12 @@ def build(root, budget=BUDGET):
                       and not UNSAFE.search(items.local(r,'title',lang)+' '+items.local(r,'summary',lang))}
         # English search.json is only a bounded compatibility sample for old
         # cached bars. Current clients query the inverted index directly.
-        rows = english(root, projection, excluded, budget) if lang == 'en' else list(records(root, lang, excluded))
+        suggestions = Suggestions(lang, projection)
+        rows = english(root, projection, excluded, budget, suggestions) if lang == 'en' else list(records(root, lang, excluded))
         # Keep the original URL when an English-only question has a translated title.
         if lang == 'fa':
+            for row in rows:
+                suggestions.add(row)
             for url,r in projection.items():
                 if not url.startswith('/en/') or BLOCKED.search(url) or not ROUTE.fullmatch(url[4:-1]):
                     continue
@@ -408,7 +468,7 @@ def build(root, budget=BUDGET):
         if not rows or len(data) > budget:
             raise ValueError(f'{lang} search index empty or exceeds budget ({len(data)} bytes)')
         output.write_bytes(data)
-        results_page(root, lang, rows, projection)
+        results_page(root, lang, rows, projection, suggestions)
         print(f'{lang} search: {len(rows)} results, {len(data)} bytes')
 
 

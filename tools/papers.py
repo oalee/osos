@@ -259,6 +259,8 @@ def manuscript(text, displayed_draft=None, collect=None):
     for block in body.strip().split('\n\n'):
         first = line
         line += block.count('\n') + 2
+        if not block.startswith('```'):
+            block = brand.prose(block)
         lines = block.split('\n')
         if block.startswith('# '):
             continue
@@ -590,6 +592,7 @@ def build(dist):
     # The shared bar already supplies ds.css. Keep chapter controls off the index.
     (dist/'en/_app/paper-reading.css').write_text('\n'.join(
         (ROOT/'shell'/name).read_text() for name in ('papers.css', 'paper.css')))
+    records = brand.expand(records)
     for slug, paper in records.items():
         project = projects[slug]
         if slug == 'wlf-propaganda' and (

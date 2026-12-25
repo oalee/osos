@@ -29,7 +29,7 @@ with sync_playwright() as pw:
                     if asset.is_file():
                         mime = 'text/javascript' if path.endswith('.js') else 'application/json' if path.endswith('.json') else 'text/html'
                         route.fulfill(content_type=mime,body=asset.read_text())
-                    elif path.endswith('items.css') or path.endswith('shell.css'):
+                    elif path.endswith(('items.css', 'shell.css', 'ds.css')):
                         route.fulfill(content_type='text/css',body=(shell/Path(path).name).read_text())
                     elif path.endswith('osos-topbar.css'):
                         route.fulfill(content_type='text/css',body=(shell/'topbar.css').read_text()+(shell/'look.css').read_text())
@@ -75,7 +75,10 @@ with sync_playwright() as pw:
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 if shots:
                     page.screenshot(path=Path(shots)/f'results-{width}.png')
-                page.locator('.item-tabs a[href*="kind=papers"]').click()
+                if width == 375:
+                    page.locator('#search-kind').select_option(label='Papers (1)')
+                else:
+                    page.locator('.item-tabs a[href*="kind=papers"]').click()
                 target = page.locator('#all-results a[href$="#p-method-1"]')
                 target.wait_for()
                 page.locator('#all-query').press('ArrowDown')

@@ -104,6 +104,10 @@ def me(request, store):
     user = auth.user_for_cookie(session)
     paper = parse_qs(urlparse(request.path).query).get("paper")
     flags = {"open_copies": features.enabled(store.cfg, "open_copies")} if paper else {}
+    if paper and getattr(store, "reports", None) is not None:
+        from say.reader_reports import PAPER
+        if paper == [PAPER]:
+            flags["reader_reports"] = True
     if (paper and any(features.enabled(store.cfg, key) for key in ("public_copies", "own_paper_from_this"))
             and any(paper == [sp["slug"]] for _, sp in contributions.spaces(store))):
         flags.update({key: features.enabled(store.cfg, key) for key in ("public_copies", "own_paper_from_this")})

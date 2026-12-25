@@ -389,7 +389,7 @@ class Site:
                 '<p class="vp-sact"><a class="vp-btn vp-suggest" href="%s" data-n="%d" data-nn="%s">%s</a>%s</p>'
                 '<details class="vp-smore"><summary>%s</summary><p class="vp-visual"%s>%s</p>%s</details></div></li>'
                 % ("" if fig else " vp-nofig", n, fig, E(W("scene", n=N)), name_attr, E(s["name"]),
-                   E(self.d["say"]["field"].format(n=n)), E(s["narration"]),
+                   E(self.d["say"]["field"].format(n=n)), E(brand.prose(s["narration"], lang)),
                    E(self.src(f["script_path"])), n, N, E(W("suggest")), chk,
                    E(vis_lab), vis_attr, E(visual), src_html))
         return ('<section class="vp-sec" id="script" aria-labelledby="vp-script-h"><h2 id="vp-script-h">%s</h2><p class="vp-lead">%s</p>'

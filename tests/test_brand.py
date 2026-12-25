@@ -22,13 +22,16 @@ import landing_fixture
 
 class PublicWords(HTMLParser):
     """Check reader text independently of the builder, including accessible names."""
-    ignored = {"script", "style", "pre", "code", "q", "blockquote", "cite", "textarea", "ins", "del"}
+    ignored = {"script", "style", "pre", "code", "template"}
     titles = {"title", "h1", "h2", "h3", "h4", "h5", "h6"}
-    technical = brand.TECHNICAL.removesuffix(" (OSOS)")
+    paths = re.compile(r"https?://[^\s<>]+|(?:[\w.-]*/)+[\w./-]+|[\w.-]+\.(?:md|ya?ml|py|js|json|txt|html|pdf)\b")
+    forbidden = re.compile(r"OSOS|اوسوس|BrandName(?:En|Fa)|BrandTechnical|سند طراحی علم باز|علم باز چگونه انجام می‌دهد")
 
-    def __init__(self, route):
+    def __init__(self, route, labels_only=False):
         super().__init__()
         self.route = route
+        self.labels_only = labels_only
+        self.split_citation = False
         self.skip = []
         self.heading = None
         self.source_name = False
@@ -42,7 +45,8 @@ class PublicWords(HTMLParser):
         attrs = dict(attrs)
         if tag in self.titles:
             self.heading = attrs.get("lang", "")
-        if tag == "bdi" and attrs.get("lang") == "en" and self.route.startswith("fa/people/"):
+        if tag in ("bdi", "span") and attrs.get("lang") == "en" and self.route.startswith(
+                ("fa/people/", "fa/dashboard/", "fa/questions/")):
             self.source_name = True
         for key in ("aria-label", "alt", "placeholder", "title"):
             self.check(attrs.get(key) or "")
@@ -54,53 +58,62 @@ class PublicWords(HTMLParser):
             self.skip.pop()
         if tag in self.titles:
             self.heading = None
-        if tag == "bdi":
+        if tag in ("bdi", "span"):
             self.source_name = False
 
     def check(self, text):
-        for phrase in (brand.TECHNICAL, f"OSOS stands for {self.technical}", f"OSOS ({self.technical})"):
-            text = text.replace(phrase, "")
-        # File names are identifiers, not public labels.
-        text = re.sub(r"[\w-]+-OSOS\.md\b", "", text)
-        if re.search(r"\bOSOS\b|اوسوس|BrandName(?:En|Fa)", text):
+        if not any(key in text for key in ("OSOS", "اوسوس", "Brand", *brand.PREVIOUS.values())):
+            return
+        text = self.paths.sub("", text)
+        # Fecher and Friesike's title is split by a punctuation-only revision.
+        if self.split_citation and text.strip() == "). " + brand.PREVIOUS["en"]:
+            return
+        if self.forbidden.search(text) or brand.READER_LABEL.search(text) or (
+                brand.TECHNICAL.removesuffix(" (OSOS)") in text and "Methodology" not in text):
             self.errors.append(text.strip()[:120])
 
     def handle_data(self, text):
         if self.skip:
             return
         self.check(text)
-        if self.heading is not None and self.route.startswith("fa/"):
+        if not self.labels_only and self.heading is not None and self.route.startswith("fa/"):
             source = self.route.startswith("fa/item/work/") and self.heading == "en"
             if not source and not self.source_name and re.search(r"[A-Za-z][A-Za-z ,’'():-]{23,}[A-Za-z]", text):
                 self.errors.append(text.strip()[:120])
 
 
-def problems(source, route):
-    # Commit messages, release text and revision diffs quote historical wording.
-    if re.match(r"^(en|fa)/(versions/|(papers/[^/]+|osos-paper)/(changes/|versions/v[0-9]))", route):
+def problems(source, route, labels_only=False):
+    if route.strip("/").split("/")[0] == "git":
         return []
-    parser = PublicWords(route)
+    parser = PublicWords(route, labels_only)
+    parser.split_citation = ("Fecher" in source and "One Term, Five Schools of Thought" in source
+                             and ("<ins>:</ins>" in source or "<del>:</del>" in source))
     parser.feed(source)
     parser.close()
     return parser.errors
 
 
-def scan(root):
+def scan(root, labels_only=False):
     count = 0
+    languages = set()
     failed = []
-    for lang in ("en", "fa"):
-        pages = 0
-        for path in (root / lang).rglob("*.html"):
-            if path.is_symlink():
-                continue
-            pages += 1
-            route = path.relative_to(root).as_posix()
-            errors = problems(path.read_text(encoding="utf-8"), route)
-            if errors:
-                failed.append((route, errors[:2]))
-        if not pages:
-            raise ValueError(f"No {lang} HTML pages in {root}")
-        count += pages
+    for path in root.rglob("*.html"):
+        if path.is_symlink():
+            continue
+        route = path.relative_to(root).as_posix()
+        if route.startswith("git/"):
+            continue
+        count += 1
+        languages.add(route.partition("/")[0])
+        source = path.read_text(encoding="utf-8")
+        if labels_only and not any(key in source for key in
+                                   ("OSOS", "اوسوس", "BrandName", "BrandTechnical", *brand.PREVIOUS.values(), "&#")):
+            continue
+        errors = problems(source, route, labels_only)
+        if errors:
+            failed.append((route, errors[:2]))
+    if not count or not labels_only and not {"en", "fa"} <= languages:
+        raise ValueError(f"Missing public HTML in {root}")
     print(f"Checked {count} HTML pages. {len(failed)} pages need attention.")
     return failed
 
@@ -167,8 +180,8 @@ class Brand(unittest.TestCase):
             self.assertEqual(landing.select_one(".hero .label").text, name)
             self.assertIn(name, directory.title.text)
             self.assertTrue(directory.select_one(f'a[href="/{lang}/how-it-works/#method"]'))
-            self.assertEqual(how.text.count("OSOS"), 1)
-            self.assertIn(brand.TECHNICAL, how.select_one("#method").text)
+            self.assertNotIn("OSOS", how.text)
+            self.assertIn(name, how.select_one("#method").text)
             for doc in (landing, directory, how):
                 self.assertNotRegex(doc.title.text + doc.select_one('meta[name=description]')["content"],
                                     "OSOS|اوسوس")
@@ -199,16 +212,39 @@ class Brand(unittest.TestCase):
         for route in ("en/people/maintainer/", "en/projects/osos/", "en/records/osos/I-001/"):
             page = ('<p>Started OSOS.</p><h2>What OSOS is for</h2>'
                     '<a href="/en/projects/osos/" aria-label="OSOS project">OSOS</a>'
-                    f'<p>{brand.TECHNICAL}. More about OSOS.</p>')
+                    '<p>More about OSOS.</p>')
             self.assertEqual(len(problems(page, route)), 5)
             result = render(page, route)
             self.assertEqual(problems(result, route), [])
             self.assertIn(f"Started {brand.EN}.", result)
-            self.assertIn(brand.TECHNICAL, result)
             self.assertIn('href="/en/projects/osos/"', result)
             self.assertEqual(render(result, route), result)
-        self.assertEqual(problems('<q>OSOS</q><code>OSOS</code>', 'fa/about/'), [])
-        self.assertEqual(problems('<p>OSOS</p>', 'en/osos-paper/changes/1/'), [])
+        self.assertTrue(problems('<q>OSOS</q>', 'fa/about/'))
+        self.assertTrue(problems('<p>OSOS</p>', 'en/osos-paper/changes/1/'))
+
+    def test_built_public_words(self):
+        for text in ('OSOS', 'OSOS_KEEP_SCRATCH', 'OS&#79;S', 'اوسوس', 'The vision of Open Science', brand.TECHNICAL,
+                     '<ins>OSOS</ins>', '<img alt="OSOS">', '<a href="/git/">OSOS</a>'):
+            self.assertTrue(problems(text, 'en/example/'), text)
+        for text in ('https://example.test/OSOS/', 'docs/VTAIWAN-FOR-OSOS.md', '/OSOS/source',
+                     '<pre>OSOS</pre><code>OSOS</code>', 'Center for Open Science', 'علم باز'):
+            self.assertFalse(problems(text, 'fa/example/'), text)
+        self.assertFalse(problems('OSOS', '/git/osos/'))
+        self.assertTrue(problems('docs/OSOS.md and OSOS', 'versions/'))
+
+    def test_history_and_reader_prose(self):
+        import versions_history
+        import papers
+        self.assertNotIn("OSOS", versions_history.plain("Editor pins OSOS_NOTE_PUBLIC", []))
+        manuscript = "## 6. OSOS\n\nOSOS (Open Source Open Science) is a platform."
+        with patch.object(brand, "EN", "R&D Lab"):
+            article = papers.manuscript(manuscript)
+            self.assertEqual(article.count("R&amp;D Lab"), 2)
+            self.assertNotIn("OSOS", article)
+            self.assertIn('id="p-6-1"', article)
+        self.assertEqual(brand.prose("UNESCO Recommendation on Open Science"), "UNESCO Recommendation on Open Science")
+        literals = "`OSOS` https://example.org/OSOS/ docs/OSOS.html"
+        self.assertEqual(brand.prose("OSOS " + literals), brand.EN + " " + literals)
 
     def test_filters_and_project_trail_use_the_rendered_names(self):
         with TemporaryDirectory() as temp:

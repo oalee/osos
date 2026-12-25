@@ -10,6 +10,7 @@ and site/_build/work/fa/decisions.md when present) and the "Pages affected" fiel
 """
 import json, os, re, sys
 import yaml
+import brand
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
@@ -45,7 +46,7 @@ def walk(items, trail, lang, lang_dir, out):
     for it in items:
         f = it.get("file")
         title = it.get("title") or (page_title(f, lang_dir) if f else "")
-        crumb = {"title": title}
+        crumb = {"title": brand.prose(title, lang)}
         if f:
             crumb["slug"] = "" if f == "index.md" else slug_of(f)
         here = trail + ([crumb] if f != "index.md" else [])

@@ -7,7 +7,7 @@ status: drafted
 audience: general
 title: "What is BrandNameEn?"
 asked: 2026-12-10
-asked_by: "seed question for the OSOS FAQ (no reader asked it yet)"
+asked_by: "seed question for the BrandNameEn FAQ (no reader asked it yet)"
 asks_about: [osos]
 answers:
   - id: A1
@@ -27,13 +27,13 @@ answers:
       - id: C1
         statement: "BrandNameEn describes itself as open science put into practice, open itself: every page, paper, decision and line of code has a public history, and corrections are recorded for everyone to see."
         source_url: "https://ososcience.duckdns.org/git/osos/osos/src/branch/main/site/index.md"
-        source_title: "OSOS front page text (site/index.md, in the public Git record)"
-        quote: "OSOS is open science, put into practice. It is open itself: every page, paper, decision and line of code has a public history."
+        source_title: "BrandNameEn front page text (site/index.md, in the public Git record)"
+        quote: "every page, paper, decision and line of code has a public history."
       - id: C2
         statement: "Everything in BrandNameEn serves one goal: knowledge that anyone can reach, understand, check and improve."
         source_url: "https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md"
-        source_title: "OSOS design document, section 0 (public Git record)"
-        quote: "Everything in OSOS serves one goal: knowledge that anyone can reach, understand, check and improve."
+        source_title: "BrandNameEn design document, section 0 (public Git record)"
+        quote: "knowledge that anyone can reach, understand, check and improve."
 history:
   - {date: 2026-12-10, event: drafted, by: "AI: claude-sonnet-5-5"}
 

@@ -18,7 +18,13 @@
   }
 
   if (reports) {
-    get('/edit/api/reader-reports', 'omit').then(({errors}) => {
+    const paper = reports.dataset.paper.split('/').filter(Boolean).pop();
+    get('/api/me?paper=' + encodeURIComponent(paper), 'same-origin').then(async account => {
+      if (account.features?.reader_reports !== true) {
+        (reports.closest('.pw-report-section') || reports).hidden = true;
+        return;
+      }
+      const {errors} = await get('/edit/api/reader-reports', 'omit');
       const list = document.createElement('ul');
       for (const error of errors) {
         if (error.state === 'resolved' || typeof error.summary !== 'string') continue;

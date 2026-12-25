@@ -69,7 +69,7 @@ def reader_text(text, *, html=False):
 READER_LABEL = re.compile(
     r"(?<!Open Source )(?<!Center for )(?<!Recommendation on )(?<!Royal Society )"
     r"(?<!aims of )\b" + re.escape(PREVIOUS["en"]) +
-    r"\b(?! Collaboration| Framework| now:|: One Term)")
+    r"\b(?! Collaboration| Framework| now[.:]|[.:] One Term)")
 
 
 # Old gettext keys still use the short name. Only the displayed copy changes.
@@ -91,6 +91,24 @@ def public_text(text, lang, *, html=True):
     if lang == "fa":
         text = text.replace(PREVIOUS["fa"] + " (OSOS)", label)
     return MENTION.sub(lambda m: label if m["name"] else m[0], text)
+
+
+_LITERAL = re.compile(r"(`[^`\n]*`|https?://[^\s<>]+|(?:[\w.-]*/)+[\w./-]+)")
+
+
+def prose(text, lang="en"):
+    """Resolve legacy product names without changing inline code or link targets."""
+    pieces = _LITERAL.split(text)
+    pieces[::2] = [_prose_piece(part, lang) for part in pieces[::2]]
+    return "".join(pieces)
+
+
+def _prose_piece(text, lang):
+    technical = TECHNICAL.removesuffix(" (OSOS)")
+    for phrase in (TECHNICAL, f"OSOS ({technical})", f"OSOS stands for {technical}"):
+        text = text.replace(phrase, name(lang))
+    text = re.sub(re.escape(technical) + r"(?! Methodology)", lambda _: name(lang), text)
+    return public_text(reader_text(expand(text)), lang, html=False)
 
 
 def _key(text):

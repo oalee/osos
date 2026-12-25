@@ -61,7 +61,8 @@ def scrub(t):
     if not isinstance(t, str):
         return t
     t = LOCAL.sub("a local file", PATH.sub("a document in the project repository", t))
-    return ID.sub(lambda m: "\u201c%s\u201d" % ID.sub("", TITLES[m.group(0)]).strip() if m.group(0) in TITLES else "another item", t)
+    t = ID.sub(lambda m: "\u201c%s\u201d" % ID.sub("", TITLES[m.group(0)]).strip() if m.group(0) in TITLES else "another item", t)
+    return L.brand.prose(t, "fa" if "اوسوس" in t else "en")
 
 
 def text(it, key, lang):

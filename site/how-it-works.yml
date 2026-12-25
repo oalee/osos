@@ -47,7 +47,7 @@ en:
       - {name: "Open to take part", text: "It is collaborative, and the work is done in the open."}
       - {name: "Open all the way through", text: "Everything is transparent: the history, the changes, the arguments."}
     tools: "BrandNameEn combines the methods of open science and open-source software. That means open access to papers, open data and methods, open review, and explanations everyone can understand."
-    technical: "The technical name for this approach is BrandTechnical. We keep each paper in Git, like source code. Git records every version, what changed and why. Anyone with an account can propose a change to the Open science paper. The author decides what to accept and when to release a new version."
+    technical: "At BrandNameEn, we keep each paper in Git, like source code. Git records every version, what changed and why. Anyone with an account can propose a change to the Open science paper. The author decides what to accept and when to release a new version."
     try: "Suggest a correction to our first open paper"
     some: "In practice BrandNameEn can do only some of this today. The rest is the vision we work towards together."
     credit: "The definition is the author's (17 December 2026, put into plain English)."
@@ -308,7 +308,7 @@ fa:   # AI draft translation, not checked by a native speaker
       - {name: "باز برای مشارکت", text: "کار گروهی است و در برابر چشم همه انجام می‌شود."}
       - {name: "باز از اول تا آخر", text: "همه‌چیز شفاف است: سرگذشت، تغییرها، استدلال‌ها."}
     tools: "BrandNameFa روش‌های علم باز و نرم‌افزار متن‌باز را با هم ترکیب می‌کند. هدف ما دسترسی آزاد به مقاله‌ها، داده‌ها و روش‌های پژوهش، بازبینی آزاد و توضیح‌های فهمیدنی برای همه است."
-    technical: "نام فنی این روش BrandTechnical است. هر مقاله را مثل کد برنامه در گیت نگه می‌داریم. هر نسخه، تغییرات و دلیل آن‌ها ثبت می‌شود. هر کسی می‌تواند تغییری پیشنهاد کند. نویسنده آن را بررسی می‌کند و اگر بپذیرد، نسخهٔ تازه‌ای منتشر می‌کند."
+    technical: "در BrandNameFa هر مقاله را مثل کد برنامه در گیت نگه می‌داریم. هر نسخه، تغییرات و دلیل آن‌ها ثبت می‌شود. هر کسی می‌تواند تغییری پیشنهاد کند. نویسنده آن را بررسی می‌کند و اگر بپذیرد، نسخهٔ تازه‌ای منتشر می‌کند."
     try: "برای نخستین مقالهٔ باز ما اصلاحی پیشنهاد کنید"
     some: "در عمل BrandNameFa امروز فقط بخشی از این را می‌تواند انجام بدهد. بقیه چشم‌اندازی است که با هم به سمتش کار می‌کنیم."
     credit: "این تعریف از نویسنده است (۱۷ دسامبر ۲۰۲۶، به زبان ساده برگردانده شده)."
